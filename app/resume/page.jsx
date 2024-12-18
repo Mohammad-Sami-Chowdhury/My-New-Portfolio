@@ -1,0 +1,369 @@
+"use client";
+
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tabs, TabsContent, TabsTrigger, TabsList } from "@/components/ui/tabs";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { motion } from "framer-motion";
+import {
+  FaHtml5,
+  FaCss3,
+  FaFigma,
+  FaGit,
+  FaReact,
+  FaNode,
+  FaBootstrap
+} from "react-icons/fa";
+import {
+  SiJavascript,
+  SiMongodb,
+  SiPostman,
+  SiFirebase,
+  SiNextdotjs,
+  SiTailwindcss,
+  SiExpress,
+  SiSocketdotio,
+  SiGraphql
+} from "react-icons/si";
+
+//about data
+const about = {
+  title: "About Me",
+  description:
+    "I'm a passionate web developer dedicated to continuous learning and innovation. With a strong educational background and practical experience, I thrive in dynamic environments, always aiming to deliver exceptional solutions and drive technological advancement.",
+  info: [
+    {
+      fieldName: "Name",
+      fieldValue: "Mohammad Sami Chowdhury",
+    },
+    {
+      fieldName: "Phone",
+      fieldValue: "+880 1886 245 755",
+    },
+    {
+      fieldName: "Experience",
+      fieldValue: "2+ Years",
+    },
+    {
+      fieldName: "Nationality",
+      fieldValue: "Bangladeshi",
+    },
+    {
+      fieldName: "Email",
+      fieldValue: "contact.mohammadsami@gmail.com",
+    },
+    {
+      fieldName: "Freelance",
+      fieldValue: "Available",
+    },
+    {
+      fieldName: "Languages",
+      fieldValue: "English, Bangla",
+    },
+    {
+      fieldName: "Hobbies",
+      fieldValue: "Coding, Singing",
+    },
+  ],
+};
+
+//experience data
+const experience = {
+  icon: "/assets/resume/badge.svg",
+  title: "My Experience",
+  description:
+    "With over 2 years of hands-on experience in web development, I've mastered the art of crafting full-stack web & mobile applications. I've successfully delivered high-quality solutions and collaborated seamlessly with cross-functional teams, contributing significantly to every phase of the development process.",
+  items: [
+    {
+      company: "Arouse Digital Agency",
+      position: "Sr. Web Developer",
+      duration: "Sep 2023 - March 2024",
+    },
+    {
+      company: "Al-Madina IT Institute",
+      position: "MERN-stack Developer",
+      duration: "Jan 2023 - Aug 2023",
+    },
+    {
+      company: "Fiverr.com",
+      position: "Web Developer",
+      duration: "Feb 2022 - Jan 2023",
+    },
+  ],
+};
+
+//education data
+const education = {
+  icon: "/assets/resume/cap.svg",
+  title: "My Education",
+  description:
+    "I earned my Web & App Development in MERN-stack Development from Creative IT Institute, where I developed a solid foundation in MERN-stack Development. My education has equipped me with the skills and knowledge to excel in the tech industry.",
+  items: [
+    {
+      institution: "Creative IT Institute",
+      degree: "MERN-stack Development",
+      result: "A+ Grade",
+      duration: "Apr 2023 - Dec 2024",
+    },
+    {
+      institution: "Mohammadpur Kendiya University College",
+      degree: "11th & 12th Science PCM.",
+      result: "80.2%",
+      duration: "Sep 2024 - Present",
+    },
+    {
+      institution: "Annada Govt. High School",
+      degree: "6th - 10th Standard.",
+      result: "4.61 CGPA",
+      duration: "Jan 2019 - Feb 2024",
+    },
+  ],
+};
+
+//skills data
+const skills = {
+  title: "My Skills",
+  description:
+   "My core expertise lies in building full-stack mobile applications, encompassing both front-end and back-end development. I'm adept at using modern programming languages and frameworks, and my quick learning attitude ensures I stay ahead in the ever-evolving tech landscape.",
+  skillList: [
+    {
+      icon: <FaHtml5 />,
+      name: "HTML",
+    },
+    {
+      icon: <FaCss3 />,
+      name: "CSS",
+    },
+    {
+      icon: <SiJavascript />,
+      name: "JavaScript",
+    },
+    {
+      icon: <FaReact />,
+      name: "React.js",
+    },
+    {
+      icon: <SiMongodb />,
+      name: "MongoDB",
+    },
+    {
+      icon: <FaNode />,
+      name: "Node.js",
+    },
+    {
+      icon: <SiNextdotjs />,
+      name: "Next.js",
+    },
+    {
+      icon: <SiTailwindcss />,
+      name: "Tailwind CSS",
+    },
+    {
+      icon: <FaBootstrap />,
+      name: "Bootstrap",
+    },
+    {
+      icon: <FaFigma />,
+      name: "Figma",
+    },
+    {
+      icon: <SiFirebase />,
+      name: "Firebase",
+    },
+    {
+      icon: <SiExpress />,
+      name: "Express.js",
+    },
+    {
+      icon: <SiSocketdotio />,
+      name: "Socket.io",
+    },
+    {
+      icon: <FaGit />,
+      name: "Git",
+    },
+    {
+      icon: <SiGraphql />,
+      name: "GraphQL",
+    },
+    {
+      icon: <SiPostman />,
+      name: "Postman",
+    },
+  ],
+};
+
+const Resume = () => {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{
+        opacity: 1,
+        transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+      }}
+      className="min-h-[80vh] flex items-center justify-center py-12 xl:py-0"
+    >
+      <div className="container mx-auto">
+        <Tabs
+          defaultValue="experience"
+          className="flex flex-col xl:flex-row gap-[60px]"
+        >
+          <TabsList className="flex flex-col w-full max-w-[380px] mx-auto xl:mx-0 gap-6">
+            <TabsTrigger value="experience">Experience</TabsTrigger>
+            <TabsTrigger value="education">Education</TabsTrigger>
+            <TabsTrigger value="skills">Skills</TabsTrigger>
+            <TabsTrigger value="aboutme">About Me</TabsTrigger>
+          </TabsList>
+
+          <div className="min-h-[70vh] w-full">
+            <TabsContent value="experience" className="w-full h-full">
+              <div className="flex flex-col gap-[30px] text-center xl:text-left">
+                <h3 className="text-4xl font-bold">{experience.title}</h3>
+                <p className="max-w-[750px] text-white/60 mx-auto xl:mx-0">
+                  {experience.description}
+                </p>
+                <ScrollArea className="h-[400px]">
+                  <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
+                    {experience.items.map((item, index) => {
+                      return (
+                        <li
+                          key={index}
+                          className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                        >
+                          <span className="text-accent">{item.duration}</span>
+                          <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
+                            {item.position}
+                          </h3>
+                          <div className="flex items-center gap-3">
+                            <span className="w-[8px] h-[8px] rounded-full bg-accent "></span>
+                            <p className="text-white/60">{item.company}</p>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </ScrollArea>
+                <div className="mb-8 xl:mb-16"></div>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="education" className="w-full">
+              <div className="flex flex-col gap-[30px] text-center xl:text-left">
+                <h3 className="text-4xl font-bold">{education.title}</h3>
+                <p className="max-w-[750px] text-white/60 mx-auto xl:mx-0">
+                  {education.description}
+                </p>
+                <ScrollArea className="h-[400px]">
+                  <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
+                    {education.items.map((item, index) => {
+                      return (
+                        <li
+                          key={index}
+                          className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
+                        >
+                          <span className="text-accent">{item.duration}</span>
+                          <h3 className="text-xl max-w-[260px] min-h-[60px] text-center lg:text-left">
+                            {item.degree}
+                          </h3>
+                          <div className="flex items-center gap-3">
+                            <span className="w-[6px] h-[6px] rounded-full bg-accent "></span>
+                            <p className="text-white/60">{item.result}</p>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <span className="w-[6px] h-[6px] rounded-full bg-accent "></span>
+                            <p className="text-white/60">{item.institution}</p>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </ScrollArea>
+                <div className="mb-8 xl:mb-16"></div>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="skills" className="w-full h-full">
+              <div className="flex flex-col gap-[30px]">
+                <div className="flex flex-col gap-[30px] text-center xl:text-left">
+                  <h3 className="text-4xl font-bold">{skills.title}</h3>
+                  <p className="max-w-[750px] text-white/60 mx-auto xl:mx-0">
+                    {skills.description}
+                  </p>
+                </div>
+                <ul
+                  className="grid grid-cols-2 sm:grid-cols-3 
+                md:grid-cols-4 gap-4 xl:gap-[30px]"
+                >
+                  {skills.skillList.map((skill, index) => {
+                    return (
+                      <li key={index}>
+                        <TooltipProvider delayDuration={100}>
+                          <Tooltip>
+                            <TooltipTrigger
+                              className="w-full h-[150px]
+                             bg-[#232329] rounded-xl flex 
+                             justify-center items-center group"
+                            >
+                              <div
+                                className="text-6xl
+                               group-hover:text-accent 
+                               transition-all duration-300"
+                              >
+                                {skill.icon}
+                              </div>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              <p className="capitalize">{skill.name}</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="mb-8 xl:mb-16"></div>
+              </div>
+            </TabsContent>
+
+            <TabsContent
+              value="aboutme"
+              className="w-full text-center xl:text-left"
+            >
+              <div className="flex flex-col gap-[30px]">
+                <div className="flex flex-col gap-[30px] text-center xl:text-left">
+                  <h3 className="text-4xl font-bold">{about.title}</h3>
+                  <p className="max-w-[750px] text-white/60 mx-auto xl:mx-0">
+                    {about.description}
+                  </p>
+                </div>
+                <ul className="grid grid-cols-1 xl:grid-cols-2 gap-y-6 xl:gap-x-6 max-w-[750px] mx-auto xl:mx-0">
+                  {about.info.map((item, index) => {
+                    return (
+                      <li
+                        key={index}
+                        className="flex flex-col sm:flex-row items-start sm:items-start gap-4 break-all"
+                      >
+                        <span className="text-white/60 min-w-[100px] text-left">
+                          {item.fieldName}
+                        </span>
+                        <span className="text-xl text-left">
+                          {item.fieldValue}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </TabsContent>
+          </div>
+        </Tabs>
+      </div>
+    </motion.div>
+  );
+};
+
+export default Resume;
