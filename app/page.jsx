@@ -9,8 +9,8 @@ import { FiDownload } from "react-icons/fi";
 const Home = () => {
   const handleDownload = () => {
     const link = document.createElement("a");
-    link.href = "/prathamesh_kumbhar_resume.pdf";
-    link.download = "Prathamesh_Kumbhar_Resume.pdf";
+    link.href = "/resume.pdf";
+    link.download = "resume.pdf";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
