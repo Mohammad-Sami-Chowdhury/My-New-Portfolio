@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import emailjs from "emailjs-com";
@@ -21,8 +21,11 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 const info = [
+  
+
   { icon: <FaPhoneAlt />, title: "Phone", description: "+880 1886 245 755" },
   {
     icon: <FaEnvelope />,
@@ -46,6 +49,18 @@ const Contact = () => {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (submitted) {
+      const timer = setTimeout(() => {
+        router.push("/"); // Redirect after 5 seconds
+      }, 3000);
+
+      return () => clearTimeout(timer); // Cleanup on component unmount
+    }
+  }, [submitted, router]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -77,6 +92,7 @@ const Contact = () => {
         alert("Failed to send the message. Please try again.");
       });
   };
+
 
   if (submitted) {
     return (
