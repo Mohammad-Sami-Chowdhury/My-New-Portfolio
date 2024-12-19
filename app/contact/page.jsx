@@ -143,7 +143,7 @@ const Contact = () => {
                   name="firstname"
                   type="text"
                   placeholder="Firstname"
-                  value={formData.firstname}
+                  value={formData.firstName}
                   onChange={handleChange}
                   required
                 />
@@ -151,7 +151,7 @@ const Contact = () => {
                   name="lastname"
                   type="text"
                   placeholder="Lastname"
-                  value={formData.lastname}
+                  value={formData.lastName}
                   onChange={handleChange}
                   required
                 />
