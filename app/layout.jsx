@@ -17,6 +17,7 @@ export const metadata = {
   title: "Mohammad Sami Chowdhury",
   description:
     "I'm a passionate web developer dedicated to continuous learning and innovation. With a strong educational background and practical experience, I thrive in dynamic environments, always aiming to deliver exceptional solutions and drive technological advancement.",
+  url: "https://www.mohammadsami.xyz",
 };
 
 export default function RootLayout({ children }) {
@@ -26,6 +27,11 @@ export default function RootLayout({ children }) {
         <SpeedInsights />
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
+        <meta property="og:title" content={metadata.title} />
+        <meta property="og:description" content={metadata.description} />
+        <meta property="og:url" content={metadata.url} />
+        <meta property="og:type" content="website" />
+        <meta name="keywords" content="MERN-stack Developer, Mohammad Sami Chowdhury, Mohammad Sami, MongoDB, Express, React, Node.js, Full-Stack Developer, App Developer" />
         <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
       </head>
       <body className={jetbrainsMono.variable}>
