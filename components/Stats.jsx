@@ -29,7 +29,7 @@ const Stats = () => {
           {stats.map((item, index) => {
             return (
               <div
-                className="flex-1 flex gap-0 item-center justify-center xl:justify-start"
+                className="flex-1 flex gap-1 item-center justify-center xl:justify-start"
                 key={index}
               >
                 <CountUp
