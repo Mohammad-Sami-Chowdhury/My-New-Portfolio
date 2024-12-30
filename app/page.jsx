@@ -4,6 +4,7 @@ import Social from "@/components/Social";
 import Stats from "@/components/Stats";
 import { Button } from "@/components/ui/button";
 import { FiDownload } from "react-icons/fi";
+import Layout from "./layout.jsx";
 
 const Home = () => {
   const handleDownload = () => {
@@ -14,12 +15,14 @@ const Home = () => {
     link.click();
     document.body.removeChild(link);
   };
- 
+
   return (
     <>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
+      <head>
+        <Layout />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
               var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
               (function() {
                 var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
@@ -30,9 +33,9 @@ const Home = () => {
                 s0.parentNode.insertBefore(s1, s0);
               })();
             `,
-        }}
-      ></script>
-
+          }}
+        ></script>
+      </head>
       <section className="h-full">
         <div className="container mx-auto h-full">
           <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-8 xl:pb-24">
