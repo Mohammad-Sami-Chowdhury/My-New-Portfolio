@@ -5,7 +5,7 @@ import MobileNav from "./MobileNav";
 
 const Header = () =>{
    return (
-     <header className="py-8 xl:py-12 text-white">
+     <header className="py-8 xl:py-4 text-white border-[#19302C] border-b-[1px]">
        <div className="container mx-auto flex justify-between items-center">
          {/* logo*/}
          <Link href={"/"}>
