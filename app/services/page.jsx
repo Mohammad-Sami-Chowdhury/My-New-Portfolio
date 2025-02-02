@@ -6,10 +6,10 @@ import { motion } from "framer-motion";
 
 
 const services = [
-  { num: "01", title: "Front-end Development", description: "Our front-end development service focuses on creating responsive, user-friendly, and visually appealing web interfaces.", href: "https://play.google.com/store/apps/details?id=com.prathameshkumbhar.bfit&hl=en_US" },
-  { num: "02", title: "Back-end Development", description: "Back-end development service focuses on building the server-side logic, databases, and APIs that power web and mobile applications.", href: "https://www.figma.com/design/SsD0V1GOPwqYcO6iQHD3eL/fitverse?node-id=0-1&t=m4uuejHJOyO9sOsE-1" },
-  { num: "03", title: "Full-stack Development", description: "Our full-stack development service offers end-to-end solutions, covering both front-end and back-end development.", href: "https://github.com/PrathameshKumbhar291113" },
-  { num: "04", title: "App Development", description: "Unlock the potential of cross-platform mobile app development with our React Native expertise. We create high-performance, visually stunning applications that run seamlessly on both iOS and Android.", href: "https://www.canva.com/design/DAGFwGLw-YU/qtkocuKuTjzZVE-c10Hn1A/view?utm_content=DAGFwGLw-YU&utm_campaign=designshare&utm_medium=link&utm_source=editor" },
+  { num: "01", title: "Front-end Development", description: "Our front-end development service focuses on creating responsive, user-friendly, and visually appealing web interfaces.", href: "#" },
+  { num: "02", title: "Back-end Development", description: "Back-end development service focuses on building the server-side logic, databases, and APIs that power web and mobile applications.", href: "#" },
+  { num: "03", title: "Full-stack Development", description: "Our full-stack development service offers end-to-end solutions, covering both front-end and back-end development.", href: "#" },
+  { num: "04", title: "App Development", description: "Unlock the potential of cross-platform mobile app development with our React Native expertise. We create high-performance, visually stunning applications that run seamlessly on both iOS and Android.", href: "#" },
 ];
 
 const Services = () => {
