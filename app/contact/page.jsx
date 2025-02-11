@@ -24,8 +24,6 @@ import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 
 const info = [
-  
-
   { icon: <FaPhoneAlt />, title: "Phone", description: "+880 1886 245 755" },
   {
     icon: <FaEnvelope />,
@@ -55,10 +53,10 @@ const Contact = () => {
   useEffect(() => {
     if (submitted) {
       const timer = setTimeout(() => {
-        router.push("/"); // Redirect after 5 seconds
+        router.push("/");
       }, 3000);
 
-      return () => clearTimeout(timer); // Cleanup on component unmount
+      return () => clearTimeout(timer);
     }
   }, [submitted, router]);
 
@@ -72,13 +70,13 @@ const Contact = () => {
 
     emailjs
       .send(
-        "service_f8kxt4m", // Replace with your Service ID
-        "template_ow16ug5", // Replace with your Template ID
+        "service_f8kxt4m",
+        "template_ow16ug5",
         formData,
-        "-SXJsg7MDOWflwTIg" // Replace with your Public Key
+        "-SXJsg7MDOWflwTIg"
       )
       .then(() => {
-        setSubmitted(true); // Display success message
+        setSubmitted(true);
         setFormData({
           firstname: "",
           lastname: "",
@@ -92,7 +90,6 @@ const Contact = () => {
         alert("Failed to send the message. Please try again.");
       });
   };
-
 
   if (submitted) {
     return (
@@ -136,8 +133,12 @@ const Contact = () => {
   return (
     <motion.section
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1, transition: { duration: 0.5 } }}
-      className="py-6"
+      animate={{
+        opacity: 1,
+        transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+      }}
+      className="min-h-[80vh] flex flex-col justify-center 
+      py-12 xl:px-0"
     >
       <div className="container mx-auto">
         <div className="flex flex-col xl:flex-row gap-[30px]">
@@ -194,7 +195,9 @@ const Contact = () => {
                 name="service"
                 value={formData.service}
                 onChange={handleChange}
-                onValueChange={(value) => setFormData({ ...formData, service: value })}
+                onValueChange={(value) =>
+                  setFormData({ ...formData, service: value })
+                }
                 required
               >
                 <SelectTrigger className="w-full">
