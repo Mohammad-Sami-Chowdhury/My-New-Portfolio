@@ -44,7 +44,7 @@ const Home = () => {
                 Hello I&apos;m
                 <br /> <span className="text-accent">Mohammad Sami</span>
               </h1>
-              <p className="max-w-[500px] mb-9 text-white/80">
+              <p className="max-w-[500px] text-justify mb-9 text-white/80">
                 As a MERN-stack developer, I specialize in building full-stack
                 applications using MongoDB, Express.js, React, and Node.js. My
                 expertise includes creating dynamic, responsive web
