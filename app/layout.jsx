@@ -31,7 +31,10 @@ export default function RootLayout({ children }) {
         <meta property="og:description" content={metadata.description} />
         <meta property="og:url" content={metadata.url} />
         <meta property="og:type" content="website" />
-        <meta name="keywords" content="MERN-stack Developer, Mohammad Sami Chowdhury, Mohammad Sami, MongoDB, Express, React, Node.js, Full-Stack Developer, App Developer" />
+        <meta
+          name="keywords"
+          content="MERN-stack Developer, Mohammad Sami Chowdhury, Mohammad Sami, MongoDB, Express, React, Node.js, Full-Stack Developer, App Developer"
+        />
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className={jetbrainsMono.variable}>
