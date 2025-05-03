@@ -24,6 +24,34 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Mohammad Sami Chowdhury",
+              alternateName: "Sami Chowdhury",
+              url: "https://www.mohammadsami.vercel.app",
+              image: "https://www.mohammadsami.vercel.app/photo.png",
+              sameAs: [
+                "https://www.facebook.com/samichowdhury69",
+                "https://github.com/mohammad-sami-chowdhury",
+                "https://www.linkedin.com/in/mohammad-sami-chowdhury",
+                "https://www.facebook.com/chowdhurysami69",
+              ],
+              jobTitle: "MERN Stack Developer",
+              worksFor: {
+                "@type": "Organization",
+                name: "Freelance",
+              },
+              description:
+                "Mohammad Sami Chowdhury is one of the best web developers in Bangladesh. He specializes in the MERN stack and creates high-quality web applications.",
+              nationality: "Bangladeshi",
+              gender: "Male",
+            }),
+          }}
+        />
         <SpeedInsights />
         <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />

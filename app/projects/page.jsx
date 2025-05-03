@@ -18,24 +18,19 @@ import WorkSliderBtns from "@/components/WorkSliderBtns";
 const projects = [
   {
     num: "01",
-    category: "Frontend",
-    title: "Evan's Portfolio",
+    category: "E-commerce",
+    title: "Exclusive",
     description:
-      "For a MERN-stack developer like you, a portfolio website is not just a way to present your work but also an opportunity to demonstrate real-world technical skills. Tools like Next.js can help you create a dynamic, SEO-friendly, and fast-performing portfolio, showcasing your full-stack capabilities effectively.",
-    stack: [
-      { name: "HTML" },
-      { name: "CSS" },
-      { name: "JavaScript" },
-      { name: "SCSS" },
-    ],
-    image: "/assets/work/front-end.png",
-    live: "https://siamevan.vercel.app",
-    github: "https://github.com/Mohammad-Sami-Chowdhury/siamevan",
+      "A mobile app development project is crucial for developers because it allows you to demonstrate your ability to create functional, user-friendly, and innovative solutions that align with real-world needs. ",
+    stack: [{ name: "React.js" }, { name: "Tailwind CSS" }],
+    image: "/assets/work/e-commerce.png",
+    live: "https://www.mohammadsami.vercel.app",
+    github: "https://github.com/mohammad-sami-chowdhury/e-commerce",
   },
   {
     num: "02",
-    category: "Back-end",
-    title: "Admin Dashboard",
+    category: "Admin Dashboard",
+    title: "Material Dashboard",
     description:
       "An admin dashboard project is a comprehensive way to showcase your full-stack development skills. It demonstrates your ability to handle frontend design, backend logic, and data management—all of which are key requirements in modern web development.",
     stack: [
@@ -46,28 +41,29 @@ const projects = [
       { name: "Express.js" },
     ],
     image: "/assets/work/back-end.png",
-    live: "https://www.mohammadsami.xyz",
-    github: "https://github.com/Mohammad-Sami-Chowdhury",
+    live: "https://www.mohammadsami.vercel.app",
+    github: "https://github.com/mohammad-sami-chowdhury/admin-dashboard",
   },
   {
     num: "03",
-    category: "Fullstack",
-    title: "Chatting Application",
+    category: "Chatting Application",
+    title: "ChatHawk",
     description:
-      "A chatting application project is particularly important for developers because it showcases key technical skills, real-world application, and the ability to build complex, interactive systems. ",
+      "A chatting application project is particularly important for developers because it showcases key technical skills, real-world application, and the ability to build complex, interactive systems.",
     stack: [
       { name: "React.js" },
-      { name: "Tailwind.css" },
-      { name: "Firebase" },
+      { name: "Tailwind CSS" },
+      { name: "Socket.io" },
+      { name: "Daisy UI" },
     ],
-    image: "/assets/work/full-stack.png",
-    live: "https://www.mohammadsami,xyz",
-    github: "https://github.com/Mohammad-Sami-Chowdhury/Chatting-Application",
+    image: "/assets/work/chathawk.png",
+    live: "https://chat-hawk.onrender.com/",
+    github: "https://github.com/mohammad-sami-chowdhury/chatty",
   },
   {
     num: "04",
-    category: "Mobile App",
-    title: "E-Commerce",
+    category: "E-commerce App",
+    title: "gVally",
     description:
       "A mobile app development project is crucial for developers because it allows you to demonstrate your ability to create functional, user-friendly, and innovative solutions that align with real-world needs. ",
     stack: [
@@ -78,6 +74,38 @@ const projects = [
     ],
     image: "/assets/work/app.png",
     live: "https://www.mohammadsami.xyz",
+    github: "https://github.com/mohammad-sami-chowdhury",
+  },
+  {
+    num: "04",
+    category: "Video Streaming App",
+    title: "Streamify",
+    description:
+      "Connect face-to-face with ease using our seamless video calling app. Enjoy high-quality video, clear audio, and instant connectivity—anytime, anywhere. Perfect for personal chats, remote meetings, or team collaborations.",
+    stack: [
+      { name: "React.js" },
+      { name: "Node.js" },
+      { name: "MongoDB" },
+      { name: "JWT" },
+    ],
+    image: "/assets/work/stremify.png",
+    live: "https://www.mohammadsami.vercel.app",
+    github: "https://github.com/Mohammad-Sami-Chowdhury",
+  },
+  {
+    num: "05",
+    category: "Social Media App",
+    title: "Spotlight",
+    description:
+      "Stay connected, share moments, and discover new friends with our all-in-one social media app. Post updates, follow trends, and engage with a vibrant community—all in one place.",
+    stack: [
+      { name: "React.js" },
+      { name: "Node.js" },
+      { name: "MongoDB" },
+      { name: "JWT" },
+    ],
+    image: "/assets/work/spotlight.png",
+    live: "https://www.mohammadsami.vercel.app",
     github: "https://github.com/Mohammad-Sami-Chowdhury",
   },
 ];
@@ -91,7 +119,6 @@ const Project = () => {
   };
 
   return (
-    
     <motion.section
       initial={{ opacity: 0 }}
       animate={{
@@ -130,7 +157,10 @@ const Project = () => {
                text-white group-hover:text-accent 
                transition-all duration-500 capitalize"
               >
-                 {project.category} {project.category.toLowerCase().includes('library') ? '' : 'Project'}
+                {project.category}{" "}
+                {project.category.toLowerCase().includes("library")
+                  ? ""
+                  : "Project"}
               </h3>
 
               <p className="text-white/60">{project.description}</p>
@@ -177,7 +207,7 @@ const Project = () => {
             </div>
           </div>
 
-          <div className="w-full xl:w-[25%]">
+          <div className="w-full xl:w-[50%]">
             <Swiper
               spaceBetween={30}
               slidesPerView={1}
