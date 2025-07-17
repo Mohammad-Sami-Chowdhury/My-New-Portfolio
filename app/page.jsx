@@ -5,6 +5,7 @@ import Social from "@/components/Social";
 import Stats from "@/components/Stats";
 import { Button } from "@/components/ui/button";
 import { FiDownload } from "react-icons/fi";
+import { TypeAnimation } from "react-type-animation";
 
 const Home = () => {
   const handleDownload = () => {
@@ -15,7 +16,7 @@ const Home = () => {
     link.click();
     document.body.removeChild(link);
   };
- 
+
   return (
     <>
       <script
@@ -42,7 +43,22 @@ const Home = () => {
               <span className="text-xl">Web Developer</span>
               <h1 className="h1 mb-6">
                 Hello I&apos;m
-                <br /> <span className="text-accent">Mohammad Sami</span>
+                <br />{" "}
+                <span className="text-accent text-7xl">
+                  <TypeAnimation
+                    sequence={[
+                      "Mohammad Sami",
+                      3000,
+                      "Web Developer",
+                      3000,
+                      "App Developer",
+                      3000,
+                    ]}
+                    wrapper="span"
+                    cursor={true}
+                    repeat={Infinity}
+                  />
+                </span>
               </h1>
               <p className="max-w-[500px] text-justify mb-9 text-white/80">
                 As a MERN-stack developer, I specialize in building full-stack
