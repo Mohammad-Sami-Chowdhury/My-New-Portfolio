@@ -40,25 +40,25 @@ const Home = () => {
           <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-8 xl:pb-24">
             {/* Text */}
             <div className="text-center xl:text-left order-2 xl:order-none">
-              <span className="text-xl">Web Developer</span>
+              <span className="text-xl">
+                <TypeAnimation
+                  sequence={[
+                    "MERN-Stack Developer",
+                    3000,
+                    "Software Engineer",
+                    3000,
+                    "App Developer",
+                    3000,
+                  ]}
+                  wrapper="span"
+                  cursor={true}
+                  repeat={Infinity}
+                />
+              </span>
               <h1 className="h1 mb-6">
                 Hello I&apos;m
                 <br />{" "}
-                <span className="text-accent text-7xl">
-                  <TypeAnimation
-                    sequence={[
-                      "Mohammad Sami",
-                      3000,
-                      "Web Developer",
-                      3000,
-                      "App Developer",
-                      3000,
-                    ]}
-                    wrapper="span"
-                    cursor={true}
-                    repeat={Infinity}
-                  />
-                </span>
+                <span className="text-accent text-7xl">Mohammad Sami</span>
               </h1>
               <p className="max-w-[500px] text-justify mb-9 text-white/80">
                 As a MERN-stack developer, I specialize in building full-stack
