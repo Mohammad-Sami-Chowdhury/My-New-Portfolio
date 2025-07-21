@@ -9,6 +9,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { motion } from "framer-motion";
+import GitHubCalendar from "react-github-calendar";
 import {
   FaHtml5,
   FaCss3,
@@ -16,7 +17,7 @@ import {
   FaGit,
   FaReact,
   FaNode,
-  FaBootstrap
+  FaBootstrap,
 } from "react-icons/fa";
 import {
   SiJavascript,
@@ -27,7 +28,7 @@ import {
   SiTailwindcss,
   SiExpress,
   SiSocketdotio,
-  SiGraphql
+  SiGraphql,
 } from "react-icons/si";
 
 //about data
@@ -128,7 +129,7 @@ const education = {
 const skills = {
   title: "My Skills",
   description:
-   "My core expertise lies in building full-stack mobile applications, encompassing both front-end and back-end development. I'm adept at using modern programming languages and frameworks, and my quick learning attitude ensures I stay ahead in the ever-evolving tech landscape.",
+    "My core expertise lies in building full-stack mobile applications, encompassing both front-end and back-end development. I'm adept at using modern programming languages and frameworks, and my quick learning attitude ensures I stay ahead in the ever-evolving tech landscape.",
   skillList: [
     {
       icon: <FaHtml5 />,
@@ -212,14 +213,14 @@ const Resume = () => {
           defaultValue="experience"
           className="flex flex-col xl:flex-row gap-[60px]"
         >
-          <TabsList className="flex flex-col w-full max-w-[380px] mx-auto xl:mx-0 gap-6">
+          <TabsList className="flex flex-col w-full max-w-[380px] mx-auto xl:mx-0 gap-6 mt-10">
             <TabsTrigger value="experience">Experience</TabsTrigger>
             <TabsTrigger value="education">Education</TabsTrigger>
             <TabsTrigger value="skills">Skills</TabsTrigger>
             <TabsTrigger value="aboutme">About Me</TabsTrigger>
           </TabsList>
 
-          <div className="min-h-[70vh] w-full">
+          <div className="min-h-[70vh] w-full mt-10">
             <TabsContent value="experience" className="w-full h-full">
               <div className="flex flex-col gap-[30px] text-center xl:text-left">
                 <h3 className="text-4xl font-bold">{experience.title}</h3>
@@ -251,7 +252,7 @@ const Resume = () => {
               </div>
             </TabsContent>
 
-            <TabsContent value="education" className="w-full">
+            <TabsContent value="education" className="w-full h-full">
               <div className="flex flex-col gap-[30px] text-center xl:text-left">
                 <h3 className="text-4xl font-bold">{education.title}</h3>
                 <p className="max-w-[750px] text-white/60 mx-auto xl:mx-0">
@@ -331,7 +332,7 @@ const Resume = () => {
 
             <TabsContent
               value="aboutme"
-              className="w-full text-center xl:text-left"
+              className="w-full h-full text-center xl:text-left"
             >
               <div className="flex flex-col gap-[30px]">
                 <div className="flex flex-col gap-[30px] text-center xl:text-left">
@@ -357,6 +358,7 @@ const Resume = () => {
                     );
                   })}
                 </ul>
+              <GitHubCalendar username="Mohammad-Sami-Chowdhury" />
               </div>
             </TabsContent>
           </div>
