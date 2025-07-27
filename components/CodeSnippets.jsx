@@ -375,7 +375,7 @@ export default function CodeSnippets() {
 
         {/* Code Editor Container */}
         <motion.div
-          className="bg-[#13111c] rounded-xl sm:rounded-2xl w-[80%] p-3 sm:p-4 lg:p-6 shadow-xl mx-auto"
+          className="bg-[#13111c] rounded-xl sm:rounded-2xl lg:w-[80%] w-full p-3 sm:p-4 lg:p-6 shadow-xl mx-auto"
           style={{ borderWidth: "1px", borderStyle: "solid" }}
           animate={{
             borderColor: [
