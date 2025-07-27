@@ -317,6 +317,14 @@ server.listen().then(({ url }) => {
 export default function CodeSnippets() {
   const [activeTab, setActiveTab] = useState("TypeScript");
   const [typedIndex, setTypedIndex] = useState(0);
+  const [windowWidth, setWindowWidth] = useState(1024);
+
+  useEffect(() => {
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     setTypedIndex(0);
@@ -346,9 +354,10 @@ export default function CodeSnippets() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <div>
-        <h2 className="lg:text-5xl text-xl w-[350px] font-bold text-center border-t border-[#00FF99] py-10 lg:w-[800px] mx-auto">
+    <div className="min-h-screen flex items-center justify-center p-2 sm:p-4 lg:p-6">
+      <div className="w-full max-w-7xl">
+        {/* Header Section */}
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-center border-t border-[#00FF99] py-6 sm:py-8 lg:py-10 mx-auto px-4">
           Let's Code Your{" "}
           <span className="bg-gradient-to-r from-[#00FF99] via-[#00ffd5] to-white text-transparent bg-clip-text">
             Next Level
@@ -356,14 +365,17 @@ export default function CodeSnippets() {
           Career Together
         </h2>
 
-        <p className="text-center w-[350px] lg:w-[1000px] mx-auto mb-10">
+        {/* Description */}
+        <p className="text-center text-sm sm:text-base lg:text-lg mx-auto mb-6 sm:mb-8 lg:mb-10 px-4 max-w-4xl leading-relaxed">
           Dive deep into TypeScript, Express, MongoDB, Mongoose, DBMS, SQL,
           PostgreSQL, Prisma, and more to master the technologies that are
           shaping the future. Become the expert the industry demands, because
-          the sky’s the limit!
+          the sky's the limit!
         </p>
+
+        {/* Code Editor Container */}
         <motion.div
-          className="bg-[#13111c] rounded-2xl w-full max-w-5xl p-6 shadow-xl"
+          className="bg-[#13111c] rounded-xl sm:rounded-2xl w-[80%] p-3 sm:p-4 lg:p-6 shadow-xl mx-auto"
           style={{ borderWidth: "1px", borderStyle: "solid" }}
           animate={{
             borderColor: [
@@ -384,55 +396,86 @@ export default function CodeSnippets() {
           }}
         >
           <div
-            className="rounded-2xl w-full max-w-5xl p-6"
+            className="rounded-xl sm:rounded-2xl w-full p-3 sm:p-4 lg:p-6"
             style={{
               boxShadow: `
-              0 -12px 20px -8px rgba(0, 255, 153, 0.25),
-              0 6px 20px 0 rgba(0, 255, 153, 0.15),
-              0 12px 40px 8px rgba(0, 255, 153, 0.1)
-            `,
+                0 -8px 16px -6px rgba(0, 255, 153, 0.25),
+                0 4px 16px 0 rgba(0, 255, 153, 0.15),
+                0 8px 32px 6px rgba(0, 255, 153, 0.1)
+              `,
             }}
           >
-            <div className="flex gap-3 pb-6 overflow-x-auto whitespace-nowrap flex-nowrap scrollbar-thin scrollbar-thumb-[#2f3f4e] scrollbar-track-[#1f1d2b]">
-              {tabs.map((tab) => (
-                <motion.button
-                  key={tab}
-                  onClick={() => setActiveTab(tab)}
-                  animate={{
-                    borderColor: activeTab === tab ? "#ffffff" : "transparent",
-                    boxShadow:
-                      activeTab === tab
-                        ? "0px -6px 20px rgba(255, 255, 255, 0.4)"
-                        : "0px 0px 0px transparent",
-                  }}
-                  transition={{ duration: 0.4, ease: "easeInOut" }}
-                  className={`px-5 py-2 text-base rounded-md font-medium flex items-center gap-2 transition-all duration-200 whitespace-nowrap
-    ${
-      activeTab === tab
-        ? "bg-[#00ff999a] text-white"
-        : "bg-[#1f1d2b] text-gray-400 hover:text-white hover:bg-[#00FF999a]"
-    } border-2`}
-                >
-                  {tabIcons[tab]} {tab}
-                </motion.button>
-              ))}
+            {/* Tabs Container */}
+            <div className="pb-4 sm:pb-6">
+              <div className="flex gap-2 sm:gap-3 overflow-x-auto whitespace-nowrap scrollbar-thin scrollbar-thumb-[#2f3f4e] scrollbar-track-[#1f1d2b] pb-2">
+                {tabs.map((tab) => (
+                  <motion.button
+                    key={tab}
+                    onClick={() => setActiveTab(tab)}
+                    animate={{
+                      borderColor:
+                        activeTab === tab ? "#ffffff" : "transparent",
+                      boxShadow:
+                        activeTab === tab
+                          ? "0px -4px 16px rgba(255, 255, 255, 0.4)"
+                          : "0px 0px 0px transparent",
+                    }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                    className={`px-3 sm:px-4 lg:px-5 py-2 sm:py-2.5 text-xs sm:text-sm lg:text-base rounded-md font-medium flex items-center gap-1 sm:gap-2 transition-all duration-200 whitespace-nowrap min-w-fit
+                      ${
+                        activeTab === tab
+                          ? "bg-[#00ff999a] text-white"
+                          : "bg-[#1f1d2b] text-gray-400 hover:text-white hover:bg-[#00FF999a]"
+                      } border-2`}
+                  >
+                    <span className="text-base sm:text-lg lg:text-xl">
+                      {tabIcons[tab]}
+                    </span>
+                    <span className="hidden xs:inline sm:inline">{tab}</span>
+                  </motion.button>
+                ))}
+              </div>
             </div>
 
+            {/* Code Display */}
             <AnimatePresence mode="wait">
-              <SyntaxHighlighter
-                language={detectLanguage(activeTab)}
-                style={duotoneSea}
-                customStyle={{
-                  padding: "1.25rem",
-                  fontSize: "1rem",
-                  lineHeight: "1.6",
-                  height: "550px",
-                  borderRadius: "1rem",
-                }}
-                key={activeTab}
-              >
-                {codeSnippets[activeTab].slice(0, typedIndex)}
-              </SyntaxHighlighter>
+              <div className="relative">
+                <SyntaxHighlighter
+                  language={detectLanguage(activeTab)}
+                  style={duotoneSea}
+                  customStyle={{
+                    padding:
+                      windowWidth.innerWidth < 640
+                        ? "0.75rem"
+                        : windowWidth.innerWidth < 1024
+                        ? "1rem"
+                        : "1.25rem",
+                    fontSize:
+                      windowWidth.innerWidth < 640
+                        ? "0.75rem"
+                        : windowWidth.innerWidth < 1024
+                        ? "0.875rem"
+                        : "1rem",
+                    lineHeight: "1.6",
+                    height:
+                      windowWidth.innerWidth < 640
+                        ? "300px"
+                        : windowWidth.innerWidth < 1024
+                        ? "400px"
+                        : "550px",
+                    borderRadius:
+                      windowWidth.innerWidth < 640 ? "0.5rem" : "1rem",
+                    margin: 0,
+                    overflow: "auto",
+                  }}
+                  key={activeTab}
+                  showLineNumbers={windowWidth.innerWidth >= 1024}
+                  wrapLines={true}
+                  wrapLongLines={true}
+                >
+                  {codeSnippets[activeTab].slice(0, typedIndex)}
+                </SyntaxHighlighter>
+              </div>
             </AnimatePresence>
           </div>
         </motion.div>
