@@ -1,5 +1,6 @@
 "use client";
 
+import CodeSnippets from "@/components/CodeSnippets";
 import Photo from "@/components/Photo";
 import Social from "@/components/Social";
 import Stats from "@/components/Stats";
@@ -96,8 +97,10 @@ const Home = () => {
             </div>
           </div>
         </div>
-
         <Stats />
+        <div className="mt-10">
+          <CodeSnippets />
+        </div>
       </section>
     </>
   );

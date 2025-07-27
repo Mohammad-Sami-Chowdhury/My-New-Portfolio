@@ -17,7 +17,7 @@ export const metadata = {
   title: "Mohammad Sami Chowdhury",
   description:
     "I'm a passionate web developer dedicated to continuous learning and innovation. With a strong educational background and practical experience, I thrive in dynamic environments, always aiming to deliver exceptional solutions and drive technological advancement.",
-  url: "https://www.mohammadsami.xyz",
+  url: "https://mohammadsami.vercel.app",
 };
 
 export default function RootLayout({ children }) {
@@ -32,13 +32,14 @@ export default function RootLayout({ children }) {
               "@type": "Person",
               name: "Mohammad Sami Chowdhury",
               alternateName: "Sami Chowdhury",
-              url: "https://www.mohammadsami.vercel.app",
+              url: "https://mohammadsami.vercel.app",
               image: "https://www.mohammadsami.vercel.app/photo.png",
               sameAs: [
                 "https://www.facebook.com/samichowdhury69",
                 "https://github.com/mohammad-sami-chowdhury",
                 "https://www.linkedin.com/in/mohammad-sami-chowdhury",
-                "https://www.facebook.com/chowdhurysami69",
+                "https://www.instagram.com/chowdhury_sami_",
+                "https://twitter.com/sami_chowdhury_",
               ],
               jobTitle: "MERN Stack Developer",
               worksFor: {
