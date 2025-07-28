@@ -413,7 +413,7 @@ export default function CodeSnippets() {
                     onClick={() => setActiveTab(tab)}
                     animate={{
                       borderColor:
-                        activeTab === tab ? "#ffffff" : "transparent",
+                        activeTab === tab ? "#00ff999a" : "transparent",
                       boxShadow:
                         activeTab === tab
                           ? "0px -4px 16px rgba(255, 255, 255, 0.4)"
@@ -423,7 +423,7 @@ export default function CodeSnippets() {
                     className={`px-3 sm:px-4 lg:px-5 py-2 sm:py-2.5 text-xs sm:text-sm lg:text-base rounded-md font-medium flex items-center gap-1 sm:gap-2 transition-all duration-200 whitespace-nowrap min-w-fit
                       ${
                         activeTab === tab
-                          ? "bg-[#00ff999a] text-white"
+                          ? "bg-[#1f1d2b] text-[#00ff999a]"
                           : "bg-[#1f1d2b] text-gray-400 hover:text-white hover:bg-[#00FF999a]"
                       } border-2`}
                   >
