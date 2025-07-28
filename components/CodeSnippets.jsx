@@ -332,7 +332,7 @@ export default function CodeSnippets() {
 
   useEffect(() => {
     if (typedIndex < codeSnippets[activeTab].length) {
-      const timeout = setTimeout(() => setTypedIndex(typedIndex + 1), 40);
+      const timeout = setTimeout(() => setTypedIndex(typedIndex + 1), 10);
       return () => clearTimeout(timeout);
     } else {
       const timeout = setTimeout(() => {
