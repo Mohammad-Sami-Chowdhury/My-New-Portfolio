@@ -345,8 +345,7 @@ export default function CodeSnippets() {
   }, [typedIndex, activeTab]);
 
   const detectLanguage = (tab) => {
-    if (tab === "SQL" || tab === "PostgreSQL") return "sql";
-    if (tab === "DBMS") return "bash";
+    if (tab === "SQL" || tab === "PostgreSQL" || tab === "DBMS") return "sql";
     if (tab === "Prisma") return "ts";
     if (tab === "Next.js") return "tsx";
     if (tab === "TypeScript") return "ts";
