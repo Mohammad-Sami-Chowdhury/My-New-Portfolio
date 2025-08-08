@@ -91,6 +91,22 @@ const projects = [
     live: "https://siamevan.vercel.app/",
     github: "https://github.com/Mohammad-Sami-Chowdhury/siamevan",
   },
+  {
+    num: "06",
+    category: "Package",
+    title: "React Code Snippet Player",
+    description:
+      "A beautiful, animated React component to display code snippets with elegant tabs, typing effects, and syntax highlighting. Powered by react-syntax-highlighter and framer-motion, with Tailwind CSS styling for a modern developer experience.",
+    stack: [
+      { name: "React.js" },
+      { name: "JSS" },
+      { name: "Framer Motion" },
+      { name: "React Syntax Highlighter" },
+    ],
+    image: "/assets/work/package.png",
+    live: "https://codesandbox.io/p/sandbox/react-code-snippet-player-9tj38q",
+    github: "https://www.npmjs.com/package/react-code-snippet-player",
+  },
 ];
 
 const Project = () => {
