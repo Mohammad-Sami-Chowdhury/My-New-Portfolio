@@ -1,11 +1,18 @@
+import withPWA from "next-pwa";
+
 /** @type {import('next').NextConfig} */
-const nextConfig = {
-  trailingSlash: true,
-  output: "export",
-  images: {
-    unoptimized: true, // Disable image optimization for static export
-  }, // Enable static export
+const pwaOptions = {
+  dest: "public",
+  disable: process.env.NODE_ENV === "development",
+  register: true,
+  skipWaiting: true,
 };
 
+const nextConfig = {
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
+  },
+};
 
-export default nextConfig;
+export default withPWA(pwaOptions)(nextConfig);
