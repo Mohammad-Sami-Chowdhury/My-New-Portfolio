@@ -1,15 +1,13 @@
-import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-
-//components
 import Header from "@/components/Header";
 import PageTransition from "@/components/PageTransition";
 import StairTransition from "@/components/StairTransition";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800"],
+  weight: ["100","200","300","400","500","600","700","800"],
   variable: "--font-jetbrainsMono",
 });
 
@@ -42,10 +40,7 @@ export default function RootLayout({ children }) {
                 "https://twitter.com/sami_chowdhury_",
               ],
               jobTitle: "MERN Stack Developer",
-              worksFor: {
-                "@type": "Organization",
-                name: "Freelance",
-              },
+              worksFor: { "@type": "Organization", name: "Freelance" },
               description:
                 "Mohammad Sami Chowdhury is one of the best web developers in Bangladesh. He specializes in the MERN stack and creates high-quality web applications.",
               nationality: "Bangladeshi",
@@ -62,9 +57,12 @@ export default function RootLayout({ children }) {
         <meta property="og:type" content="website" />
         <meta
           name="keywords"
-          content="MERN-stack Developer, Mohammad Sami Chowdhury, Mohammad Sami, MongoDB, Express, React, Node.js, Full-Stack Developer, App Developer"
+          content="MERN-stack Developer, Mohammad Sami Chowdhury, MongoDB, Express, React, Node.js, Full-Stack Developer, App Developer"
         />
         <link rel="icon" href="/favicon.ico" />
+        {/* ===== PWA manifest ===== */}
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#0f172a" />
       </head>
       <body className={jetbrainsMono.variable}>
         <Header />
