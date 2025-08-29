@@ -356,7 +356,7 @@ export default function CodeSnippets() {
     <div className="min-h-screen flex items-center justify-center p-2 sm:p-4 lg:p-6">
       <div className="w-full max-w-7xl">
         {/* Header Section */}
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-center border-t border-[#00FF99] py-6 sm:py-8 lg:py-10 mx-auto px-4">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-center py-6 sm:py-8 lg:py-10 mx-auto px-4">
           Let's Code Your{" "}
           <span className="bg-gradient-to-r from-[#00FF99] via-[#00ffd5] to-white text-transparent bg-clip-text">
             Next Level

@@ -13,6 +13,10 @@ const links = [
     path: "/resume",
   },
   {
+    name: "snippets",
+    path: "/snippets",
+  },
+  {
     name: "projects",
     path: "/projects",
   },

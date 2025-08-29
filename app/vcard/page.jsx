@@ -152,9 +152,9 @@ END:VCARD`;
                   <div className="w-12 h-12 bg-[#00FF99]/20 text-[#00FF99] rounded-xl flex items-center justify-center">
                     <div className="text-lg">{item.icon}</div>
                   </div>
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <p className="text-gray-400 text-sm">{item.title}</p>
-                    <p className="text-white text-sm font-medium">
+                    <p className="text-white text-sm font-medium break-words truncate">
                       {item.description}
                     </p>
                   </div>
