@@ -4,6 +4,7 @@ import Photo from "@/components/Photo";
 import Social from "@/components/Social";
 import Stats from "@/components/Stats";
 import { Button } from "@/components/ui/button";
+import { Code } from "lucide-react";
 import { FiDownload } from "react-icons/fi";
 import { TypeAnimation } from "react-type-animation";
 
