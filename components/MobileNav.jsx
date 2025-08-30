@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { CiMenuFries } from "react-icons/ci";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { useState } from "react";
+import { Button } from "./ui/button";
 
 const links = [
   {
@@ -61,14 +62,20 @@ const MobileNav = () => {
               key={index}
               onClick={closeNav} // Close nav on click
               className={`${
-                link.path === pathname &&
-                "text-accent border-b-2 border-accent"
+                link.path === pathname && "text-accent border-b-2 border-accent"
               } text-xl capitalize hover:text-accent transition-all`}
             >
               {link.name}
             </Link>
           ))}
         </nav>
+        <Button
+          onClick={() => {
+            window.location.href = "/vcard";
+          }}
+        >
+          VCard
+        </Button>
       </SheetContent>
     </Sheet>
   );
