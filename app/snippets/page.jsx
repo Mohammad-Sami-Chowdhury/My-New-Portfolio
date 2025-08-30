@@ -14,7 +14,7 @@ export default function Page() {
       }}
       className="min-h-screen flex items-center justify-center 
                  px-2 sm:px-4 md:px-6 lg:px-8 xl:px-10 
-                 py-4 sm:py-10 md:py-12 lg:py-16"
+                 py-4 sm:py-4 md:py-4 lg:py-4"
     >
       <div className="w-full max-w-7xl">
         <CodeSnippets />
