@@ -22,13 +22,24 @@ const projects = [
     title: "Orebi",
     description:
       "A e-commerce website development project is crucial for developers because it allows you to demonstrate your ability to create functional, user-friendly, and innovative solutions that align with real-world needs. ",
+    stack: [{ name: "React.js" }, { name: "Tailwind CSS" }, { name: "Mongo DB" }, { name: "Express.js"}, {name: "Axios"}],
+    image: "/assets/work/orebi.png",
+    live: "https://orebi-sami-client.vercel.app",
+    github: "https://github.com/mohammad-sami-chowdhury/orebi",
+  },
+  {
+    num: "02",
+    category: "E-commerce",
+    title: "Orebi 2.0",
+    description:
+      "A e-commerce website development project is crucial for developers because it allows you to demonstrate your ability to create functional, user-friendly, and innovative solutions that align with real-world needs. ",
     stack: [{ name: "React.js" }, { name: "Tailwind CSS" }],
     image: "/assets/work/e-commerce.png",
     live: "https://orebi-ecommerce-ten.vercel.app/",
     github: "https://github.com/mohammad-sami-chowdhury/orebi-ecommerce",
   },
   {
-    num: "02",
+    num: "03",
     category: "Video Streaming App",
     title: "Stream",
     description:
@@ -44,7 +55,7 @@ const projects = [
     github: "https://github.com/Mohammad-Sami-Chowdhury/Stream",
   },
   {
-    num: "03",
+    num: "04",
     category: "Chatting Application",
     title: "ChatHawk",
     description:
@@ -60,7 +71,7 @@ const projects = [
     github: "https://github.com/mohammad-sami-chowdhury/chatty",
   },
   {
-    num: "04",
+    num: "05",
     category: "Blog Site",
     title: "QuickBlog",
     description:
@@ -76,7 +87,7 @@ const projects = [
     github: "https://github.com/Mohammad-Sami-Chowdhury/quickBlog",
   },
   {
-    num: "05",
+    num: "06",
     category: "Portfolio",
     title: "Portfolio",
     description:
@@ -92,7 +103,7 @@ const projects = [
     github: "https://github.com/Mohammad-Sami-Chowdhury/siamevan",
   },
   {
-    num: "06",
+    num: "07",
     category: "Package",
     title: "React Code Snippet Player",
     description:
