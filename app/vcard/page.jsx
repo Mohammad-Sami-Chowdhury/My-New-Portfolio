@@ -79,7 +79,7 @@ TEL:+8801886245755
 EMAIL:contact.mohammadsami@gmail.com
 ADR:;;Mohammadpur;Dhaka;;1207;Bangladesh
 URL:https://mohammadsami.vercel.app
-PHOTO;VALUE=URI:https://res.cloudinary.com/dspjhuxeu/image/upload/v1756446564/icon_czsoeb.jpg
+PHOTO;VALUE=URI:https://res.cloudinary.com/dspjhuxeu/image/upload/v1759501971/406c9c77-3110-4641-8cb3-0d1d6ae2f265_1_ot2iyl.jpg
 END:VCARD`;
     const blob = new Blob([vCard], { type: "text/vcard" });
     const url = window.URL.createObjectURL(blob);
@@ -97,7 +97,7 @@ END:VCARD`;
         <div className="relative bg-gradient-to-r from-[#00ff995d] to-[#00cc7a36] p-6 text-center">
           <img
             className="w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-4 border-4 border-white/30"
-            src="https://res.cloudinary.com/dspjhuxeu/image/upload/v1756446564/icon_czsoeb.jpg"
+            src="https://res.cloudinary.com/dspjhuxeu/image/upload/v1759501971/406c9c77-3110-4641-8cb3-0d1d6ae2f265_1_ot2iyl.jpg"
             alt="image"
           />
           <h1 className="text-2xl font-bold text-white mb-1">Mohammad Sami</h1>
