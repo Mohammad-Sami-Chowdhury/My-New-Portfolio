@@ -69,13 +69,6 @@ const MobileNav = () => {
             </Link>
           ))}
         </nav>
-        <Button
-          onClick={() => {
-            window.location.href = "/vcard";
-          }}
-        >
-          VCard
-        </Button>
       </SheetContent>
     </Sheet>
   );

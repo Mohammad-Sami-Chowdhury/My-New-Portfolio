@@ -22,13 +22,6 @@ const Header = () => {
           <Link href="/contact">
             <Button>Hire me</Button>
           </Link>
-          <Button
-            onClick={() => {
-              window.location.href = "/vcard";
-            }}
-          >
-            VCard
-          </Button>
         </div>
 
         {/*mobile nav*/}
