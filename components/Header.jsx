@@ -1,4 +1,6 @@
-"use client"
+
+"use client";
+
 import Link from "next/link";
 import { Button } from "./ui/button";
 import Nav from "./Nav";
@@ -8,26 +10,41 @@ const Header = () => {
   return (
     <header className="py-8 xl:py-4 text-white border-[#19302C] border-b-[1px]">
       <div className="container mx-auto flex justify-between items-center">
-        {/* logo*/}
-        <Link href={"/"}>
+
+        {/* Logo */}
+        <Link href="/">
           <h1 className="text-4xl font-semibold">
             Sami Dev
             <span className="text-accent">.</span>
           </h1>
         </Link>
 
-        {/* desktop nav and hireme button*/}
+        {/* Desktop Navigation */}
         <div className="hidden xl:flex items-center gap-8">
           <Nav />
-          <Link href="/contact">
-            <Button>Hire me</Button>
+
+          <Link href="/ai">
+            <Button>
+              SamiAI
+            </Button>
           </Link>
         </div>
 
-        {/*mobile nav*/}
-        <div className="xl:hidden">
+        {/* Mobile Navigation */}
+        <div className="xl:hidden flex items-center gap-3">
+
+          {/* SamiAI Button */}
+          <Link href="/ai">
+            <Button>
+              SamiAI
+            </Button>
+          </Link>
+
+          {/* Mobile Menu */}
           <MobileNav />
+
         </div>
+
       </div>
     </header>
   );

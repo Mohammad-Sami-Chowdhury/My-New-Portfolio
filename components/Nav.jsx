@@ -28,6 +28,11 @@ const links = [
     name: "contact",
     path: "/contact",
   },
+    
+  // { 
+  //   name: "SamiAI",
+  //   path: "/ai" 
+  // },
 ];
 
 const Nav = () => {
