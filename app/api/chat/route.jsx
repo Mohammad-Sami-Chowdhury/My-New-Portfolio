@@ -83,8 +83,7 @@ export async function POST(request) {
         },
         body: JSON.stringify({
           model:
-            process.env.GROQ_MODEL ||
-            "llama-3.3-70b-versatile",
+            process.env.GROQ_MODEL,
           messages: [
             {
               role: "system",

@@ -13,10 +13,6 @@ const links = [
     path: "/resume",
   },
   {
-    name: "snippets",
-    path: "/snippets",
-  },
-  {
     name: "projects",
     path: "/projects",
   },
@@ -28,11 +24,6 @@ const links = [
     name: "contact",
     path: "/contact",
   },
-    
-  // { 
-  //   name: "SamiAI",
-  //   path: "/ai" 
-  // },
 ];
 
 const Nav = () => {

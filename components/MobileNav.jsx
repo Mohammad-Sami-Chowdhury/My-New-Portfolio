@@ -17,10 +17,6 @@ const links = [
     path: "/resume",
   },
   {
-    name: "snippets",
-    path: "/snippets",
-  },
-  {
     name: "projects",
     path: "/projects",
   },
@@ -32,10 +28,6 @@ const links = [
     name: "contact",
     path: "/contact",
   },
-  // { 
-  //   name: "SamiAI", 
-  //   path: "/ai"
-  // },
 ];
 
 const MobileNav = () => {
@@ -51,7 +43,7 @@ const MobileNav = () => {
       </SheetTrigger>
       <SheetContent className="flex flex-col">
         {/* logo */}
-        <div className="mt-32 mb-0 text-center text-2xl">
+        <div className="mt-32 mb-0 text-center">
           <Link href="/">
             <h1 className="text-4xl font-semibold">
               Sami Dev<span className="text-accent">.</span>

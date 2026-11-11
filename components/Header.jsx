@@ -13,7 +13,7 @@ const Header = () => {
 
         {/* Logo */}
         <Link href="/">
-          <h1 className="text-4xl font-semibold">
+          <h1 className="lg:text-4xl text-2xl font-semibold">
             Sami Dev
             <span className="text-accent">.</span>
           </h1>

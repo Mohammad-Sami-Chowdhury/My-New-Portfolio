@@ -70,7 +70,7 @@ const Contact = () => {
 
     emailjs
       .send(
-        "service_f8kxt4m",
+        "service_5sbo44p",
         "template_ow16ug5",
         formData,
         "-SXJsg7MDOWflwTIg"
