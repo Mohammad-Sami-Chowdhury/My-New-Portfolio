@@ -4,7 +4,7 @@ import { FaGithub, FaLinkedinIn, FaTwitter, FaInstagram, FaFacebook} from "react
 
 const socials = [
     {icon: <FaGithub/>, path: 'https://github.com/Mohammad-Sami-Chowdhury'},
-    {icon: <FaLinkedinIn/>, path: 'https://www.linkedin.com/in/mohammad-sami-chowdhury/'},
+    {icon: <FaLinkedinIn/>, path: 'https://www.linkedin.com/in/chowdhury-sami/'},
     {icon: <FaTwitter/>, path: 'https://x.com/Chowdhury_Sami_/'},
     {icon: <FaInstagram/>, path: 'https://www.instagram.com/chowdhury_sami_/'},
     {icon: <FaFacebook/>, path: 'https://www.facebook.com/chowdhurysami69'},
