@@ -1,0 +1,62 @@
+
+export async function uploadToCloudinary(file) {
+  if (!file) {
+    throw new Error("Please select an image.");
+  }
+
+  if (!file.type.startsWith("image/")) {
+    throw new Error("Only image files are allowed.");
+  }
+
+  // 5 MB maximum
+  if (file.size > 5 * 1024 * 1024) {
+    throw new Error("Image size must be less than 5 MB.");
+  }
+
+  // Get signed upload authorization
+  const signatureResponse = await fetch(
+    "/api/admin/uploads/signature",
+    {
+      method: "POST",
+    }
+  );
+
+  const signatureData = await signatureResponse.json();
+
+  if (!signatureResponse.ok) {
+    throw new Error(
+      signatureData.message || "Upload authorization failed."
+    );
+  }
+
+  // Prepare Cloudinary upload
+  const uploadData = new FormData();
+
+  uploadData.append("file", file);
+  uploadData.append("api_key", signatureData.apiKey);
+  uploadData.append("timestamp", signatureData.timestamp);
+  uploadData.append("folder", signatureData.folder);
+  uploadData.append("signature", signatureData.signature);
+
+  // Upload directly to Cloudinary
+  const uploadResponse = await fetch(
+    `https://api.cloudinary.com/v1_1/${signatureData.cloudName}/image/upload`,
+    {
+      method: "POST",
+      body: uploadData,
+    }
+  );
+
+  const result = await uploadResponse.json();
+
+  if (!uploadResponse.ok) {
+    throw new Error(
+      result.error?.message || "Image upload failed."
+    );
+  }
+
+  return {
+    url: result.secure_url,
+    publicId: result.public_id,
+  };
+}

@@ -23,3 +23,33 @@
     -webkit-text-stroke: 1px #00ff99;
   }
 }
+
+
+.blog-content {
+  overflow-wrap: anywhere;
+}
+
+.blog-content p {
+  margin-bottom: 1.5rem;
+}
+
+.blog-content h2,
+.blog-content h3 {
+  scroll-margin-top: 100px;
+}
+
+.blog-content a {
+  color: #00e187;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.blog-content img {
+  display: block;
+  max-width: 100%;
+}
+
+.blog-content pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

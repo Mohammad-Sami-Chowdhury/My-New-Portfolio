@@ -1,0 +1,160 @@
+
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { cookies } from "next/headers";
+
+import { connectDB } from "../../../lib/db";
+import { verifyAdminToken } from "../../../lib/auth";
+import Post from "../../../models/Post";
+
+// Validate admin session
+function isAdmin() {
+    const token = cookies().get("admin_session")?.value;
+
+    if (!token) return false;
+
+    return Boolean(verifyAdminToken(token));
+}
+
+// Create post validation schema
+const postSchema = z.object({
+    title: z.string().trim().min(3).max(150),
+    slug: z.string().trim().optional(),
+    excerpt: z.string().trim().min(10).max(300),
+    content: z.record(z.unknown()),
+    coverImage: z.object({
+        url: z.string().url(),
+        publicId: z.string().min(1),
+        alt: z.string().optional().default(""),
+    }).optional(),
+    category: z.string().trim().min(1),
+    tags: z.array(z.string().trim()).default([]),
+    status: z.enum(["draft", "published"]).default("draft"),
+    featured: z.boolean().default(false),
+    seoTitle: z.string().max(70).optional().default(""),
+    seoDescription: z.string().max(160).optional().default(""),
+});
+
+// Generate URL-friendly slug
+function generateSlug(value) {
+    return value
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s-]/g, "")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
+}
+
+// GET: Fetch all admin posts
+export async function GET() {
+    try {
+        if (!isAdmin()) {
+            return NextResponse.json(
+                { success: false, message: "Unauthorized" },
+                { status: 401 }
+            );
+        }
+
+        await connectDB();
+
+        const posts = await Post.find({})
+            .sort({ updatedAt: -1 })
+            .lean();
+
+        return NextResponse.json({
+            success: true,
+            count: posts.length,
+            posts,
+        });
+
+    } catch (error) {
+        console.error("Fetch posts error:", error);
+
+        return NextResponse.json(
+            { success: false, message: "Failed to fetch posts" },
+            { status: 500 }
+        );
+    }
+}
+
+// POST: Create a new post
+export async function POST(request) {
+    try {
+        if (!isAdmin()) {
+            return NextResponse.json(
+                { success: false, message: "Unauthorized" },
+                { status: 401 }
+            );
+        }
+
+        const body = await request.json();
+
+        const result = postSchema.safeParse(body);
+
+        if (!result.success) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Invalid post data",
+                    errors: result.error.flatten(),
+                },
+                { status: 400 }
+            );
+        }
+
+        await connectDB();
+
+        const data = result.data;
+
+        const slug = generateSlug(data.slug || data.title);
+
+        if (!slug) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "Please provide a valid slug",
+                },
+                { status: 400 }
+            );
+        }
+
+        const existingPost = await Post.findOne({ slug });
+
+        if (existingPost) {
+            return NextResponse.json(
+                {
+                    success: false,
+                    message: "A post with this slug already exists",
+                },
+                { status: 409 }
+            );
+        }
+
+        const post = await Post.create({
+            ...data,
+            slug,
+            publishedAt:
+                data.status === "published" ? new Date() : null,
+        });
+
+        return NextResponse.json(
+            {
+                success: true,
+                message: "Post created successfully",
+                post,
+            },
+            { status: 201 }
+        );
+
+    } catch (error) {
+        console.error("Create post error:", error);
+
+        return NextResponse.json(
+            {
+                success: false,
+                message: "Failed to create post",
+            },
+            { status: 500 }
+        );
+    }
+}

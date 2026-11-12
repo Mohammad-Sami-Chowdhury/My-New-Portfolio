@@ -1,0 +1,822 @@
+
+"use client";
+
+import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import Image from "@tiptap/extension-image";
+import LinkExtension from "@tiptap/extension-link";
+import Underline from "@tiptap/extension-underline";
+
+import {
+    ArrowLeft,
+    Save,
+    Loader2,
+    Bold,
+    Italic,
+    Underline as UnderlineIcon,
+    Heading1,
+    Heading2,
+    List,
+    ListOrdered,
+    Image as ImageIcon,
+    Link as LinkIcon,
+    Quote,
+    Undo,
+    Redo,
+    X,
+    Upload,
+} from "lucide-react";
+
+import { uploadToCloudinary } from "../../../../lib/uploadToCloudinary";
+
+const slugify = (text) => {
+    return text
+        .toLowerCase()
+        .trim()
+        .replace(/[^\w\s-]/g, "")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
+};
+
+export default function NewPostForm() {
+    const router = useRouter();
+
+    const coverInputRef = useRef(null);
+    const editorImageInputRef = useRef(null);
+
+    const [saving, setSaving] = useState(false);
+    const [uploadingCover, setUploadingCover] = useState(false);
+    const [uploadingEditorImage, setUploadingEditorImage] = useState(false);
+
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+
+    const [slugEdited, setSlugEdited] = useState(false);
+
+    const [coverImagePublicId, setCoverImagePublicId] = useState("");
+
+    const [form, setForm] = useState({
+        title: "",
+        slug: "",
+        excerpt: "",
+        category: "",
+        tags: "",
+        coverImageUrl: "",
+        coverImageAlt: "",
+        status: "draft",
+        featured: false,
+        seoTitle: "",
+        seoDescription: "",
+    });
+
+    // Tiptap Editor
+    const editor = useEditor({
+        extensions: [
+            StarterKit,
+            Underline,
+            Image,
+            LinkExtension.configure({
+                openOnClick: false,
+                HTMLAttributes: {
+                    class: "text-[#00E187] underline",
+                },
+            }),
+        ],
+
+        content: {
+            type: "doc",
+            content: [
+                {
+                    type: "paragraph",
+                    content: [],
+                },
+            ],
+        },
+
+        immediatelyRender: false,
+
+        editorProps: {
+            attributes: {
+                class:
+                    "min-h-[350px] w-full bg-[#0f0f0f] p-4 text-white outline-none prose prose-invert max-w-none",
+            },
+        },
+    });
+
+    // Handle Form Input
+    const handleChange = (e) => {
+        const { name, value, type, checked } = e.target;
+
+        setForm((prev) => ({
+            ...prev,
+            [name]: type === "checkbox" ? checked : value,
+            ...(name === "title" && !slugEdited
+                ? { slug: slugify(value) }
+                : {}),
+        }));
+    };
+
+    // Handle Manual Slug Change
+    const handleSlugChange = (e) => {
+        setSlugEdited(true);
+
+        setForm((prev) => ({
+            ...prev,
+            slug: slugify(e.target.value),
+        }));
+    };
+
+    // Upload Cover Image
+    const handleCoverUpload = async (e) => {
+        const file = e.target.files?.[0];
+
+        if (!file) return;
+
+        setUploadingCover(true);
+        setError("");
+        setSuccess("");
+
+        try {
+            const result = await uploadToCloudinary(file);
+
+            setForm((prev) => ({
+                ...prev,
+                coverImageUrl: result.url,
+            }));
+
+            setCoverImagePublicId(result.publicId);
+        } catch (err) {
+            setError(err.message || "Cover image upload failed.");
+        } finally {
+            setUploadingCover(false);
+            e.target.value = "";
+        }
+    };
+
+    // Remove Cover Image From Form
+    const removeCoverImage = () => {
+        setForm((prev) => ({
+            ...prev,
+            coverImageUrl: "",
+        }));
+
+        setCoverImagePublicId("");
+    };
+
+    // Trigger Editor Image Upload
+    const insertImage = () => {
+        editorImageInputRef.current?.click();
+    };
+
+    // Upload Image Inside Tiptap Editor
+    const handleEditorImageUpload = async (e) => {
+        const file = e.target.files?.[0];
+
+        if (!file || !editor) return;
+
+        setUploadingEditorImage(true);
+        setError("");
+
+        try {
+            const result = await uploadToCloudinary(file);
+
+            editor
+                .chain()
+                .focus()
+                .setImage({
+                    src: result.url,
+                    alt: file.name,
+                })
+                .run();
+        } catch (err) {
+            setError(err.message || "Editor image upload failed.");
+        } finally {
+            setUploadingEditorImage(false);
+            e.target.value = "";
+        }
+    };
+
+    // Insert Link
+    const insertLink = () => {
+        if (!editor) return;
+
+        const url = window.prompt("Enter link URL:");
+
+        if (!url) return;
+
+        try {
+            const parsedUrl = new URL(url);
+
+            if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+                throw new Error("Only HTTP and HTTPS links are allowed.");
+            }
+
+            editor
+                .chain()
+                .focus()
+                .extendMarkRange("link")
+                .setLink({ href: parsedUrl.href })
+                .run();
+        } catch {
+            setError("Please enter a valid HTTP or HTTPS URL.");
+        }
+    };
+
+    // Submit Post
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (!editor) {
+            setError("Editor is not ready.");
+            return;
+        }
+
+        if (!editor.getText().trim() && !editor.getJSON().content?.some(
+            (node) => node.type === "image"
+        )) {
+            setError("Please write some post content.");
+            return;
+        }
+
+        if (!form.coverImageUrl.trim()) {
+            setError("Please upload a cover image.");
+            return;
+        }
+
+        setSaving(true);
+        setError("");
+        setSuccess("");
+
+        try {
+            const payload = {
+                title: form.title.trim(),
+                slug: form.slug.trim(),
+                excerpt: form.excerpt.trim(),
+                category: form.category.trim(),
+
+                tags: form.tags
+                    .split(",")
+                    .map((tag) => tag.trim())
+                    .filter(Boolean),
+
+                coverImage: {
+                    url: form.coverImageUrl.trim(),
+                    publicId: coverImagePublicId,
+                    alt: form.coverImageAlt.trim(),
+                },
+
+                content: editor.getJSON(),
+
+                status: form.status,
+                featured: form.featured,
+
+                seoTitle: form.seoTitle.trim(),
+                seoDescription: form.seoDescription.trim(),
+            };
+
+            const response = await fetch("/api/admin/posts", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(payload),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || data.error || "Failed to create post."
+                );
+            }
+
+            setSuccess("Post created successfully!");
+
+            router.push("/admin/posts");
+            router.refresh();
+        } catch (err) {
+            setError(err.message || "Something went wrong.");
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    return (
+        <main className="min-h-screen bg-[#0f0f0f] px-5 py-10 text-white">
+            <div className="mx-auto max-w-5xl">
+
+                {/* Header */}
+                <div className="mb-8">
+                    <Link
+                        href="/admin/posts"
+                        className="mb-4 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-[#00E187]"
+                    >
+                        <ArrowLeft size={16} />
+                        Back to Posts
+                    </Link>
+
+                    <h1 className="text-3xl font-bold">
+                        Create New{" "}
+                        <span className="text-[#00E187]">Post</span>
+                    </h1>
+
+                    <p className="mt-2 text-sm text-gray-400">
+                        Write and publish a new blog article.
+                    </p>
+                </div>
+
+                {/* Messages */}
+                {error && (
+                    <div className="mb-5 flex items-start justify-between gap-3 rounded-lg border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
+                        <span>{error}</span>
+
+                        <button
+                            type="button"
+                            onClick={() => setError("")}
+                            aria-label="Dismiss error"
+                        >
+                            <X size={17} />
+                        </button>
+                    </div>
+                )}
+
+                {success && (
+                    <div className="mb-5 rounded-lg border border-green-500/20 bg-green-500/10 p-4 text-sm text-green-400">
+                        {success}
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+
+                    {/* Hidden Editor Image Input */}
+                    <input
+                        ref={editorImageInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleEditorImageUpload}
+                        className="hidden"
+                    />
+
+                    {/* Basic Information */}
+                    <section className="space-y-5 rounded-xl border border-white/10 bg-[#171717] p-6">
+                        <h2 className="text-xl font-semibold">
+                            Basic Information
+                        </h2>
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium">
+                                Post Title *
+                            </label>
+
+                            <input
+                                name="title"
+                                value={form.title}
+                                onChange={handleChange}
+                                required
+                                maxLength={180}
+                                placeholder="Enter your post title"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium">
+                                Slug *
+                            </label>
+
+                            <input
+                                name="slug"
+                                value={form.slug}
+                                onChange={handleSlugChange}
+                                required
+                                placeholder="your-post-url"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            />
+
+                            <p className="mt-2 text-xs text-gray-500">
+                                URL: /blog/{form.slug || "your-post-slug"}
+                            </p>
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium">
+                                Excerpt *
+                            </label>
+
+                            <textarea
+                                name="excerpt"
+                                value={form.excerpt}
+                                onChange={handleChange}
+                                required
+                                maxLength={300}
+                                rows={3}
+                                placeholder="Write a short description..."
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            />
+                        </div>
+
+                        <div className="grid gap-5 md:grid-cols-2">
+                            <div>
+                                <label className="mb-2 block text-sm font-medium">
+                                    Category *
+                                </label>
+
+                                <input
+                                    name="category"
+                                    value={form.category}
+                                    onChange={handleChange}
+                                    required
+                                    placeholder="Technology"
+                                    className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="mb-2 block text-sm font-medium">
+                                    Tags
+                                </label>
+
+                                <input
+                                    name="tags"
+                                    value={form.tags}
+                                    onChange={handleChange}
+                                    placeholder="React, Next.js, JavaScript"
+                                    className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                />
+
+                                <p className="mt-2 text-xs text-gray-500">
+                                    Separate tags with commas.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Cover Image Upload */}
+                    <section className="space-y-5 rounded-xl border border-white/10 bg-[#171717] p-6">
+                        <h2 className="text-xl font-semibold">
+                            Cover Image
+                        </h2>
+
+                        <input
+                            ref={coverInputRef}
+                            type="file"
+                            accept="image/*"
+                            onChange={handleCoverUpload}
+                            className="hidden"
+                        />
+
+                        {!form.coverImageUrl ? (
+                            <button
+                                type="button"
+                                onClick={() => coverInputRef.current?.click()}
+                                disabled={uploadingCover}
+                                className="flex w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-white/10 bg-[#0f0f0f] px-5 py-12 transition hover:border-[#00E187] disabled:opacity-50"
+                            >
+                                {uploadingCover ? (
+                                    <>
+                                        <Loader2
+                                            size={35}
+                                            className="mb-3 animate-spin text-[#00E187]"
+                                        />
+
+                                        <span className="font-medium">
+                                            Uploading Cover Image...
+                                        </span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Upload
+                                            size={35}
+                                            className="mb-3 text-[#00E187]"
+                                        />
+
+                                        <span className="font-medium">
+                                            Click to Upload Cover Image
+                                        </span>
+
+                                        <span className="mt-2 text-xs text-gray-500">
+                                            PNG, JPG, WEBP or GIF (Maximum 5 MB)
+                                        </span>
+                                    </>
+                                )}
+                            </button>
+                        ) : (
+                            <div className="relative overflow-hidden rounded-xl border border-white/10">
+                                <img
+                                    src={form.coverImageUrl}
+                                    alt={form.coverImageAlt || "Cover preview"}
+                                    className="max-h-80 w-full object-cover"
+                                />
+
+                                <button
+                                    type="button"
+                                    onClick={removeCoverImage}
+                                    className="absolute right-3 top-3 flex items-center gap-2 rounded-lg bg-black/80 px-3 py-2 text-sm text-white transition hover:bg-red-600"
+                                >
+                                    <X size={16} />
+                                    Remove
+                                </button>
+                            </div>
+                        )}
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium">
+                                Image Alt Text
+                            </label>
+
+                            <input
+                                name="coverImageAlt"
+                                value={form.coverImageAlt}
+                                onChange={handleChange}
+                                placeholder="Describe your cover image"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            />
+                        </div>
+                    </section>
+
+                    {/* Rich Text Editor */}
+                    <section className="space-y-4 rounded-xl border border-white/10 bg-[#171717] p-6">
+                        <h2 className="text-xl font-semibold">
+                            Post Content *
+                        </h2>
+
+                        {/* Toolbar */}
+                        <div className="flex flex-wrap gap-2 border-b border-white/10 pb-4">
+
+                            <ToolbarButton
+                                label="Bold"
+                                active={editor?.isActive("bold")}
+                                disabled={!editor}
+                                onClick={() => editor?.chain().focus().toggleBold().run()}
+                            >
+                                <Bold size={17} />
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Italic"
+                                active={editor?.isActive("italic")}
+                                disabled={!editor}
+                                onClick={() => editor?.chain().focus().toggleItalic().run()}
+                            >
+                                <Italic size={17} />
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Underline"
+                                active={editor?.isActive("underline")}
+                                disabled={!editor}
+                                onClick={() => editor?.chain().focus().toggleUnderline().run()}
+                            >
+                                <UnderlineIcon size={17} />
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Heading 1"
+                                active={editor?.isActive("heading", { level: 1 })}
+                                disabled={!editor}
+                                onClick={() =>
+                                    editor?.chain().focus().toggleHeading({ level: 1 }).run()
+                                }
+                            >
+                                <Heading1 size={17} />
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Heading 2"
+                                active={editor?.isActive("heading", { level: 2 })}
+                                disabled={!editor}
+                                onClick={() =>
+                                    editor?.chain().focus().toggleHeading({ level: 2 }).run()
+                                }
+                            >
+                                <Heading2 size={17} />
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Bullet List"
+                                active={editor?.isActive("bulletList")}
+                                disabled={!editor}
+                                onClick={() =>
+                                    editor?.chain().focus().toggleBulletList().run()
+                                }
+                            >
+                                <List size={17} />
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Numbered List"
+                                active={editor?.isActive("orderedList")}
+                                disabled={!editor}
+                                onClick={() =>
+                                    editor?.chain().focus().toggleOrderedList().run()
+                                }
+                            >
+                                <ListOrdered size={17} />
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Blockquote"
+                                active={editor?.isActive("blockquote")}
+                                disabled={!editor}
+                                onClick={() =>
+                                    editor?.chain().focus().toggleBlockquote().run()
+                                }
+                            >
+                                <Quote size={17} />
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Insert Link"
+                                disabled={!editor}
+                                onClick={insertLink}
+                            >
+                                <LinkIcon size={17} />
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Upload Image"
+                                disabled={!editor || uploadingEditorImage}
+                                onClick={insertImage}
+                            >
+                                {uploadingEditorImage ? (
+                                    <Loader2 size={17} className="animate-spin" />
+                                ) : (
+                                    <ImageIcon size={17} />
+                                )}
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Undo"
+                                disabled={!editor}
+                                onClick={() => editor?.chain().focus().undo().run()}
+                            >
+                                <Undo size={17} />
+                            </ToolbarButton>
+
+                            <ToolbarButton
+                                label="Redo"
+                                disabled={!editor}
+                                onClick={() => editor?.chain().focus().redo().run()}
+                            >
+                                <Redo size={17} />
+                            </ToolbarButton>
+
+                        </div>
+
+                        {/* Editor */}
+                        <div className="overflow-hidden rounded-lg border border-white/10">
+                            <EditorContent editor={editor} />
+                        </div>
+
+                        {uploadingEditorImage && (
+                            <p className="flex items-center gap-2 text-sm text-[#00E187]">
+                                <Loader2 size={16} className="animate-spin" />
+                                Uploading image to Cloudinary...
+                            </p>
+                        )}
+
+                        <p className="text-xs text-gray-500">
+                            Write your article and use the toolbar to format text,
+                            insert links and upload images.
+                        </p>
+                    </section>
+
+                    {/* Publishing Options */}
+                    <section className="space-y-5 rounded-xl border border-white/10 bg-[#171717] p-6">
+                        <h2 className="text-xl font-semibold">
+                            Publishing Options
+                        </h2>
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium">
+                                Post Status
+                            </label>
+
+                            <select
+                                name="status"
+                                value={form.status}
+                                onChange={handleChange}
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            >
+                                <option value="draft">Draft</option>
+                                <option value="published">Published</option>
+                            </select>
+                        </div>
+
+                        <label className="flex cursor-pointer items-center gap-3 text-sm">
+                            <input
+                                type="checkbox"
+                                name="featured"
+                                checked={form.featured}
+                                onChange={handleChange}
+                                className="h-4 w-4 accent-[#00E187]"
+                            />
+
+                            Mark as Featured Post
+                        </label>
+                    </section>
+
+                    {/* SEO Settings */}
+                    <section className="space-y-5 rounded-xl border border-white/10 bg-[#171717] p-6">
+                        <h2 className="text-xl font-semibold">
+                            SEO Settings
+                        </h2>
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium">
+                                SEO Title
+                            </label>
+
+                            <input
+                                name="seoTitle"
+                                value={form.seoTitle}
+                                onChange={handleChange}
+                                placeholder="SEO optimized title"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium">
+                                SEO Description
+                            </label>
+
+                            <textarea
+                                name="seoDescription"
+                                value={form.seoDescription}
+                                onChange={handleChange}
+                                rows={3}
+                                placeholder="SEO meta description"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            />
+                        </div>
+                    </section>
+
+                    {/* Submit Buttons */}
+                    <div className="flex flex-wrap gap-3 pb-10">
+
+                        <button
+                            type="submit"
+                            disabled={
+                                saving ||
+                                uploadingCover ||
+                                uploadingEditorImage ||
+                                !editor
+                            }
+                            className="flex items-center gap-2 rounded-lg bg-[#00E187] px-6 py-3 font-semibold text-black transition hover:bg-[#00c978] disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            {saving ? (
+                                <>
+                                    <Loader2 size={18} className="animate-spin" />
+                                    Saving...
+                                </>
+                            ) : (
+                                <>
+                                    <Save size={18} />
+                                    Create Post
+                                </>
+                            )}
+                        </button>
+
+                        <Link
+                            href="/admin/posts"
+                            className="rounded-lg border border-white/10 px-6 py-3 font-semibold transition hover:border-white/30"
+                        >
+                            Cancel
+                        </Link>
+
+                    </div>
+                </form>
+            </div>
+        </main>
+    );
+}
+
+// Toolbar Button Component
+function ToolbarButton({
+    children,
+    onClick,
+    active = false,
+    disabled = false,
+    label,
+}) {
+    return (
+        <button
+            type="button"
+            title={label}
+            aria-label={label}
+            disabled={disabled}
+            onClick={onClick}
+            className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${active
+                    ? "border-[#00E187] bg-[#00E187]/10 text-[#00E187]"
+                    : "border-white/10 text-gray-300 hover:border-[#00E187] hover:text-[#00E187]"
+                }`}
+        >
+            {children}
+        </button>
+    );
+}

@@ -1,0 +1,83 @@
+
+import { NextResponse } from "next/server";
+import { connectDB } from "../../lib/db";
+import Post from "../../models/Post";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(request) {
+  try {
+    await connectDB();
+
+    const { searchParams } = new URL(request.url);
+
+    const search = searchParams.get("search")?.trim() || "";
+    const category = searchParams.get("category")?.trim() || "";
+    const page = Math.max(1, Number(searchParams.get("page")) || 1);
+    const limit = Math.min(
+      24,
+      Math.max(1, Number(searchParams.get("limit")) || 9)
+    );
+
+    const filter = {
+      status: "published",
+    };
+
+    if (category) {
+      filter.category = category;
+    }
+
+    if (search) {
+      const escapedSearch = search.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&"
+      );
+
+      filter.$or = [
+        { title: { $regex: escapedSearch, $options: "i" } },
+        { excerpt: { $regex: escapedSearch, $options: "i" } },
+        { tags: { $regex: escapedSearch, $options: "i" } },
+      ];
+    }
+
+    const skip = (page - 1) * limit;
+
+    const [posts, totalPosts, categories] = await Promise.all([
+      Post.find(filter)
+        .select(
+          "title slug excerpt coverImage category tags featured readingTime publishedAt createdAt"
+        )
+        .sort({ featured: -1, publishedAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+
+      Post.countDocuments(filter),
+
+      Post.distinct("category", { status: "published" }),
+    ]);
+
+    return NextResponse.json({
+      success: true,
+      posts,
+      categories: categories.sort(),
+      pagination: {
+        currentPage: page,
+        totalPages: Math.ceil(totalPosts / limit),
+        totalPosts,
+        limit,
+      },
+    });
+
+  } catch (error) {
+    console.error("Public blog API error:", error);
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Failed to fetch blog posts",
+      },
+      { status: 500 }
+    );
+  }
+}
