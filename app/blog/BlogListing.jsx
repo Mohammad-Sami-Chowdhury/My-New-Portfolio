@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Search,
@@ -120,11 +121,12 @@ export default function BlogListing() {
       <Link href={`/blog/${post.slug}`} className="block">
         <div className="relative aspect-[16/10] overflow-hidden bg-[#222]">
           {post.coverImage?.url ? (
-            <img
+            <Image
               src={post.coverImage.url}
               alt={post.coverImage.alt || post.title}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              loading="lazy"
+              fill
+              sizes="(max-width: 768px) 100vw, 400px"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
             <div className="flex h-full items-center justify-center">
@@ -330,10 +332,12 @@ export default function BlogListing() {
                 >
                   <div className="min-h-[260px] overflow-hidden bg-[#222]">
                     {featuredPost.coverImage?.url ? (
-                      <img
+                      <Image
                         src={featuredPost.coverImage.url}
                         alt={featuredPost.coverImage.alt || featuredPost.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 1200px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
                       <div className="flex h-full min-h-[260px] items-center justify-center">

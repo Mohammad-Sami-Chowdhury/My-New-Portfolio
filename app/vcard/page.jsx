@@ -13,6 +13,7 @@ import {
   FaCode,
   FaBriefcase,
 } from "react-icons/fa";
+import Image from "next/image";
 
 const InfoCard = () => {
   const [activeTab, setActiveTab] = useState("contact");
@@ -95,7 +96,7 @@ END:VCARD`;
       <div className="max-w-md mx-auto bg-gray-800/50 backdrop-blur-lg rounded-2xl border border-gray-700/50 overflow-hidden shadow-2xl">
         {/* Profile Header */}
         <div className="relative bg-gradient-to-r from-[#00ff995d] to-[#00cc7a36] p-6 text-center">
-          <img
+          <Image
             className="w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-4 border-4 border-white/30"
             src="https://res.cloudinary.com/dspjhuxeu/image/upload/v1759501971/406c9c77-3110-4641-8cb3-0d1d6ae2f265_1_ot2iyl.jpg"
             alt="image"

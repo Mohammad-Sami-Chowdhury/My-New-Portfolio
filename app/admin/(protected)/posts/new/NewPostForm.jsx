@@ -4,7 +4,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-
+import NextImage from "next/image";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
@@ -505,12 +505,17 @@ export default function NewPostForm() {
                                 )}
                             </button>
                         ) : (
+
                             <div className="relative overflow-hidden rounded-xl border border-white/10">
-                                <img
-                                    src={form.coverImageUrl}
-                                    alt={form.coverImageAlt || "Cover preview"}
-                                    className="max-h-80 w-full object-cover"
-                                />
+                                <div className="relative w-full h-80">
+                                    <NextImage
+                                        src={form.coverImageUrl}
+                                        alt={form.coverImageAlt || "Cover preview"}
+                                        fill
+                                        sizes="(max-width: 768px) 100vw, 800px"
+                                        className="object-cover"
+                                    />
+                                </div>
 
                                 <button
                                     type="button"
@@ -521,6 +526,7 @@ export default function NewPostForm() {
                                     Remove
                                 </button>
                             </div>
+
                         )}
 
                         <div>
@@ -812,8 +818,8 @@ function ToolbarButton({
             disabled={disabled}
             onClick={onClick}
             className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${active
-                    ? "border-[#00E187] bg-[#00E187]/10 text-[#00E187]"
-                    : "border-white/10 text-gray-300 hover:border-[#00E187] hover:text-[#00E187]"
+                ? "border-[#00E187] bg-[#00E187]/10 text-[#00E187]"
+                : "border-white/10 text-gray-300 hover:border-[#00E187] hover:text-[#00E187]"
                 }`}
         >
             {children}
