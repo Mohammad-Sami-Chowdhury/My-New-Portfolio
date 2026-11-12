@@ -1,7 +1,7 @@
 import BlogListing from "./BlogListing";
 
 export const metadata = {
-  title: "Blog | My Portfolio",
+  title: "Blog | Mohammad Sami Chowdhury",
   description:
     "Explore articles, tutorials, development tips, and insights.",
 };
