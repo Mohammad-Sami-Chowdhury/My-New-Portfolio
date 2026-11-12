@@ -1,6 +1,6 @@
 
-import { connectDB } from "../lib/db";
-import Post from "../models/Post";
+import { connectDB } from "./lib/db";
+import Post from "./models/Post";
 
 export const dynamic = "force-dynamic";
 
