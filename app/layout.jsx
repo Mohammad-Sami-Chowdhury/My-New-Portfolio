@@ -35,7 +35,7 @@ export default function RootLayout({ children }) {
               sameAs: [
                 "https://www.facebook.com/samichowdhury69",
                 "https://github.com/mohammad-sami-chowdhury",
-                "https://www.linkedin.com/in/mohammad-sami-chowdhury",
+                "https://www.linkedin.com/in/chowdhury-sami",
                 "https://www.instagram.com/chowdhury_sami_",
                 "https://twitter.com/sami_chowdhury_",
               ],

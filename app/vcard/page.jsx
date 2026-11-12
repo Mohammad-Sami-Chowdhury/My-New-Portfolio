@@ -48,8 +48,8 @@ const InfoCard = () => {
     {
       icon: <FaLinkedin />,
       title: "LinkedIn",
-      description: "linkedin.com/in/mohammad-sami-chowdhury",
-      action: "https://linkedin.com/in/mohammad-sami-chowdhury",
+      description: "www.linkedin.com/in/chowdhury-sami",
+      action: "https://www.linkedin.com/in/chowdhury-sami",
     },
     {
       icon: <FaGlobe />,
