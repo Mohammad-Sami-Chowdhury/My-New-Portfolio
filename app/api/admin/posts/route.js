@@ -18,7 +18,7 @@ function isAdmin() {
 
 // Create post validation schema
 const postSchema = z.object({
-    title: z.string().trim().min(3).max(150),
+    title: z.string().trim().min(3).max(180),
     slug: z.string().trim().optional(),
     excerpt: z.string().trim().min(10).max(300),
     content: z.record(z.unknown()),

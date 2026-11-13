@@ -350,6 +350,8 @@ export default async function BlogDetailsPage({ params }) {
                         <Image
                             src={post.coverImage.url}
                             alt={post.coverImage.alt || post.title}
+                            width={1200}
+                            height={675}
                             className="max-h-[550px] w-full object-cover"
                         />
                     </div>

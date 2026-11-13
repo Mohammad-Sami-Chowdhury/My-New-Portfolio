@@ -816,11 +816,13 @@ function ToolbarButton({
             title={label}
             aria-label={label}
             disabled={disabled}
+            onMouseDown={(e) => e.preventDefault()}
             onClick={onClick}
-            className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${active
-                ? "border-[#00E187] bg-[#00E187]/10 text-[#00E187]"
-                : "border-white/10 text-gray-300 hover:border-[#00E187] hover:text-[#00E187]"
-                }`}
+            className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                active
+                    ? "border-[#00E187] bg-[#00E187]/10 text-[#00E187]"
+                    : "border-white/10 text-gray-300 hover:border-[#00E187] hover:text-[#00E187]"
+            }`}
         >
             {children}
         </button>

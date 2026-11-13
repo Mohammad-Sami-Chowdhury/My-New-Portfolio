@@ -330,7 +330,7 @@ export default function BlogListing() {
                   href={`/blog/${featuredPost.slug}`}
                   className="group grid overflow-hidden rounded-3xl border border-white/10 bg-[#171717] transition hover:border-[#00E187]/50 md:grid-cols-2"
                 >
-                  <div className="min-h-[260px] overflow-hidden bg-[#222]">
+                  <div className="relative min-h-[260px] overflow-hidden bg-[#222]">
                     {featuredPost.coverImage?.url ? (
                       <Image
                         src={featuredPost.coverImage.url}
@@ -340,7 +340,7 @@ export default function BlogListing() {
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="flex h-full min-h-[260px] items-center justify-center">
+                      <div className="flex min-h-[260px] items-center justify-center">
                         <BookOpen size={55} className="text-[#00E187]" />
                       </div>
                     )}
