@@ -304,7 +304,7 @@ export default async function BlogDetailsPage({ params }) {
     };
 
     return (
-        <main className="min-h-screen bg-[#0f0f0f] px-4 pb-20 pt-28 text-white sm:px-6">
+        <main className="min-h-screen bg-[#1C1C22] px-4 pb-20 pt-28 text-white sm:px-6">
             <article className="mx-auto max-w-4xl">
 
                 {/* Back Button */}
