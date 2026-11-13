@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -32,6 +31,7 @@ export default function EditPostForm({ postId }) {
         excerpt: "",
         category: "",
         tags: "",
+        readingTime: 1,
         coverImageUrl: "",
         coverImagePublicId: "",
         coverImageAlt: "",
@@ -66,6 +66,7 @@ export default function EditPostForm({ postId }) {
                     tags: Array.isArray(post.tags)
                         ? post.tags.join(", ")
                         : "",
+                    readingTime: post.readingTime ?? 1,
                     coverImageUrl: post.coverImage?.url || "",
                     coverImagePublicId: post.coverImage?.publicId || "",
                     coverImageAlt: post.coverImage?.alt || "",
@@ -151,6 +152,18 @@ export default function EditPostForm({ postId }) {
         setError("");
         setSuccess("");
 
+        const readingTime = Number(form.readingTime);
+
+        if (
+            !Number.isInteger(readingTime) ||
+            readingTime < 1 ||
+            readingTime > 120
+        ) {
+            setError("Reading time must be between 1 and 120 minutes.");
+            setSaving(false);
+            return;
+        }
+
         let parsedContent;
 
         try {
@@ -184,6 +197,9 @@ export default function EditPostForm({ postId }) {
                         .split(",")
                         .map((tag) => tag.trim())
                         .filter(Boolean),
+
+                    readingTime,
+
                     coverImage: {
                         url: form.coverImageUrl,
                         publicId: form.coverImagePublicId,
@@ -363,6 +379,30 @@ export default function EditPostForm({ postId }) {
 
                         <p className="mt-2 text-xs text-gray-500">
                             Separate tags with commas.
+                        </p>
+                    </div>
+
+                    {/* Reading Time */}
+                    <div>
+                        <label className="mb-2 block text-sm font-medium">
+                            Reading Time (Minutes) *
+                        </label>
+
+                        <input
+                            type="number"
+                            name="readingTime"
+                            value={form.readingTime}
+                            onChange={handleChange}
+                            required
+                            min={1}
+                            max={120}
+                            step={1}
+                            placeholder="Enter reading time"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                        />
+
+                        <p className="mt-2 text-xs text-gray-500">
+                            Estimated time required to read this article.
                         </p>
                     </div>
 

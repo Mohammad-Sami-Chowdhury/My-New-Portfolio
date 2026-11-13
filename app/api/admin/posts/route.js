@@ -22,15 +22,26 @@ const postSchema = z.object({
     slug: z.string().trim().optional(),
     excerpt: z.string().trim().min(10).max(300),
     content: z.record(z.unknown()),
+
     coverImage: z.object({
         url: z.string().url(),
         publicId: z.string().min(1),
         alt: z.string().optional().default(""),
     }).optional(),
+
     category: z.string().trim().min(1),
     tags: z.array(z.string().trim()).default([]),
     status: z.enum(["draft", "published"]).default("draft"),
     featured: z.boolean().default(false),
+
+    // Reading Time
+    readingTime: z.coerce
+        .number()
+        .int()
+        .min(1)
+        .max(120)
+        .default(1),
+
     seoTitle: z.string().max(70).optional().default(""),
     seoDescription: z.string().max(160).optional().default(""),
 });
@@ -133,6 +144,7 @@ export async function POST(request) {
         const post = await Post.create({
             ...data,
             slug,
+            readingTime: data.readingTime,
             publishedAt:
                 data.status === "published" ? new Date() : null,
         });

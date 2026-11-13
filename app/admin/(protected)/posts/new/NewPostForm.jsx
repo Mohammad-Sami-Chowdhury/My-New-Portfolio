@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useRef, useState } from "react";
@@ -69,6 +68,7 @@ export default function NewPostForm() {
         coverImageAlt: "",
         status: "draft",
         featured: false,
+        readingTime: 1,
         seoTitle: "",
         seoDescription: "",
     });
@@ -273,6 +273,7 @@ export default function NewPostForm() {
 
                 status: form.status,
                 featured: form.featured,
+                readingTime: Number(form.readingTime),
 
                 seoTitle: form.seoTitle.trim(),
                 seoDescription: form.seoDescription.trim(),
@@ -452,6 +453,29 @@ export default function NewPostForm() {
                                     Separate tags with commas.
                                 </p>
                             </div>
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium">
+                                Reading Time (Minutes) *
+                            </label>
+
+                            <input
+                                type="number"
+                                name="readingTime"
+                                value={form.readingTime}
+                                onChange={handleChange}
+                                min="1"
+                                max="120"
+                                step="1"
+                                required
+                                placeholder="5"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            />
+
+                            <p className="mt-2 text-xs text-gray-500">
+                                Estimated time required to read this article.
+                            </p>
                         </div>
                     </section>
 

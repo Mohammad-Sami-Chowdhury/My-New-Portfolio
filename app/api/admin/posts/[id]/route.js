@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { cookies } from "next/headers";
@@ -43,6 +42,15 @@ const updateSchema = z.object({
 
   category: z.string().trim().min(1).optional(),
   tags: z.array(z.string().trim()).optional(),
+
+  // Reading Time
+  readingTime: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(120)
+    .optional(),
+
   status: z.enum(["draft", "published"]).optional(),
   featured: z.boolean().optional(),
   seoTitle: z.string().max(70).optional(),
