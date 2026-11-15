@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
-import { verifyAdminToken } from "../../../../../lib/auth";
+import { verifyAdminToken } from "../../../../lib/auth";
 
 function isAdmin() {
     const token = cookies().get("admin_session")?.value;
