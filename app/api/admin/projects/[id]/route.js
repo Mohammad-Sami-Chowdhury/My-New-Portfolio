@@ -1,0 +1,133 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { cookies } from "next/headers";
+import mongoose from "mongoose";
+
+import { connectDB } from "../../../../lib/db";
+import { verifyAdminToken } from "../../../../lib/auth";
+import cloudinary from "../../../../lib/cloudinary";
+import Project from "../../../../models/Project";
+
+function isAdmin() {
+  const token = cookies().get("admin_session")?.value;
+  if (!token) return false;
+  return Boolean(verifyAdminToken(token));
+}
+
+function generateSlug(value) {
+  return value.toLowerCase().trim()
+    .replace(/[^\w\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+const optionalUrl = z.string().trim().url().or(z.literal("")).optional();
+
+const updateSchema = z.object({
+  title: z.string().trim().min(3).max(180).optional(),
+  slug: z.string().trim().optional(),
+  category: z.string().trim().min(1).max(80).optional(),
+  description: z.string().trim().min(10).max(2000).optional(),
+  techStack: z.array(z.string().trim().min(1)).optional(),
+  coverImage: z.object({
+    url: z.string().trim().url().or(z.literal("")),
+    publicId: z.string().trim(),
+    alt: z.string().trim().max(180).optional().default(""),
+  }).optional(),
+  liveUrl: optionalUrl,
+  githubUrl: optionalUrl,
+  status: z.enum(["draft", "published"]).optional(),
+  featured: z.boolean().optional(),
+});
+
+export async function GET(request, { params }) {
+  try {
+    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) return NextResponse.json({ success: false, message: "Invalid project ID" }, { status: 400 });
+    await connectDB();
+    const project = await Project.findById(id).lean();
+    if (!project) return NextResponse.json({ success: false, message: "Project not found" }, { status: 404 });
+    return NextResponse.json({ success: true, project });
+  } catch (error) {
+    console.error("Get project error:", error);
+    return NextResponse.json({ success: false, message: "Failed to fetch project" }, { status: 500 });
+  }
+}
+
+export async function PUT(request, { params }) {
+  try {
+    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) return NextResponse.json({ success: false, message: "Invalid project ID" }, { status: 400 });
+
+    const result = updateSchema.safeParse(await request.json());
+    if (!result.success) return NextResponse.json({
+      success: false, message: "Invalid project data", errors: result.error.flatten(),
+    }, { status: 400 });
+
+    await connectDB();
+    const project = await Project.findById(id);
+    if (!project) return NextResponse.json({ success: false, message: "Project not found" }, { status: 404 });
+
+    const data = result.data;
+    if (data.title && !data.slug) data.slug = generateSlug(data.title);
+    else if (data.slug) data.slug = generateSlug(data.slug);
+
+    if (data.slug) {
+      const existing = await Project.findOne({ slug: data.slug, _id: { $ne: id } });
+      if (existing) return NextResponse.json({ success: false, message: "This project slug is already in use" }, { status: 409 });
+    }
+
+    const oldPublicId = project.coverImage?.publicId || "";
+    const wasPublished = project.status === "published";
+    Object.assign(project, data);
+
+    if (data.status === "published" && !wasPublished) project.publishedAt = new Date();
+    if (data.status === "draft") project.publishedAt = null;
+
+    await project.save();
+
+    const newPublicId = project.coverImage?.publicId || "";
+    if (oldPublicId && oldPublicId !== newPublicId && oldPublicId.startsWith("portfolio-projects/")) {
+      try {
+        await cloudinary.uploader.destroy(oldPublicId, { resource_type: "image" });
+      } catch (deleteError) {
+        console.error("Old project image cleanup error:", deleteError);
+      }
+    }
+
+    return NextResponse.json({ success: true, message: "Project updated successfully", project });
+  } catch (error) {
+    console.error("Update project error:", error);
+    return NextResponse.json({ success: false, message: "Failed to update project" }, { status: 500 });
+  }
+}
+
+export async function DELETE(request, { params }) {
+  try {
+    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    const { id } = await params;
+    if (!mongoose.Types.ObjectId.isValid(id)) return NextResponse.json({ success: false, message: "Invalid project ID" }, { status: 400 });
+
+    await connectDB();
+    const project = await Project.findById(id);
+    if (!project) return NextResponse.json({ success: false, message: "Project not found" }, { status: 404 });
+
+    const publicId = project.coverImage?.publicId || "";
+    await Project.findByIdAndDelete(id);
+
+    if (publicId && publicId.startsWith("portfolio-projects/")) {
+      try {
+        await cloudinary.uploader.destroy(publicId, { resource_type: "image" });
+      } catch (deleteError) {
+        console.error("Project image deletion error:", deleteError);
+      }
+    }
+
+    return NextResponse.json({ success: true, message: "Project deleted successfully" });
+  } catch (error) {
+    console.error("Delete project error:", error);
+    return NextResponse.json({ success: false, message: "Failed to delete project" }, { status: 500 });
+  }
+}
