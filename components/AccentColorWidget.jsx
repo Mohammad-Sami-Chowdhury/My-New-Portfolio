@@ -7,7 +7,7 @@ const POSITION_KEY = "sami-accent-widget-position";
 export default function AccentColorWidget() {
   const { accent, setAccent } = useTheme();
   const [open, setOpen] = useState(false);
-  const [position, setPosition] = useState({ right: 24, bottom: 24 });
+  const [position, setPosition] = useState({ right: 24, bottom: 150 });
   const [positionReady, setPositionReady] = useState(false);
   const dragRef = useRef(null);
   const movedRef = useRef(false);
