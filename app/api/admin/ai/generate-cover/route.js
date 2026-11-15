@@ -71,9 +71,7 @@ Art direction:
                 },
                 body: JSON.stringify({
                     prompt,
-                    width: 1024,
-                    height: 768,
-                    num_steps: 4,
+                    steps: 4,
                 }),
             }
         );
@@ -108,7 +106,7 @@ Art direction:
         return NextResponse.json({
             success: true,
             imageBase64,
-            mimeType: "image/png",
+            mimeType: "image/jpeg",
         });
     } catch (error) {
         console.error("AI cover generation error:", error);
