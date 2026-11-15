@@ -64,9 +64,12 @@ const Project = () => {
                   {String(activeIndex + 1).padStart(2, "0")}
                 </div>
 
-                <h2 className="text-[45px] font-bold capitalize leading-none text-white transition-all duration-500 xl:text-[46px]">
-                  {project.title}
-                </h2>
+                <Link href={`/projects/${project.slug}`} className="group inline-flex items-center gap-3">
+                  <h2 className="text-[45px] font-bold capitalize leading-none text-white transition-all duration-500 group-hover:text-accent xl:text-[46px]">
+                    {project.title}
+                  </h2>
+                  <span className="text-sm text-accent">View details ↗</span>
+                </Link>
 
                 <h3 className="text-[32px] font-bold capitalize leading-none text-white xl:text-[38px]">
                   {project.category} {project.category?.toLowerCase().includes("library") ? "" : "Project"}
