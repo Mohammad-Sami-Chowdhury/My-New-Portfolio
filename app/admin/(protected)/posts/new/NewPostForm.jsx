@@ -167,7 +167,52 @@ export default function NewPostForm() {
                 editor.commands.setContent(generated.contentHtml);
             }
 
-            setSuccess("AI blog draft generated! Review and edit it before saving.");
+            // Generate a topic-matched cover image, then upload it to Cloudinary.
+            try {
+                const imageResponse = await fetch("/api/admin/ai/generate-cover", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        topic: aiTopic.trim(),
+                        title: generated.title,
+                        excerpt: generated.excerpt,
+                    }),
+                });
+
+                const imageData = await imageResponse.json();
+
+                if (!imageResponse.ok || !imageData.success || !imageData.imageBase64) {
+                    throw new Error(imageData.message || "Cover image generation failed.");
+                }
+
+                const binary = atob(imageData.imageBase64);
+                const bytes = new Uint8Array(binary.length);
+
+                for (let i = 0; i < binary.length; i += 1) {
+                    bytes[i] = binary.charCodeAt(i);
+                }
+
+                const imageFile = new File(
+                    [new Blob([bytes], { type: imageData.mimeType || "image/jpeg" })],
+                    `${slugify(generated.title || aiTopic)}-cover.jpg`,
+                    { type: imageData.mimeType || "image/jpeg" }
+                );
+
+                const uploadedImage = await uploadToCloudinary(imageFile);
+
+                setForm((prev) => ({
+                    ...prev,
+                    coverImageUrl: uploadedImage.url,
+                    coverImageAlt: `Cover image for ${generated.title || aiTopic}`,
+                }));
+                setCoverImagePublicId(uploadedImage.publicId);
+
+                setSuccess("AI blog and cover image generated! Review everything before saving.");
+            } catch (imageError) {
+                console.error("AI cover generation error:", imageError);
+                setSuccess("Blog content generated successfully, but the cover image could not be generated. You can upload one manually.");
+                setError(imageError.message || "Cover image generation failed.");
+            }
         } catch (err) {
             setError(err.message || "Unable to generate the blog post.");
         } finally {
@@ -441,12 +486,12 @@ export default function NewPostForm() {
                                     AI Blog <span className="text-[#00E187]">Generator</span>
                                 </h2>
                                 <p className="mt-1 text-sm text-gray-400">
-                                    Generate a complete, editable blog draft with Groq AI.
+                                    Generate a complete blog draft and matching cover image with AI.
                                 </p>
                             </div>
                         </div>
 
-                        <form onSubmit={handleAIGenerate} className="space-y-4">
+                        <div className="space-y-4">
                             <div>
                                 <label className="mb-2 block text-sm font-medium">
                                     Blog Topic *
@@ -502,20 +547,19 @@ export default function NewPostForm() {
                                 {generating ? (
                                     <>
                                         <Loader2 size={18} className="animate-spin" />
-                                        Generating Blog...
+                                        Generating Blog & Cover...
                                     </>
                                 ) : (
                                     <>
                                         <Sparkles size={18} />
-                                        Generate Blog with AI
+                                        Generate Blog & Cover with AI
                                     </>
                                 )}
                             </button>
-                        </form>
+                        </div>
 
                         <p className="text-xs leading-relaxed text-gray-500">
-                            AI-generated content will replace the current title, details and editor content.
-                            Your cover image remains unchanged. Always review the draft before saving.
+                            AI-generated content and cover image will replace the current draft details. Always review everything before saving.
                         </p>
                     </section>
 
