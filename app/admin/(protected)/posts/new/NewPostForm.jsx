@@ -11,6 +11,7 @@ import LinkExtension from "@tiptap/extension-link";
 import Underline from "@tiptap/extension-underline";
 
 import {
+    Sparkles,
     ArrowLeft,
     Save,
     Loader2,
@@ -48,6 +49,10 @@ export default function NewPostForm() {
     const editorImageInputRef = useRef(null);
 
     const [saving, setSaving] = useState(false);
+    const [aiTopic, setAiTopic] = useState("");
+    const [aiStyle, setAiStyle] = useState("professional");
+    const [aiLanguage, setAiLanguage] = useState("English");
+    const [generating, setGenerating] = useState(false);
     const [uploadingCover, setUploadingCover] = useState(false);
     const [uploadingEditorImage, setUploadingEditorImage] = useState(false);
 
@@ -106,6 +111,69 @@ export default function NewPostForm() {
             },
         },
     });
+
+    // Generate a complete blog draft with Groq AI
+    const handleAIGenerate = async (e) => {
+        e.preventDefault();
+
+        if (!aiTopic.trim()) {
+            setError("Please enter a topic for your blog post.");
+            return;
+        }
+
+        setGenerating(true);
+        setError("");
+        setSuccess("");
+
+        try {
+            const response = await fetch("/api/admin/ai/generate-blog", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    topic: aiTopic.trim(),
+                    style: aiStyle,
+                    language: aiLanguage,
+                }),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "AI blog generation failed.");
+            }
+
+            const generated = data.blog;
+
+            setForm((prev) => ({
+                ...prev,
+                title: generated.title || prev.title,
+                slug: generated.slug || slugify(generated.title || prev.title),
+                excerpt: generated.excerpt || prev.excerpt,
+                category: generated.category || prev.category,
+                tags: Array.isArray(generated.tags)
+                    ? generated.tags.join(", ")
+                    : prev.tags,
+                readingTime: Number(generated.readingTime) || 1,
+                status: "draft",
+                seoTitle: generated.seoTitle || "",
+                seoDescription: generated.seoDescription || "",
+            }));
+
+            setSlugEdited(false);
+
+            if (editor && generated.contentHtml) {
+                editor.commands.setContent(generated.contentHtml);
+            }
+
+            setSuccess("AI blog draft generated! Review and edit it before saving.");
+        } catch (err) {
+            setError(err.message || "Unable to generate the blog post.");
+        } finally {
+            setGenerating(false);
+        }
+    };
 
     // Handle Form Input
     const handleChange = (e) => {
@@ -361,6 +429,95 @@ export default function NewPostForm() {
                         onChange={handleEditorImageUpload}
                         className="hidden"
                     />
+
+                    {/* AI Blog Generator */}
+                    <section className="space-y-5 rounded-xl border border-[#00E187]/25 bg-gradient-to-br from-[#00E187]/[0.07] to-[#171717] p-6">
+                        <div className="flex items-center gap-3">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#00E187]/10 text-[#00E187]">
+                                <Sparkles size={22} />
+                            </div>
+                            <div>
+                                <h2 className="text-xl font-semibold">
+                                    AI Blog <span className="text-[#00E187]">Generator</span>
+                                </h2>
+                                <p className="mt-1 text-sm text-gray-400">
+                                    Generate a complete, editable blog draft with Groq AI.
+                                </p>
+                            </div>
+                        </div>
+
+                        <form onSubmit={handleAIGenerate} className="space-y-4">
+                            <div>
+                                <label className="mb-2 block text-sm font-medium">
+                                    Blog Topic *
+                                </label>
+                                <textarea
+                                    value={aiTopic}
+                                    onChange={(e) => setAiTopic(e.target.value)}
+                                    maxLength={1200}
+                                    rows={3}
+                                    required
+                                    placeholder="e.g. How artificial intelligence is changing modern education..."
+                                    className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none transition focus:border-[#00E187]"
+                                />
+                            </div>
+
+                            <div className="grid gap-4 md:grid-cols-2">
+                                <div>
+                                    <label className="mb-2 block text-sm font-medium">
+                                        Writing Style
+                                    </label>
+                                    <select
+                                        value={aiStyle}
+                                        onChange={(e) => setAiStyle(e.target.value)}
+                                        className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none focus:border-[#00E187]"
+                                    >
+                                        <option value="professional">Professional & Informative</option>
+                                        <option value="engaging">Engaging & Conversational</option>
+                                        <option value="beginner-friendly">Beginner Friendly</option>
+                                        <option value="thought-leadership">Thought Leadership</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label className="mb-2 block text-sm font-medium">
+                                        Blog Language
+                                    </label>
+                                    <select
+                                        value={aiLanguage}
+                                        onChange={(e) => setAiLanguage(e.target.value)}
+                                        className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none focus:border-[#00E187]"
+                                    >
+                                        <option value="English">English</option>
+                                        <option value="Bengali">বাংলা (Bengali)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button
+                                type="submit"
+                                disabled={generating || !aiTopic.trim() || !editor}
+                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#00E187] px-5 py-3 font-semibold text-black transition hover:bg-[#00c978] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                            >
+                                {generating ? (
+                                    <>
+                                        <Loader2 size={18} className="animate-spin" />
+                                        Generating Blog...
+                                    </>
+                                ) : (
+                                    <>
+                                        <Sparkles size={18} />
+                                        Generate Blog with AI
+                                    </>
+                                )}
+                            </button>
+                        </form>
+
+                        <p className="text-xs leading-relaxed text-gray-500">
+                            AI-generated content will replace the current title, details and editor content.
+                            Your cover image remains unchanged. Always review the draft before saving.
+                        </p>
+                    </section>
 
                     {/* Basic Information */}
                     <section className="space-y-5 rounded-xl border border-white/10 bg-[#171717] p-6">
