@@ -194,7 +194,7 @@ export default function NewPostForm() {
 
                 const imageFile = new File(
                     [new Blob([bytes], { type: imageData.mimeType || "image/jpeg" })],
-                    `${slugify(generated.title || aiTopic)}-cover.jpg`,
+                    `${slugify(generated.title || aiTopic)}-cover.png`,
                     { type: imageData.mimeType || "image/jpeg" }
                 );
 
