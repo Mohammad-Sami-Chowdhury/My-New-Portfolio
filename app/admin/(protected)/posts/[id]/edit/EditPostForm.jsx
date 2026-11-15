@@ -13,10 +13,12 @@ import {
     X,
 } from "lucide-react";
 import { uploadToCloudinary } from "../../../../../lib/uploadToCloudinary";
+import { deleteBlogCover } from "../../../../../lib/deleteBlogCover";
 
 export default function EditPostForm({ postId }) {
     const router = useRouter();
     const fileInputRef = useRef(null);
+    const temporaryCoverPublicIdRef = useRef("");
 
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -114,6 +116,20 @@ export default function EditPostForm({ postId }) {
         try {
             const uploadedImage = await uploadToCloudinary(file);
 
+            const previousTemporaryPublicId = temporaryCoverPublicIdRef.current;
+            if (
+                previousTemporaryPublicId &&
+                previousTemporaryPublicId !== uploadedImage.publicId
+            ) {
+                try {
+                    await deleteBlogCover(previousTemporaryPublicId);
+                } catch (cleanupError) {
+                    console.error("Previous temporary cover cleanup failed:", cleanupError);
+                }
+            }
+
+            temporaryCoverPublicIdRef.current = uploadedImage.publicId;
+
             setForm((prev) => ({
                 ...prev,
                 coverImageUrl: uploadedImage.url,
@@ -133,7 +149,10 @@ export default function EditPostForm({ postId }) {
     };
 
     // Remove Cover Image From Form
-    const handleRemoveImage = () => {
+    const handleRemoveImage = async () => {
+        const temporaryPublicId = temporaryCoverPublicIdRef.current;
+        temporaryCoverPublicIdRef.current = "";
+
         setForm((prev) => ({
             ...prev,
             coverImageUrl: "",
@@ -142,6 +161,17 @@ export default function EditPostForm({ postId }) {
         }));
 
         setSuccess("");
+
+        // Only delete images uploaded during this edit session.
+        // The original saved cover is deleted by the PUT route after a successful save.
+        if (temporaryPublicId) {
+            try {
+                await deleteBlogCover(temporaryPublicId);
+            } catch (cleanupError) {
+                console.error("Temporary cover removal failed:", cleanupError);
+                setError("Cover removed from the form, but Cloudinary cleanup failed. Please check the server logs.");
+            }
+        }
     };
 
     // Update Post
@@ -218,6 +248,9 @@ export default function EditPostForm({ postId }) {
             if (!response.ok) {
                 throw new Error(data.message || "Failed to update post");
             }
+
+            // The newly uploaded temporary cover is now attached to the saved post.
+            temporaryCoverPublicIdRef.current = "";
 
             setSuccess("Post updated successfully!");
 
