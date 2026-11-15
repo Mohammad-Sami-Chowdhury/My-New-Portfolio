@@ -186,7 +186,7 @@ export default function BlogListing() {
             animate={{ opacity: 1, y: 0 }}
             className="mx-auto max-w-3xl"
           >
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/10 px-4 py-2 text-sm text-[var(--accent)]">
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 px-4 py-2 text-sm text-[var(--accent)]">
               <BookOpen size={16} />
               My Blog & Articles
             </span>
