@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   FileText,
+  FolderKanban,
   Plus,
   Settings,
   LogOut,
@@ -47,7 +48,7 @@ export default function AdminDashboard() {
             </h1>
 
             <p className="mt-2 text-sm text-gray-400">
-              Manage your portfolio blog.
+              Manage your portfolio content, projects and blog.
             </p>
           </div>
 
@@ -97,6 +98,21 @@ export default function AdminDashboard() {
             </button>
           </div>
 
+          {/* Projects Card */}
+          <div className="rounded-xl border border-white/10 bg-[#171717] p-6">
+            <FolderKanban className="mb-4 text-[#00E187]" size={28} />
+            <h2 className="text-lg font-semibold">Projects</h2>
+            <p className="mt-2 text-sm text-gray-400">
+              Create, edit and manage your portfolio projects.
+            </p>
+            <button
+              onClick={() => router.push("/admin/projects")}
+              className="mt-4 text-sm font-semibold text-[#00E187] transition hover:text-[#00c978]"
+            >
+              Manage Projects →
+            </button>
+          </div>
+
           {/* Settings Card */}
           <div className="rounded-xl border border-white/10 bg-[#171717] p-6">
             <Settings className="mb-4 text-[#00E187]" size={28} />
@@ -127,6 +143,15 @@ export default function AdminDashboard() {
             >
               <Plus size={19} />
               Create New Post
+            </button>
+
+            {/* Manage Projects */}
+            <button
+              onClick={() => router.push("/admin/projects")}
+              className="flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 font-semibold text-white transition hover:border-[#00E187] hover:text-[#00E187]"
+            >
+              <FolderKanban size={19} />
+              Manage Projects
             </button>
 
             {/* Manage Blog Posts */}
