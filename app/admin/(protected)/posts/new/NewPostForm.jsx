@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 
 import { uploadToCloudinary } from "../../../../lib/uploadToCloudinary";
+import { deleteBlogCover } from "../../../../lib/deleteBlogCover";
 
 const slugify = (text) => {
     return text
@@ -228,6 +229,15 @@ export default function NewPostForm() {
 
                 const uploadedImage = await uploadToCloudinary(imageFile);
 
+                const previousPublicId = coverImagePublicId;
+                if (previousPublicId && previousPublicId !== uploadedImage.publicId) {
+                    try {
+                        await deleteBlogCover(previousPublicId);
+                    } catch (cleanupError) {
+                        console.error("Previous AI cover cleanup failed:", cleanupError);
+                    }
+                }
+
                 setForm((prev) => ({
                     ...prev,
                     coverImageUrl: uploadedImage.url,
@@ -284,6 +294,15 @@ export default function NewPostForm() {
         try {
             const result = await uploadToCloudinary(file);
 
+            const previousPublicId = coverImagePublicId;
+            if (previousPublicId && previousPublicId !== result.publicId) {
+                try {
+                    await deleteBlogCover(previousPublicId);
+                } catch (cleanupError) {
+                    console.error("Previous cover cleanup failed:", cleanupError);
+                }
+            }
+
             setForm((prev) => ({
                 ...prev,
                 coverImageUrl: result.url,
@@ -299,13 +318,23 @@ export default function NewPostForm() {
     };
 
     // Remove Cover Image From Form
-    const removeCoverImage = () => {
+    const removeCoverImage = async () => {
+        const previousPublicId = coverImagePublicId;
+
         setForm((prev) => ({
             ...prev,
             coverImageUrl: "",
         }));
-
         setCoverImagePublicId("");
+
+        if (previousPublicId) {
+            try {
+                await deleteBlogCover(previousPublicId);
+            } catch (cleanupError) {
+                console.error("Cover image removal failed:", cleanupError);
+                setError("Cover removed from the form, but Cloudinary cleanup failed. Please check the server logs.");
+            }
+        }
     };
 
     // Trigger Editor Image Upload
