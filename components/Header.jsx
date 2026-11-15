@@ -46,11 +46,9 @@ const Header = () => {
         <Link href="/"><h1 className="text-2xl font-semibold lg:text-4xl">Sami Dev<span className="text-accent">.</span></h1></Link>
         <div className="hidden items-center gap-5 xl:flex">
           <Nav />
-          <Link href="/ai"><Button>SamiAI</Button></Link>
           {authChecked && <Button variant="outline" onClick={handleAuthClick} disabled={loggingOut}>{loggingOut ? "Logging out..." : isAuthenticated ? "Logout" : "Login"}</Button>}
         </div>
         <div className="flex items-center gap-2 xl:hidden">
-          <Link href="/ai"><Button size="sm">SamiAI</Button></Link>
           {authChecked && <Button variant="outline" size="sm" onClick={handleAuthClick} disabled={loggingOut}>{loggingOut ? "..." : isAuthenticated ? "Logout" : "Login"}</Button>}
           <MobileNav />
         </div>
