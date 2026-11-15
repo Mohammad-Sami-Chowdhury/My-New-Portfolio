@@ -540,7 +540,8 @@ export default function NewPostForm() {
                             </div>
 
                             <button
-                                type="submit"
+                                type="button"
+                                onClick={handleAIGenerate}
                                 disabled={generating || !aiTopic.trim() || !editor}
                                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#00E187] px-5 py-3 font-semibold text-black transition hover:bg-[#00c978] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                             >
