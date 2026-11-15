@@ -9,29 +9,17 @@ module.exports = {
   ],
   prefix: "",
   theme: {
-    container: {
-      center: true,
-      padding: "15px",
-    },
-    screens: {
-        sm: '640px',
-        md: '768px',
-        lg: '960px',
-        xl: '1200px',
-    },
-    fontFamily: {
-      primary: "var(--font-jetbrainsMono)",
-    },
+    container: { center: true, padding: "15px" },
+    screens: { sm: '640px', md: '768px', lg: '960px', xl: '1200px' },
+    fontFamily: { primary: "var(--font-jetbrainsMono)" },
     extend: {
-
-      colors:{
-        primary: "#1c1c22",
-        accent:{
-          DEFAULT:"#00ff99",
-          hover: "#00e187"
+      colors: {
+        primary: "var(--page-bg)",
+        accent: {
+          DEFAULT: "var(--accent)",
+          hover: "var(--accent-hover)",
         },
       },
-
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
@@ -49,4 +37,4 @@ module.exports = {
     },
   },
   plugins: [require("tailwindcss-animate"), require("tailwind-scrollbar")],
-}
+};
