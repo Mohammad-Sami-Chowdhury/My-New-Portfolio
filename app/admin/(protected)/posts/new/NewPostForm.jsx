@@ -114,8 +114,6 @@ export default function NewPostForm() {
 
     // Generate a complete blog draft with Groq AI
     const handleAIGenerate = async (e) => {
-        e.preventDefault();
-
         if (!aiTopic.trim()) {
             setError("Please enter a topic for your blog post.");
             return;
