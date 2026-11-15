@@ -6,6 +6,7 @@ import PageTransition from "@/components/PageTransition";
 import StairTransition from "@/components/StairTransition";
 import Footer from "../components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import AccentColorWidget from "@/components/AccentColorWidget";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -68,6 +69,7 @@ export default function RootLayout({ children }) {
       <body className={jetbrainsMono.variable}>
         <ThemeProvider>
           <Header />
+          <AccentColorWidget />
           <StairTransition />
           <PageTransition>{children}</PageTransition>
           <Footer />
