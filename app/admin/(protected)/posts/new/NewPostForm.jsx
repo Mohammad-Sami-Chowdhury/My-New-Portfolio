@@ -190,10 +190,40 @@ export default function NewPostForm() {
                     bytes[i] = binary.charCodeAt(i);
                 }
 
+                // Cloudflare FLUX returns JPEG; convert it to a real PNG before upload.
+                const sourceBlob = new Blob([bytes], {
+                    type: imageData.mimeType || "image/jpeg",
+                });
+                const bitmap = await createImageBitmap(sourceBlob);
+                const canvas = document.createElement("canvas");
+
+                canvas.width = bitmap.width;
+                canvas.height = bitmap.height;
+
+                const context = canvas.getContext("2d");
+
+                if (!context) {
+                    bitmap.close();
+                    throw new Error("Could not prepare the PNG cover image.");
+                }
+
+                context.drawImage(bitmap, 0, 0);
+                bitmap.close();
+
+                const pngBlob = await new Promise((resolve, reject) => {
+                    canvas.toBlob((blob) => {
+                        if (blob) {
+                            resolve(blob);
+                        } else {
+                            reject(new Error("PNG conversion failed."));
+                        }
+                    }, "image/png");
+                });
+
                 const imageFile = new File(
-                    [new Blob([bytes], { type: imageData.mimeType || "image/jpeg" })],
-                    `${slugify(generated.title || aiTopic)}-cover.jpg`,
-                    { type: imageData.mimeType || "image/jpeg" }
+                    [pngBlob],
+                    `${slugify(generated.title || aiTopic)}-cover.png`,
+                    { type: "image/png" }
                 );
 
                 const uploadedImage = await uploadToCloudinary(imageFile);
