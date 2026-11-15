@@ -82,3 +82,78 @@ html[data-theme="light"] .border-white\/10,
 html[data-theme="light"] .border-white\/20 {
   border-color: var(--border) !important;
 }
+
+
+/* ===== Light theme readability fixes for legacy page styles ===== */
+html[data-theme="light"] {
+  --page-bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-soft: #f1f5f9;
+  --foreground: #171923;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+
+/* White text utilities used throughout the original dark design */
+html[data-theme="light"] .text-white,
+html[data-theme="light"] .text-white\/90,
+html[data-theme="light"] .text-white\/80,
+html[data-theme="light"] .text-white\/70 {
+  color: var(--foreground) !important;
+}
+
+html[data-theme="light"] .text-white\/60,
+html[data-theme="light"] .text-white\/50,
+html[data-theme="light"] .text-white\/40,
+html[data-theme="light"] .text-gray-100,
+html[data-theme="light"] .text-gray-200,
+html[data-theme="light"] .text-gray-300,
+html[data-theme="light"] .text-zinc-200,
+html[data-theme="light"] .text-zinc-300 {
+  color: var(--muted) !important;
+}
+
+/* Dark cards and panels from the original pages */
+html[data-theme="light"] [class~="bg-[#232329]"],
+html[data-theme="light"] [class~="bg-[#27272c]"],
+html[data-theme="light"] [class~="bg-[#1c1c22]"],
+html[data-theme="light"] [class~="bg-[#25252d]"],
+html[data-theme="light"] [class~="bg-primary"] {
+  background-color: var(--surface) !important;
+}
+
+html[data-theme="light"] .bg-white\/5,
+html[data-theme="light"] .bg-white\/10,
+html[data-theme="light"] .bg-white\/\[0\.05\],
+html[data-theme="light"] .bg-white\/\[0\.1\] {
+  background-color: var(--surface-soft) !important;
+}
+
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/20,
+html[data-theme="light"] .border-white\/30 {
+  border-color: var(--border) !important;
+}
+
+/* Form controls should remain readable in both modes */
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  color: var(--foreground);
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Keep theme transitions consistent */
+html[data-theme="light"] header,
+html[data-theme="light"] main,
+html[data-theme="light"] section,
+html[data-theme="light"] article {
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
