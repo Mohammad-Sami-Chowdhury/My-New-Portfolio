@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import PageTransition from "@/components/PageTransition";
 import StairTransition from "@/components/StairTransition";
 import Footer from "../components/Footer";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -21,7 +22,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -61,15 +62,16 @@ export default function RootLayout({ children }) {
           content="MERN-stack Developer, Mohammad Sami Chowdhury, MongoDB, Express, React, Node.js, Full-Stack Developer, App Developer"
         />
         <link rel="icon" href="/favicon.ico" />
-        {/* ===== PWA manifest ===== */}
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#0f172a" />
       </head>
       <body className={jetbrainsMono.variable}>
-        <Header />
-        <StairTransition />
-        <PageTransition>{children}</PageTransition>
-        <Footer />
+        <ThemeProvider>
+          <Header />
+          <StairTransition />
+          <PageTransition>{children}</PageTransition>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );
