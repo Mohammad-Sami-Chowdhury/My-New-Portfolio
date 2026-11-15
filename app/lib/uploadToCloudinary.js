@@ -1,5 +1,8 @@
 
-export async function uploadToCloudinary(file) {
+export async function uploadToCloudinary(
+  file,
+  signatureEndpoint = "/api/admin/uploads/signature"
+) {
   if (!file) {
     throw new Error("Please select an image.");
   }
@@ -15,7 +18,7 @@ export async function uploadToCloudinary(file) {
 
   // Get signed upload authorization
   const signatureResponse = await fetch(
-    "/api/admin/uploads/signature",
+    signatureEndpoint,
     {
       method: "POST",
     }
