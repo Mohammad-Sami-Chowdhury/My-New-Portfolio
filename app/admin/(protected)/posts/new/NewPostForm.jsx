@@ -501,7 +501,6 @@ export default function NewPostForm() {
                                     onChange={(e) => setAiTopic(e.target.value)}
                                     maxLength={1200}
                                     rows={3}
-                                    required
                                     placeholder="e.g. How artificial intelligence is changing modern education..."
                                     className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none transition focus:border-[#00E187]"
                                 />
