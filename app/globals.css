@@ -64,3 +64,21 @@ html[data-theme="light"] {
 .theme-surface-soft { background: var(--surface-soft); }
 .theme-border { border-color: var(--border); }
 .theme-muted { color: var(--muted); }
+
+/* Light mode compatibility for common text utilities used across existing pages. */
+html[data-theme="light"] .text-white,
+html[data-theme="light"] .text-gray-100,
+html[data-theme="light"] .text-gray-200,
+html[data-theme="light"] .text-gray-300 {
+  color: var(--foreground) !important;
+}
+html[data-theme="light"] .text-gray-400,
+html[data-theme="light"] .text-gray-500,
+html[data-theme="light"] .text-zinc-400,
+html[data-theme="light"] .text-zinc-500 {
+  color: var(--muted) !important;
+}
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/20 {
+  border-color: var(--border) !important;
+}
