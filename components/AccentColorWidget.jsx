@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Check, Grip, Palette, X } from "lucide-react";
+import Link from "next/link";
+import { Bot, Check, Grip, Palette, X } from "lucide-react";
 import { accentColors, useTheme } from "./ThemeProvider";
 const POSITION_KEY = "sami-accent-widget-position";
 export default function AccentColorWidget() {
@@ -56,6 +57,7 @@ export default function AccentColorWidget() {
         </div>
         <p className="mt-4 text-[11px]" style={{ color: "var(--muted)" }}>Use the grip to move this controller.</p>
       </div>}
+      <Link href="/ai" aria-label="Open SamiAI chat" title="Chat with SamiAI" className="flex h-12 items-center gap-2 rounded-full px-4 shadow-xl transition hover:scale-105" style={{ background: "var(--surface)", color: "var(--foreground)", border: "1px solid var(--accent)", boxShadow: "0 8px 28px color-mix(in srgb, var(--accent) 20%, transparent)" }}><Bot size={19} style={{ color: "var(--accent)" }} /><span className="text-sm font-semibold">SamiAI</span></Link>
       <div className="flex items-center gap-2">
         <button type="button" onPointerDown={startDrag} aria-label="Drag color controller" title="Drag to move" className="flex h-10 w-10 cursor-grab items-center justify-center rounded-full border shadow-lg active:cursor-grabbing" style={{ background: "var(--surface)", color: "var(--foreground)", borderColor: "var(--border)" }}><Grip size={17} /></button>
         <button type="button" onClick={() => { if (!movedRef.current) setOpen((value) => !value); }} aria-label="Open accent color picker" title="Customize accent color" className="flex h-12 w-12 items-center justify-center rounded-full shadow-xl transition hover:scale-105" style={{ background: "var(--accent)", color: "#101014" }}><Palette size={21} /></button>
