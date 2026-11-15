@@ -1,0 +1,43 @@
+import { NextResponse } from "next/server";
+import { connectDB } from "../../../lib/db";
+import Project from "../../../models/Project";
+
+export const dynamic = "force-dynamic";
+
+export async function GET(request) {
+  try {
+    await connectDB();
+    const { searchParams } = new URL(request.url);
+    const search = searchParams.get("search")?.trim() || "";
+    const category = searchParams.get("category")?.trim() || "";
+
+    const filter = { status: "published" };
+    if (category) filter.category = category;
+
+    if (search) {
+      const escapedSearch = search.replace(
+        /[.*+?^\$\{\}()|[\]\\]/g,
+        "\\$&"
+      );
+      filter.$or = [
+        { title: { $regex: escapedSearch, $options: "i" } },
+        { description: { $regex: escapedSearch, $options: "i" } },
+        { category: { $regex: escapedSearch, $options: "i" } },
+        { techStack: { $regex: escapedSearch, $options: "i" } },
+      ];
+    }
+
+    const [projects, categories] = await Promise.all([
+      Project.find(filter)
+        .select("title slug category description techStack coverImage liveUrl githubUrl featured publishedAt createdAt")
+        .sort({ featured: -1, publishedAt: -1, createdAt: -1 })
+        .lean(),
+      Project.distinct("category", { status: "published" }),
+    ]);
+
+    return NextResponse.json({ success: true, projects, categories: categories.sort(), count: projects.length });
+  } catch (error) {
+    console.error("Public projects API error:", error);
+    return NextResponse.json({ success: false, message: "Failed to fetch projects" }, { status: 500 });
+  }
+}
