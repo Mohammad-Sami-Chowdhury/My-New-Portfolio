@@ -132,7 +132,7 @@ function RenderContent({ node }) {
 
                 case "code":
                     content = (
-                        <code className="rounded bg-white/10 px-1.5 py-0.5 text-[#00E187]">
+                        <code className="rounded bg-white/10 px-1.5 py-0.5 text-[var(--accent)]">
                             {content}
                         </code>
                     );
@@ -151,7 +151,7 @@ function RenderContent({ node }) {
                                 href={href}
                                 target={href.startsWith("http") ? "_blank" : undefined}
                                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                                className="text-[#00E187] underline underline-offset-4"
+                                className="text-[var(--accent)] underline underline-offset-4"
                             >
                                 {content}
                             </a>
@@ -225,14 +225,14 @@ function RenderContent({ node }) {
 
         case "blockquote":
             return (
-                <blockquote className="my-8 border-l-4 border-[#00E187] bg-[#171717] px-6 py-5 text-gray-300">
+                <blockquote className="my-8 border-l-4 border-[var(--accent)] bg-[#171717] px-6 py-5 text-gray-300">
                     {content}
                 </blockquote>
             );
 
         case "codeBlock":
             return (
-                <pre className="my-6 overflow-x-auto rounded-xl border border-white/10 bg-[#171717] p-5 text-sm leading-7 text-[#00E187]">
+                <pre className="my-6 overflow-x-auto rounded-xl border border-white/10 bg-[#171717] p-5 text-sm leading-7 text-[var(--accent)]">
                     <code>{content}</code>
                 </pre>
             );
@@ -310,7 +310,7 @@ export default async function BlogDetailsPage({ params }) {
                 {/* Back Button */}
                 <Link
                     href="/blog"
-                    className="mb-10 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-[#00E187]"
+                    className="mb-10 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-[var(--accent)]"
                 >
                     <ArrowLeft size={17} />
                     Back to Blog
@@ -318,7 +318,7 @@ export default async function BlogDetailsPage({ params }) {
 
                 {/* Article Header */}
                 <header>
-                    <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#00E187]/20 bg-[#00E187]/10 px-4 py-2 text-sm text-[#00E187]">
+                    <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/10 px-4 py-2 text-sm text-[var(--accent)]">
                         <BookOpen size={15} />
                         {post.category}
                     </span>
@@ -333,12 +333,12 @@ export default async function BlogDetailsPage({ params }) {
 
                     <div className="mb-8 flex flex-wrap items-center gap-5 border-y border-white/10 py-5 text-sm text-gray-400">
                         <span className="flex items-center gap-2">
-                            <CalendarDays size={16} className="text-[#00E187]" />
+                            <CalendarDays size={16} className="text-[var(--accent)]" />
                             {formatDate(post.publishedAt)}
                         </span>
 
                         <span className="flex items-center gap-2">
-                            <Clock3 size={16} className="text-[#00E187]" />
+                            <Clock3 size={16} className="text-[var(--accent)]" />
                             {post.readingTime || 1} min read
                         </span>
                     </div>
@@ -368,7 +368,7 @@ export default async function BlogDetailsPage({ params }) {
                 {post.tags?.length > 0 && (
                     <div className="mt-14 border-t border-white/10 pt-8">
                         <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
-                            <Tag size={17} className="text-[#00E187]" />
+                            <Tag size={17} className="text-[var(--accent)]" />
                             Tags
                         </div>
 
@@ -389,7 +389,7 @@ export default async function BlogDetailsPage({ params }) {
                 <div className="mt-14 border-t border-white/10 pt-8">
                     <Link
                         href="/blog"
-                        className="inline-flex items-center gap-2 rounded-xl bg-[#00E187] px-6 py-3 text-sm font-semibold text-black transition hover:bg-[#00c977]"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)]"
                     >
                         <ArrowLeft size={17} />
                         Explore More Articles
