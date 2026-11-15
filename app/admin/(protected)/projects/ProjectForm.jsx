@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Loader2, Save } from "lucide-react";
+import { ArrowLeft, Loader2, Save, X } from "lucide-react";
+import { uploadToCloudinary } from "../../../lib/uploadToCloudinary";
 
 const initialState = {
   title: "",
@@ -26,6 +27,7 @@ export default function ProjectForm({ projectId }) {
   const [form, setForm] = useState(initialState);
   const [loading, setLoading] = useState(isEditing);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -145,14 +147,44 @@ export default function ProjectForm({ projectId }) {
 
           <div className="border-t border-zinc-800 pt-6">
             <h2 className="mb-4 font-semibold">Project Cover Image</h2>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <Field label="Image URL" name="imageUrl" value={form.imageUrl} onChange={updateField} placeholder="https://..." />
-              <Field label="Cloudinary Public ID (optional)" name="imagePublicId" value={form.imagePublicId} onChange={updateField} placeholder="portfolio-projects/image-name" />
-              <div className="sm:col-span-2">
-                <Field label="Image Alt Text" name="imageAlt" value={form.imageAlt} onChange={updateField} placeholder="Screenshot of the project" />
+            <label className="mb-2 block text-sm font-medium text-zinc-300">Upload image (max 5 MB)</label>
+            <input
+              type="file"
+              accept="image/*"
+              disabled={uploading}
+              onChange={async (event) => {
+                const file = event.target.files?.[0];
+                if (!file) return;
+                try {
+                  setUploading(true);
+                  setError("");
+                  const uploaded = await uploadToCloudinary(file, "/api/admin/projects/uploads/signature");
+                  setForm((previous) => ({
+                    ...previous,
+                    imageUrl: uploaded.url,
+                    imagePublicId: uploaded.publicId,
+                    imageAlt: previous.imageAlt || previous.title,
+                  }));
+                } catch (err) {
+                  setError(err.message);
+                } finally {
+                  setUploading(false);
+                  event.target.value = "";
+                }
+              }}
+              className="block w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-emerald-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+            />
+            {uploading && <p className="mt-2 text-sm text-emerald-400">Uploading image...</p>}
+            {form.imageUrl && (
+              <div className="relative mt-4">
+                <img src={form.imageUrl} alt={form.imageAlt || "Project cover preview"} className="max-h-64 w-full rounded-xl border border-zinc-700 object-contain" />
+                <button type="button" onClick={() => setForm((previous) => ({ ...previous, imageUrl: "", imagePublicId: "" }))} className="absolute right-3 top-3 rounded-lg bg-black/80 p-2 text-white hover:bg-red-600" aria-label="Remove image"><X size={16} /></button>
               </div>
+            )}
+            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+              <Field label="Image URL (or paste external URL)" name="imageUrl" value={form.imageUrl} onChange={updateField} placeholder="https://..." />
+              <Field label="Image Alt Text" name="imageAlt" value={form.imageAlt} onChange={updateField} placeholder="Screenshot of the project" />
             </div>
-            <p className="mt-2 text-xs text-zinc-500">এখন image URL দিয়ে ছবি যোগ করা যাবে। Cloudinary direct upload পরের ধাপে যুক্ত করব।</p>
           </div>
 
           <div className="grid gap-5 border-t border-zinc-800 pt-6 sm:grid-cols-2">
@@ -176,7 +208,7 @@ export default function ProjectForm({ projectId }) {
 
           <div className="flex flex-col-reverse gap-3 border-t border-zinc-800 pt-6 sm:flex-row sm:justify-end">
             <Link href="/admin/projects" className="rounded-xl border border-zinc-700 px-5 py-3 text-center text-sm font-semibold transition hover:bg-zinc-800">Cancel</Link>
-            <button type="submit" disabled={saving} className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold transition hover:bg-emerald-500 disabled:opacity-50">
+            <button type="submit" disabled={saving || uploading} className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold transition hover:bg-emerald-500 disabled:opacity-50">
               {saving ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
               {saving ? "Saving..." : isEditing ? "Update Project" : "Create Project"}
             </button>
