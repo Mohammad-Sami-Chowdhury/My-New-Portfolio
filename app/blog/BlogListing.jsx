@@ -116,7 +116,7 @@ export default function BlogListing() {
       initial={{ opacity: 0, y: 25 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="group overflow-hidden rounded-2xl border border-white/10 bg-[#171717] transition-all duration-300 hover:border-[#00E187]/50 hover:-translate-y-1"
+      className="group overflow-hidden rounded-2xl border border-white/10 bg-[#171717] transition-all duration-300 hover:border-[var(--accent)]/50 hover:-translate-y-1"
     >
       <Link href={`/blog/${post.slug}`} className="block">
         <div className="relative aspect-[16/10] overflow-hidden bg-[#222]">
@@ -130,11 +130,11 @@ export default function BlogListing() {
             />
           ) : (
             <div className="flex h-full items-center justify-center">
-              <BookOpen size={45} className="text-[#00E187]" />
+              <BookOpen size={45} className="text-[var(--accent)]" />
             </div>
           )}
 
-          <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/70 px-3 py-1 text-xs text-[#00E187] backdrop-blur">
+          <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/70 px-3 py-1 text-xs text-[var(--accent)] backdrop-blur">
             {post.category}
           </span>
         </div>
@@ -152,7 +152,7 @@ export default function BlogListing() {
             </span>
           </div>
 
-          <h3 className="mb-3 line-clamp-2 text-xl font-semibold text-white transition-colors group-hover:text-[#00E187]">
+          <h3 className="mb-3 line-clamp-2 text-xl font-semibold text-white transition-colors group-hover:text-[var(--accent)]">
             {post.title}
           </h3>
 
@@ -161,13 +161,13 @@ export default function BlogListing() {
           </p>
 
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-[#00E187]">
+            <span className="text-sm font-medium text-[var(--accent)]">
               Read Article
             </span>
 
             <ArrowUpRight
               size={19}
-              className="text-[#00E187] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              className="text-[var(--accent)] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
             />
           </div>
         </div>
@@ -186,14 +186,14 @@ export default function BlogListing() {
             animate={{ opacity: 1, y: 0 }}
             className="mx-auto max-w-3xl"
           >
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#00E187]/20 bg-[#00E187]/10 px-4 py-2 text-sm text-[#00E187]">
+            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/10 px-4 py-2 text-sm text-[var(--accent)]">
               <BookOpen size={16} />
               My Blog & Articles
             </span>
 
             <h1 className="mb-6 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
               Thoughts, Ideas &
-              <span className="block text-[#00E187]">
+              <span className="block text-[var(--accent)]">
                 Knowledge Sharing.
               </span>
             </h1>
@@ -224,20 +224,20 @@ export default function BlogListing() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search articles..."
-                  className="w-full rounded-xl border border-white/10 bg-[#171717] py-3 pl-12 pr-4 text-sm text-white outline-none transition focus:border-[#00E187]"
+                  className="w-full rounded-xl border border-white/10 bg-[#171717] py-3 pl-12 pr-4 text-sm text-white outline-none transition focus:border-[var(--accent)]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="rounded-xl bg-[#00E187] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[#00c977]"
+                className="rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)]"
               >
                 Search
               </button>
             </form>
 
             <div className="flex items-center gap-3">
-              <Tag size={17} className="text-[#00E187]" />
+              <Tag size={17} className="text-[var(--accent)]" />
 
               <select
                 value={category}
@@ -245,7 +245,7 @@ export default function BlogListing() {
                   setCategory(e.target.value);
                   setPage(1);
                 }}
-                className="max-w-[220px] rounded-xl border border-white/10 bg-[#171717] px-4 py-3 text-sm text-gray-300 outline-none focus:border-[#00E187]"
+                className="max-w-[220px] rounded-xl border border-white/10 bg-[#171717] px-4 py-3 text-sm text-gray-300 outline-none focus:border-[var(--accent)]"
               >
                 <option value="">All Categories</option>
 
@@ -271,7 +271,7 @@ export default function BlogListing() {
                   setCategory("");
                   setPage(1);
                 }}
-                className="text-[#00E187] hover:underline"
+                className="text-[var(--accent)] hover:underline"
               >
                 Clear filters
               </button>
@@ -306,7 +306,7 @@ export default function BlogListing() {
 
             <button
               onClick={() => setPage((current) => current)}
-              className="rounded-lg bg-[#00E187] px-5 py-2 text-sm font-semibold text-black"
+              className="rounded-lg bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-black"
             >
               Retry
             </button>
@@ -320,7 +320,7 @@ export default function BlogListing() {
             {featuredPost && page === 1 && !appliedSearch && !category && (
               <section className="mb-14">
                 <div className="mb-6 flex items-center gap-3">
-                  <span className="h-6 w-1 rounded-full bg-[#00E187]" />
+                  <span className="h-6 w-1 rounded-full bg-[var(--accent)]" />
                   <h2 className="text-xl font-bold">
                     Featured Article
                   </h2>
@@ -328,7 +328,7 @@ export default function BlogListing() {
 
                 <Link
                   href={`/blog/${featuredPost.slug}`}
-                  className="group grid overflow-hidden rounded-3xl border border-white/10 bg-[#171717] transition hover:border-[#00E187]/50 md:grid-cols-2"
+                  className="group grid overflow-hidden rounded-3xl border border-white/10 bg-[#171717] transition hover:border-[var(--accent)]/50 md:grid-cols-2"
                 >
                   <div className="relative min-h-[260px] overflow-hidden bg-[#222]">
                     {featuredPost.coverImage?.url ? (
@@ -341,17 +341,17 @@ export default function BlogListing() {
                       />
                     ) : (
                       <div className="flex min-h-[260px] items-center justify-center">
-                        <BookOpen size={55} className="text-[#00E187]" />
+                        <BookOpen size={55} className="text-[var(--accent)]" />
                       </div>
                     )}
                   </div>
 
                   <div className="flex flex-col justify-center p-7 sm:p-10">
-                    <span className="mb-5 w-fit rounded-full bg-[#00E187]/10 px-4 py-2 text-xs text-[#00E187]">
+                    <span className="mb-5 w-fit rounded-full bg-[var(--accent)]/10 px-4 py-2 text-xs text-[var(--accent)]">
                       Featured Article
                     </span>
 
-                    <h3 className="mb-4 text-2xl font-bold leading-tight transition-colors group-hover:text-[#00E187] sm:text-3xl">
+                    <h3 className="mb-4 text-2xl font-bold leading-tight transition-colors group-hover:text-[var(--accent)] sm:text-3xl">
                       {featuredPost.title}
                     </h3>
 
@@ -371,7 +371,7 @@ export default function BlogListing() {
                       </span>
                     </div>
 
-                    <span className="flex items-center gap-2 font-semibold text-[#00E187]">
+                    <span className="flex items-center gap-2 font-semibold text-[var(--accent)]">
                       Read Featured Article
                       <ArrowUpRight size={19} />
                     </span>
@@ -383,7 +383,7 @@ export default function BlogListing() {
             {/* All Articles */}
             <section>
               <div className="mb-6 flex items-center gap-3">
-                <span className="h-6 w-1 rounded-full bg-[#00E187]" />
+                <span className="h-6 w-1 rounded-full bg-[var(--accent)]" />
                 <h2 className="text-xl font-bold">
                   {appliedSearch || category
                     ? "Search Results"
@@ -419,14 +419,14 @@ export default function BlogListing() {
                     setPage((current) => current - 1);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm transition hover:border-[#00E187] disabled:cursor-not-allowed disabled:opacity-30"
+                  className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm transition hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   <ChevronLeft size={17} />
                   Previous
                 </button>
 
                 <span className="text-sm text-gray-400">
-                  Page <span className="text-[#00E187]">{page}</span> of{" "}
+                  Page <span className="text-[var(--accent)]">{page}</span> of{" "}
                   {pagination.totalPages}
                 </span>
 
@@ -436,7 +436,7 @@ export default function BlogListing() {
                     setPage((current) => current + 1);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm transition hover:border-[#00E187] disabled:cursor-not-allowed disabled:opacity-30"
+                  className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm transition hover:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-30"
                 >
                   Next
                   <ChevronRight size={17} />
@@ -451,7 +451,7 @@ export default function BlogListing() {
           <div className="rounded-3xl border border-white/10 bg-[#171717] px-6 py-20 text-center">
             <BookOpen
               size={45}
-              className="mx-auto mb-5 text-[#00E187]"
+              className="mx-auto mb-5 text-[var(--accent)]"
             />
 
             <h2 className="mb-3 text-2xl font-bold">
@@ -470,7 +470,7 @@ export default function BlogListing() {
                   setCategory("");
                   setPage(1);
                 }}
-                className="mt-6 rounded-xl bg-[#00E187] px-6 py-3 text-sm font-semibold text-black"
+                className="mt-6 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-black"
               >
                 View All Articles
               </button>
