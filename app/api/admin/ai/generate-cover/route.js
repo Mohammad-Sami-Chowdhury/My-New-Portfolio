@@ -20,13 +20,14 @@ export async function POST(request) {
             );
         }
 
-        const apiKey = process.env.OPENAI_API_KEY;
+        const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+        const apiToken = process.env.CLOUDFLARE_API_TOKEN;
 
-        if (!apiKey) {
+        if (!accountId || !apiToken) {
             return NextResponse.json(
                 {
                     success: false,
-                    message: "OpenAI image generation is not configured. Add OPENAI_API_KEY to your server environment variables.",
+                    message: "Cloudflare image generation is not configured. Add CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN to your server environment variables.",
                 },
                 { status: 500 }
             );
@@ -44,14 +45,14 @@ export async function POST(request) {
             );
         }
 
-        const prompt = `Create a premium editorial cover photograph/illustration for a professional technology and ideas blog.
+        const prompt = `Create a premium editorial cover image for a professional technology and ideas blog.
 
 Blog topic: ${topic}
 Article title: ${title.slice(0, 180)}
 Article summary: ${excerpt.slice(0, 300)}
 
 Art direction:
-- Wide landscape composition, 3:2 ratio, suitable for a modern blog cover.
+- Wide landscape composition, approximately 3:2 ratio, suitable for a modern blog cover.
 - Sophisticated, visually striking, clean editorial design.
 - Strong central visual metaphor directly related to the article topic.
 - Deep charcoal and black background with restrained emerald green highlights (#00E187), subtle cinematic lighting, polished depth and texture.
@@ -60,40 +61,46 @@ Art direction:
 - No words, no letters, no typography, no logos, no watermarks, no UI screenshots.
 - Do not depict unrelated subjects or generic stock-photo scenes.`;
 
-        const imageResponse = await fetch("https://api.openai.com/v1/images/generations", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${apiKey}`,
-            },
-            body: JSON.stringify({
-                model: process.env.OPENAI_IMAGE_MODEL || "gpt-image-2.5-flare",
-                prompt,
-                n: 1,
-                size: "1536x1024",
-                quality: "medium",
-                output_format: "jpeg",
-            }),
-        });
+        const imageResponse = await fetch(
+            `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${apiToken}`,
+                },
+                body: JSON.stringify({
+                    prompt,
+                    width: 1024,
+                    height: 768,
+                    num_steps: 4,
+                }),
+            }
+        );
 
         const imageData = await imageResponse.json();
 
-        if (!imageResponse.ok) {
-            console.error("OpenAI image API error:", imageData);
+        if (!imageResponse.ok || !imageData.success) {
+            console.error("Cloudflare Workers AI error:", imageData.errors || imageData);
+            const providerMessage = imageData.errors?.[0]?.message;
+
             return NextResponse.json(
                 {
                     success: false,
-                    message: imageData.error?.message || "The image provider could not generate a cover image.",
+                    message: providerMessage || "Cloudflare could not generate the cover image. Please check your account limits and API token.",
                 },
                 { status: 502 }
             );
         }
 
-        const imageBase64 = imageData.data?.[0]?.b64_json;
+        const imageBase64 = imageData.result?.image;
 
         if (!imageBase64) {
             return NextResponse.json(
-                { success: false, message: "The image provider returned an empty image. Please try again." },
+                {
+                    success: false,
+                    message: "Cloudflare returned an empty image. Please try again.",
+                },
                 { status: 502 }
             );
         }
@@ -101,13 +108,16 @@ Art direction:
         return NextResponse.json({
             success: true,
             imageBase64,
-            mimeType: "image/jpeg",
+            mimeType: "image/png",
         });
     } catch (error) {
         console.error("AI cover generation error:", error);
 
         return NextResponse.json(
-            { success: false, message: "Something went wrong while generating the cover image." },
+            {
+                success: false,
+                message: "Something went wrong while generating the cover image.",
+            },
             { status: 500 }
         );
     }
