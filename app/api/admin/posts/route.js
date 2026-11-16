@@ -8,8 +8,9 @@ import { verifyAdminToken } from "../../../lib/auth";
 import Post from "../../../models/Post";
 
 // Validate admin session
-function isAdmin() {
-    const token = cookies().get("admin_session")?.value;
+async function isAdmin() {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("admin_session")?.value;
 
     if (!token) return false;
 
@@ -59,7 +60,7 @@ function generateSlug(value) {
 // GET: Fetch all admin posts
 export async function GET() {
     try {
-        if (!isAdmin()) {
+        if (!(await isAdmin())) {
             return NextResponse.json(
                 { success: false, message: "Unauthorized" },
                 { status: 401 }
@@ -91,7 +92,7 @@ export async function GET() {
 // POST: Create a new post
 export async function POST(request) {
     try {
-        if (!isAdmin()) {
+        if (!(await isAdmin())) {
             return NextResponse.json(
                 { success: false, message: "Unauthorized" },
                 { status: 401 }
