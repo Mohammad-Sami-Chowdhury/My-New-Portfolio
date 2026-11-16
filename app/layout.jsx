@@ -56,7 +56,7 @@ export default function RootLayout({ children }) {
         />
         <SpeedInsights />
         <meta name="description" content={metadata.description} />
-        <meta property="og:title" content={metadata.title} />
+        <meta property="og:title" content={metadata.title.default} />
         <meta property="og:description" content={metadata.description} />
         <meta property="og:url" content={metadata.url} />
         <meta property="og:type" content="website" />
