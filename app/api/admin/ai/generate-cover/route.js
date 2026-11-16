@@ -11,6 +11,37 @@ function isAdmin() {
     return Boolean(verifyAdminToken(token));
 }
 
+function detectImageMimeType(base64) {
+    const bytes = Buffer.from(base64, "base64");
+
+    // PNG signature
+    if (
+        bytes.length >= 8 &&
+        bytes[0] === 0x89 &&
+        bytes[1] === 0x50 &&
+        bytes[2] === 0x4e &&
+        bytes[3] === 0x47
+    ) {
+        return "image/png";
+    }
+
+    // JPEG signature
+    if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) {
+        return "image/jpeg";
+    }
+
+    // WebP signature
+    if (
+        bytes.length >= 12 &&
+        bytes.toString("ascii", 0, 4) === "RIFF" &&
+        bytes.toString("ascii", 8, 12) === "WEBP"
+    ) {
+        return "image/webp";
+    }
+
+    return "image/png";
+}
+
 export async function POST(request) {
     try {
         if (!isAdmin()) {
@@ -45,38 +76,49 @@ export async function POST(request) {
             );
         }
 
-        const prompt = `Create a premium editorial cover image for a professional technology and ideas blog.
+        const prompt = `Create a premium, publication-ready editorial cover artwork for a professional technology and ideas blog.
 
-Blog topic: ${topic}
+Article topic: ${topic}
 Article title: ${title.slice(0, 180)}
 Article summary: ${excerpt.slice(0, 300)}
 
-Art direction:
-- Wide landscape composition, approximately 3:2 ratio, suitable for a modern blog cover.
-- Sophisticated, visually striking, clean editorial design.
-- Strong central visual metaphor directly related to the article topic.
-- Deep charcoal and black background with restrained emerald green highlights (#00E187), subtle cinematic lighting, polished depth and texture.
-- Keep the composition uncluttered with clear visual hierarchy and generous negative space.
-- Photorealistic or refined 3D editorial artwork, whichever best suits the topic.
-- No words, no letters, no typography, no logos, no watermarks, no UI screenshots.
-- Do not depict unrelated subjects or generic stock-photo scenes.`;
+Creative direction:
+- Build one clear, memorable visual concept that communicates the article's central idea.
+- Use a sophisticated cinematic art direction with realistic materials, carefully controlled lighting, rich depth, and refined details.
+- Choose photorealistic, high-end 3D, or conceptual editorial illustration based on what best communicates this specific topic.
+- Use a wide 3:2 landscape composition with a strong focal point and balanced negative space.
+- Use deep charcoal and black tones with restrained emerald accents (#00E187), unless another subtle palette better communicates the topic.
+- Keep the scene visually clean, intentional, premium, and suitable for a professional publication.
+- Avoid generic stock-photo aesthetics, random decorative objects, clutter, distorted details, and unrelated subjects.
+- Do not include any text, letters, typography, logos, watermarks, borders, or UI screenshots.
+- The final image must look like a professionally art-directed editorial cover, not a basic AI collage.`;
+
+        // FLUX.2 Klein 4B requires multipart/form-data, including prompt-only requests.
+        // It uses a fixed 4-step inference process, so do not send a steps parameter.
+        const formData = new FormData();
+        formData.append("prompt", prompt);
+        formData.append("width", "1536");
+        formData.append("height", "1024");
 
         const imageResponse = await fetch(
-            `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-1-schnell`,
+            `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-2-klein-4b`,
             {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json",
                     Authorization: `Bearer ${apiToken}`,
                 },
-                body: JSON.stringify({
-                    prompt,
-                    steps: 4,
-                }),
+                body: formData,
+                cache: "no-store",
             }
         );
 
-        const imageData = await imageResponse.json();
+        let imageData;
+
+        try {
+            imageData = await imageResponse.json();
+        } catch {
+            throw new Error("Cloudflare returned an unreadable response. Please try again.");
+        }
 
         if (!imageResponse.ok || !imageData.success) {
             console.error("Cloudflare Workers AI error:", imageData.errors || imageData);
@@ -106,7 +148,7 @@ Art direction:
         return NextResponse.json({
             success: true,
             imageBase64,
-            mimeType: "image/jpeg",
+            mimeType: detectImageMimeType(imageBase64),
         });
     } catch (error) {
         console.error("AI cover generation error:", error);
@@ -114,7 +156,7 @@ Art direction:
         return NextResponse.json(
             {
                 success: false,
-                message: "Something went wrong while generating the cover image.",
+                message: error.message || "Something went wrong while generating the cover image.",
             },
             { status: 500 }
         );
