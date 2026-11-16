@@ -15,7 +15,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "Mohammad Sami Chowdhury",
+  title: {
+    default: "Home | Mohammad Sami Chowdhury",
+    template: "%s | Mohammad Sami Chowdhury",
+  },
   description:
     "I'm a passionate web developer dedicated to continuous learning and innovation. With a strong educational background and practical experience, I thrive in dynamic environments, always aiming to deliver exceptional solutions and drive technological advancement.",
   url: "https://mohammadsami.vercel.app",
@@ -52,7 +55,6 @@ export default function RootLayout({ children }) {
           }}
         />
         <SpeedInsights />
-        <title>{metadata.title}</title>
         <meta name="description" content={metadata.description} />
         <meta property="og:title" content={metadata.title} />
         <meta property="og:description" content={metadata.description} />
