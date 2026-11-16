@@ -5,7 +5,8 @@ import { verifyAdminToken } from "../../../lib/auth";
 
 export async function GET() {
   try {
-    const token = cookies().get("admin_session")?.value;
+    const cookieStore = await cookies();
+    const token = cookieStore.get("admin_session")?.value;
     const admin = verifyAdminToken(token);
 
     return NextResponse.json(
