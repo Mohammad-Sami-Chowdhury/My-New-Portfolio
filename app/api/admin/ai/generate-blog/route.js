@@ -3,8 +3,9 @@ import { cookies } from "next/headers";
 
 import { verifyAdminToken } from "../../../../lib/auth";
 
-function isAdmin() {
-    const token = cookies().get("admin_session")?.value;
+async function isAdmin() {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("admin_session")?.value;
 
     if (!token) return false;
 
@@ -20,7 +21,7 @@ const allowedStyles = [
 
 export async function POST(request) {
     try {
-        if (!isAdmin()) {
+        if (!(await isAdmin())) {
             return NextResponse.json(
                 { success: false, message: "Unauthorized" },
                 { status: 401 }
