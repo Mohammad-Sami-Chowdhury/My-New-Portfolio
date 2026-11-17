@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Loader2, Save, X } from "lucide-react";
 import { uploadToCloudinary } from "../../../lib/uploadToCloudinary";
+import Image from "next/image";
 
 const initialState = {
   title: "",
@@ -177,7 +178,13 @@ export default function ProjectForm({ projectId }) {
             {uploading && <p className="mt-2 text-sm text-emerald-400">Uploading image...</p>}
             {form.imageUrl && (
               <div className="relative mt-4">
-                <img src={form.imageUrl} alt={form.imageAlt || "Project cover preview"} className="max-h-64 w-full rounded-xl border border-zinc-700 object-contain" />
+                <Image
+                  src={form.imageUrl}
+                  alt={form.imageAlt || "Project cover preview"}
+                  width={1200}
+                  height={800}
+                  className="max-h-64 w-full rounded-xl border border-zinc-700 object-contain"
+                />
                 <button type="button" onClick={() => setForm((previous) => ({ ...previous, imageUrl: "", imagePublicId: "" }))} className="absolute right-3 top-3 rounded-lg bg-black/80 p-2 text-white hover:bg-red-600" aria-label="Remove image"><X size={16} /></button>
               </div>
             )}
