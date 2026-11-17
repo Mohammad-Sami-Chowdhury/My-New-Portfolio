@@ -54,7 +54,7 @@ export default function BlogListing() {
 
         const params = new URLSearchParams({
           page: String(page),
-          limit: "9",
+          limit: "10",
         });
 
         if (appliedSearch) {
