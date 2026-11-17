@@ -40,25 +40,48 @@ export async function GET(request) {
       ];
     }
 
-    const skip = (page - 1) * limit;
+    // Keep the featured article separate from the paginated article list
+    // on the unfiltered blog page. Search/category results include it normally.
+    const shouldSeparateFeatured = !search && !category;
+    let featuredPost = null;
+    const postsFilter = { ...filter };
 
-    const [posts, totalPosts, categories] = await Promise.all([
-      Post.find(filter)
+    if (shouldSeparateFeatured) {
+      featuredPost = await Post.findOne({
+        status: "published",
+        featured: true,
+      })
         .select(
           "title slug excerpt coverImage category tags featured readingTime publishedAt createdAt"
         )
-        .sort({ featured: -1, publishedAt: -1 })
+        .sort({ publishedAt: -1, createdAt: -1 })
+        .lean();
+
+      if (featuredPost) {
+        postsFilter._id = { $ne: featuredPost._id };
+      }
+    }
+
+    const skip = (page - 1) * limit;
+
+    const [posts, totalPosts, categories] = await Promise.all([
+      Post.find(postsFilter)
+        .select(
+          "title slug excerpt coverImage category tags featured readingTime publishedAt createdAt"
+        )
+        .sort({ publishedAt: -1, createdAt: -1 })
         .skip(skip)
         .limit(limit)
         .lean(),
 
-      Post.countDocuments(filter),
+      Post.countDocuments(postsFilter),
 
       Post.distinct("category", { status: "published" }),
     ]);
 
     return NextResponse.json({
       success: true,
+      featuredPost: shouldSeparateFeatured ? featuredPost : null,
       posts,
       categories: categories.sort(),
       pagination: {
