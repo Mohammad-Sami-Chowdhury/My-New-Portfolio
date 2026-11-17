@@ -28,6 +28,7 @@ function formatDate(date) {
 
 export default function BlogListing() {
   const [posts, setPosts] = useState([]);
+  const [featuredPost, setFeaturedPost] = useState(null);
   const [categories, setCategories] = useState([]);
 
   const [search, setSearch] = useState("");
@@ -54,7 +55,7 @@ export default function BlogListing() {
 
         const params = new URLSearchParams({
           page: String(page),
-          limit: "10",
+          limit: "9",
         });
 
         if (appliedSearch) {
@@ -79,6 +80,7 @@ export default function BlogListing() {
         }
 
         setPosts(data.posts || []);
+        setFeaturedPost(data.featuredPost || null);
         setCategories(data.categories || []);
         setPagination(data.pagination);
 
@@ -104,12 +106,6 @@ export default function BlogListing() {
     setPage(1);
     setAppliedSearch(search.trim());
   };
-
-  const featuredPost = posts.find((post) => post.featured);
-
-  const remainingPosts = featuredPost
-    ? posts.filter((post) => post._id !== featuredPost._id)
-    : posts;
 
   const PostCard = ({ post, index }) => (
     <motion.article
@@ -314,7 +310,7 @@ export default function BlogListing() {
         )}
 
         {/* Blog Posts */}
-        {!loading && !error && posts.length > 0 && (
+        {!loading && !error && (posts.length > 0 || featuredPost) && (
           <>
             {/* Featured Blog */}
             {featuredPost && page === 1 && !appliedSearch && !category && (
@@ -391,9 +387,9 @@ export default function BlogListing() {
                 </h2>
               </div>
 
-              {remainingPosts.length > 0 ? (
+              {posts.length > 0 ? (
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {remainingPosts.map((post, index) => (
+                  {posts.map((post, index) => (
                     <PostCard
                       key={post._id}
                       post={post}
