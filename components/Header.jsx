@@ -7,48 +7,10 @@ import { Button } from "./ui/button";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 
-const SITE_NAME = "Mohammad Sami Chowdhury";
-
-const pageTitles = {
-  "/": "Home",
-  "/contact": "Contact",
-  "/projects": "Projects",
-  "/resume": "Resume",
-  "/blog": "Blog",
-  "/admin": "Admin Dashboard",
-  "/admin/login": "Admin Login",
-  "/admin/posts": "Manage Posts",
-  "/admin/projects": "Manage Projects",
-};
-
-const getPageTitle = (pathname) => {
-  if (pageTitles[pathname]) return pageTitles[pathname];
-
-  const segments = pathname.split("/").filter(Boolean);
-  const lastSegment = segments[segments.length - 1];
-
-  if (!lastSegment) return "Home";
-
-  const readableName = lastSegment
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
-
-  if (segments[0] === "blog") return `${readableName} | Blog`;
-  if (segments[0] === "projects") return `${readableName} | Projects`;
-  if (segments[0] === "admin") return readableName;
-
-  return readableName;
-};
-
 const Header = () => {
   const pathname = usePathname();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
-
-  useEffect(() => {
-    document.title = `${getPageTitle(pathname)} | ${SITE_NAME}`;
-  }, [pathname]);
 
   useEffect(() => {
     let active = true;
