@@ -29,6 +29,32 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                try {
+                  var saved = localStorage.getItem("sami-theme-accent");
+                  var allowedColors = [
+                    "#00E187",
+                    "#A855F7",
+                    "#3B82F6",
+                    "#F43F5E",
+                    "#F97316",
+                    "#06B6D4",
+                    "#EAB308",
+                    "#EC4899"
+                  ];
+
+                  if (allowedColors.includes(saved)) {
+                    document.documentElement.style.setProperty("--accent", saved);
+                    document.documentElement.style.setProperty("--accent-hover", saved);
+                  }
+                } catch (error) {}
+              })();
+            `,
+          }}
+        />
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
