@@ -64,10 +64,10 @@ export default function ProjectsClient() {
         <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
             <p className="mb-2 text-sm text-[var(--accent)]">PORTFOLIO MANAGEMENT</p>
-            <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">Projects</h1>
             <p className="mt-2 text-sm text-zinc-400">Manage your portfolio projects.</p>
           </div>
-          <Link href="/admin/projects/new" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)]">
+          <Link href="/admin/projects/new" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)] sm:w-auto sm:px-5">
             <Plus size={18} /> Add New Project
           </Link>
         </div>
@@ -106,7 +106,7 @@ export default function ProjectsClient() {
               {!search && <Link href="/admin/projects/new" className="mt-5 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold hover:bg-[var(--accent-hover)]">Add Project</Link>}
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="max-w-full overflow-x-auto overscroll-x-contain">
               <table className="w-full min-w-[800px] text-left">
                 <thead className="bg-zinc-950/60 text-xs uppercase tracking-wider text-zinc-500">
                   <tr><th className="px-5 py-4">Project</th><th className="px-5 py-4">Category</th><th className="px-5 py-4">Status</th><th className="px-5 py-4">Featured</th><th className="px-5 py-4">Updated</th><th className="px-5 py-4 text-right">Actions</th></tr>
@@ -136,5 +136,5 @@ export default function ProjectsClient() {
 }
 
 function StatCard({ title, value, icon }) {
-  return <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5"><div className="mb-4 flex items-center justify-between"><p className="text-sm text-zinc-400">{title}</p><span className="rounded-lg bg-[var(--accent)]/10 p-2 text-[var(--accent)]">{icon}</span></div><p className="text-3xl font-bold">{value}</p></div>;
+  return <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5"><div className="mb-4 flex items-center justify-between"><p className="text-sm text-zinc-400">{title}</p><span className="rounded-lg bg-[var(--accent)]/10 p-2 text-[var(--accent)]">{icon}</span></div><p className="text-3xl font-bold">{value}</p></div>;
 }
