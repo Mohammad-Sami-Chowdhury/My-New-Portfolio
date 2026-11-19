@@ -126,7 +126,7 @@ export default function ProjectForm({ projectId }) {
         </Link>
 
         <div className="mb-8">
-          <p className="mb-2 text-sm text-emerald-400">PROJECT MANAGEMENT</p>
+          <p className="mb-2 text-sm text-[var(--accent)]">PROJECT MANAGEMENT</p>
           <h1 className="text-3xl font-bold">{isEditing ? "Edit Project" : "Create Project"}</h1>
           <p className="mt-2 text-sm text-zinc-400">Add the details that will appear on your portfolio.</p>
         </div>
@@ -143,7 +143,7 @@ export default function ProjectForm({ projectId }) {
 
           <div>
             <label className="mb-2 block text-sm font-medium text-zinc-300">Description</label>
-            <textarea name="description" value={form.description} onChange={updateField} required minLength={10} maxLength={2000} rows={5} placeholder="Describe your project..." className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-emerald-500" />
+            <textarea name="description" value={form.description} onChange={updateField} required minLength={10} maxLength={2000} rows={5} placeholder="Describe your project..." className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
           </div>
 
           <div className="border-t border-zinc-800 pt-6">
@@ -173,9 +173,9 @@ export default function ProjectForm({ projectId }) {
                   event.target.value = "";
                 }
               }}
-              className="block w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-emerald-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+              className="block w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-[var(--accent)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
             />
-            {uploading && <p className="mt-2 text-sm text-emerald-400">Uploading image...</p>}
+            {uploading && <p className="mt-2 text-sm text-[var(--accent)]">Uploading image...</p>}
             {form.imageUrl && (
               <div className="relative mt-4">
                 <Image
@@ -202,20 +202,20 @@ export default function ProjectForm({ projectId }) {
           <div className="flex flex-col gap-5 border-t border-zinc-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <label className="mb-2 block text-sm font-medium text-zinc-300">Publication Status</label>
-              <select name="status" value={form.status} onChange={updateField} className="rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-emerald-500">
+              <select name="status" value={form.status} onChange={updateField} className="rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-[var(--accent)]">
                 <option value="draft">Draft</option>
                 <option value="published">Published</option>
               </select>
             </div>
             <label className="flex items-center gap-3 text-sm text-zinc-300">
-              <input type="checkbox" name="featured" checked={form.featured} onChange={updateField} className="h-4 w-4 accent-emerald-500" />
+              <input type="checkbox" name="featured" checked={form.featured} onChange={updateField} className="h-4 w-4 accent-[var(--accent)]" />
               Mark as featured project
             </label>
           </div>
 
           <div className="flex flex-col-reverse gap-3 border-t border-zinc-800 pt-6 sm:flex-row sm:justify-end">
             <Link href="/admin/projects" className="rounded-xl border border-zinc-700 px-5 py-3 text-center text-sm font-semibold transition hover:bg-zinc-800">Cancel</Link>
-            <button type="submit" disabled={saving || uploading} className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 text-sm font-semibold transition hover:bg-emerald-500 disabled:opacity-50">
+            <button type="submit" disabled={saving || uploading} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)] disabled:opacity-50">
               {saving ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
               {saving ? "Saving..." : isEditing ? "Update Project" : "Create Project"}
             </button>
@@ -230,7 +230,7 @@ function Field({ label, ...props }) {
   return (
     <div>
       <label htmlFor={props.name} className="mb-2 block text-sm font-medium text-zinc-300">{label}</label>
-      <input id={props.name} {...props} className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-emerald-500" />
+      <input id={props.name} {...props} className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
     </div>
   );
 }
