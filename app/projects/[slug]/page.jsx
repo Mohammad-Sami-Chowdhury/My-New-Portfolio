@@ -46,18 +46,18 @@ export default function ProjectDetailsPage() {
   }
 
   return (
-    <main className="min-h-screen px-4 py-12 text-white sm:px-8">
+    <main className="min-h-screen w-full overflow-x-clip px-4 py-8 text-white sm:px-6 sm:py-12 lg:px-8">
       <article className="mx-auto max-w-5xl">
         <Link href="/projects" className="mb-8 inline-flex items-center gap-2 text-sm text-white/60 transition hover:text-accent">
           <ArrowLeft size={17} /> Back to Projects
         </Link>
 
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-accent">{project.category}</p>
-        <h1 className="max-w-4xl text-4xl font-bold leading-tight sm:text-5xl">{project.title}</h1>
-        <p className="mt-6 max-w-3xl text-base leading-8 text-white/60">{project.description}</p>
+        <h1 className="max-w-4xl break-words text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">{project.title}</h1>
+        <p className="mt-5 max-w-3xl break-words text-sm leading-7 text-white/60 sm:mt-6 sm:text-base sm:leading-8">{project.description}</p>
 
         {project.coverImage?.url && (
-          <div className="relative mt-10 min-h-[260px] overflow-hidden rounded-2xl border border-white/10 bg-white/5 sm:min-h-[480px]">
+          <div className="relative mt-8 h-[260px] w-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 sm:mt-10 sm:h-[380px] md:h-[480px]">
             <Image
               src={project.coverImage.url}
               alt={project.coverImage.alt || project.title}
