@@ -232,7 +232,7 @@ function RenderContent({ node }) {
 
         case "codeBlock":
             return (
-                <pre className="my-6 overflow-x-auto rounded-xl border border-white/10 bg-[#171717] p-5 text-sm leading-7 text-[var(--accent)]">
+                <pre className="my-6 max-w-full overflow-x-auto rounded-xl border border-white/10 bg-[#171717] p-3 text-xs leading-6 text-[var(--accent)] sm:p-5 sm:text-sm sm:leading-7">
                     <code>{content}</code>
                 </pre>
             );
@@ -304,7 +304,7 @@ export default async function BlogDetailsPage({ params }) {
     };
 
     return (
-        <main className="min-h-screen bg-[#1C1C22] px-4 pb-20 pt-28 text-white sm:px-6">
+        <main className="min-h-screen w-full overflow-x-clip bg-[#1C1C22] px-4 pb-16 pt-24 text-white sm:px-6 sm:pb-20 sm:pt-28">
             <article className="mx-auto max-w-4xl">
 
                 {/* Back Button */}
@@ -323,15 +323,15 @@ export default async function BlogDetailsPage({ params }) {
                         {post.category}
                     </span>
 
-                    <h1 className="mb-7 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
+                    <h1 className="mb-6 break-words text-3xl font-bold leading-tight sm:mb-7 sm:text-4xl lg:text-5xl">
                         {post.title}
                     </h1>
 
-                    <p className="mb-8 text-base leading-8 text-gray-400 sm:text-lg">
+                    <p className="mb-7 break-words text-sm leading-7 text-gray-400 sm:mb-8 sm:text-lg sm:leading-8">
                         {post.excerpt}
                     </p>
 
-                    <div className="mb-8 flex flex-wrap items-center gap-5 border-y border-white/10 py-5 text-sm text-gray-400">
+                    <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3 border-y border-white/10 py-5 text-xs text-gray-400 sm:text-sm">
                         <span className="flex items-center gap-2">
                             <CalendarDays size={16} className="text-[var(--accent)]" />
                             {formatDate(post.publishedAt)}
@@ -346,7 +346,7 @@ export default async function BlogDetailsPage({ params }) {
 
                 {/* Cover Image */}
                 {post.coverImage?.url && (
-                    <div className="mb-12 overflow-hidden rounded-2xl border border-white/10 bg-[#171717]">
+                    <div className="mb-10 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#171717] sm:mb-12">
                         <Image
                             src={post.coverImage.url}
                             alt={post.coverImage.alt || post.title}
