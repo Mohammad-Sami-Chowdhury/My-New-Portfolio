@@ -111,7 +111,7 @@ export default function PostsClient() {
                             CONTENT MANAGEMENT
                         </p>
 
-                        <h1 className="text-3xl font-bold tracking-tight">
+                        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
                             Blog Posts
                         </h1>
 
@@ -122,7 +122,7 @@ export default function PostsClient() {
 
                     <Link
                         href="/admin/posts/new"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)]"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)] sm:w-auto sm:px-5"
                     >
                         <Plus size={18} />
                         Create New Post
@@ -223,7 +223,7 @@ export default function PostsClient() {
                             )}
                         </div>
                     ) : (
-                        <div className="overflow-x-auto">
+                        <div className="max-w-full overflow-x-auto overscroll-x-contain">
                             <table className="w-full min-w-[750px] text-left">
                                 <thead className="bg-zinc-950/60 text-xs uppercase tracking-wider text-zinc-500">
                                     <tr>
@@ -319,7 +319,7 @@ export default function PostsClient() {
 
 function StatCard({ title, value, icon }) {
     return (
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
+        <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5">
             <div className="mb-4 flex items-center justify-between">
                 <p className="text-sm text-zinc-400">{title}</p>
                 <span className="rounded-lg bg-[var(--accent)]/10 p-2 text-[var(--accent)]">
