@@ -63,7 +63,7 @@ export default function LoginForm() {
               email: e.target.value,
             })
           }
-          className="w-full rounded-lg border border-white/10 bg-[#222] px-4 py-3 text-white outline-none transition focus:border-[#00E187]"
+          className="w-full rounded-lg border border-white/10 bg-[#222] px-4 py-3 text-white outline-none transition focus:border-[var(--accent)]"
         />
       </div>
 
@@ -84,7 +84,7 @@ export default function LoginForm() {
               password: e.target.value,
             })
           }
-          className="w-full rounded-lg border border-white/10 bg-[#222] px-4 py-3 text-white outline-none transition focus:border-[#00E187]"
+          className="w-full rounded-lg border border-white/10 bg-[#222] px-4 py-3 text-white outline-none transition focus:border-[var(--accent)]"
         />
       </div>
 
@@ -95,7 +95,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-lg bg-[#00E187] py-3 font-semibold text-black transition hover:bg-[#00c978] disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full rounded-lg bg-[var(--accent)] py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Signing in..." : "Sign In"}
       </button>
