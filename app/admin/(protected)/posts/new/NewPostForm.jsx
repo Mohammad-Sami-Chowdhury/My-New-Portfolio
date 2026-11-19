@@ -477,7 +477,7 @@ export default function NewPostForm() {
     };
 
     return (
-        <main className="min-h-screen bg-[#0f0f0f] px-5 py-10 text-white">
+        <main className="min-h-screen w-full overflow-x-clip bg-[#0f0f0f] px-4 py-6 text-white sm:px-6 sm:py-10">
             <div className="mx-auto max-w-5xl">
 
                 {/* Header */}
@@ -490,7 +490,7 @@ export default function NewPostForm() {
                         Back to Posts
                     </Link>
 
-                    <h1 className="text-3xl font-bold">
+                    <h1 className="text-2xl font-bold sm:text-3xl">
                         Create New{" "}
                         <span className="text-[var(--accent)]">Post</span>
                     </h1>
@@ -533,7 +533,7 @@ export default function NewPostForm() {
                     />
 
                     {/* AI Blog Generator */}
-                    <section className="space-y-5 rounded-xl border border-[var(--accent)] bg-gradient-to-br from-[var(--accent)]/[0.07] to-[#171717] p-6">
+                    <section className="space-y-5 rounded-xl border border-[var(--accent)] bg-gradient-to-br from-[var(--accent)]/[0.07] to-[#171717] p-4 sm:p-6">
                         <div className="flex items-center gap-3">
                             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-[var(--accent)]">
                                 <Sparkles size={22} />
@@ -621,7 +621,7 @@ export default function NewPostForm() {
                     </section>
 
                     {/* Basic Information */}
-                    <section className="space-y-5 rounded-xl border border-white/10 bg-[#171717] p-6">
+                    <section className="space-y-5 rounded-xl border border-white/10 bg-[#171717] p-4 sm:p-6">
                         <h2 className="text-xl font-semibold">
                             Basic Information
                         </h2>
@@ -789,7 +789,7 @@ export default function NewPostForm() {
                         ) : (
 
                             <div className="relative overflow-hidden rounded-xl border border-white/10">
-                                <div className="relative w-full h-80">
+                                <div className="relative h-56 w-full sm:h-72 md:h-80">
                                     <NextImage
                                         src={form.coverImageUrl}
                                         alt={form.coverImageAlt || "Cover preview"}
@@ -827,7 +827,7 @@ export default function NewPostForm() {
                     </section>
 
                     {/* Rich Text Editor */}
-                    <section className="space-y-4 rounded-xl border border-white/10 bg-[#171717] p-6">
+                    <section className="space-y-4 rounded-xl border border-white/10 bg-[#171717] p-4 sm:p-6">
                         <h2 className="text-xl font-semibold">
                             Post Content *
                         </h2>
@@ -1045,7 +1045,7 @@ export default function NewPostForm() {
                     </section>
 
                     {/* Submit Buttons */}
-                    <div className="flex flex-wrap gap-3 pb-10">
+                    <div className="flex flex-col gap-3 pb-10 sm:flex-row sm:flex-wrap">
 
                         <button
                             type="submit"
@@ -1055,7 +1055,7 @@ export default function NewPostForm() {
                                 uploadingEditorImage ||
                                 !editor
                             }
-                            className="flex items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-6"
                         >
                             {saving ? (
                                 <>
@@ -1072,7 +1072,7 @@ export default function NewPostForm() {
 
                         <Link
                             href="/admin/posts"
-                            className="rounded-lg border border-white/10 px-6 py-3 font-semibold transition hover:border-white/30"
+                            className="w-full rounded-lg border border-white/10 px-6 py-3 text-center font-semibold transition hover:border-white/30 sm:w-auto"
                         >
                             Cancel
                         </Link>
