@@ -533,7 +533,7 @@ export default function NewPostForm() {
                     />
 
                     {/* AI Blog Generator */}
-                    <section className="space-y-5 rounded-xl border border-[var(--accent)]/25 bg-gradient-to-br from-[var(--accent)]/[0.07] to-[#171717] p-6">
+                    <section className="space-y-5 rounded-xl border border-[var(--accent)] bg-gradient-to-br from-[var(--accent)]/[0.07] to-[#171717] p-6">
                         <div className="flex items-center gap-3">
                             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-[var(--accent)]">
                                 <Sparkles size={22} />
