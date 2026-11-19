@@ -268,19 +268,19 @@ export default function EditPostForm({ postId }) {
     if (loading) {
         return (
             <div className="flex min-h-screen items-center justify-center bg-[#0f0f0f] text-white">
-                <Loader2 className="animate-spin text-[#00E187]" size={35} />
+                <Loader2 className="animate-spin text-[var(--accent)]" size={35} />
             </div>
         );
     }
 
     if (error && !form.title) {
         return (
-            <div className="min-h-screen bg-[#0f0f0f] p-6 text-white">
+            <div className="min-h-screen bg-[#0f0f0f] px-4 py-6 text-white sm:p-6">
                 <p className="mb-4 text-red-400">{error}</p>
 
                 <Link
                     href="/admin/posts"
-                    className="text-[#00E187] hover:underline"
+                    className="text-[var(--accent)] hover:underline"
                 >
                     Back to Posts
                 </Link>
@@ -289,21 +289,21 @@ export default function EditPostForm({ postId }) {
     }
 
     return (
-        <main className="min-h-screen bg-[#0f0f0f] px-5 py-10 text-white">
+        <main className="min-h-screen w-full overflow-x-clip bg-[#0f0f0f] px-4 py-6 text-white sm:px-6 sm:py-10">
             <div className="mx-auto max-w-4xl">
 
                 {/* Header */}
                 <div className="mb-8">
                     <Link
                         href="/admin/posts"
-                        className="mb-4 inline-flex items-center gap-2 text-sm text-gray-400 hover:text-[#00E187]"
+                        className="mb-4 inline-flex items-center gap-2 text-sm text-gray-400 hover:text-[var(--accent)]"
                     >
                         <ArrowLeft size={16} />
                         Back to Posts
                     </Link>
 
-                    <h1 className="text-3xl font-bold">
-                        Edit <span className="text-[#00E187]">Post</span>
+                    <h1 className="text-2xl font-bold sm:text-3xl">
+                        Edit <span className="text-[var(--accent)]">Post</span>
                     </h1>
 
                     <p className="mt-2 text-sm text-gray-400">
@@ -326,7 +326,7 @@ export default function EditPostForm({ postId }) {
 
                 <form
                     onSubmit={handleSubmit}
-                    className="space-y-6 rounded-xl border border-white/10 bg-[#171717] p-6"
+                    className="space-y-6 rounded-xl border border-white/10 bg-[#171717] p-4 sm:p-6"
                 >
 
                     {/* Title */}
@@ -342,7 +342,7 @@ export default function EditPostForm({ postId }) {
                             required
                             maxLength={180}
                             placeholder="Enter post title"
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
                     </div>
 
@@ -358,7 +358,7 @@ export default function EditPostForm({ postId }) {
                             onChange={handleChange}
                             required
                             placeholder="post-url-slug"
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
                     </div>
 
@@ -376,7 +376,7 @@ export default function EditPostForm({ postId }) {
                             maxLength={300}
                             rows={3}
                             placeholder="Short description of your post"
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
                     </div>
 
@@ -392,7 +392,7 @@ export default function EditPostForm({ postId }) {
                             onChange={handleChange}
                             required
                             placeholder="Technology, Programming..."
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
                     </div>
 
@@ -407,7 +407,7 @@ export default function EditPostForm({ postId }) {
                             value={form.tags}
                             onChange={handleChange}
                             placeholder="Next.js, React, JavaScript"
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
 
                         <p className="mt-2 text-xs text-gray-500">
@@ -431,7 +431,7 @@ export default function EditPostForm({ postId }) {
                             max={120}
                             step={1}
                             placeholder="Enter reading time"
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
 
                         <p className="mt-2 text-xs text-gray-500">
@@ -479,13 +479,13 @@ export default function EditPostForm({ postId }) {
                                 type="button"
                                 onClick={() => fileInputRef.current?.click()}
                                 disabled={uploadingImage}
-                                className="flex min-h-48 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-white/20 bg-[#0f0f0f] p-6 transition hover:border-[#00E187] disabled:opacity-50"
+                                className="flex min-h-48 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-white/20 bg-[#0f0f0f] p-6 transition hover:border-[var(--accent)] disabled:opacity-50"
                             >
                                 {uploadingImage ? (
                                     <>
                                         <Loader2
                                             size={32}
-                                            className="mb-3 animate-spin text-[#00E187]"
+                                            className="mb-3 animate-spin text-[var(--accent)]"
                                         />
                                         <span className="text-sm text-gray-300">
                                             Uploading image...
@@ -495,7 +495,7 @@ export default function EditPostForm({ postId }) {
                                     <>
                                         <Upload
                                             size={32}
-                                            className="mb-3 text-[#00E187]"
+                                            className="mb-3 text-[var(--accent)]"
                                         />
                                         <span className="font-medium">
                                             Click to upload image
@@ -513,7 +513,7 @@ export default function EditPostForm({ postId }) {
                                 type="button"
                                 onClick={() => fileInputRef.current?.click()}
                                 disabled={uploadingImage}
-                                className="mt-3 flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm transition hover:border-[#00E187] disabled:opacity-50"
+                                className="mt-3 flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm transition hover:border-[var(--accent)] disabled:opacity-50"
                             >
                                 {uploadingImage ? (
                                     <Loader2 size={16} className="animate-spin" />
@@ -536,7 +536,7 @@ export default function EditPostForm({ postId }) {
                             value={form.coverImageAlt}
                             onChange={handleChange}
                             placeholder="Describe the cover image"
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
                     </div>
 
@@ -553,7 +553,7 @@ export default function EditPostForm({ postId }) {
                             required
                             rows={14}
                             spellCheck={false}
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 font-mono text-sm outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 font-mono text-sm outline-none focus:border-[var(--accent)]"
                         />
 
                         <p className="mt-2 text-xs text-gray-500">
@@ -571,7 +571,7 @@ export default function EditPostForm({ postId }) {
                             name="status"
                             value={form.status}
                             onChange={handleChange}
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         >
                             <option value="draft">Draft</option>
                             <option value="published">Published</option>
@@ -585,7 +585,7 @@ export default function EditPostForm({ postId }) {
                             name="featured"
                             checked={form.featured}
                             onChange={handleChange}
-                            className="h-4 w-4 accent-[#00E187]"
+                            className="h-4 w-4 accent-[var(--accent)]"
                         />
                         Featured Post
                     </label>
@@ -601,7 +601,7 @@ export default function EditPostForm({ postId }) {
                             value={form.seoTitle}
                             onChange={handleChange}
                             placeholder="SEO title"
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
                     </div>
 
@@ -617,16 +617,16 @@ export default function EditPostForm({ postId }) {
                             onChange={handleChange}
                             rows={3}
                             placeholder="SEO description"
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
                     </div>
 
                     {/* Submit */}
-                    <div className="flex flex-wrap gap-3 border-t border-white/10 pt-6">
+                    <div className="flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:flex-wrap">
                         <button
                             type="submit"
                             disabled={saving || uploadingImage}
-                            className="flex items-center gap-2 rounded-lg bg-[#00E187] px-6 py-3 font-semibold text-black transition hover:bg-[#00c978] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-6"
                         >
                             {saving ? (
                                 <>
@@ -643,7 +643,7 @@ export default function EditPostForm({ postId }) {
 
                         <Link
                             href="/admin/posts"
-                            className="rounded-lg border border-white/10 px-6 py-3 text-sm font-semibold transition hover:border-white/30"
+                            className="w-full rounded-lg border border-white/10 px-6 py-3 text-center text-sm font-semibold transition hover:border-white/30 sm:w-auto"
                         >
                             Cancel
                         </Link>
