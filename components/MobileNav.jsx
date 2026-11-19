@@ -42,20 +42,20 @@ const MobileNav = () => {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger className="flex justify-center items-center">
+      <SheetTrigger className="flex min-h-11 min-w-11 items-center justify-center">
         <CiMenuFries className="text-[32px] text-accent" />
       </SheetTrigger>
       <SheetContent className="flex flex-col">
         {/* logo */}
-        <div className="mt-32 mb-0 text-center">
+        <div className="mt-20 mb-0 text-center sm:mt-24">
           <Link href="/">
-            <h1 className="text-4xl font-semibold">
+            <h1 className="text-3xl font-semibold sm:text-4xl">
               Sami Dev<span className="text-accent">.</span>
             </h1>
           </Link>
         </div>
 
-        <nav className="flex flex-col justify-center items-center gap-8">
+        <nav className="flex flex-col items-center justify-center gap-6 sm:gap-8">
           {links.map((link, index) => (
             <Link
               href={link.path}
