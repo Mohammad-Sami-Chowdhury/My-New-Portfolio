@@ -44,7 +44,7 @@ export default function AdminDashboard() {
         <header className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold">
-              Admin <span className="text-[#00E187]">Dashboard</span>
+              Admin <span className="text-[var(--accent)]">Dashboard</span>
             </h1>
 
             <p className="mt-2 text-sm text-gray-400">
@@ -67,7 +67,7 @@ export default function AdminDashboard() {
 
           {/* Dashboard Card */}
           <div className="rounded-xl border border-white/10 bg-[#171717] p-6">
-            <LayoutDashboard className="mb-4 text-[#00E187]" size={28} />
+            <LayoutDashboard className="mb-4 text-[var(--accent)]" size={28} />
 
             <h2 className="text-lg font-semibold">
               Dashboard
@@ -80,7 +80,7 @@ export default function AdminDashboard() {
 
           {/* Blog Posts Card */}
           <div className="rounded-xl border border-white/10 bg-[#171717] p-6">
-            <FileText className="mb-4 text-[#00E187]" size={28} />
+            <FileText className="mb-4 text-[var(--accent)]" size={28} />
 
             <h2 className="text-lg font-semibold">
               Blog Posts
@@ -92,7 +92,7 @@ export default function AdminDashboard() {
 
             <button
               onClick={() => router.push("/admin/posts")}
-              className="mt-4 text-sm font-semibold text-[#00E187] transition hover:text-[#00c978]"
+              className="mt-4 text-sm font-semibold text-[var(--accent)] transition hover:text-[var(--accent-hover)]"
             >
               Manage Posts →
             </button>
@@ -100,14 +100,14 @@ export default function AdminDashboard() {
 
           {/* Projects Card */}
           <div className="rounded-xl border border-white/10 bg-[#171717] p-6">
-            <FolderKanban className="mb-4 text-[#00E187]" size={28} />
+            <FolderKanban className="mb-4 text-[var(--accent)]" size={28} />
             <h2 className="text-lg font-semibold">Projects</h2>
             <p className="mt-2 text-sm text-gray-400">
               Create, edit and manage your portfolio projects.
             </p>
             <button
               onClick={() => router.push("/admin/projects")}
-              className="mt-4 text-sm font-semibold text-[#00E187] transition hover:text-[#00c978]"
+              className="mt-4 text-sm font-semibold text-[var(--accent)] transition hover:text-[var(--accent-hover)]"
             >
               Manage Projects →
             </button>
@@ -115,7 +115,7 @@ export default function AdminDashboard() {
 
           {/* Settings Card */}
           <div className="rounded-xl border border-white/10 bg-[#171717] p-6">
-            <Settings className="mb-4 text-[#00E187]" size={28} />
+            <Settings className="mb-4 text-[var(--accent)]" size={28} />
 
             <h2 className="text-lg font-semibold">
               Settings
@@ -139,7 +139,7 @@ export default function AdminDashboard() {
             {/* Create New Post */}
             <button
               onClick={() => router.push("/admin/posts/new")}
-              className="flex items-center gap-2 rounded-lg bg-[#00E187] px-5 py-3 font-semibold text-black transition hover:bg-[#00c978]"
+              className="flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)]"
             >
               <Plus size={19} />
               Create New Post
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
             {/* Manage Projects */}
             <button
               onClick={() => router.push("/admin/projects")}
-              className="flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 font-semibold text-white transition hover:border-[#00E187] hover:text-[#00E187]"
+              className="flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <FolderKanban size={19} />
               Manage Projects
@@ -157,7 +157,7 @@ export default function AdminDashboard() {
             {/* Manage Blog Posts */}
             <button
               onClick={() => router.push("/admin/posts")}
-              className="flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 font-semibold text-white transition hover:border-[#00E187] hover:text-[#00E187]"
+              className="flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <FileText size={19} />
               Manage Blog Posts
