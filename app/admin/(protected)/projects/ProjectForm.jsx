@@ -119,7 +119,7 @@ export default function ProjectForm({ projectId }) {
   }
 
   return (
-    <main className="min-h-screen bg-[#09090b] px-4 py-8 text-white sm:px-8">
+    <main className="min-h-screen w-full overflow-x-clip bg-[#09090b] px-4 py-6 text-white sm:px-6 sm:py-8">
       <div className="mx-auto max-w-4xl">
         <Link href="/admin/projects" className="mb-7 inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-white">
           <ArrowLeft size={17} /> Back to Projects
@@ -127,13 +127,13 @@ export default function ProjectForm({ projectId }) {
 
         <div className="mb-8">
           <p className="mb-2 text-sm text-[var(--accent)]">PROJECT MANAGEMENT</p>
-          <h1 className="text-3xl font-bold">{isEditing ? "Edit Project" : "Create Project"}</h1>
+          <h1 className="text-2xl font-bold sm:text-3xl">{isEditing ? "Edit Project" : "Create Project"}</h1>
           <p className="mt-2 text-sm text-zinc-400">Add the details that will appear on your portfolio.</p>
         </div>
 
         {error && <div className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">{error}</div>}
 
-        <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 sm:p-8">
+        <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-6 md:p-8">
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Project Title" name="title" value={form.title} onChange={updateField} required placeholder="My Awesome Project" />
             <Field label="Custom Slug (optional)" name="slug" value={form.slug} onChange={updateField} placeholder="my-awesome-project" />
@@ -199,7 +199,7 @@ export default function ProjectForm({ projectId }) {
             <Field label="GitHub Repository URL" name="githubUrl" value={form.githubUrl} onChange={updateField} placeholder="https://github.com/..." />
           </div>
 
-          <div className="flex flex-col gap-5 border-t border-zinc-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 border-t border-zinc-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <label className="mb-2 block text-sm font-medium text-zinc-300">Publication Status</label>
               <select name="status" value={form.status} onChange={updateField} className="rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none focus:border-[var(--accent)]">
