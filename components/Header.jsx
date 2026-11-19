@@ -71,17 +71,17 @@ const Header = () => {
 
   return (
     <header
-      className="border-b py-8 xl:py-4"
+      className="border-b py-4 sm:py-5 xl:py-4"
       style={{ color: "var(--foreground)", borderColor: "var(--border)" }}
     >
-      <div className="container mx-auto flex items-center justify-between gap-3">
+      <div className="container mx-auto flex min-w-0 items-center justify-between gap-2">
         <Link href="/">
-          <h1 className="text-2xl font-semibold lg:text-4xl">
+          <h1 className="whitespace-nowrap text-xl font-semibold sm:text-2xl lg:text-4xl">
             Sami Dev<span className="text-accent">.</span>
           </h1>
         </Link>
 
-        <div className="hidden items-center gap-5 xl:flex">
+        <div className="hidden min-w-0 items-center gap-3 2xl:gap-5 xl:flex">
           <Nav />
           {authChecked &&
             (isAuthenticated ? (
