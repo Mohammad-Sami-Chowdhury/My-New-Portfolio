@@ -107,7 +107,7 @@ export default function PostsClient() {
                 {/* Header */}
                 <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                     <div>
-                        <p className="mb-2 text-sm text-blue-400">
+                        <p className="mb-2 text-sm text-[var(--accent)]">
                             CONTENT MANAGEMENT
                         </p>
 
@@ -122,7 +122,7 @@ export default function PostsClient() {
 
                     <Link
                         href="/admin/posts/new"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold transition hover:bg-blue-500"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)]"
                     >
                         <Plus size={18} />
                         Create New Post
@@ -163,7 +163,7 @@ export default function PostsClient() {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search posts by title, slug or category..."
-                            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-blue-500"
+                            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[var(--accent)]"
                         />
                     </div>
 
@@ -216,7 +216,7 @@ export default function PostsClient() {
                             {!search && (
                                 <Link
                                     href="/admin/posts/new"
-                                    className="mt-5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold hover:bg-blue-500"
+                                    className="mt-5 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold hover:bg-[var(--accent-hover)]"
                                 >
                                     Create Post
                                 </Link>
@@ -286,7 +286,7 @@ export default function PostsClient() {
                                                             )
                                                         }
                                                         title="Edit post"
-                                                        className="rounded-lg border border-zinc-700 p-2 text-blue-400 transition hover:bg-blue-500/10"
+                                                        className="rounded-lg border border-zinc-700 p-2 text-[var(--accent)] transition hover:bg-[var(--accent-hover)]/10"
                                                     >
                                                         <Edit3 size={16} />
                                                     </button>
@@ -322,7 +322,7 @@ function StatCard({ title, value, icon }) {
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
             <div className="mb-4 flex items-center justify-between">
                 <p className="text-sm text-zinc-400">{title}</p>
-                <span className="rounded-lg bg-blue-500/10 p-2 text-blue-400">
+                <span className="rounded-lg bg-blue-500/10 p-2 text-[var(--accent)]">
                     {icon}
                 </span>
             </div>
