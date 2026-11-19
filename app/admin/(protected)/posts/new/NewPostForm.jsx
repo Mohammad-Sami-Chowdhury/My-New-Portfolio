@@ -108,7 +108,7 @@ export default function NewPostForm() {
         editorProps: {
             attributes: {
                 class:
-                    "min-h-[350px] w-full bg-[#0f0f0f] p-4 text-white outline-none prose prose-invert max-w-none",
+                    "min-h-[350px] w-full bg-[#1C1C22] p-4 text-white outline-none prose prose-invert max-w-none",
             },
         },
     });
@@ -477,7 +477,7 @@ export default function NewPostForm() {
     };
 
     return (
-        <main className="min-h-screen w-full overflow-x-clip bg-[#0f0f0f] px-4 py-6 text-white sm:px-6 sm:py-10">
+        <main className="min-h-screen w-full overflow-x-clip bg-[#1C1C22] px-4 py-6 text-white sm:px-6 sm:py-10">
             <div className="mx-auto max-w-5xl">
 
                 {/* Header */}

@@ -101,7 +101,7 @@ export default function PostsClient() {
     ).length;
 
     return (
-        <main className="min-h-screen bg-[#09090b] px-4 py-8 text-white sm:px-8">
+        <main className="min-h-screen bg-[#1C1C22] px-4 py-8 text-white sm:px-8">
             <div className="mx-auto max-w-7xl">
 
                 {/* Header */}
