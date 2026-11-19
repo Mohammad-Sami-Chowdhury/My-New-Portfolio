@@ -37,13 +37,13 @@ export default function AdminDashboard() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0f0f0f] p-5 text-white md:p-10">
+    <main className="min-h-screen bg-[#0f0f0f] px-4 py-6 text-white sm:p-6 md:p-10">
       <div className="mx-auto max-w-7xl">
 
         {/* Header */}
         <header className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold">
+            <h1 className="text-2xl font-bold sm:text-3xl">
               Admin <span className="text-[var(--accent)]">Dashboard</span>
             </h1>
 
@@ -129,17 +129,17 @@ export default function AdminDashboard() {
         </section>
 
         {/* Quick Actions */}
-        <section className="mt-10 rounded-xl border border-white/10 bg-[#171717] p-6">
+        <section className="mt-8 rounded-xl border border-white/10 bg-[#171717] p-4 sm:mt-10 sm:p-6">
           <h2 className="mb-5 text-xl font-semibold">
             Quick Actions
           </h2>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
 
             {/* Create New Post */}
             <button
               onClick={() => router.push("/admin/posts/new")}
-              className="flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)]"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)] sm:w-auto sm:px-5"
             >
               <Plus size={19} />
               Create New Post
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
             {/* Manage Projects */}
             <button
               onClick={() => router.push("/admin/projects")}
-              className="flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto sm:px-5"
             >
               <FolderKanban size={19} />
               Manage Projects
