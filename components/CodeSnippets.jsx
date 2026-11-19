@@ -356,7 +356,7 @@ export default function CodeSnippets() {
     <div className="min-h-screen flex items-center justify-center p-2 sm:p-4 lg:p-6">
       <div className="w-full max-w-7xl">
         {/* Header Section */}
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-center py-6 sm:py-8 lg:py-10 mx-auto px-4">
+        <h2 className="mx-auto px-2 py-6 text-center text-2xl font-bold sm:px-4 sm:py-8 sm:text-3xl md:text-4xl lg:py-10 lg:text-5xl xl:text-6xl">
           Let's Code Your{" "}
           <span className="bg-gradient-to-r from-[#00FF99] via-[#00ffd5] to-white text-transparent bg-clip-text">
             Next Level
@@ -374,7 +374,7 @@ export default function CodeSnippets() {
 
         {/* Code Editor Container */}
         <motion.div
-          className="bg-[#13111c] rounded-xl sm:rounded-2xl lg:w-[80%] w-full p-3 sm:p-4 lg:p-6 shadow-xl mx-auto"
+          className="mx-auto w-full rounded-xl bg-[#13111c] p-2 shadow-xl sm:rounded-2xl sm:p-4 lg:w-[90%] lg:p-6 xl:w-[80%]"
           style={{ borderWidth: "1px", borderStyle: "solid" }}
           animate={{
             borderColor: [
@@ -444,31 +444,31 @@ export default function CodeSnippets() {
                   style={duotoneSea}
                   customStyle={{
                     padding:
-                      windowWidth.innerWidth < 640
+                      windowWidth < 640
                         ? "0.75rem"
-                        : windowWidth.innerWidth < 1024
+                        : windowWidth < 1024
                         ? "1rem"
                         : "1.25rem",
                     fontSize:
-                      windowWidth.innerWidth < 640
+                      windowWidth < 640
                         ? "0.75rem"
-                        : windowWidth.innerWidth < 1024
+                        : windowWidth < 1024
                         ? "0.875rem"
                         : "1rem",
                     lineHeight: "1.6",
                     height:
-                      windowWidth.innerWidth < 640
+                      windowWidth < 640
                         ? "300px"
-                        : windowWidth.innerWidth < 1024
+                        : windowWidth < 1024
                         ? "400px"
                         : "550px",
                     borderRadius:
-                      windowWidth.innerWidth < 640 ? "0.5rem" : "1rem",
+                      windowWidth < 640 ? "0.5rem" : "1rem",
                     margin: 0,
                     overflow: "auto",
                   }}
                   key={activeTab}
-                  showLineNumbers={windowWidth.innerWidth >= 1024}
+                  showLineNumbers={windowWidth >= 1024}
                   wrapLines={true}
                   wrapLongLines={true}
                 >
