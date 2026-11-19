@@ -220,19 +220,19 @@ export default function SamiAI() {
   };
 
   return (
-    <section className="min-h-[85vh] flex flex-col">
+    <section className="flex min-h-[85vh] w-full min-w-0 flex-col px-3 sm:px-4">
 
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-5 mb-6">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 sm:mb-6 sm:pb-5">
 
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
 
           <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center">
             <Bot className="text-accent" size={24} />
           </div>
 
           <div>
-            <h1 className="text-xl font-bold">
+            <h1 className="text-lg font-bold sm:text-xl">
               SamiAI
             </h1>
 
@@ -358,10 +358,10 @@ export default function SamiAI() {
           event.preventDefault();
           sendMessage();
         }}
-        className="sticky bottom-0 mt-8 pt-4 bg-[#1c1c22]"
+        className="sticky bottom-0 mt-6 bg-[#1c1c22] pt-3 sm:mt-8 sm:pt-4"
       >
 
-        <div className="flex items-center gap-3 border border-white/10 focus-within:border-accent/60 rounded-2xl p-2">
+        <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-white/10 p-2 focus-within:border-accent/60 sm:gap-3">
 
           <input
             value={input}
@@ -376,7 +376,7 @@ export default function SamiAI() {
           <button
             type="submit"
             disabled={!input.trim() || loading}
-            className="w-11 h-11 rounded-xl bg-accent text-black flex items-center justify-center disabled:opacity-40"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-black disabled:opacity-40 sm:h-11 sm:w-11"
           >
 
             {loading ? (
