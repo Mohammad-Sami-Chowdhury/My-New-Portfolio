@@ -1,30 +1,18 @@
-import nextPWA from "next-pwa";
+import withPWAInit from "@ducanh2912/next-pwa";
 
-const isProd = process.env.NODE_ENV === "production";
-
-export default nextPWA({
+const withPWA = withPWAInit({
   dest: "public",
-  disable: !isProd,
-  register: true,        // next-pwa automatically register করবে
-  skipWaiting: true,
-  sw: "sw.js",          // generated sw file name
+  disable: process.env.NODE_ENV !== "production",
+  register: true,
+  reloadOnOnline: true,
   fallbacks: {
-    document: "/offline.html"  // document fallback
+    document: "/~offline",
   },
-  runtimeCaching: [
-    {
-      urlPattern: /^https?.*/,
-      handler: "NetworkFirst",
-      options: {
-        cacheName: "offlineCache",
-        expiration: {
-          maxEntries: 200,
-          maxAgeSeconds: 24 * 60 * 60
-        }
-      }
-    }
-  ]
-})({
+});
+
+export default withPWA({
   trailingSlash: true,
-  images: { unoptimized: true }
+  images: {
+    unoptimized: true,
+  },
 });
