@@ -25,7 +25,7 @@ const Stats = () => {
   return (
     <section className="pt-4 pb-12 xl:pt-0 xl:pb-0">
       <div className="container mx-auto">
-        <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-x-4 gap-y-6 sm:max-w-2xl sm:grid-cols-4 sm:gap-6 xl:max-w-none">
+        <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-x-4 gap-y-6 sm:max-w-2xl sm:grid-cols-2 sm:gap-6 md:grid-cols-4 xl:max-w-none">
           {stats.map((item, index) => {
             return (
               <div
