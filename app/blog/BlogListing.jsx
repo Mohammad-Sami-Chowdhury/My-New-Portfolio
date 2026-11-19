@@ -226,13 +226,13 @@ export default function BlogListing() {
 
               <button
                 type="submit"
-                className="rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)]"
+                className="shrink-0 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)] sm:px-5"
               >
                 Search
               </button>
             </form>
 
-            <div className="flex items-center gap-3">
+            <div className="flex w-full items-center gap-3 md:w-auto">
               <Tag size={17} className="text-[var(--accent)]" />
 
               <select
@@ -241,7 +241,7 @@ export default function BlogListing() {
                   setCategory(e.target.value);
                   setPage(1);
                 }}
-                className="max-w-[220px] rounded-xl border border-white/10 bg-[#171717] px-4 py-3 text-sm text-gray-300 outline-none focus:border-[var(--accent)]"
+                className="min-w-0 w-full max-w-full rounded-xl border border-white/10 bg-[#171717] px-3 py-3 text-sm text-gray-300 outline-none focus:border-[var(--accent)] sm:max-w-[220px] sm:px-4"
               >
                 <option value="">All Categories</option>
 
@@ -254,7 +254,7 @@ export default function BlogListing() {
             </div>
           </div>
 
-          <div className="mt-5 flex items-center justify-between text-sm text-gray-500">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-500">
             <span>
               {pagination.totalPosts} articles available
             </span>
