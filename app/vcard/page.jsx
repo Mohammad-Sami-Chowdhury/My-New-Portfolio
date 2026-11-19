@@ -92,10 +92,10 @@ END:VCARD`;
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#121212] to-black p-4">
-      <div className="max-w-md mx-auto bg-gray-800/50 backdrop-blur-lg rounded-2xl border border-gray-700/50 overflow-hidden shadow-2xl">
+    <div className="min-h-screen w-full overflow-x-clip bg-gradient-to-br from-[#0f0f0f] via-[#121212] to-black px-3 py-6 sm:p-4">
+      <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-gray-700/50 bg-gray-800/50 shadow-2xl backdrop-blur-lg">
         {/* Profile Header */}
-        <div className="relative bg-gradient-to-r from-[#00ff995d] to-[#00cc7a36] p-6 text-center">
+        <div className="relative bg-gradient-to-r from-[#00ff995d] to-[#00cc7a36] p-5 text-center sm:p-6">
           <Image
             className="w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-4 border-4 border-white/30 object-cover"
             src="https://res.cloudinary.com/dspjhuxeu/image/upload/v1759501971/406c9c77-3110-4641-8cb3-0d1d6ae2f265_1_ot2iyl.jpg"
@@ -138,7 +138,7 @@ END:VCARD`;
         </div>
 
         {/* Content Area */}
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {activeTab === "contact" && (
             <div className="space-y-4">
               <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
@@ -149,14 +149,14 @@ END:VCARD`;
                 <div
                   key={index}
                   onClick={() => handleContactClick(item.action)}
-                  className="flex items-center gap-4 p-3 bg-gray-700/30 hover:bg-gray-700/50 rounded-xl cursor-pointer transition-all duration-300 hover:transform hover:scale-105"
+                  className="flex min-w-0 items-center gap-3 p-3 bg-gray-700/30 hover:bg-gray-700/50 rounded-xl cursor-pointer transition-all duration-300 hover:transform hover:scale-105"
                 >
                   <div className="w-12 h-12 bg-[#00FF99]/20 text-[#00FF99] rounded-xl flex items-center justify-center">
                     <div className="text-lg">{item.icon}</div>
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-gray-400 text-sm">{item.title}</p>
-                    <p className="text-white text-sm font-medium break-words truncate">
+                    <p className="break-all text-sm font-medium text-white">
                       {item.description}
                     </p>
                   </div>
@@ -182,7 +182,7 @@ END:VCARD`;
                   </div>
                   <div className="flex-1">
                     <p className="text-gray-400 text-sm">{item.title}</p>
-                    <p className="text-white text-sm font-medium">
+                    <p className="break-all text-sm font-medium text-white">
                       {item.description}
                     </p>
                   </div>
