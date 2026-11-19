@@ -88,7 +88,7 @@ export default function NewPostForm() {
             LinkExtension.configure({
                 openOnClick: false,
                 HTMLAttributes: {
-                    class: "text-[#00E187] underline",
+                    class: "text-[var(--accent)] underline",
                 },
             }),
         ],
@@ -484,7 +484,7 @@ export default function NewPostForm() {
                 <div className="mb-8">
                     <Link
                         href="/admin/posts"
-                        className="mb-4 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-[#00E187]"
+                        className="mb-4 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-[var(--accent)]"
                     >
                         <ArrowLeft size={16} />
                         Back to Posts
@@ -492,7 +492,7 @@ export default function NewPostForm() {
 
                     <h1 className="text-3xl font-bold">
                         Create New{" "}
-                        <span className="text-[#00E187]">Post</span>
+                        <span className="text-[var(--accent)]">Post</span>
                     </h1>
 
                     <p className="mt-2 text-sm text-gray-400">
@@ -533,14 +533,14 @@ export default function NewPostForm() {
                     />
 
                     {/* AI Blog Generator */}
-                    <section className="space-y-5 rounded-xl border border-[#00E187]/25 bg-gradient-to-br from-[#00E187]/[0.07] to-[#171717] p-6">
+                    <section className="space-y-5 rounded-xl border border-[var(--accent)]/25 bg-gradient-to-br from-[var(--accent)]/[0.07] to-[#171717] p-6">
                         <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#00E187]/10 text-[#00E187]">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-[var(--accent)]">
                                 <Sparkles size={22} />
                             </div>
                             <div>
                                 <h2 className="text-xl font-semibold">
-                                    AI Blog <span className="text-[#00E187]">Generator</span>
+                                    AI Blog <span className="text-[var(--accent)]">Generator</span>
                                 </h2>
                                 <p className="mt-1 text-sm text-gray-400">
                                     Generate a complete blog draft and matching cover image with AI.
@@ -559,7 +559,7 @@ export default function NewPostForm() {
                                     maxLength={1200}
                                     rows={3}
                                     placeholder="e.g. How artificial intelligence is changing modern education..."
-                                    className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none transition focus:border-[#00E187]"
+                                    className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none transition focus:border-[var(--accent)]"
                                 />
                             </div>
 
@@ -571,7 +571,7 @@ export default function NewPostForm() {
                                     <select
                                         value={aiStyle}
                                         onChange={(e) => setAiStyle(e.target.value)}
-                                        className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none focus:border-[#00E187]"
+                                        className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none focus:border-[var(--accent)]"
                                     >
                                         <option value="professional">Professional & Informative</option>
                                         <option value="engaging">Engaging & Conversational</option>
@@ -587,7 +587,7 @@ export default function NewPostForm() {
                                     <select
                                         value={aiLanguage}
                                         onChange={(e) => setAiLanguage(e.target.value)}
-                                        className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none focus:border-[#00E187]"
+                                        className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none focus:border-[var(--accent)]"
                                     >
                                         <option value="English">English</option>
                                         <option value="Bengali">বাংলা (Bengali)</option>
@@ -599,7 +599,7 @@ export default function NewPostForm() {
                                 type="button"
                                 onClick={handleAIGenerate}
                                 disabled={generating || !aiTopic.trim() || !editor}
-                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#00E187] px-5 py-3 font-semibold text-black transition hover:bg-[#00c978] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                             >
                                 {generating ? (
                                     <>
@@ -638,7 +638,7 @@ export default function NewPostForm() {
                                 required
                                 maxLength={180}
                                 placeholder="Enter your post title"
-                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                             />
                         </div>
 
@@ -653,7 +653,7 @@ export default function NewPostForm() {
                                 onChange={handleSlugChange}
                                 required
                                 placeholder="your-post-url"
-                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                             />
 
                             <p className="mt-2 text-xs text-gray-500">
@@ -674,7 +674,7 @@ export default function NewPostForm() {
                                 maxLength={300}
                                 rows={3}
                                 placeholder="Write a short description..."
-                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                             />
                         </div>
 
@@ -690,7 +690,7 @@ export default function NewPostForm() {
                                     onChange={handleChange}
                                     required
                                     placeholder="Technology"
-                                    className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                    className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                                 />
                             </div>
 
@@ -704,7 +704,7 @@ export default function NewPostForm() {
                                     value={form.tags}
                                     onChange={handleChange}
                                     placeholder="React, Next.js, JavaScript"
-                                    className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                    className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                                 />
 
                                 <p className="mt-2 text-xs text-gray-500">
@@ -728,7 +728,7 @@ export default function NewPostForm() {
                                 step="1"
                                 required
                                 placeholder="5"
-                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                             />
 
                             <p className="mt-2 text-xs text-gray-500">
@@ -756,13 +756,13 @@ export default function NewPostForm() {
                                 type="button"
                                 onClick={() => coverInputRef.current?.click()}
                                 disabled={uploadingCover}
-                                className="flex w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-white/10 bg-[#0f0f0f] px-5 py-12 transition hover:border-[#00E187] disabled:opacity-50"
+                                className="flex w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-white/10 bg-[#0f0f0f] px-5 py-12 transition hover:border-[var(--accent)] disabled:opacity-50"
                             >
                                 {uploadingCover ? (
                                     <>
                                         <Loader2
                                             size={35}
-                                            className="mb-3 animate-spin text-[#00E187]"
+                                            className="mb-3 animate-spin text-[var(--accent)]"
                                         />
 
                                         <span className="font-medium">
@@ -773,7 +773,7 @@ export default function NewPostForm() {
                                     <>
                                         <Upload
                                             size={35}
-                                            className="mb-3 text-[#00E187]"
+                                            className="mb-3 text-[var(--accent)]"
                                         />
 
                                         <span className="font-medium">
@@ -821,7 +821,7 @@ export default function NewPostForm() {
                                 value={form.coverImageAlt}
                                 onChange={handleChange}
                                 placeholder="Describe your cover image"
-                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                             />
                         </div>
                     </section>
@@ -961,7 +961,7 @@ export default function NewPostForm() {
                         </div>
 
                         {uploadingEditorImage && (
-                            <p className="flex items-center gap-2 text-sm text-[#00E187]">
+                            <p className="flex items-center gap-2 text-sm text-[var(--accent)]">
                                 <Loader2 size={16} className="animate-spin" />
                                 Uploading image to Cloudinary...
                             </p>
@@ -988,7 +988,7 @@ export default function NewPostForm() {
                                 name="status"
                                 value={form.status}
                                 onChange={handleChange}
-                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                             >
                                 <option value="draft">Draft</option>
                                 <option value="published">Published</option>
@@ -1001,7 +1001,7 @@ export default function NewPostForm() {
                                 name="featured"
                                 checked={form.featured}
                                 onChange={handleChange}
-                                className="h-4 w-4 accent-[#00E187]"
+                                className="h-4 w-4 accent-[var(--accent)]"
                             />
 
                             Mark as Featured Post
@@ -1024,7 +1024,7 @@ export default function NewPostForm() {
                                 value={form.seoTitle}
                                 onChange={handleChange}
                                 placeholder="SEO optimized title"
-                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                             />
                         </div>
 
@@ -1039,7 +1039,7 @@ export default function NewPostForm() {
                                 onChange={handleChange}
                                 rows={3}
                                 placeholder="SEO meta description"
-                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[#00E187]"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                             />
                         </div>
                     </section>
@@ -1055,7 +1055,7 @@ export default function NewPostForm() {
                                 uploadingEditorImage ||
                                 !editor
                             }
-                            className="flex items-center gap-2 rounded-lg bg-[#00E187] px-6 py-3 font-semibold text-black transition hover:bg-[#00c978] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="flex items-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {saving ? (
                                 <>
@@ -1102,8 +1102,8 @@ function ToolbarButton({
             onClick={onClick}
             className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${
                 active
-                    ? "border-[#00E187] bg-[#00E187]/10 text-[#00E187]"
-                    : "border-white/10 text-gray-300 hover:border-[#00E187] hover:text-[#00E187]"
+                    ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
+                    : "border-white/10 text-gray-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
             }`}
         >
             {children}
