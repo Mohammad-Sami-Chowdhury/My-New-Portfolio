@@ -58,7 +58,7 @@ const Project = () => {
           </div>
         ) : (
           <div className="flex min-w-0 flex-col gap-8 xl:flex-row xl:gap-[30px]">
-            <div className="order-2 flex w-full min-w-0 flex-col xl:order-none xl:h-[460px] xl:w-[55%] xl:justify-between">
+            <div className="order-2 flex w-full min-w-0 flex-col xl:order-none xl:h-[460px] xl:w-[52%] xl:justify-between">
               <div className="flex min-w-0 flex-col gap-5 sm:gap-6 xl:h-[50%] xl:gap-[30px]">
                 <div className="text-7xl font-extrabold leading-none text-transparent text-outline xl:text-8xl">
                   {String(activeIndex + 1).padStart(2, "0")}
@@ -117,7 +117,7 @@ const Project = () => {
               </div>
             </div>
 
-            <div className="w-full min-w-0 xl:w-[45%]">
+            <div className="w-full min-w-0 xl:w-[43%]">
               <Swiper
                 key={projects.length}
                 spaceBetween={30}
