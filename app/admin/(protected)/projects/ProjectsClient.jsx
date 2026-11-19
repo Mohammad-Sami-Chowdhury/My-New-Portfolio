@@ -63,11 +63,11 @@ export default function ProjectsClient() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <p className="mb-2 text-sm text-emerald-400">PORTFOLIO MANAGEMENT</p>
+            <p className="mb-2 text-sm text-[var(--accent)]">PORTFOLIO MANAGEMENT</p>
             <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
             <p className="mt-2 text-sm text-zinc-400">Manage your portfolio projects.</p>
           </div>
-          <Link href="/admin/projects/new" className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold transition hover:bg-emerald-500">
+          <Link href="/admin/projects/new" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)]">
             <Plus size={18} /> Add New Project
           </Link>
         </div>
@@ -81,7 +81,7 @@ export default function ProjectsClient() {
         <div className="mb-6 flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search projects by title, slug or category..." className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-emerald-500" />
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search projects by title, slug or category..." className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[var(--accent)]" />
           </div>
           <button onClick={fetchProjects} disabled={loading} className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50">
             <RefreshCw size={16} /> Refresh
@@ -103,7 +103,7 @@ export default function ProjectsClient() {
               <FolderKanban size={38} className="mb-4 text-zinc-600" />
               <h3 className="font-semibold">{search ? "No matching projects" : "No projects yet"}</h3>
               <p className="mt-2 text-sm text-zinc-500">{search ? "Try another search keyword." : "Add your first project to get started."}</p>
-              {!search && <Link href="/admin/projects/new" className="mt-5 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold hover:bg-emerald-500">Add Project</Link>}
+              {!search && <Link href="/admin/projects/new" className="mt-5 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold hover:bg-[var(--accent-hover)]">Add Project</Link>}
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -120,7 +120,7 @@ export default function ProjectsClient() {
                       <td className="px-5 py-4">{project.featured ? <Star size={16} className="fill-amber-400 text-amber-400" /> : <span className="text-zinc-600">—</span>}</td>
                       <td className="px-5 py-4 text-xs text-zinc-400">{project.updatedAt ? new Date(project.updatedAt).toLocaleDateString() : "—"}</td>
                       <td className="px-5 py-4"><div className="flex justify-end gap-2">
-                        <button onClick={() => router.push(`/admin/projects/${project._id}/edit`)} title="Edit project" className="rounded-lg border border-zinc-700 p-2 text-emerald-400 transition hover:bg-emerald-500/10"><Edit3 size={16} /></button>
+                        <button onClick={() => router.push(`/admin/projects/${project._id}/edit`)} title="Edit project" className="rounded-lg border border-zinc-700 p-2 text-[var(--accent)] transition hover:bg-[var(--accent-hover)]/10"><Edit3 size={16} /></button>
                         <button onClick={() => handleDelete(project._id)} disabled={deleting === project._id} title="Delete project" className="rounded-lg border border-zinc-700 p-2 text-red-400 transition hover:bg-red-500/10 disabled:opacity-50">{deleting === project._id ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}</button>
                       </div></td>
                     </tr>
@@ -136,5 +136,5 @@ export default function ProjectsClient() {
 }
 
 function StatCard({ title, value, icon }) {
-  return <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5"><div className="mb-4 flex items-center justify-between"><p className="text-sm text-zinc-400">{title}</p><span className="rounded-lg bg-emerald-500/10 p-2 text-emerald-400">{icon}</span></div><p className="text-3xl font-bold">{value}</p></div>;
+  return <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5"><div className="mb-4 flex items-center justify-between"><p className="text-sm text-zinc-400">{title}</p><span className="rounded-lg bg-emerald-500/10 p-2 text-[var(--accent)]">{icon}</span></div><p className="text-3xl font-bold">{value}</p></div>;
 }
