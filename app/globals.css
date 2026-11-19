@@ -20,7 +20,7 @@ img, video, canvas, svg { max-width: 100%; }
 @media (min-width: 640px) { .container { max-width: 640px; padding-inline: 1.5rem; } }
 @media (min-width: 768px) { .container { max-width: 768px; } }
 @media (min-width: 1024px) { .container { max-width: 1024px; } }
-@media (min-width: 1280px) { .container { max-width: 1280px; padding-inline: 0; } }
+@media (min-width: 1280px) { .container { max-width: 1280px; padding-inline: 1.5rem; } }
 @layer base {
   html { background: var(--page-bg); color-scheme: dark; }
   body { @apply font-primary leading-loose; background: var(--page-bg); color: var(--foreground); }
