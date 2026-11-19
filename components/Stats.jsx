@@ -25,18 +25,18 @@ const Stats = () => {
   return (
     <section className="pt-4 pb-12 xl:pt-0 xl:pb-0">
       <div className="container mx-auto">
-        <div className="flex flex-wrap gap-6 max-w-[80vw] mx-auto xl:max-w-none">
+        <div className="mx-auto grid w-full max-w-md grid-cols-2 gap-x-4 gap-y-6 sm:max-w-2xl sm:grid-cols-4 sm:gap-6 xl:max-w-none">
           {stats.map((item, index) => {
             return (
               <div
-                className="flex-1 flex gap-1 item-center justify-center xl:justify-start"
+                className="flex min-w-0 items-center justify-center gap-1 text-center sm:justify-start sm:text-left"
                 key={index}
               >
                 <CountUp
                   end={item.num}
                   duration={5}
                   delay={2}
-                  className="text-4xl xl:text-6xl font-extrabold"
+                  className="text-3xl font-extrabold sm:text-4xl xl:text-6xl"
                 />
                 <p
                   className={`${
