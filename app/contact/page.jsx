@@ -99,7 +99,7 @@ const Contact = () => {
         className="py-6"
       >
         <div className="container mx-auto flex flex-col items-center">
-          <div className="max-w-lg w-full bg-white/10 rounded-xl border border-accent p-6 mb-6 flex items-center space-x-4">
+          <div className="mb-6 flex w-full max-w-lg items-center gap-4 rounded-xl border border-accent bg-white/10 p-4 sm:p-6">
             <div className="text-accent text-3xl">
               <FaCheckCircle />
             </div>
@@ -118,7 +118,7 @@ const Contact = () => {
                   <p className="text-white/60 text-sm xl:text-xl">
                     {item.title}
                   </p>
-                  <p className="text-white text-sm xl:text-xl">
+                  <p className="break-all text-sm text-white sm:text-base xl:text-lg">
                     {item.description}
                   </p>
                 </div>
@@ -141,17 +141,17 @@ const Contact = () => {
       py-12 xl:px-0"
     >
       <div className="container mx-auto">
-        <div className="flex flex-col xl:flex-row gap-[30px]">
+        <div className="flex flex-col gap-6 lg:gap-8 xl:flex-row xl:gap-[30px]">
           {/* Form */}
-          <div className="xl:w-[54%]">
+          <div className="w-full min-w-0 xl:w-[54%]">
             <form
               onSubmit={handleSubmit}
-              className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl"
+              className="flex flex-col gap-5 rounded-xl bg-[#27272c] p-4 sm:gap-6 sm:p-6 lg:p-8 xl:p-10"
             >
-              <h3 className="text-2xl xl:text-4xl text-accent">
+              <h3 className="text-2xl leading-tight text-accent sm:text-3xl xl:text-4xl">
                 Let&apos;s Work Together
               </h3>
-              <p className="text-white/60 text-sm xl:text-md">
+              <p className="text-sm leading-6 text-white/60 sm:text-base">
                 Please complete the form below to get in touch with me.
               </p>
 
@@ -244,10 +244,10 @@ const Contact = () => {
           </div>
 
           {/* Contact Info */}
-          <div className="flex-1 flex items-center xl:justify-end mb-8 xl:mb-0">
-            <ul className="flex flex-col gap-10">
+          <div className="mb-4 flex w-full flex-1 items-center justify-center xl:mb-0 xl:justify-end">
+            <ul className="flex w-full flex-col gap-6 sm:gap-8 lg:max-w-xl">
               {info.map((item, index) => (
-                <li key={index} className="flex items-center gap-6">
+                <li key={index} className="flex min-w-0 items-center gap-3 sm:gap-5">
                   <div className="w-[52px] h-[52px] xl:w-[72px] xl:h-[72px] bg-[#27272c] text-accent rounded-xl flex items-center justify-center">
                     <div className="text-[28px]">{item.icon}</div>
                   </div>
@@ -255,7 +255,7 @@ const Contact = () => {
                     <p className="text-white/60 text-sm xl:text-xl">
                       {item.title}
                     </p>
-                    <p className="text-white text-sm xl:text-xl">
+                    <p className="break-all text-sm text-white sm:text-base xl:text-lg">
                       {item.description}
                     </p>
                   </div>
