@@ -27,7 +27,7 @@ const ProjectSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      maxlength: 2000,
+      maxlength: 20000,
     },
 
     techStack: {
