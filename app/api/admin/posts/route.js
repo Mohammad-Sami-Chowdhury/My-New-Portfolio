@@ -44,6 +44,7 @@ const postSchema = z.object({
 
     seoTitle: z.string().max(70).optional().default(""),
     seoDescription: z.string().max(160).optional().default(""),
+    seoKeywords: z.array(z.string().trim().min(1).max(80)).max(20).default([]),
 });
 
 // Generate URL-friendly slug
