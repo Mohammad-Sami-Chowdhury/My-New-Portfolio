@@ -77,6 +77,7 @@ export default function NewPostForm() {
         readingTime: 1,
         seoTitle: "",
         seoDescription: "",
+        seoKeywords: "",
     });
 
     // Tiptap Editor
@@ -158,6 +159,7 @@ export default function NewPostForm() {
                 status: "draft",
                 seoTitle: generated.seoTitle || "",
                 seoDescription: generated.seoDescription || "",
+                seoKeywords: Array.isArray(generated.seoKeywords) ? generated.seoKeywords.join(", ") : "",
             }));
 
             setSlugEdited(false);
@@ -471,6 +473,7 @@ export default function NewPostForm() {
 
                 seoTitle: form.seoTitle.trim(),
                 seoDescription: form.seoDescription.trim(),
+                seoKeywords: form.seoKeywords.split(",").map((keyword) => keyword.trim()).filter(Boolean),
             };
 
             const response = await fetch("/api/admin/posts", {
@@ -1083,6 +1086,20 @@ export default function NewPostForm() {
                                 placeholder="SEO meta description"
                                 className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                             />
+                        </div>
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium">
+                                SEO Keywords
+                            </label>
+                            <input
+                                name="seoKeywords"
+                                value={form.seoKeywords}
+                                onChange={handleChange}
+                                placeholder="Next.js, web development, JavaScript"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
+                            />
+                            <p className="mt-1 text-xs text-gray-500">Separate keywords with commas. AI will generate these when you create a blog draft.</p>
                         </div>
                     </section>
 
