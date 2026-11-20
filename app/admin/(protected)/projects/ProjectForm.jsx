@@ -15,8 +15,11 @@ import Image from "next/image";
 const initialState = {
   title: "",
   slug: "",
-  category: "",
+  category: "Project",
+  excerpt: "",
   description: "",
+  seoTitle: "",
+  seoDescription: "",
   techStack: "",
   imageUrl: "",
   imagePublicId: "",
@@ -70,8 +73,11 @@ export default function ProjectForm({ projectId }) {
         setForm({
           title: item.title || "",
           slug: item.slug || "",
-          category: item.category || "",
+          category: item.category || "Project",
+          excerpt: item.excerpt || "",
           description: item.description || "",
+          seoTitle: item.seoTitle || "",
+          seoDescription: item.seoDescription || "",
           techStack: (item.techStack || []).join(", "),
           imageUrl: item.coverImage?.url || "",
           imagePublicId: item.coverImage?.publicId || "",
@@ -165,6 +171,12 @@ export default function ProjectForm({ projectId }) {
       setSaving(false);
       return;
     }
+    if (form.excerpt.trim().length < 10) {
+      setError("Please write an excerpt with at least 10 characters.");
+      setSaving(false);
+      return;
+    }
+
     const descriptionText = editor.getText().trim();
     const hasDescriptionImage = editor.getJSON().content?.some((node) => node.type === "image");
     if (descriptionText.length < 10 && !hasDescriptionImage) {
@@ -176,8 +188,11 @@ export default function ProjectForm({ projectId }) {
     const payload = {
       title: form.title,
       slug: form.slug,
-      category: form.category,
+      category: form.category || "Project",
+      excerpt: form.excerpt.trim(),
       description: editor.getHTML(),
+      seoTitle: form.seoTitle.trim(),
+      seoDescription: form.seoDescription.trim(),
       techStack: form.techStack.split(",").map((item) => item.trim()).filter(Boolean),
       coverImage: {
         url: form.imageUrl.trim(),
@@ -233,35 +248,17 @@ export default function ProjectForm({ projectId }) {
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Project Title" name="title" value={form.title} onChange={updateField} required placeholder="My Awesome Project" />
             <Field label="Project Slug" name="slug" value={form.slug} onChange={updateField} placeholder="my-awesome-project" />
-            <Field label="Category" name="category" value={form.category} onChange={updateField} required placeholder="Web Application" />
-            <Field label="Tech Stack (comma separated)" name="techStack" value={form.techStack} onChange={updateField} placeholder="Next.js, MongoDB, Tailwind CSS" />
           </div>
 
-          <section className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 sm:p-6">
-            <div>
-              <h2 className="text-lg font-semibold">Project Description *</h2>
-              <p className="mt-1 text-xs text-zinc-500">Use the toolbar to format your project details.</p>
-            </div>
-            <input ref={editorImageInputRef} type="file" accept="image/*" className="hidden" onChange={handleEditorImageUpload} />
-            <div className="flex flex-wrap gap-2 border-b border-zinc-800 pb-4">
-              <ToolbarButton label="Bold" active={editor?.isActive("bold")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBold().run()}><Bold size={17} /></ToolbarButton>
-              <ToolbarButton label="Italic" active={editor?.isActive("italic")} disabled={!editor} onClick={() => editor?.chain().focus().toggleItalic().run()}><Italic size={17} /></ToolbarButton>
-              <ToolbarButton label="Underline" active={editor?.isActive("underline")} disabled={!editor} onClick={() => editor?.chain().focus().toggleUnderline().run()}><UnderlineIcon size={17} /></ToolbarButton>
-              <ToolbarButton label="Heading 1" active={editor?.isActive("heading", { level: 1 })} disabled={!editor} onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()}><Heading1 size={17} /></ToolbarButton>
-              <ToolbarButton label="Heading 2" active={editor?.isActive("heading", { level: 2 })} disabled={!editor} onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}><Heading2 size={17} /></ToolbarButton>
-              <ToolbarButton label="Bullet List" active={editor?.isActive("bulletList")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBulletList().run()}><List size={17} /></ToolbarButton>
-              <ToolbarButton label="Numbered List" active={editor?.isActive("orderedList")} disabled={!editor} onClick={() => editor?.chain().focus().toggleOrderedList().run()}><ListOrdered size={17} /></ToolbarButton>
-              <ToolbarButton label="Blockquote" active={editor?.isActive("blockquote")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBlockquote().run()}><Quote size={17} /></ToolbarButton>
-              <ToolbarButton label="Insert Link" disabled={!editor} onClick={insertLink}><LinkIcon size={17} /></ToolbarButton>
-              <ToolbarButton label="Upload Image" disabled={!editor || uploadingEditorImage} onClick={() => editorImageInputRef.current?.click()}>{uploadingEditorImage ? <Loader2 size={17} className="animate-spin" /> : <ImageIcon size={17} />}</ToolbarButton>
-              <ToolbarButton label="Undo" disabled={!editor} onClick={() => editor?.chain().focus().undo().run()}><Undo size={17} /></ToolbarButton>
-              <ToolbarButton label="Redo" disabled={!editor} onClick={() => editor?.chain().focus().redo().run()}><Redo size={17} /></ToolbarButton>
-            </div>
-            <div className="overflow-hidden rounded-lg border border-zinc-800">
-              <EditorContent editor={editor} />
-            </div>
-            {uploadingEditorImage && <p className="text-sm text-[var(--accent)]">Uploading image to Cloudinary...</p>}
-          </section>
+          <div>
+            <label htmlFor="excerpt" className="mb-2 block text-sm font-medium text-zinc-300">Excerpt *</label>
+            <textarea id="excerpt" name="excerpt" value={form.excerpt} onChange={updateField} required minLength={10} maxLength={300} rows={3} placeholder="A short summary of this project..." className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
+            <p className="mt-1 text-xs text-zinc-500">{form.excerpt.length}/300 characters</p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Technology Used (comma separated)" name="techStack" value={form.techStack} onChange={updateField} placeholder="Next.js, MongoDB, Tailwind CSS" />
+          </div>
 
           <div className="border-t border-zinc-800 pt-6">
             <h2 className="mb-4 font-semibold">Project Cover Image</h2>
@@ -311,10 +308,49 @@ export default function ProjectForm({ projectId }) {
             </div>
           </div>
 
+          <section className="space-y-4 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 sm:p-6">
+            <div>
+              <h2 className="text-lg font-semibold">Project Description *</h2>
+              <p className="mt-1 text-xs text-zinc-500">Use the toolbar to format your project details.</p>
+            </div>
+            <input ref={editorImageInputRef} type="file" accept="image/*" className="hidden" onChange={handleEditorImageUpload} />
+            <div className="flex flex-wrap gap-2 border-b border-zinc-800 pb-4">
+              <ToolbarButton label="Bold" active={editor?.isActive("bold")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBold().run()}><Bold size={17} /></ToolbarButton>
+              <ToolbarButton label="Italic" active={editor?.isActive("italic")} disabled={!editor} onClick={() => editor?.chain().focus().toggleItalic().run()}><Italic size={17} /></ToolbarButton>
+              <ToolbarButton label="Underline" active={editor?.isActive("underline")} disabled={!editor} onClick={() => editor?.chain().focus().toggleUnderline().run()}><UnderlineIcon size={17} /></ToolbarButton>
+              <ToolbarButton label="Heading 1" active={editor?.isActive("heading", { level: 1 })} disabled={!editor} onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()}><Heading1 size={17} /></ToolbarButton>
+              <ToolbarButton label="Heading 2" active={editor?.isActive("heading", { level: 2 })} disabled={!editor} onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}><Heading2 size={17} /></ToolbarButton>
+              <ToolbarButton label="Bullet List" active={editor?.isActive("bulletList")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBulletList().run()}><List size={17} /></ToolbarButton>
+              <ToolbarButton label="Numbered List" active={editor?.isActive("orderedList")} disabled={!editor} onClick={() => editor?.chain().focus().toggleOrderedList().run()}><ListOrdered size={17} /></ToolbarButton>
+              <ToolbarButton label="Blockquote" active={editor?.isActive("blockquote")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBlockquote().run()}><Quote size={17} /></ToolbarButton>
+              <ToolbarButton label="Insert Link" disabled={!editor} onClick={insertLink}><LinkIcon size={17} /></ToolbarButton>
+              <ToolbarButton label="Upload Image" disabled={!editor || uploadingEditorImage} onClick={() => editorImageInputRef.current?.click()}>{uploadingEditorImage ? <Loader2 size={17} className="animate-spin" /> : <ImageIcon size={17} />}</ToolbarButton>
+              <ToolbarButton label="Undo" disabled={!editor} onClick={() => editor?.chain().focus().undo().run()}><Undo size={17} /></ToolbarButton>
+              <ToolbarButton label="Redo" disabled={!editor} onClick={() => editor?.chain().focus().redo().run()}><Redo size={17} /></ToolbarButton>
+            </div>
+            <div className="overflow-hidden rounded-lg border border-zinc-800">
+              <EditorContent editor={editor} />
+            </div>
+            {uploadingEditorImage && <p className="text-sm text-[var(--accent)]">Uploading image to Cloudinary...</p>}
+          </section>
+
           <div className="grid gap-5 border-t border-zinc-800 pt-6 sm:grid-cols-2">
             <Field label="Live Project URL" name="liveUrl" value={form.liveUrl} onChange={updateField} placeholder="https://example.com" />
             <Field label="GitHub Repository URL" name="githubUrl" value={form.githubUrl} onChange={updateField} placeholder="https://github.com/..." />
           </div>
+
+          <section className="space-y-5 border-t border-zinc-800 pt-6">
+            <div>
+              <h2 className="text-lg font-semibold">SEO Settings</h2>
+              <p className="mt-1 text-xs text-zinc-500">Optional metadata used by search engines and social previews.</p>
+            </div>
+            <Field label="SEO Title" name="seoTitle" value={form.seoTitle} onChange={updateField} maxLength={180} placeholder="SEO-friendly project title" />
+            <div>
+              <label htmlFor="seoDescription" className="mb-2 block text-sm font-medium text-zinc-300">SEO Description</label>
+              <textarea id="seoDescription" name="seoDescription" value={form.seoDescription} onChange={updateField} maxLength={320} rows={3} placeholder="Describe this project for search results..." className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
+              <p className="mt-1 text-xs text-zinc-500">{form.seoDescription.length}/320 characters</p>
+            </div>
+          </section>
 
           <div className="flex flex-col gap-4 border-t border-zinc-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
