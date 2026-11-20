@@ -1,13 +1,17 @@
-
 import Link from "next/link";
 
 export default function NotFound() {
   return (
     <section className="min-h-screen flex items-center justify-center bg-[#080D0B] px-5">
       <div className="text-center max-w-2xl">
-
         {/* 404 Number */}
-        <h1 className="text-[120px] md:text-[200px] font-black leading-none tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-[#00E187] to-[#007F4B]">
+        <h1
+          className="text-[120px] md:text-[200px] font-black leading-none tracking-tighter text-transparent bg-clip-text"
+          style={{
+            backgroundImage:
+              "linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent) 55%, #007F4B))",
+          }}
+        >
           404
         </h1>
 
@@ -25,7 +29,12 @@ export default function NotFound() {
         {/* Home Button */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 mt-8 px-8 py-3 rounded-full bg-[#00E187] text-black font-bold hover:bg-[#00c975] hover:scale-105 transition-all duration-300 shadow-[0_0_25px_rgba(0,225,135,0.25)]"
+          className="inline-flex items-center gap-2 mt-8 px-8 py-3 rounded-full text-black font-bold hover:brightness-90 hover:scale-105 transition-all duration-300"
+          style={{
+            backgroundColor: "var(--accent)",
+            boxShadow:
+              "0 0 25px color-mix(in srgb, var(--accent) 25%, transparent)",
+          }}
         >
           ← Back to Home
         </Link>
@@ -33,7 +42,6 @@ export default function NotFound() {
         <p className="text-gray-600 text-xs mt-12 tracking-widest uppercase">
           Error Code: 404
         </p>
-
       </div>
     </section>
   );
