@@ -49,10 +49,12 @@ export async function generateMetadata({ params }) {
     const title = post.seoTitle || post.title;
     const description =
         post.seoDescription || post.excerpt;
+    const keywords = Array.isArray(post.seoKeywords) ? post.seoKeywords : [];
 
     return {
         title,
         description,
+        keywords,
         alternates: {
             canonical: `/blog/${post.slug}`,
         },
@@ -289,6 +291,7 @@ export default async function BlogDetailsPage({ params }) {
         "@type": "BlogPosting",
         headline: post.title,
         description: post.seoDescription || post.excerpt,
+        keywords: Array.isArray(post.seoKeywords) ? post.seoKeywords.join(", ") : undefined,
         image: post.coverImage?.url || undefined,
         datePublished: post.publishedAt
             ? new Date(post.publishedAt).toISOString()
