@@ -2,6 +2,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { connectDB } from "../../lib/db";
+import Post from "../../models/Post";
 import {
     ArrowLeft,
     CalendarDays,
@@ -10,29 +12,20 @@ import {
     BookOpen,
 } from "lucide-react";
 
-const SITE_URL =
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const SITE_URL = "https://mohammadsami.vercel.app";
 
 async function getPost(slug) {
     try {
-        const response = await fetch(
-            `${SITE_URL}/api/blog/${encodeURIComponent(slug)}`,
-            {
-                cache: "no-store",
-            }
-        );
+        await connectDB();
 
-        if (response.status === 404) return null;
+        const post = await Post.findOne({
+            slug,
+            status: "published",
+        }).lean();
 
-        if (!response.ok) {
-            throw new Error("Failed to fetch blog post");
-        }
-
-        const data = await response.json();
-
-        return data.success ? data.post : null;
+        return post || null;
     } catch (error) {
-        console.error("Blog details fetch error:", error);
+        console.error("Blog details database error:", error);
         return null;
     }
 }
