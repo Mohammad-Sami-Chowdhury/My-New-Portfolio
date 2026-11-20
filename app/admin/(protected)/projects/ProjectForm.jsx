@@ -165,8 +165,10 @@ export default function ProjectForm({ projectId }) {
       setSaving(false);
       return;
     }
-    if (!editor.getText().trim() && !editor.getJSON().content?.some((node) => node.type === "image")) {
-      setError("Please add a project description.");
+    const descriptionText = editor.getText().trim();
+    const hasDescriptionImage = editor.getJSON().content?.some((node) => node.type === "image");
+    if (descriptionText.length < 10 && !hasDescriptionImage) {
+      setError("Please write at least 10 characters for the project description.");
       setSaving(false);
       return;
     }
