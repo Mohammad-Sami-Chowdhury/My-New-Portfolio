@@ -19,8 +19,29 @@ const ProjectSchema = new mongoose.Schema(
 
     category: {
       type: String,
+      default: "Project",
+      trim: true,
+    },
+
+    excerpt: {
+      type: String,
       required: true,
       trim: true,
+      maxlength: 300,
+    },
+
+    seoTitle: {
+      type: String,
+      default: "",
+      trim: true,
+      maxlength: 180,
+    },
+
+    seoDescription: {
+      type: String,
+      default: "",
+      trim: true,
+      maxlength: 320,
     },
 
     description: {
