@@ -6,7 +6,7 @@ export async function generateMetadata({ params }) {
     const { slug } = await params;
     await connectDB();
     const project = await Project.findOne({ slug, status: "published" })
-      .select("title seoTitle seoDescription excerpt coverImage")
+      .select("title seoTitle seoDescription seoKeywords excerpt coverImage")
       .lean();
 
     if (!project) {
@@ -26,6 +26,7 @@ export async function generateMetadata({ params }) {
     return {
       title,
       description,
+      keywords: Array.isArray(project.seoKeywords) ? project.seoKeywords : [],
       alternates: { canonical: "/projects/" + slug },
       openGraph: {
         type: "article",
