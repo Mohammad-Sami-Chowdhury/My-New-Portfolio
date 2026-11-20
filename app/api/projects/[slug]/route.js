@@ -13,7 +13,7 @@ export async function GET(request, { params }) {
       slug,
       status: "published",
     })
-      .select("title slug category excerpt description seoTitle seoDescription techStack coverImage liveUrl githubUrl featured publishedAt createdAt")
+      .select("title slug category excerpt description seoTitle seoDescription seoKeywords techStack coverImage liveUrl githubUrl featured publishedAt createdAt")
       .lean();
 
     if (!project) {
