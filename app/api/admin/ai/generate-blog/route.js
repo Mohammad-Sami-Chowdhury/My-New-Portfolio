@@ -69,6 +69,7 @@ Requirements:
 - If the topic involves recent events or changing facts, avoid claiming unverified current details.
 - Return valid URL-friendly English slug text, even when the article language is Bengali.
 - SEO title should be concise (maximum 70 characters); SEO description maximum 160 characters.
+- Generate 5 to 10 highly relevant SEO keyword phrases based on the article topic and content. Avoid keyword stuffing and unrelated terms.
 - Estimate reading time as a whole number of minutes, at least 1.
 - contentHtml must contain semantic HTML using only: h2, h3, p, ul, ol, li, blockquote, strong, em, and a.
 - Do not include html, head, body, script, style, iframe, image, or other tags. Do not add CSS or event attributes.
@@ -106,6 +107,7 @@ Requirements:
                                 contentHtml: { type: "string" },
                                 seoTitle: { type: "string" },
                                 seoDescription: { type: "string" },
+                                seoKeywords: { type: "array", items: { type: "string" } },
                                 readingTime: { type: "integer" },
                             },
                             required: [
@@ -117,6 +119,7 @@ Requirements:
                                 "contentHtml",
                                 "seoTitle",
                                 "seoDescription",
+                                "seoKeywords",
                                 "readingTime",
                             ],
                             additionalProperties: false,
@@ -197,6 +200,9 @@ Requirements:
                 contentHtml: blog.contentHtml,
                 seoTitle: String(blog.seoTitle || "").slice(0, 70),
                 seoDescription: String(blog.seoDescription || "").slice(0, 160),
+                seoKeywords: Array.isArray(blog.seoKeywords)
+                    ? [...new Set(blog.seoKeywords.filter((keyword) => typeof keyword === "string").map((keyword) => keyword.trim()).filter(Boolean))].slice(0, 10).map((keyword) => keyword.slice(0, 80))
+                    : [],
                 readingTime: Math.min(120, Math.max(1, Math.round(Number(blog.readingTime) || 1))),
             },
         });
