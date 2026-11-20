@@ -27,7 +27,6 @@ export const metadata = {
   authors: [{ name: "Mohammad Sami Chowdhury", url: SITE_URL }],
   creator: "Mohammad Sami Chowdhury",
   publisher: "Mohammad Sami Chowdhury",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: SITE_URL,
