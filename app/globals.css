@@ -55,3 +55,31 @@ img, video, canvas, svg { max-width: 100%; }
 .theme-surface-soft { background: var(--surface-soft); }
 .theme-border { border-color: var(--border); }
 .theme-muted { color: var(--muted); }
+
+/* Resume GitHub calendar scrollbar */
+.github-calendar-scroll {
+  overflow-x: scroll !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #00e187 #17231d !important;
+}
+
+.github-calendar-scroll::-webkit-scrollbar {
+  display: block !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+.github-calendar-scroll::-webkit-scrollbar-track {
+  background: #17231d !important;
+  border-radius: 9999px !important;
+}
+
+.github-calendar-scroll::-webkit-scrollbar-thumb {
+  background: #00e187 !important;
+  border: 1px solid #17231d !important;
+  border-radius: 9999px !important;
+}
+
+.github-calendar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #00c77a !important;
+}
