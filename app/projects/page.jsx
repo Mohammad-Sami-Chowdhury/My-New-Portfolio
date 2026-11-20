@@ -24,7 +24,7 @@ const Project = () => {
   useEffect(() => {
     async function fetchProjects() {
       try {
-        const response = await fetch("/api/projects", { cache: "no-store" });
+        const response = await fetch("/api/projects");
         const data = await response.json();
         if (!response.ok) throw new Error(data.message || "Failed to load projects");
         setProjects(data.projects || []);
@@ -43,7 +43,7 @@ const Project = () => {
   return (
     <motion.section
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1, transition: { delay: 0.5, duration: 0.4, ease: "easeIn" } }}
+      animate={{ opacity: 1, transition: { duration: 0.18, ease: "easeOut" } }}
       className="flex min-h-[80vh] flex-col justify-center py-8 sm:py-12 xl:px-0"
     >
       <div className="container mx-auto">
