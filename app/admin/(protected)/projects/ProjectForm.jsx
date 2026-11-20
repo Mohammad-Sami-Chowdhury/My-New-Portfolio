@@ -262,10 +262,6 @@ export default function ProjectForm({ projectId }) {
             <p className="mt-1 text-xs text-zinc-500">{form.excerpt.length}/300 characters</p>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Field label="Technology Used (comma separated)" name="techStack" value={form.techStack} onChange={updateField} placeholder="Next.js, MongoDB, Tailwind CSS" />
-          </div>
-
           <div className="border-t border-zinc-800 pt-6">
             <h2 className="mb-4 font-semibold">Project Cover Image</h2>
             <label className="mb-2 block text-sm font-medium text-zinc-300">Upload image (max 5 MB)</label>
@@ -340,36 +336,27 @@ export default function ProjectForm({ projectId }) {
             {uploadingEditorImage && <p className="text-sm text-[var(--accent)]">Uploading image to Cloudinary...</p>}
           </section>
 
+          <section className="space-y-5 border-t border-zinc-800 pt-6">
+            <div>
+              <h2 className="text-lg font-semibold">SEO Settings</h2>
+              <p className="mt-1 text-xs text-zinc-500">Optional metadata used by search engines and social previews.</p>
+            </div>
+            <Field label="SEO Title" name="seoTitle" value={form.seoTitle} onChange={updateField} maxLength={180} placeholder="SEO-friendly project title" />
+            <div>
+              <label htmlFor="seoDescription" className="mb-2 block text-sm font-medium text-zinc-300">SEO Description</label>
+              <textarea id="seoDescription" name="seoDescription" value={form.seoDescription} onChange={updateField} maxLength={320} rows={3} placeholder="Describe this project for search results..." className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
+              <p className="mt-1 text-xs text-zinc-500">{form.seoDescription.length}/320 characters</p>
+            </div>
+          </section>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Technology Used (comma separated)" name="techStack" value={form.techStack} onChange={updateField} placeholder="Next.js, MongoDB, Tailwind CSS" />
+          </div>
+
           <div className="grid gap-5 border-t border-zinc-800 pt-6 sm:grid-cols-2">
             <Field label="Live Project URL" name="liveUrl" value={form.liveUrl} onChange={updateField} placeholder="https://example.com" />
             <Field label="GitHub Repository URL" name="githubUrl" value={form.githubUrl} onChange={updateField} placeholder="https://github.com/..." />
           </div>
-
-          <section className="space-y-5 border-t border-zinc-800 pt-6">
-            <div>
-              <h2 className="text-lg font-semibold">SEO Settings</h2>
-              <p className="mt-1 text-xs text-zinc-500">Optional metadata used by search engines and social previews.</p>
-            </div>
-            <Field label="SEO Title" name="seoTitle" value={form.seoTitle} onChange={updateField} maxLength={180} placeholder="SEO-friendly project title" />
-            <div>
-              <label htmlFor="seoDescription" className="mb-2 block text-sm font-medium text-zinc-300">SEO Description</label>
-              <textarea id="seoDescription" name="seoDescription" value={form.seoDescription} onChange={updateField} maxLength={320} rows={3} placeholder="Describe this project for search results..." className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
-              <p className="mt-1 text-xs text-zinc-500">{form.seoDescription.length}/320 characters</p>
-            </div>
-          </section>
-
-          <section className="space-y-5 border-t border-zinc-800 pt-6">
-            <div>
-              <h2 className="text-lg font-semibold">SEO Settings</h2>
-              <p className="mt-1 text-xs text-zinc-500">Optional metadata used by search engines and social previews.</p>
-            </div>
-            <Field label="SEO Title" name="seoTitle" value={form.seoTitle} onChange={updateField} maxLength={180} placeholder="SEO-friendly project title" />
-            <div>
-              <label htmlFor="seoDescription" className="mb-2 block text-sm font-medium text-zinc-300">SEO Description</label>
-              <textarea id="seoDescription" name="seoDescription" value={form.seoDescription} onChange={updateField} maxLength={320} rows={3} placeholder="Describe this project for search results..." className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
-              <p className="mt-1 text-xs text-zinc-500">{form.seoDescription.length}/320 characters</p>
-            </div>
-          </section>
 
           <div className="flex flex-col gap-4 border-t border-zinc-800 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
