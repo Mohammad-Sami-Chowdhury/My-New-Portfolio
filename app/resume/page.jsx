@@ -111,7 +111,7 @@ const education = {
       duration: "Apr 2023 - Dec 2024",
     },
     {
-      institution: "Mohammadpur Kendiya University College",
+      institution: "Mohammadpur Central College",
       degree: "11th & 12th Science PCM.",
       result: "80.2%",
       duration: "Sep 2024 - Present",
