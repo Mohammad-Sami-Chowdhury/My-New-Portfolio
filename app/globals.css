@@ -56,30 +56,24 @@ img, video, canvas, svg { max-width: 100%; }
 .theme-border { border-color: var(--border); }
 .theme-muted { color: var(--muted); }
 
-/* Resume GitHub calendar scrollbar */
+
+/* Keep the GitHub contribution calendar fitted inside its card */
 .github-calendar-scroll {
-  overflow-x: scroll !important;
-  scrollbar-width: thin !important;
-  scrollbar-color: #00e187 #17231d !important;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden !important;
 }
 
-.github-calendar-scroll::-webkit-scrollbar {
-  display: block !important;
-  width: 8px !important;
-  height: 8px !important;
+.github-calendar-scroll > div,
+.github-calendar-scroll .react-activity-calendar {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.github-calendar-scroll::-webkit-scrollbar-track {
-  background: #17231d !important;
-  border-radius: 9999px !important;
-}
-
-.github-calendar-scroll::-webkit-scrollbar-thumb {
-  background: #00e187 !important;
-  border: 1px solid #17231d !important;
-  border-radius: 9999px !important;
-}
-
-.github-calendar-scroll::-webkit-scrollbar-thumb:hover {
-  background: #00c77a !important;
+.github-calendar-scroll svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
 }
