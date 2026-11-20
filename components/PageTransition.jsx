@@ -1,28 +1,21 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
+export default function PageTransition({ children }) {
+  const pathname = usePathname();
 
-const PageTransition = ({children}) => {
-    const pathname = usePathname();
-  return <AnimatePresence>
-
-    <div key={pathname}>
-        <motion.div initial={{opacity: 1}}
-        animate = {{
-            opacity: 0,
-            transition: {delay: 1, duration: 0.4, ease: "easeInOut"}
-        }}
-        className="h-screen w-screen fixed bg-primary top-0 pointer-events-none"
-        
-        />
-
-
-
-    {children}
-    </div>
-  </AnimatePresence>;
+  // The old full-screen overlay waited one second on every navigation.
+  // A short content fade keeps the transition without blocking the page.
+  return (
+    <motion.div
+      key={pathname}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.16, ease: "easeOut" }}
+    >
+      {children}
+    </motion.div>
+  );
 }
-
-export default PageTransition
