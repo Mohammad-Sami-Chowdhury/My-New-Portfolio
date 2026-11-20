@@ -55,6 +55,7 @@ const updateSchema = z.object({
   featured: z.boolean().optional(),
   seoTitle: z.string().max(70).optional(),
   seoDescription: z.string().max(160).optional(),
+  seoKeywords: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
 });
 
 // ======================================
