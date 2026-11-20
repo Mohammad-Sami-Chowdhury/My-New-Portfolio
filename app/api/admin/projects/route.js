@@ -28,7 +28,7 @@ const projectSchema = z.object({
   title: z.string().trim().min(3).max(180),
   slug: z.string().trim().optional(),
   category: z.string().trim().min(1).max(80),
-  description: z.string().trim().min(10).max(2000),
+  description: z.string().trim().min(10).max(20000),
   techStack: z.array(z.string().trim().min(1)).default([]),
 
   coverImage: z
