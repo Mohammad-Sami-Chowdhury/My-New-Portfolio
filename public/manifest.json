@@ -8,8 +8,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#1C1C22",
+  "background_color": "#080D0B",
+  "theme_color": "#080D0B",
   "categories": [
     "portfolio",
     "business",
