@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useEditor, EditorContent } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
+import TiptapImage from "@tiptap/extension-image";
+import LinkExtension from "@tiptap/extension-link";
+import Underline from "@tiptap/extension-underline";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -11,6 +16,17 @@ import {
     Image as ImageIcon,
     Upload,
     X,
+    Bold,
+    Italic,
+    Underline as UnderlineIcon,
+    Heading1,
+    Heading2,
+    List,
+    ListOrdered,
+    Link as LinkIcon,
+    Quote,
+    Undo,
+    Redo,
 } from "lucide-react";
 import { uploadToCloudinary } from "../../../../../lib/uploadToCloudinary";
 import { deleteBlogCover } from "../../../../../lib/deleteBlogCover";
@@ -18,11 +34,14 @@ import { deleteBlogCover } from "../../../../../lib/deleteBlogCover";
 export default function EditPostForm({ postId }) {
     const router = useRouter();
     const fileInputRef = useRef(null);
+    const editorImageInputRef = useRef(null);
     const temporaryCoverPublicIdRef = useRef("");
 
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [uploadingImage, setUploadingImage] = useState(false);
+    const [uploadingEditorImage, setUploadingEditorImage] = useState(false);
+    const [initialContent, setInitialContent] = useState(null);
 
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
@@ -37,12 +56,37 @@ export default function EditPostForm({ postId }) {
         coverImageUrl: "",
         coverImagePublicId: "",
         coverImageAlt: "",
-        content: "",
         status: "draft",
         featured: false,
         seoTitle: "",
         seoDescription: "",
     });
+
+    // Tiptap editor (same configuration as the Create Post page).
+    const editor = useEditor({
+        extensions: [
+            StarterKit,
+            Underline,
+            TiptapImage,
+            LinkExtension.configure({
+                openOnClick: false,
+                HTMLAttributes: { class: "text-[var(--accent)] underline" },
+            }),
+        ],
+        content: { type: "doc", content: [{ type: "paragraph", content: [] }] },
+        immediatelyRender: false,
+        editorProps: {
+            attributes: {
+                class: "min-h-[350px] w-full bg-[#1C1C22] p-4 text-white outline-none prose prose-invert max-w-none",
+            },
+        },
+    });
+
+    // Load the saved Tiptap document once both the post and editor are ready.
+    useEffect(() => {
+        if (!editor || !initialContent) return;
+        editor.commands.setContent(initialContent);
+    }, [editor, initialContent]);
 
     // Fetch Existing Post
     useEffect(() => {
@@ -72,15 +116,24 @@ export default function EditPostForm({ postId }) {
                     coverImageUrl: post.coverImage?.url || "",
                     coverImagePublicId: post.coverImage?.publicId || "",
                     coverImageAlt: post.coverImage?.alt || "",
-                    content:
-                        typeof post.content === "string"
-                            ? post.content
-                            : JSON.stringify(post.content || {}, null, 2),
                     status: post.status || "draft",
                     featured: post.featured || false,
                     seoTitle: post.seoTitle || "",
                     seoDescription: post.seoDescription || "",
                 });
+
+                let savedContent = post.content;
+                if (typeof savedContent === "string") {
+                    try {
+                        savedContent = JSON.parse(savedContent);
+                    } catch {
+                        savedContent = null;
+                    }
+                }
+                if (!savedContent || typeof savedContent !== "object" || savedContent.type !== "doc") {
+                    savedContent = { type: "doc", content: [{ type: "paragraph" }] };
+                }
+                setInitialContent(savedContent);
             } catch (err) {
                 setError(err.message || "Something went wrong");
             } finally {
@@ -174,6 +227,37 @@ export default function EditPostForm({ postId }) {
         }
     };
 
+    // Upload an image inside the article editor.
+    const handleEditorImageUpload = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file || !editor) return;
+
+        setUploadingEditorImage(true);
+        setError("");
+        try {
+            const uploaded = await uploadToCloudinary(file);
+            editor.chain().focus().setImage({ src: uploaded.url, alt: file.name }).run();
+        } catch (err) {
+            setError(err.message || "Editor image upload failed.");
+        } finally {
+            setUploadingEditorImage(false);
+            e.target.value = "";
+        }
+    };
+
+    const insertLink = () => {
+        if (!editor) return;
+        const value = window.prompt("Enter link URL:");
+        if (!value) return;
+        try {
+            const url = new URL(value);
+            if (!["http:", "https:"].includes(url.protocol)) throw new Error("Invalid protocol");
+            editor.chain().focus().extendMarkRange("link").setLink({ href: url.href }).run();
+        } catch {
+            setError("Please enter a valid HTTP or HTTPS URL.");
+        }
+    };
+
     // Update Post
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -194,20 +278,16 @@ export default function EditPostForm({ postId }) {
             return;
         }
 
-        let parsedContent;
+        if (!editor) {
+            setError("Editor is not ready.");
+            setSaving(false);
+            return;
+        }
 
-        try {
-            parsedContent = JSON.parse(form.content);
-
-            if (
-                !parsedContent ||
-                typeof parsedContent !== "object" ||
-                !parsedContent.type
-            ) {
-                throw new Error("Invalid editor JSON");
-            }
-        } catch {
-            setError("Content must be valid Tiptap JSON.");
+        const parsedContent = editor.getJSON();
+        const hasImage = parsedContent.content?.some((node) => node.type === "image");
+        if (!editor.getText().trim() && !hasImage) {
+            setError("Please write some post content.");
             setSaving(false);
             return;
         }
@@ -328,6 +408,13 @@ export default function EditPostForm({ postId }) {
                     onSubmit={handleSubmit}
                     className="space-y-6 rounded-xl border border-white/10 bg-[#171717] p-4 sm:p-6"
                 >
+                    <input
+                        ref={editorImageInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleEditorImageUpload}
+                        className="hidden"
+                    />
 
                     {/* Title */}
                     <div>
@@ -540,26 +627,31 @@ export default function EditPostForm({ postId }) {
                         />
                     </div>
 
-                    {/* Content */}
-                    <div>
-                        <label className="mb-2 block text-sm font-medium">
-                            Content (Tiptap JSON) *
-                        </label>
+                    {/* Rich Text Editor */}
+                    <section className="space-y-4 rounded-xl border border-white/10 bg-[#171717] p-4 sm:p-6">
+                        <h2 className="text-xl font-semibold">Post Content *</h2>
 
-                        <textarea
-                            name="content"
-                            value={form.content}
-                            onChange={handleChange}
-                            required
-                            rows={14}
-                            spellCheck={false}
-                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 font-mono text-sm outline-none focus:border-[var(--accent)]"
-                        />
+                        <div className="flex flex-wrap gap-2 border-b border-white/10 pb-4">
+                            <ToolbarButton label="Bold" active={editor?.isActive("bold")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBold().run()}><Bold size={17} /></ToolbarButton>
+                            <ToolbarButton label="Italic" active={editor?.isActive("italic")} disabled={!editor} onClick={() => editor?.chain().focus().toggleItalic().run()}><Italic size={17} /></ToolbarButton>
+                            <ToolbarButton label="Underline" active={editor?.isActive("underline")} disabled={!editor} onClick={() => editor?.chain().focus().toggleUnderline().run()}><UnderlineIcon size={17} /></ToolbarButton>
+                            <ToolbarButton label="Heading 1" active={editor?.isActive("heading", { level: 1 })} disabled={!editor} onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()}><Heading1 size={17} /></ToolbarButton>
+                            <ToolbarButton label="Heading 2" active={editor?.isActive("heading", { level: 2 })} disabled={!editor} onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()}><Heading2 size={17} /></ToolbarButton>
+                            <ToolbarButton label="Bullet List" active={editor?.isActive("bulletList")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBulletList().run()}><List size={17} /></ToolbarButton>
+                            <ToolbarButton label="Numbered List" active={editor?.isActive("orderedList")} disabled={!editor} onClick={() => editor?.chain().focus().toggleOrderedList().run()}><ListOrdered size={17} /></ToolbarButton>
+                            <ToolbarButton label="Blockquote" active={editor?.isActive("blockquote")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBlockquote().run()}><Quote size={17} /></ToolbarButton>
+                            <ToolbarButton label="Insert Link" disabled={!editor} onClick={insertLink}><LinkIcon size={17} /></ToolbarButton>
+                            <ToolbarButton label="Upload Image" disabled={!editor || uploadingEditorImage} onClick={() => editorImageInputRef.current?.click()}>{uploadingEditorImage ? <Loader2 size={17} className="animate-spin" /> : <ImageIcon size={17} />}</ToolbarButton>
+                            <ToolbarButton label="Undo" disabled={!editor} onClick={() => editor?.chain().focus().undo().run()}><Undo size={17} /></ToolbarButton>
+                            <ToolbarButton label="Redo" disabled={!editor} onClick={() => editor?.chain().focus().redo().run()}><Redo size={17} /></ToolbarButton>
+                        </div>
 
-                        <p className="mt-2 text-xs text-gray-500">
-                            This field currently accepts valid Tiptap JSON.
-                        </p>
-                    </div>
+                        <div className="overflow-hidden rounded-lg border border-white/10">
+                            <EditorContent editor={editor} />
+                        </div>
+                        {uploadingEditorImage && <p className="flex items-center gap-2 text-sm text-[var(--accent)]"><Loader2 size={16} className="animate-spin" />Uploading image to Cloudinary...</p>}
+                        <p className="text-xs text-gray-500">Edit your article using the formatting toolbar. Existing content is loaded automatically.</p>
+                    </section>
 
                     {/* Status */}
                     <div>
@@ -625,7 +717,7 @@ export default function EditPostForm({ postId }) {
                     <div className="flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:flex-wrap">
                         <button
                             type="submit"
-                            disabled={saving || uploadingImage}
+                            disabled={saving || uploadingImage || uploadingEditorImage || !editor}
                             className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-6"
                         >
                             {saving ? (
@@ -651,5 +743,25 @@ export default function EditPostForm({ postId }) {
                 </form>
             </div>
         </main>
+    );
+}
+
+function ToolbarButton({ children, onClick, active = false, disabled = false, label }) {
+    return (
+        <button
+            type="button"
+            title={label}
+            aria-label={label}
+            disabled={disabled}
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={onClick}
+            className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                active
+                    ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
+                    : "border-white/10 text-gray-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            }`}
+        >
+            {children}
+        </button>
     );
 }
