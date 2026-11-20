@@ -115,7 +115,7 @@ export default function RootLayout({ children }) {
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#0f172a" />
+        <meta name="theme-color" content="#080D0B" />
       </head>
       <body className={jetbrainsMono.variable}>
         <ThemeProvider>
