@@ -16,6 +16,7 @@ import Image from "next/image";
 import WorkSliderBtns from "@/components/WorkSliderBtns";
 
 const Project = () => {
+  const getPlainDescription = (value = "") => value.replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
   const [projects, setProjects] = useState([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -75,7 +76,7 @@ const Project = () => {
                   {project.category} {project.category?.toLowerCase().includes("library") ? "" : "Project"}
                 </h3>
 
-                <p className="text-white/60">{project.description}</p>
+                <p className="text-white/60">{getPlainDescription(project.description)}</p>
 
                 <ul className="flex flex-wrap gap-2">
                   {(project.techStack || []).map((item, index) => (
