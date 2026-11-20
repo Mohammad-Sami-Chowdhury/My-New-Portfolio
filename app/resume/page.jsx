@@ -358,7 +358,42 @@ const Resume = () => {
                     );
                   })}
                 </ul>
-              <div className="max-w-full overflow-x-auto"><GitHubCalendar username="Mohammad-Sami-Chowdhury" /></div>
+              <section className="mt-10 w-full max-w-full overflow-hidden rounded-2xl border border-white/10 bg-[#111815] p-4 shadow-[0_12px_40px_rgba(0,0,0,0.18)] sm:p-6">
+                <div className="mb-6 flex flex-col gap-2 text-left sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <span className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                      <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_#00E187]" />
+                      Open Source Journey
+                    </span>
+                    <h4 className="text-2xl font-bold text-white sm:text-3xl">GitHub Activity</h4>
+                    <p className="mt-1 text-sm text-white/50">A visual overview of my coding consistency and contributions.</p>
+                  </div>
+                  <a
+                    href="https://github.com/Mohammad-Sami-Chowdhury"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-fit rounded-full border border-accent/30 px-4 py-2 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-[#080D0B]"
+                  >
+                    View GitHub Profile <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <div className="w-full overflow-x-auto pb-2 [scrollbar-color:#00E18733_transparent] [scrollbar-width:thin]">
+                  <div className="min-w-[620px]">
+                    <GitHubCalendar
+                      username="Mohammad-Sami-Chowdhury"
+                      colorScheme="dark"
+                      blockSize={12}
+                      blockMargin={4}
+                      fontSize={12}
+                      showWeekdayLabels
+                      theme={{
+                        dark: ["#17231D", "#0E6848", "#079B63", "#00C77A", "#00E187"],
+                      }}
+                    />
+                  </div>
+                </div>
+                <p className="mt-3 text-left text-xs text-white/35">Contribution activity provided by GitHub.</p>
+              </section>
               </div>
             </TabsContent>
           </div>
