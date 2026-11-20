@@ -3,7 +3,7 @@
 @tailwind utilities;
 :root {
   color-scheme: dark;
-  --page-bg: #1c1c22;
+  --page-bg: #080D0B;
   --surface: #25252d;
   --surface-soft: #202027;
   --foreground: #f8fafc;
