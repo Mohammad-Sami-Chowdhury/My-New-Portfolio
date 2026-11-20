@@ -3,7 +3,6 @@ import { JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Header from "@/components/Header";
 import PageTransition from "@/components/PageTransition";
-import StairTransition from "@/components/StairTransition";
 import Footer from "../components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import AccentColorWidget from "@/components/AccentColorWidget";
@@ -98,7 +97,6 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <Header />
           <AccentColorWidget />
-          <StairTransition />
           <PageTransition>{children}</PageTransition>
           <Footer />
         </ThemeProvider>
