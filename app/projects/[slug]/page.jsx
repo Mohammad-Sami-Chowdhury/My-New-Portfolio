@@ -54,7 +54,7 @@ export default function ProjectDetailsPage() {
 
         <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-accent">{project.category}</p>
         <h1 className="max-w-4xl break-words text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">{project.title}</h1>
-        <p className="mt-5 max-w-3xl break-words text-sm leading-7 text-white/60 sm:mt-6 sm:text-base sm:leading-8">{project.description}</p>
+        <div className="project-content blog-content mt-5 max-w-3xl break-words text-sm leading-7 text-white/70 sm:mt-6 sm:text-base sm:leading-8" dangerouslySetInnerHTML={{ __html: project.description || "" }} />
 
         {project.coverImage?.url && (
           <div className="relative mt-8 h-[260px] w-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 sm:mt-10 sm:h-[380px] md:h-[480px]">
