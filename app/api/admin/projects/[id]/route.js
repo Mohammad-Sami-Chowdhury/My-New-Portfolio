@@ -32,8 +32,7 @@ const updateSchema = z.object({
   techStack: z.array(z.string().trim().min(1)).optional(),
   seoTitle: z.string().trim().max(180).optional(),
   seoDescription: z.string().trim().max(320).optional(),
-  seoTitle: z.string().trim().max(180).optional(),
-  seoDescription: z.string().trim().max(320).optional(),
+  seoKeywords: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
   coverImage: z.object({
     url: z.string().trim().url().or(z.literal("")),
     publicId: z.string().trim(),
