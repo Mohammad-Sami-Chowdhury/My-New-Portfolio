@@ -81,6 +81,11 @@ const PostSchema = new mongoose.Schema(
       default: "",
     },
 
+    seoKeywords: {
+      type: [String],
+      default: [],
+    },
+
     publishedAt: {
       type: Date,
       default: null,
