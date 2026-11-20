@@ -74,7 +74,7 @@ export default function ProjectForm({ projectId }) {
           title: item.title || "",
           slug: item.slug || "",
           category: item.category || "Project",
-          excerpt: item.excerpt || "",
+          excerpt: item.excerpt || (item.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300),
           description: item.description || "",
           seoTitle: item.seoTitle || "",
           seoDescription: item.seoDescription || "",
