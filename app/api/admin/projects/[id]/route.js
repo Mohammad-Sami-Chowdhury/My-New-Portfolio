@@ -26,9 +26,12 @@ const optionalUrl = z.string().trim().url().or(z.literal("")).optional();
 const updateSchema = z.object({
   title: z.string().trim().min(3).max(180).optional(),
   slug: z.string().trim().optional(),
-  category: z.string().trim().min(1).max(80).optional(),
+  category: z.string().trim().max(80).optional(),
+  excerpt: z.string().trim().min(10).max(300).optional(),
   description: z.string().trim().min(10).max(20000).optional(),
   techStack: z.array(z.string().trim().min(1)).optional(),
+  seoTitle: z.string().trim().max(180).optional(),
+  seoDescription: z.string().trim().max(320).optional(),
   coverImage: z.object({
     url: z.string().trim().url().or(z.literal("")),
     publicId: z.string().trim(),
