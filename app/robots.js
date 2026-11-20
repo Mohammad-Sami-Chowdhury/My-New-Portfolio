@@ -1,15 +1,15 @@
+const SITE_URL = "https://mohammadsami.vercel.app";
 
 export default function robots() {
-  const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-  ).replace(/\/+$/, "");
-
   return {
-    rules: {
-      userAgent: "*",
-      allow: ["/", "/blog/"],
-      disallow: ["/admin/", "/api/"],
-    },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/admin/", "/api/"],
+      },
+    ],
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }
