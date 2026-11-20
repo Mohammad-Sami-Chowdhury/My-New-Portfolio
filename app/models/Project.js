@@ -44,6 +44,11 @@ const ProjectSchema = new mongoose.Schema(
       maxlength: 320,
     },
 
+    seoKeywords: {
+      type: [String],
+      default: [],
+    },
+
     description: {
       type: String,
       required: true,
