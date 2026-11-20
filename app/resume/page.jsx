@@ -377,14 +377,14 @@ const Resume = () => {
                     View GitHub Profile <span aria-hidden="true">↗</span>
                   </a>
                 </div>
-                <div className="github-calendar-scroll w-full overflow-x-auto pb-2">
-                  <div className="min-w-[620px]">
+                <div className="github-calendar-scroll w-full min-w-0 overflow-hidden pb-2">
+                  <div className="w-full min-w-0">
                     <GitHubCalendar
                       username="Mohammad-Sami-Chowdhury"
                       colorScheme="dark"
-                      blockSize={12}
-                      blockMargin={4}
-                      fontSize={12}
+                      blockSize={10}
+                      blockMargin={3}
+                      fontSize={11}
                       showWeekdayLabels
                       theme={{
                         dark: ["#17231D", "#0E6848", "#079B63", "#00C77A", "#00E187"],
