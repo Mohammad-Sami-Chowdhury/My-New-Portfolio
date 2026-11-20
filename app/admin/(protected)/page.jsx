@@ -37,7 +37,7 @@ export default function AdminDashboard() {
   };
 
   return (
-    <main className="min-h-screen bg-[#1C1C22] px-4 py-6 text-white sm:p-6 md:p-10">
+    <main className="min-h-screen bg-[#080D0B] px-4 py-6 text-white sm:p-6 md:p-10">
       <div className="mx-auto max-w-7xl">
 
         {/* Header */}
