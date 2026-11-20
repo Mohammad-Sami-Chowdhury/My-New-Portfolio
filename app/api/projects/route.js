@@ -21,6 +21,7 @@ export async function GET(request) {
       );
       filter.$or = [
         { title: { $regex: escapedSearch, $options: "i" } },
+        { excerpt: { $regex: escapedSearch, $options: "i" } },
         { description: { $regex: escapedSearch, $options: "i" } },
         { category: { $regex: escapedSearch, $options: "i" } },
         { techStack: { $regex: escapedSearch, $options: "i" } },
@@ -29,7 +30,7 @@ export async function GET(request) {
 
     const [projects, categories] = await Promise.all([
       Project.find(filter)
-        .select("title slug category description techStack coverImage liveUrl githubUrl featured publishedAt createdAt")
+        .select("title slug category excerpt description techStack coverImage liveUrl githubUrl featured publishedAt createdAt")
         .sort({ featured: -1, publishedAt: -1, createdAt: -1 })
         .lean(),
       Project.distinct("category", { status: "published" }),
