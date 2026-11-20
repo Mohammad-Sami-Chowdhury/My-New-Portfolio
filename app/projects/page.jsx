@@ -43,7 +43,7 @@ const Project = () => {
   return (
     <motion.section
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1, transition: { duration: 0.18, ease: "easeOut" } }}
+      animate={{ opacity: 1, transition: { duration: 0.4, delay: 0, ease: "easeIn" } }}
       className="flex min-h-[80vh] flex-col justify-center py-8 sm:py-12 xl:px-0"
     >
       <div className="container mx-auto">

@@ -4,7 +4,7 @@ import Photo from "@/components/Photo";
 import Social from "@/components/Social";
 import Stats from "@/components/Stats";
 import { Button } from "@/components/ui/button";
-import { Code } from "lucide-react";
+import { motion } from "framer-motion";
 import { FiDownload } from "react-icons/fi";
 import { TypeAnimation } from "react-type-animation";
 
@@ -20,7 +20,13 @@ const Home = () => {
 
   return (
     <>
-      <section className="min-h-full w-full">
+      <motion.section
+        initial={{ opacity: 0 }}
+        animate={{
+          opacity: 1,
+          transition: { delay: 0, duration: 0.4, ease: "easeIn" },
+        }}
+        className="min-h-full w-full">
         <div className="container mx-auto h-full">
           <div className="flex flex-col items-center justify-between gap-8 py-8 sm:py-10 xl:flex-row xl:gap-10 xl:pt-8 xl:pb-24">
             {/* Text */}
@@ -82,7 +88,7 @@ const Home = () => {
           </div>
         </div>
         <Stats />
-      </section>
+      </motion.section>
     </>
   );
 };

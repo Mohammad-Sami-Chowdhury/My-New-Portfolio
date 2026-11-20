@@ -20,7 +20,7 @@ const Services = () => {
             initial={{ opacity: 0 }}
             animate={{
               opacity: 1,
-              transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+              transition: { delay: 0, duration: 0.4, ease: "easeIn" },
             }}
             className="grid grid-cols-1 gap-10 sm:gap-12 md:grid-cols-2 md:gap-10 xl:gap-[60px]"
           >
