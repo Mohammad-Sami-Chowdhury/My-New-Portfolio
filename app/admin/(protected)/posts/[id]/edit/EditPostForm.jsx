@@ -156,6 +156,26 @@ export default function EditPostForm({ postId }) {
         }));
     };
 
+    // Allow a cover image to be supplied through an external URL.
+    const handleCoverUrlChange = (event) => {
+        const value = event.target.value;
+        const temporaryPublicId = temporaryCoverPublicIdRef.current;
+        temporaryCoverPublicIdRef.current = "";
+
+        setForm((prev) => ({
+            ...prev,
+            coverImageUrl: value,
+            coverImagePublicId: "",
+        }));
+
+        // Clean up only an image uploaded during this edit session.
+        if (temporaryPublicId) {
+            deleteBlogCover(temporaryPublicId).catch((cleanupError) => {
+                console.error("Temporary cover cleanup failed:", cleanupError);
+            });
+        }
+    };
+
     // Upload Cover Image
     const handleImageUpload = async (e) => {
         const file = e.target.files?.[0];
@@ -280,6 +300,23 @@ export default function EditPostForm({ postId }) {
 
         if (!editor) {
             setError("Editor is not ready.");
+            setSaving(false);
+            return;
+        }
+
+        if (!form.coverImageUrl.trim()) {
+            setError("Please upload a cover image or paste an image URL.");
+            setSaving(false);
+            return;
+        }
+
+        try {
+            const coverUrl = new URL(form.coverImageUrl.trim());
+            if (!["http:", "https:"].includes(coverUrl.protocol)) {
+                throw new Error();
+            }
+        } catch {
+            setError("Please enter a valid HTTP or HTTPS image URL.");
             setSaving(false);
             return;
         }
@@ -548,6 +585,7 @@ export default function EditPostForm({ postId }) {
                                     alt={form.coverImageAlt || "Cover preview"}
                                     width={1200}
                                     height={600}
+                                    unoptimized
                                     className="h-64 w-full object-cover"
                                 />
 
@@ -610,6 +648,24 @@ export default function EditPostForm({ postId }) {
                                 {uploadingImage ? "Uploading..." : "Change Image"}
                             </button>
                         )}
+                    </div>
+
+                    {/* External Cover Image URL */}
+                    <div className="mt-4">
+                        <label className="mb-2 block text-sm font-medium">
+                            Or paste an Image URL
+                        </label>
+                        <input
+                            type="url"
+                            name="coverImageUrl"
+                            value={form.coverImageUrl}
+                            onChange={handleCoverUrlChange}
+                            placeholder="https://example.com/image.jpg"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
+                        />
+                        <p className="mt-2 text-xs text-gray-500">
+                            Upload an image above or paste a publicly accessible image URL.
+                        </p>
                     </div>
 
                     {/* Cover Image Alt */}
