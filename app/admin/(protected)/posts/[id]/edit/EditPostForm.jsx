@@ -60,6 +60,7 @@ export default function EditPostForm({ postId }) {
         featured: false,
         seoTitle: "",
         seoDescription: "",
+        seoKeywords: "",
     });
 
     // Tiptap editor (same configuration as the Create Post page).
@@ -120,6 +121,7 @@ export default function EditPostForm({ postId }) {
                     featured: post.featured || false,
                     seoTitle: post.seoTitle || "",
                     seoDescription: post.seoDescription || "",
+                    seoKeywords: Array.isArray(post.seoKeywords) ? post.seoKeywords.join(", ") : "",
                 });
 
                 let savedContent = post.content;
@@ -357,6 +359,7 @@ export default function EditPostForm({ postId }) {
                     featured: form.featured,
                     seoTitle: form.seoTitle,
                     seoDescription: form.seoDescription,
+                    seoKeywords: form.seoKeywords.split(",").map((keyword) => keyword.trim()).filter(Boolean),
                 }),
             });
 
@@ -767,6 +770,21 @@ export default function EditPostForm({ postId }) {
                             placeholder="SEO description"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                    </div>
+
+                    {/* SEO Keywords */}
+                    <div>
+                        <label className="mb-2 block text-sm font-medium">
+                            SEO Keywords
+                        </label>
+                        <input
+                            name="seoKeywords"
+                            value={form.seoKeywords}
+                            onChange={handleChange}
+                            placeholder="Next.js, web development, JavaScript"
+                            className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
+                        />
+                        <p className="mt-1 text-xs text-gray-500">Separate keywords with commas.</p>
                     </div>
 
                     {/* Submit */}
