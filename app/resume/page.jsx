@@ -377,7 +377,7 @@ const Resume = () => {
                     View GitHub Profile <span aria-hidden="true">↗</span>
                   </a>
                 </div>
-                <div className="w-full overflow-x-auto pb-2 [scrollbar-color:#00E18733_transparent] [scrollbar-width:thin]">
+                <div className="github-calendar-scroll w-full overflow-x-auto pb-2">
                   <div className="min-w-[620px]">
                     <GitHubCalendar
                       username="Mohammad-Sami-Chowdhury"
