@@ -33,6 +33,8 @@ const projectSchema = z.object({
   techStack: z.array(z.string().trim().min(1)).default([]),
   seoTitle: z.string().trim().max(180).default(""),
   seoDescription: z.string().trim().max(320).default(""),
+  seoTitle: z.string().trim().max(180).default(""),
+  seoDescription: z.string().trim().max(320).default(""),
 
   coverImage: z
     .object({
