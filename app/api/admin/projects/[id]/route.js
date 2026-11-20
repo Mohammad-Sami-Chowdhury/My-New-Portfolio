@@ -27,7 +27,7 @@ const updateSchema = z.object({
   title: z.string().trim().min(3).max(180).optional(),
   slug: z.string().trim().optional(),
   category: z.string().trim().min(1).max(80).optional(),
-  description: z.string().trim().min(10).max(2000).optional(),
+  description: z.string().trim().min(10).max(20000).optional(),
   techStack: z.array(z.string().trim().min(1)).optional(),
   coverImage: z.object({
     url: z.string().trim().url().or(z.literal("")),
