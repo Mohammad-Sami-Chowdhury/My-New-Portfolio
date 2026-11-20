@@ -69,8 +69,8 @@ export default function ProjectForm({ projectId }) {
     return value
       .toLowerCase()
       .trim()
-      .replace(/[^a-z0-9\\s-]/g, "")
-      .replace(/\\s+/g, "-")
+      .replace(/[^a-z0-9\s-]/g, "")
+      .replace(/\s+/g, "-")
       .replace(/-+/g, "-");
   }
 
