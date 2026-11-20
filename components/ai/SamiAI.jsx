@@ -358,7 +358,7 @@ export default function SamiAI() {
           event.preventDefault();
           sendMessage();
         }}
-        className="sticky bottom-0 mt-6 bg-[#1c1c22] pt-3 sm:mt-8 sm:pt-4"
+        className="sticky bottom-0 mt-6 bg-[#080D0B] pt-3 sm:mt-8 sm:pt-4"
       >
 
         <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-white/10 p-2 focus-within:border-accent/60 sm:gap-3">
