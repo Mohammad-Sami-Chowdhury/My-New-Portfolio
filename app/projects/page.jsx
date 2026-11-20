@@ -76,7 +76,7 @@ const Project = () => {
                   {project.category} {project.category?.toLowerCase().includes("library") ? "" : "Project"}
                 </h3>
 
-                <p className="text-white/60">{getPlainDescription(project.description)}</p>
+                <p className="text-white/60">{project.excerpt || getPlainDescription(project.description)}</p>
 
                 <ul className="flex flex-wrap gap-2">
                   {(project.techStack || []).map((item, index) => (
