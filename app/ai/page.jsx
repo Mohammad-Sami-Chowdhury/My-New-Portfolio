@@ -5,6 +5,7 @@ export const metadata = {
   title: "SamiAI | AI Assistant",
   description:
     "Chat with SamiAI, the AI assistant on Sami's portfolio.",
+  alternates: { canonical: "/ai" },
 };
 
 export default function AIPage() {
