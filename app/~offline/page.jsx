@@ -11,7 +11,7 @@ export default function OfflinePage() {
     <main
       className="flex min-h-screen items-center justify-center px-6"
       style={{
-        backgroundColor: "#1C1C22",
+        backgroundColor: "#080D0B",
         color: "#F4F4F5",
       }}
     >
