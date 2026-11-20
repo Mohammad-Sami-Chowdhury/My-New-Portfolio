@@ -115,11 +115,11 @@ export default function ProjectForm({ projectId }) {
   }
 
   if (loading) {
-    return <div className="flex min-h-screen items-center justify-center bg-[#1C1C22] text-zinc-400"><Loader2 className="mr-3 animate-spin" /> Loading project...</div>;
+    return <div className="flex min-h-screen items-center justify-center bg-[#080D0B] text-zinc-400"><Loader2 className="mr-3 animate-spin" /> Loading project...</div>;
   }
 
   return (
-    <main className="min-h-screen w-full overflow-x-clip bg-[#1C1C22] px-4 py-6 text-white sm:px-6 sm:py-8">
+    <main className="min-h-screen w-full overflow-x-clip bg-[#080D0B] px-4 py-6 text-white sm:px-6 sm:py-8">
       <div className="mx-auto max-w-4xl">
         <Link href="/admin/projects" className="mb-7 inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-white">
           <ArrowLeft size={17} /> Back to Projects
