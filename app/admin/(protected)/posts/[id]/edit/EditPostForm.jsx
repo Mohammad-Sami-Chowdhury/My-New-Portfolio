@@ -267,7 +267,7 @@ export default function EditPostForm({ postId }) {
 
     if (loading) {
         return (
-            <div className="flex min-h-screen items-center justify-center bg-[#1C1C22] text-white">
+            <div className="flex min-h-screen items-center justify-center bg-[#080D0B] text-white">
                 <Loader2 className="animate-spin text-[var(--accent)]" size={35} />
             </div>
         );
@@ -275,7 +275,7 @@ export default function EditPostForm({ postId }) {
 
     if (error && !form.title) {
         return (
-            <div className="min-h-screen bg-[#1C1C22] px-4 py-6 text-white sm:p-6">
+            <div className="min-h-screen bg-[#080D0B] px-4 py-6 text-white sm:p-6">
                 <p className="mb-4 text-red-400">{error}</p>
 
                 <Link
@@ -289,7 +289,7 @@ export default function EditPostForm({ postId }) {
     }
 
     return (
-        <main className="min-h-screen w-full overflow-x-clip bg-[#1C1C22] px-4 py-6 text-white sm:px-6 sm:py-10">
+        <main className="min-h-screen w-full overflow-x-clip bg-[#080D0B] px-4 py-6 text-white sm:px-6 sm:py-10">
             <div className="mx-auto max-w-4xl">
 
                 {/* Header */}
