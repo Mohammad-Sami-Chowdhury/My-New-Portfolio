@@ -45,6 +45,8 @@ const Header = () => {
     document.title = `${getReadableTitle(pathname)} | ${SITE_NAME}`;
   }, [pathname]);
 
+  // Authentication status is global header state; check it once instead of
+  // requesting it again after every client-side page navigation.
   useEffect(() => {
     let active = true;
 
@@ -67,7 +69,7 @@ const Header = () => {
     return () => {
       active = false;
     };
-  }, [pathname]);
+  }, []);
 
   return (
     <header
