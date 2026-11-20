@@ -20,6 +20,7 @@ const initialState = {
   description: "",
   seoTitle: "",
   seoDescription: "",
+  seoKeywords: "",
   techStack: "",
   imageUrl: "",
   imagePublicId: "",
@@ -78,6 +79,7 @@ export default function ProjectForm({ projectId }) {
           description: item.description || "",
           seoTitle: item.seoTitle || "",
           seoDescription: item.seoDescription || "",
+          seoKeywords: Array.isArray(item.seoKeywords) ? item.seoKeywords.join(", ") : "",
           techStack: (item.techStack || []).join(", "),
           imageUrl: item.coverImage?.url || "",
           imagePublicId: item.coverImage?.publicId || "",
@@ -199,6 +201,7 @@ export default function ProjectForm({ projectId }) {
       description: editor.getHTML(),
       seoTitle: form.seoTitle.trim(),
       seoDescription: form.seoDescription.trim(),
+      seoKeywords: form.seoKeywords.split(",").map((keyword) => keyword.trim()).filter(Boolean),
       techStack: form.techStack.split(",").map((item) => item.trim()).filter(Boolean),
       coverImage: {
         url: form.imageUrl.trim(),
@@ -346,6 +349,11 @@ export default function ProjectForm({ projectId }) {
               <label htmlFor="seoDescription" className="mb-2 block text-sm font-medium text-zinc-300">SEO Description</label>
               <textarea id="seoDescription" name="seoDescription" value={form.seoDescription} onChange={updateField} maxLength={320} rows={3} placeholder="Describe this project for search results..." className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
               <p className="mt-1 text-xs text-zinc-500">{form.seoDescription.length}/320 characters</p>
+            </div>
+            <div>
+              <label htmlFor="seoKeywords" className="mb-2 block text-sm font-medium text-zinc-300">SEO Keywords</label>
+              <input id="seoKeywords" name="seoKeywords" value={form.seoKeywords} onChange={updateField} placeholder="Next.js, web development, portfolio" className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
+              <p className="mt-1 text-xs text-zinc-500">Separate keywords with commas.</p>
             </div>
           </section>
 
