@@ -477,7 +477,7 @@ export default function NewPostForm() {
     };
 
     return (
-        <main className="min-h-screen w-full overflow-x-clip bg-[#1C1C22] px-4 py-6 text-white sm:px-6 sm:py-10">
+        <main className="min-h-screen w-full overflow-x-clip bg-[#080D0B] px-4 py-6 text-white sm:px-6 sm:py-10">
             <div className="mx-auto max-w-5xl">
 
                 {/* Header */}
