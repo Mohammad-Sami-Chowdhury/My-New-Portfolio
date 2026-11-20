@@ -281,6 +281,20 @@ export default function NewPostForm() {
         }));
     };
 
+    // Allow a cover image to be supplied through an external URL.
+    const handleCoverUrlChange = (e) => {
+        const value = e.target.value;
+        const previousPublicId = coverImagePublicId;
+
+        setForm((prev) => ({ ...prev, coverImageUrl: value }));
+        if (previousPublicId) {
+            setCoverImagePublicId("");
+            deleteBlogCover(previousPublicId).catch((cleanupError) => {
+                console.error("Previous cover cleanup failed:", cleanupError);
+            });
+        }
+    };
+
     // Upload Cover Image
     const handleCoverUpload = async (e) => {
         const file = e.target.files?.[0];
@@ -413,7 +427,17 @@ export default function NewPostForm() {
         }
 
         if (!form.coverImageUrl.trim()) {
-            setError("Please upload a cover image.");
+            setError("Please upload a cover image or paste an image URL.");
+            return;
+        }
+
+        try {
+            const coverUrl = new URL(form.coverImageUrl.trim());
+            if (!["http:", "https:"].includes(coverUrl.protocol)) {
+                throw new Error();
+            }
+        } catch {
+            setError("Please enter a valid HTTP or HTTPS image URL.");
             return;
         }
 
@@ -794,6 +818,7 @@ export default function NewPostForm() {
                                         src={form.coverImageUrl}
                                         alt={form.coverImageAlt || "Cover preview"}
                                         fill
+                                        unoptimized
                                         sizes="(max-width: 768px) 100vw, 800px"
                                         className="object-cover"
                                     />
@@ -810,6 +835,23 @@ export default function NewPostForm() {
                             </div>
 
                         )}
+
+                        <div>
+                            <label className="mb-2 block text-sm font-medium">
+                                Or paste an Image URL
+                            </label>
+                            <input
+                                type="url"
+                                name="coverImageUrl"
+                                value={form.coverImageUrl}
+                                onChange={handleCoverUrlChange}
+                                placeholder="https://example.com/image.jpg"
+                                className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
+                            />
+                            <p className="mt-2 text-xs text-gray-500">
+                                Upload an image above or paste a publicly accessible image URL.
+                            </p>
+                        </div>
 
                         <div>
                             <label className="mb-2 block text-sm font-medium">
