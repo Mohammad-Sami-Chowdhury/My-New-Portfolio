@@ -26,6 +26,7 @@ export default function ProjectForm({ projectId }) {
   const router = useRouter();
   const isEditing = Boolean(projectId);
   const [form, setForm] = useState(initialState);
+  const [slugEdited, setSlugEdited] = useState(false);
   const [loading, setLoading] = useState(isEditing);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -64,11 +65,28 @@ export default function ProjectForm({ projectId }) {
     loadProject();
   }, [projectId]);
 
+  function slugify(value) {
+    return value
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9\\s-]/g, "")
+      .replace(/\\s+/g, "-")
+      .replace(/-+/g, "-");
+  }
+
   function updateField(event) {
     const { name, value, type, checked } = event.target;
+
+    if (name === "slug") {
+      setSlugEdited(true);
+    }
+
     setForm((previous) => ({
       ...previous,
       [name]: type === "checkbox" ? checked : value,
+      ...(name === "title" && !slugEdited
+        ? { slug: slugify(value) }
+        : {}),
     }));
   }
 
@@ -136,7 +154,7 @@ export default function ProjectForm({ projectId }) {
         <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-6 md:p-8">
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Project Title" name="title" value={form.title} onChange={updateField} required placeholder="My Awesome Project" />
-            <Field label="Custom Slug (optional)" name="slug" value={form.slug} onChange={updateField} placeholder="my-awesome-project" />
+            <Field label="Project Slug" name="slug" value={form.slug} onChange={updateField} placeholder="my-awesome-project" />
             <Field label="Category" name="category" value={form.category} onChange={updateField} required placeholder="Web Application" />
             <Field label="Tech Stack (comma separated)" name="techStack" value={form.techStack} onChange={updateField} placeholder="Next.js, MongoDB, Tailwind CSS" />
           </div>
