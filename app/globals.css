@@ -55,25 +55,3 @@ img, video, canvas, svg { max-width: 100%; }
 .theme-surface-soft { background: var(--surface-soft); }
 .theme-border { border-color: var(--border); }
 .theme-muted { color: var(--muted); }
-
-
-/* Keep the GitHub contribution calendar fitted inside its card */
-.github-calendar-scroll {
-  width: 100%;
-  min-width: 0;
-  overflow: hidden !important;
-}
-
-.github-calendar-scroll > div,
-.github-calendar-scroll .react-activity-calendar {
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.github-calendar-scroll svg {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-}

@@ -372,12 +372,12 @@ const Resume = () => {
                     href="https://github.com/Mohammad-Sami-Chowdhury"
                     target="_blank"
                     rel="noreferrer"
-                    className="w-fit rounded-full border border-accent/30 px-4 py-2 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-[#080D0B]"
+                    className="w-fit rounded-full border border-accent px-4 py-2 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-[#080D0B]"
                   >
                     View GitHub Profile <span aria-hidden="true">↗</span>
                   </a>
                 </div>
-                <div className="github-calendar-scroll w-full min-w-0 overflow-hidden pb-2">
+                <div className="w-full min-w-0 overflow-hidden pb-2">
                   <div className="w-full min-w-0">
                     <GitHubCalendar
                       username="Mohammad-Sami-Chowdhury"
