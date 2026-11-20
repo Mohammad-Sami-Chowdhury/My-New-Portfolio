@@ -172,7 +172,7 @@ export default function BlogListing() {
   );
 
   return (
-    <main className="min-h-screen bg-[#1C1C22] px-4 pb-20 pt-28 text-white sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-[#080D0B] px-4 pb-20 pt-28 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
 
         {/* Hero Section */}
