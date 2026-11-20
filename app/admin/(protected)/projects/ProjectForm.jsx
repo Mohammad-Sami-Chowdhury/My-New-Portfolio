@@ -177,6 +177,12 @@ export default function ProjectForm({ projectId }) {
       return;
     }
 
+    if (form.excerpt.trim().length < 10) {
+      setError("Please write an excerpt with at least 10 characters.");
+      setSaving(false);
+      return;
+    }
+
     const descriptionText = editor.getText().trim();
     const hasDescriptionImage = editor.getJSON().content?.some((node) => node.type === "image");
     if (descriptionText.length < 10 && !hasDescriptionImage) {
@@ -338,6 +344,19 @@ export default function ProjectForm({ projectId }) {
             <Field label="Live Project URL" name="liveUrl" value={form.liveUrl} onChange={updateField} placeholder="https://example.com" />
             <Field label="GitHub Repository URL" name="githubUrl" value={form.githubUrl} onChange={updateField} placeholder="https://github.com/..." />
           </div>
+
+          <section className="space-y-5 border-t border-zinc-800 pt-6">
+            <div>
+              <h2 className="text-lg font-semibold">SEO Settings</h2>
+              <p className="mt-1 text-xs text-zinc-500">Optional metadata used by search engines and social previews.</p>
+            </div>
+            <Field label="SEO Title" name="seoTitle" value={form.seoTitle} onChange={updateField} maxLength={180} placeholder="SEO-friendly project title" />
+            <div>
+              <label htmlFor="seoDescription" className="mb-2 block text-sm font-medium text-zinc-300">SEO Description</label>
+              <textarea id="seoDescription" name="seoDescription" value={form.seoDescription} onChange={updateField} maxLength={320} rows={3} placeholder="Describe this project for search results..." className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
+              <p className="mt-1 text-xs text-zinc-500">{form.seoDescription.length}/320 characters</p>
+            </div>
+          </section>
 
           <section className="space-y-5 border-t border-zinc-800 pt-6">
             <div>
