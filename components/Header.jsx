@@ -74,7 +74,7 @@ const Header = () => {
   return (
     <header
       className="border-b py-4 sm:py-5 xl:py-4"
-      style={{ color: "var(--foreground)", borderColor: "var(--border)" }}
+      style={{ color: "var(--foreground)", borderColor: "var(--border)", backgroundColor: "var(--page-bg)" }}
     >
       <div className="container mx-auto flex min-w-0 items-center justify-between gap-2">
         <Link href="/">
