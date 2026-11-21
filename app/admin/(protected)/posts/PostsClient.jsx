@@ -286,7 +286,7 @@ export default function PostsClient() {
                                                             )
                                                         }
                                                         title="Edit post"
-                                                        className="rounded-lg border border-zinc-700 p-2 text-[var(--accent)] transition hover:bg-[var(--accent-hover)]/10"
+                                                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-700 text-[var(--accent)] transition hover:bg-[var(--accent-hover)]/10"
                                                     >
                                                         <Edit3 size={16} />
                                                     </button>
@@ -295,7 +295,7 @@ export default function PostsClient() {
                                                         onClick={() => handleDelete(post._id)}
                                                         disabled={deleting === post._id}
                                                         title="Delete post"
-                                                        className="rounded-lg border border-zinc-700 p-2 text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
+                                                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-700 text-red-400 transition hover:bg-red-500/10 disabled:opacity-50"
                                                     >
                                                         {deleting === post._id ? (
                                                             <Loader2 size={16} className="animate-spin" />
