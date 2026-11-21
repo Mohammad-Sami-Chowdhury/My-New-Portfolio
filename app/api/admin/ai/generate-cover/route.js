@@ -93,15 +93,16 @@ Creative direction:
 - Do not include any text, letters, typography, logos, watermarks, borders, or UI screenshots.
 - The final image must look like a professionally art-directed editorial cover, not a basic AI collage.`;
 
-        // FLUX.2 Klein 4B requires multipart/form-data, including prompt-only requests.
-        // It uses a fixed 4-step inference process, so do not send a steps parameter.
+        // FLUX.2 Dev requires multipart/form-data, including prompt-only requests.
+        // More inference steps improve detail but also increase generation cost and latency.
         const formData = new FormData();
         formData.append("prompt", prompt);
         formData.append("width", "1536");
         formData.append("height", "1024");
+        formData.append("steps", "25");
 
         const imageResponse = await fetch(
-            `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-2-klein-4b`,
+            `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/run/@cf/black-forest-labs/flux-2-dev`,
             {
                 method: "POST",
                 headers: {
