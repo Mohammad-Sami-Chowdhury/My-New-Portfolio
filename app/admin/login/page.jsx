@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function AdminLoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#0f0f0f] px-4 py-8">
+    <main className="flex min-h-screen items-center justify-center bg-[#080D0B] px-4 py-8">
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#171717] p-5 shadow-2xl sm:p-8">
         <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold text-white">
