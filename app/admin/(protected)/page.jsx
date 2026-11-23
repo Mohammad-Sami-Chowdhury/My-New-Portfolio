@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   FileText,
   FolderKanban,
+  MessageSquareQuote,
   Plus,
   Settings,
   LogOut,
@@ -48,7 +49,7 @@ export default function AdminDashboard() {
             </h1>
 
             <p className="mt-2 text-sm text-gray-400">
-              Manage your portfolio content, projects and blog.
+              Manage your portfolio content, projects, blog and reviews.
             </p>
           </div>
 
@@ -113,6 +114,21 @@ export default function AdminDashboard() {
             </button>
           </div>
 
+          {/* Reviews Card */}
+          <div className="rounded-xl border border-white/10 bg-[#171717] p-6">
+            <MessageSquareQuote className="mb-4 text-[var(--accent)]" size={28} />
+            <h2 className="text-lg font-semibold">Reviews</h2>
+            <p className="mt-2 text-sm text-gray-400">
+              Approve visitor reviews and manage your testimonials.
+            </p>
+            <button
+              onClick={() => router.push("/admin/reviews")}
+              className="mt-4 text-sm font-semibold text-[var(--accent)] transition hover:text-[var(--accent-hover)]"
+            >
+              Manage Reviews →
+            </button>
+          </div>
+
           {/* Settings Card */}
           <div className="rounded-xl border border-white/10 bg-[#171717] p-6">
             <Settings className="mb-4 text-[var(--accent)]" size={28} />
@@ -152,6 +168,15 @@ export default function AdminDashboard() {
             >
               <FolderKanban size={19} />
               Manage Projects
+            </button>
+
+            {/* Manage Reviews */}
+            <button
+              onClick={() => router.push("/admin/reviews")}
+              className="flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              <MessageSquareQuote size={19} />
+              Manage Reviews
             </button>
 
             {/* Manage Blog Posts */}
