@@ -1,0 +1,59 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { connectDB } from "../../lib/db";
+import Review from "../../models/Review";
+
+export const dynamic = "force-dynamic";
+
+const reviewSchema = z.object({
+  name: z.string().trim().min(2).max(60),
+  imageUrl: z.string().trim().url().max(2048),
+  rating: z.coerce.number().int().min(1).max(5),
+  review: z.string().trim().min(10).max(1200),
+});
+
+export async function GET() {
+  try {
+    await connectDB();
+    const reviews = await Review.find({ status: "approved" })
+      .sort({ createdAt: -1 })
+      .select("name imageUrl rating review createdAt")
+      .lean();
+
+    return NextResponse.json({ success: true, reviews });
+  } catch (error) {
+    console.error("Public reviews fetch error:", error);
+    return NextResponse.json(
+      { success: false, message: "Unable to load reviews" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function POST(request) {
+  try {
+    const body = await request.json();
+    const result = reviewSchema.safeParse(body);
+
+    if (!result.success) {
+      return NextResponse.json(
+        { success: false, message: "Please check your review details.", errors: result.error.flatten() },
+        { status: 400 }
+      );
+    }
+
+    await connectDB();
+    await Review.create({ ...result.data, status: "pending" });
+
+    return NextResponse.json(
+      { success: true, message: "Thank you! Your review has been submitted and is waiting for approval." },
+      { status: 201 }
+    );
+  } catch (error) {
+    console.error("Review submission error:", error);
+    return NextResponse.json(
+      { success: false, message: "Unable to submit your review right now." },
+      { status: 500 }
+    );
+  }
+}
