@@ -55,3 +55,47 @@ img, video, canvas, svg { max-width: 100%; }
 .theme-surface-soft { background: var(--surface-soft); }
 .theme-border { border-color: var(--border); }
 .theme-muted { color: var(--muted); }
+
+
+/* Testimonials: seamless, slow two-way marquee */
+.review-marquee-mask {
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+.review-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  animation: review-marquee-left 75s linear infinite;
+  will-change: transform;
+}
+.review-marquee-reverse {
+  animation-name: review-marquee-right;
+  animation-duration: 82s;
+}
+.review-marquee-mask:hover .review-marquee-track {
+  animation-play-state: paused;
+}
+.review-marquee-card {
+  width: min(340px, calc(100vw - 3rem));
+  min-height: 174px;
+  flex: 0 0 auto;
+  padding: 1.25rem;
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(30,35,32,.96), rgba(17,23,19,.96));
+  box-shadow: 0 12px 35px rgba(0,0,0,.16);
+}
+@keyframes review-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes review-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-marquee-track { animation: none; }
+}
