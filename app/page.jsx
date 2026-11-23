@@ -3,6 +3,7 @@
 import Photo from "@/components/Photo";
 import Social from "@/components/Social";
 import Stats from "@/components/Stats";
+import ReviewsSection from "@/components/ReviewsSection";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { FiDownload } from "react-icons/fi";
@@ -88,6 +89,7 @@ const Home = () => {
           </div>
         </div>
         <Stats />
+        <ReviewsSection />
       </motion.section>
     </>
   );
