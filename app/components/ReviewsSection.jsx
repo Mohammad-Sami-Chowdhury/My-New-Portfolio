@@ -1,0 +1,120 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { BadgeCheck, MessageSquareQuote, Star } from "lucide-react";
+
+function ReviewCard({ review }) {
+  return (
+    <article className="review-marquee-card">
+      <div className="flex items-center gap-3">
+        <div className="relative h-12 w-12 shrink-0">
+          <img
+            src={review.imageUrl}
+            alt={review.name}
+            className="h-12 w-12 rounded-full border border-white/10 object-cover"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
+          <span className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#171717] bg-green-500 text-white shadow-lg" title="Admin approved review">
+            <BadgeCheck size={13} strokeWidth={3} />
+          </span>
+        </div>
+        <div className="min-w-0">
+          <h3 className="truncate text-sm font-semibold text-white">{review.name}</h3>
+          <p className="text-xs text-zinc-500">Approved reviewer</p>
+        </div>
+      </div>
+
+      <div className="mt-4 flex items-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
+        {Array.from({ length: 5 }, (_, index) => (
+          <Star
+            key={index}
+            size={15}
+            className={index < review.rating ? "fill-amber-400 text-amber-400" : "text-zinc-700"}
+          />
+        ))}
+      </div>
+
+      <p className="mt-3 whitespace-normal break-words text-sm leading-7 text-zinc-300">
+        “{review.review}”
+      </p>
+    </article>
+  );
+}
+
+function MarqueeRow({ reviews, reverse = false }) {
+  const items = useMemo(() => [...reviews, ...reviews], [reviews]);
+
+  return (
+    <div className="review-marquee-mask">
+      <div className={`review-marquee-track ${reverse ? "review-marquee-reverse" : ""}`}>
+        {items.map((review, index) => (
+          <ReviewCard key={`${review._id || review.id}-${index}`} review={review} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function ReviewsSection() {
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+
+    fetch("/api/reviews", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load reviews");
+        return response.json();
+      })
+      .then((data) => {
+        if (active) setReviews(data.reviews || []);
+      })
+      .catch((error) => console.error("Reviews section:", error))
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (loading || reviews.length === 0) return null;
+
+  const firstRow = reviews.filter((_, index) => index % 2 === 0);
+  const secondRow = reviews.filter((_, index) => index % 2 === 1);
+  const bottomRow = secondRow.length ? secondRow : reviews;
+
+  return (
+    <section className="w-full overflow-hidden py-16 sm:py-20">
+      <div className="container mx-auto">
+        <div className="mb-9 flex flex-col items-center text-center">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+            <MessageSquareQuote size={14} /> Testimonials
+          </span>
+          <h2 className="h2 text-center">What People <span className="text-[var(--accent)]">Say</span></h2>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base">
+            A few words from people who have experienced my work and collaboration.
+          </p>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <MarqueeRow reviews={firstRow} />
+        <MarqueeRow reviews={bottomRow} reverse />
+      </div>
+
+      <div className="container mx-auto mt-9 flex justify-center">
+        <Link
+          href="/reviews"
+          className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        >
+          Share Your Review
+        </Link>
+      </div>
+    </section>
+  );
+}
