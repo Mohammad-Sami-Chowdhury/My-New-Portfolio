@@ -1,0 +1,59 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { cookies } from "next/headers";
+import { connectDB } from "../../../lib/db";
+import { verifyAdminToken } from "../../../lib/auth";
+import Review from "../../../models/Review";
+
+export const dynamic = "force-dynamic";
+
+function isAdmin() {
+  const token = cookies().get("admin_session")?.value;
+  return Boolean(token && verifyAdminToken(token));
+}
+
+const reviewSchema = z.object({
+  name: z.string().trim().min(2).max(60),
+  imageUrl: z.string().trim().url().max(2048),
+  rating: z.coerce.number().int().min(1).max(5),
+  review: z.string().trim().min(10).max(1200),
+  status: z.enum(["pending", "approved", "rejected"]).default("approved"),
+});
+
+export async function GET() {
+  try {
+    if (!isAdmin()) {
+      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    }
+
+    await connectDB();
+    const reviews = await Review.find({}).sort({ createdAt: -1 }).lean();
+    return NextResponse.json({ success: true, reviews });
+  } catch (error) {
+    console.error("Admin reviews fetch error:", error);
+    return NextResponse.json({ success: false, message: "Failed to fetch reviews" }, { status: 500 });
+  }
+}
+
+export async function POST(request) {
+  try {
+    if (!isAdmin()) {
+      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    }
+
+    const result = reviewSchema.safeParse(await request.json());
+    if (!result.success) {
+      return NextResponse.json(
+        { success: false, message: "Invalid review data", errors: result.error.flatten() },
+        { status: 400 }
+      );
+    }
+
+    await connectDB();
+    const review = await Review.create(result.data);
+    return NextResponse.json({ success: true, message: "Review added successfully", review }, { status: 201 });
+  } catch (error) {
+    console.error("Admin review create error:", error);
+    return NextResponse.json({ success: false, message: "Failed to add review" }, { status: 500 });
+  }
+}
