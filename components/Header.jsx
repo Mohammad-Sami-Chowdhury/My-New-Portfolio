@@ -45,8 +45,8 @@ const Header = () => {
     document.title = `${getReadableTitle(pathname)} | ${SITE_NAME}`;
   }, [pathname]);
 
-  // Authentication status is global header state; check it once instead of
-  // requesting it again after every client-side page navigation.
+  // Recheck authentication after navigation so the persistent header reflects
+  // login and logout changes without requiring a full page reload.
   useEffect(() => {
     let active = true;
 
@@ -57,19 +57,28 @@ const Header = () => {
           cache: "no-store",
         });
         const data = await response.json();
-        if (active) setIsAuthenticated(data.authenticated === true);
+
+        if (active) {
+          setIsAuthenticated(data.authenticated === true);
+        }
       } catch (error) {
-        if (active) setIsAuthenticated(false);
+        if (active) {
+          setIsAuthenticated(false);
+        }
       } finally {
-        if (active) setAuthChecked(true);
+        if (active) {
+          setAuthChecked(true);
+        }
       }
     };
 
+    setAuthChecked(false);
     checkAuth();
+
     return () => {
       active = false;
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <header
