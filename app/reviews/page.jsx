@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Loader2, Star } from "lucide-react";
+import ReviewImageField from "../components/ReviewImageField";
 
 const initialForm = { name: "", imageUrl: "", rating: 5, review: "" };
 
@@ -64,11 +65,7 @@ export default function ReviewsPage() {
             <input id="review-name" name="name" value={form.name} onChange={updateField} required minLength={2} maxLength={60} placeholder="Enter your full name" className={inputClass} />
           </div>
 
-          <div>
-            <label htmlFor="review-image" className="mb-2 block text-sm font-medium text-zinc-300">Profile picture URL</label>
-            <input id="review-image" name="imageUrl" type="url" value={form.imageUrl} onChange={updateField} required placeholder="https://example.com/your-photo.jpg" className={inputClass} />
-            <p className="mt-2 text-xs text-zinc-500">Paste a direct link to your profile image.</p>
-          </div>
+          <ReviewImageField value={form.imageUrl} onChange={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))} uploadEndpoint="/api/reviews/uploads/signature" />
 
           <div>
             <span className="mb-3 block text-sm font-medium text-zinc-300">Your rating</span>
