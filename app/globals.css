@@ -10,6 +10,7 @@
   --muted: #a1a1aa;
   --border: #34343d;
   --accent: #00E187;
+  --accent-rgb: 0 225 135;
   --accent-hover: #00c978;
 }
 * { box-sizing: border-box; }
@@ -111,4 +112,25 @@ img, video, canvas, svg { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .review-marquee-track { animation: none; transform: none; }
+}
+
+
+/* Mobile-only homepage auto carousels */
+.homepage-mobile-swiper {
+  padding-bottom: 2.5rem !important;
+}
+.homepage-mobile-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+.homepage-mobile-swiper .swiper-pagination-bullet {
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,.35);
+  opacity: 1;
+  transition: width .25s ease, background-color .25s ease;
+}
+.homepage-mobile-swiper .swiper-pagination-bullet-active {
+  width: 18px;
+  border-radius: 999px;
+  background: var(--accent);
 }

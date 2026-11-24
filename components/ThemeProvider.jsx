@@ -1,6 +1,11 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
 const ThemeContext = createContext(null);
+
+function hexToRgb(hex) {
+  const value = hex.replace("#", "");
+  return [0, 2, 4].map((index) => parseInt(value.slice(index, index + 2), 16)).join(" ");
+}
 export const accentColors = [
   { name: "Emerald", value: "#00E187" }, { name: "Purple", value: "#A855F7" },
   { name: "Blue", value: "#3B82F6" }, { name: "Rose", value: "#F43F5E" },
@@ -19,6 +24,7 @@ export function ThemeProvider({ children }) {
   }, []);
   useEffect(() => {
     document.documentElement.style.setProperty("--accent", accent);
+    document.documentElement.style.setProperty("--accent-rgb", hexToRgb(accent));
     document.documentElement.style.setProperty("--accent-hover", accent);
     if (ready) {
       try { localStorage.setItem("sami-theme-accent", accent); } catch (error) {}

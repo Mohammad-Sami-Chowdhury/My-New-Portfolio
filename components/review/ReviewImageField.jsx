@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { ImagePlus, Loader2, Link2, Upload, X } from "lucide-react";
-import { uploadToCloudinary } from "../lib/uploadToCloudinary";
+import { uploadToCloudinary } from "../../app/lib/uploadToCloudinary";
 import Image from "next/image";
 
 export default function ReviewImageField({

@@ -16,7 +16,7 @@ module.exports = {
       colors: {
         primary: "var(--page-bg)",
         accent: {
-          DEFAULT: "var(--accent)",
+          DEFAULT: "rgb(var(--accent-rgb) / <alpha-value>)",
           hover: "var(--accent-hover)",
         },
       },

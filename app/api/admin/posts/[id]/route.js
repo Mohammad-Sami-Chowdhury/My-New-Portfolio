@@ -181,6 +181,19 @@ export async function PUT(request, { params }) {
       }
     }
 
+    if (data.featured === true && !post.featured) {
+      const featuredCount = await Post.countDocuments({
+        featured: true,
+        _id: { $ne: id },
+      });
+      if (featuredCount >= 3) {
+        return NextResponse.json(
+          { success: false, message: "You can feature a maximum of 3 blog posts on the homepage. Unfeature one first." },
+          { status: 400 }
+        );
+      }
+    }
+
     // Store Previous Image Public ID
     const oldPublicId = post.coverImage?.publicId || "";
 

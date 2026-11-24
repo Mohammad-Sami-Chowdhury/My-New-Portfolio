@@ -153,7 +153,7 @@ export default function ReviewsSection() {
     <section className="w-full overflow-hidden py-16 sm:py-20">
       <div className="container mx-auto">
         <div className="mb-9 flex flex-col items-center text-center">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--accent)]/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] bg-accent/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
             <MessageSquareQuote size={14} /> Testimonials
           </span>
           <h2 className="h2 text-center">

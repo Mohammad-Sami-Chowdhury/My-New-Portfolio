@@ -14,7 +14,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import ReviewImageField from "../../../components/ReviewImageField";
+import ReviewImageField from "../../../../components/review/ReviewImageField";
 
 const emptyForm = {
   name: "",
@@ -198,7 +198,7 @@ export default function ReviewsClient() {
         {showForm && (
           <form
             onSubmit={saveReview}
-            className="mb-8 space-y-5 rounded-2xl border border-[var(--accent)]/20 bg-zinc-900/70 p-5 sm:p-7"
+            className="mb-8 space-y-5 rounded-2xl border border-accent/20 bg-zinc-900/70 p-5 sm:p-7"
           >
             <div className="flex items-center justify-between gap-3">
               <h2 className="text-lg font-semibold">

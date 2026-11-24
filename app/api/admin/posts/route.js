@@ -130,6 +130,16 @@ export async function POST(request) {
             );
         }
 
+        if (data.featured) {
+            const featuredCount = await Post.countDocuments({ featured: true });
+            if (featuredCount >= 3) {
+                return NextResponse.json(
+                    { success: false, message: "You can feature a maximum of 3 blog posts on the homepage. Unfeature one first." },
+                    { status: 400 }
+                );
+            }
+        }
+
         const existingPost = await Post.findOne({ slug });
 
         if (existingPost) {

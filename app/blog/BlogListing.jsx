@@ -82,7 +82,7 @@ export default function BlogListing({ initialData }) {
       initial={{ opacity: 0, y: 25 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="group overflow-hidden rounded-2xl border border-white/10 bg-[#171717] transition-all duration-300 hover:border-[var(--accent)]/50 hover:-translate-y-1"
+      className="group overflow-hidden rounded-2xl border border-white/10 bg-[#171717] transition-all duration-300 hover:border-accent/50 hover:-translate-y-1"
     >
       <Link href={`/blog/${post.slug}`} className="block">
         <div className="relative aspect-[16/10] overflow-hidden bg-[#222]">
@@ -244,7 +244,7 @@ export default function BlogListing({ initialData }) {
 
             <Link
               href={`/blog/${featuredPost.slug}`}
-              className="group grid overflow-hidden rounded-3xl border border-white/10 bg-[#171717] transition hover:border-[var(--accent)]/50 md:grid-cols-2"
+              className="group grid overflow-hidden rounded-3xl border border-white/10 bg-[#171717] transition hover:border-accent/50 md:grid-cols-2"
             >
               <div className="relative min-h-[260px] overflow-hidden bg-[#222]">
                 {featuredPost.coverImage?.url ? (
