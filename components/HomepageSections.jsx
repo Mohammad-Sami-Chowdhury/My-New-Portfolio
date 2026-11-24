@@ -82,7 +82,7 @@ const strengths = [
 function SectionHeading({ eyebrow, title, accent, description }) {
   return (
     <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
-      <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+      <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
         <Sparkles size={13} />
         {eyebrow}
       </span>
@@ -222,7 +222,8 @@ export default function HomepageSections() {
     fetch("/api/projects", { cache: "no-store" })
       .then(async (response) => {
         const data = await response.json();
-        if (!response.ok) throw new Error(data.message || "Unable to load projects");
+        if (!response.ok)
+          throw new Error(data.message || "Unable to load projects");
         return data;
       })
       .then((data) => {
@@ -239,7 +240,8 @@ export default function HomepageSections() {
     fetch("/api/blog?limit=3", { cache: "no-store" })
       .then(async (response) => {
         const data = await response.json();
-        if (!response.ok) throw new Error(data.message || "Unable to load articles");
+        if (!response.ok)
+          throw new Error(data.message || "Unable to load articles");
         return data;
       })
       .then((data) => {
@@ -250,7 +252,7 @@ export default function HomepageSections() {
         ];
         const unique = combined.filter(
           (post, index, array) =>
-            array.findIndex((item) => item.slug === post.slug) === index
+            array.findIndex((item) => item.slug === post.slug) === index,
         );
         setPosts(unique.slice(0, 3));
       })
@@ -279,9 +281,9 @@ export default function HomepageSections() {
             return (
               <article
                 key={service.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:border-[var(--accent)]/40 hover:bg-white/[0.045]"
+                className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:border-[var(--accent)] hover:bg-white/[0.045]"
               >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent)]/25 bg-[var(--accent)]/10 text-[var(--accent)]">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent)] text-[var(--accent)]">
                   <Icon size={22} />
                 </div>
                 <span className="text-xs font-semibold tracking-widest text-zinc-600">
@@ -321,9 +323,9 @@ export default function HomepageSections() {
             {technologies.map((technology) => (
               <div
                 key={technology.name}
-                className="group flex min-h-[76px] items-center gap-3 rounded-xl border border-white/10 bg-[#101612] px-4 py-3 transition hover:border-[var(--accent)]/40"
+                className="group flex min-h-[76px] items-center gap-3 rounded-xl border border-white/10 bg-[#101612] px-4 py-3 transition hover:border-[var(--accent)]"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-[var(--accent)]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--accent)]">
                   <Braces size={17} />
                 </span>
                 <span className="min-w-0">
@@ -362,7 +364,10 @@ export default function HomepageSections() {
         ) : projects.length ? (
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
             {projects.map((project) => (
-              <ProjectCard key={project._id || project.slug} project={project} />
+              <ProjectCard
+                key={project._id || project.slug}
+                project={project}
+              />
             ))}
           </div>
         ) : (
@@ -373,7 +378,7 @@ export default function HomepageSections() {
         <div className="mt-9 flex justify-center">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/50 px-6 py-3 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[#07110b]"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[#07110b]"
           >
             Explore all projects <ArrowRight size={16} />
           </Link>
@@ -397,7 +402,7 @@ export default function HomepageSections() {
                   className="rounded-2xl border border-white/10 bg-[#101612] p-6"
                 >
                   <div className="mb-5 flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-[var(--accent)]">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
                       <Icon size={21} />
                     </span>
                     <span className="text-sm font-semibold tracking-widest text-zinc-600">
@@ -415,7 +420,11 @@ export default function HomepageSections() {
             })}
           </div>
           <div className="mx-auto mt-7 flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-zinc-400">
-            {["Responsive-first", "Maintainable code", "Continuous learning"].map((item) => (
+            {[
+              "Responsive-first",
+              "Maintainable code",
+              "Continuous learning",
+            ].map((item) => (
               <span key={item} className="inline-flex items-center gap-2">
                 <CheckCircle2 size={14} className="text-[var(--accent)]" />
                 {item}
@@ -468,9 +477,9 @@ export default function HomepageSections() {
 export function HomepageCTA() {
   return (
     <section className="container mx-auto w-full pb-16 sm:pb-20">
-      <div className="relative overflow-hidden rounded-3xl border border-[var(--accent)]/25 bg-[radial-gradient(ellipse_at_top_right,rgba(0,225,135,0.13),transparent_55%),linear-gradient(135deg,#111a14,#0c100e)] px-6 py-10 text-center sm:px-10 sm:py-14">
+      <div className="relative overflow-hidden rounded-3xl border border-[var(--accent)] bg-[radial-gradient(ellipse_at_top_right,rgba(0,225,135,0.13),transparent_55%),linear-gradient(135deg,#111a14,#0c100e)] px-6 py-10 text-center sm:px-10 sm:py-14">
         <div className="relative mx-auto max-w-2xl">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
             <Sparkles size={13} /> Have a project in mind?
           </span>
           <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl">

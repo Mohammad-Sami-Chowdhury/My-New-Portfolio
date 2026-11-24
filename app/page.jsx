@@ -3,8 +3,8 @@
 import Photo from "@/components/Photo";
 import Social from "@/components/Social";
 import Stats from "@/components/Stats";
-import ReviewsSection from "./components/ReviewsSection";
-import HomepageSections, { HomepageCTA } from "./components/HomepageSections";
+import ReviewsSection from "../components/review/ReviewsSection";
+import HomepageSections, { HomepageCTA } from "../components/HomepageSections";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { FiDownload } from "react-icons/fi";
