@@ -396,7 +396,7 @@ export default function ProjectForm({ projectId }) {
 function ToolbarButton({ children, onClick, active = false, disabled = false, label }) {
   return (
     <button type="button" title={label} aria-label={label} disabled={disabled} onMouseDown={(event) => event.preventDefault()} onClick={onClick}
-      className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${active ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]" : "border-zinc-700 text-zinc-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"}`}>
+      className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${active ? "border-[var(--accent)] text-[var(--accent)]" : "border-zinc-700 text-zinc-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"}`}>
       {children}
     </button>
   );

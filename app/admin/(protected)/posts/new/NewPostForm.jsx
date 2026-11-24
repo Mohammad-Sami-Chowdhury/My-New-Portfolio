@@ -562,7 +562,7 @@ export default function NewPostForm() {
                     {/* AI Blog Generator */}
                     <section className="space-y-5 rounded-xl border border-[var(--accent)] bg-gradient-to-br from-[var(--accent)]/[0.07] to-[#171717] p-4 sm:p-6">
                         <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)]/10 text-[var(--accent)]">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
                                 <Sparkles size={22} />
                             </div>
                             <div>
@@ -1161,7 +1161,7 @@ function ToolbarButton({
             onClick={onClick}
             className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${
                 active
-                    ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
+                    ? "border-[var(--accent)] text-[var(--accent)]"
                     : "border-white/10 text-gray-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
             }`}
         >

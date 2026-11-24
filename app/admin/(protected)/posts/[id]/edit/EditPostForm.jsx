@@ -831,7 +831,7 @@ function ToolbarButton({ children, onClick, active = false, disabled = false, la
             onClick={onClick}
             className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${
                 active
-                    ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
+                    ? "border-[var(--accent)] text-[var(--accent)]"
                     : "border-white/10 text-gray-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
             }`}
         >

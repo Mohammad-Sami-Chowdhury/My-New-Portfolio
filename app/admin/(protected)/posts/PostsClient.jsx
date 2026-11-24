@@ -322,7 +322,7 @@ function StatCard({ title, value, icon }) {
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5">
             <div className="mb-4 flex items-center justify-between">
                 <p className="text-sm text-zinc-400">{title}</p>
-                <span className="rounded-lg bg-[var(--accent)]/10 p-2 text-[var(--accent)]">
+                <span className="rounded-lg p-2 text-[var(--accent)]">
                     {icon}
                 </span>
             </div>
