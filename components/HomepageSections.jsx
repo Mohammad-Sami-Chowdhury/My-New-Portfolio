@@ -230,7 +230,10 @@ export default function HomepageSections() {
         if (!active) return;
         const allProjects = data.projects || [];
         const featured = allProjects.filter((project) => project.featured);
-        setProjects((featured.length ? featured : allProjects).slice(0, 3));
+        const others = allProjects.filter((project) => !project.featured);
+
+        // Show featured projects first, then fill the remaining slots.
+        setProjects([...featured, ...others].slice(0, 3));
       })
       .catch((error) => console.error("Homepage projects:", error))
       .finally(() => {
