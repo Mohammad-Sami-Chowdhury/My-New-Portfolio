@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import { connectDB } from "../../../../lib/db";
 import { verifyAdminToken } from "../../../../lib/auth";
 import Review from "../../../../models/Review";
+import { deleteReviewImage } from "../../../../lib/reviewImage";
 
 function isAdmin() {
   const token = cookies().get("admin_session")?.value;
@@ -22,10 +23,10 @@ const updateSchema = z.object({
 });
 
 export async function PATCH(request, { params }) {
+  let submittedImageUrl = "";
+  let previousImageUrl = "";
   try {
-    if (!isAdmin()) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
     const { id } = params;
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -38,13 +39,22 @@ export async function PATCH(request, { params }) {
     }
 
     await connectDB();
-    const review = await Review.findByIdAndUpdate(id, { $set: result.data }, { new: true, runValidators: true });
-    if (!review) {
-      return NextResponse.json({ success: false, message: "Review not found" }, { status: 404 });
-    }
+    const existing = await Review.findById(id);
+    if (!existing) return NextResponse.json({ success: false, message: "Review not found" }, { status: 404 });
 
+    previousImageUrl = existing.imageUrl;
+    submittedImageUrl = result.data.imageUrl || "";
+    const review = await Review.findByIdAndUpdate(id, { $set: result.data }, { new: true, runValidators: true });
+    if (!review) return NextResponse.json({ success: false, message: "Review not found" }, { status: 404 });
+
+    if (submittedImageUrl && submittedImageUrl !== previousImageUrl) {
+      await deleteReviewImage(previousImageUrl);
+    }
     return NextResponse.json({ success: true, message: "Review updated successfully", review });
   } catch (error) {
+    if (submittedImageUrl && submittedImageUrl !== previousImageUrl) {
+      await deleteReviewImage(submittedImageUrl);
+    }
     console.error("Admin review update error:", error);
     return NextResponse.json({ success: false, message: "Failed to update review" }, { status: 500 });
   }
@@ -52,9 +62,7 @@ export async function PATCH(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
-    if (!isAdmin()) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
     const { id } = params;
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -62,11 +70,11 @@ export async function DELETE(request, { params }) {
     }
 
     await connectDB();
-    const review = await Review.findByIdAndDelete(id);
-    if (!review) {
-      return NextResponse.json({ success: false, message: "Review not found" }, { status: 404 });
-    }
+    const review = await Review.findById(id);
+    if (!review) return NextResponse.json({ success: false, message: "Review not found" }, { status: 404 });
 
+    await Review.findByIdAndDelete(id);
+    await deleteReviewImage(review.imageUrl);
     return NextResponse.json({ success: true, message: "Review deleted successfully" });
   } catch (error) {
     console.error("Admin review delete error:", error);
