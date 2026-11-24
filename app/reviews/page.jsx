@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Loader2, Star } from "lucide-react";
-import ReviewImageField from "../components/ReviewImageField";
+import ReviewImageField from "../../components/review/ReviewImageField";
 
 const initialForm = { name: "", imageUrl: "", rating: 5, review: "" };
 

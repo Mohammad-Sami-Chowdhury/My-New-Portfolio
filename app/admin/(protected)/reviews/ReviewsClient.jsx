@@ -14,7 +14,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import ReviewImageField from "../../../components/ReviewImageField";
+import ReviewImageField from "../../../../components/review/ReviewImageField";
 
 const emptyForm = {
   name: "",
