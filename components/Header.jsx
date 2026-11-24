@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { Button } from "./ui/button";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 
@@ -39,8 +38,6 @@ const Header = () => {
   const router = useRouter();
   const logoTapCount = useRef(0);
   const logoTapTimer = useRef(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [authChecked, setAuthChecked] = useState(false);
 
   useEffect(() => {
     const handleAdminShortcut = (event) => {
@@ -84,41 +81,6 @@ const Header = () => {
     if (pathname === "/blog" || pathname.startsWith("/blog/")) return;
 
     document.title = `${getReadableTitle(pathname)} | ${SITE_NAME}`;
-  }, [pathname]);
-
-  // Recheck authentication after navigation so the persistent header reflects
-  // login and logout changes without requiring a full page reload.
-  useEffect(() => {
-    let active = true;
-
-    const checkAuth = async () => {
-      try {
-        const response = await fetch("/api/auth/status", {
-          method: "GET",
-          cache: "no-store",
-        });
-        const data = await response.json();
-
-        if (active) {
-          setIsAuthenticated(data.authenticated === true);
-        }
-      } catch (error) {
-        if (active) {
-          setIsAuthenticated(false);
-        }
-      } finally {
-        if (active) {
-          setAuthChecked(true);
-        }
-      }
-    };
-
-    setAuthChecked(false);
-    checkAuth();
-
-    return () => {
-      active = false;
-    };
   }, [pathname]);
 
   return (
