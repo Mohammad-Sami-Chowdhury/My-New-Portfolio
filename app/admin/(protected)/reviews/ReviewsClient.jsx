@@ -143,7 +143,29 @@ export default function ReviewsClient() {
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-2 text-sm text-zinc-300">Reviewer name<input required minLength={2} maxLength={60} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputClass} placeholder="Client name" /></label>
               <ReviewImageField value={form.imageUrl} onChange={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))} uploadEndpoint="/api/admin/reviews/uploads/signature" />
-              <label className="space-y-2 text-sm text-zinc-300">Star rating<select value={form.rating} onChange={(e) => setForm({ ...form, rating: Number(e.target.value) })} className={inputClass}>{[5,4,3,2,1].map((n) => <option key={n} value={n}>{n} Star{n > 1 ? "s" : ""}</option>)}</select></label>
+              <div className="space-y-2 text-sm text-zinc-300">
+                <span className="block">Star rating</span>
+                <div className="flex items-center gap-1" role="radiogroup" aria-label="Star rating">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      role="radio"
+                      aria-checked={Number(form.rating) === n}
+                      aria-label={`${n} star${n > 1 ? "s" : ""}`}
+                      onClick={() => setForm((current) => ({ ...current, rating: n }))}
+                      className="rounded-md p-1 transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                    >
+                      <Star
+                        size={28}
+                        strokeWidth={1.8}
+                        className={n <= Number(form.rating) ? "fill-amber-400 text-amber-400" : "text-zinc-600 hover:text-amber-300"}
+                      />
+                    </button>
+                  ))}
+                  <span className="ml-2 text-xs text-zinc-400">{form.rating}/5</span>
+                </div>
+              </div>
               <label className="space-y-2 text-sm text-zinc-300">Review status<select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className={inputClass}><option value="approved">Approved</option><option value="pending">Pending</option><option value="rejected">Rejected</option></select></label>
             </div>
             <label className="block space-y-2 text-sm text-zinc-300">Review<textarea required minLength={10} maxLength={1200} rows={4} value={form.review} onChange={(e) => setForm({ ...form, review: e.target.value })} className={inputClass} placeholder="Write the review..." /></label>
