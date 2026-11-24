@@ -24,6 +24,7 @@ export default function PostsClient() {
     const [loading, setLoading] = useState(true);
     const [deleting, setDeleting] = useState("");
     const [error, setError] = useState("");
+    const [updatingFeatured, setUpdatingFeatured] = useState("");
 
     async function fetchPosts() {
         try {
@@ -51,6 +52,32 @@ export default function PostsClient() {
     useEffect(() => {
         fetchPosts();
     }, []);
+
+    async function toggleFeatured(post) {
+        const featuredCount = posts.filter((item) => item.featured).length;
+        if (!post.featured && featuredCount >= 3) {
+            alert("You can select a maximum of 3 homepage blog posts. Turn off another post first.");
+            return;
+        }
+
+        try {
+            setUpdatingFeatured(post._id);
+            const response = await fetch(`/api/admin/posts/${post._id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ featured: !post.featured }),
+            });
+            const data = await response.json();
+            if (!response.ok) throw new Error(data.message || "Failed to update homepage selection");
+            setPosts((previous) => previous.map((item) =>
+                item._id === post._id ? { ...item, featured: !post.featured } : item
+            ));
+        } catch (err) {
+            alert(err.message);
+        } finally {
+            setUpdatingFeatured("");
+        }
+    }
 
     async function handleDelete(id) {
         const confirmed = window.confirm(
@@ -184,6 +211,13 @@ export default function PostsClient() {
                     </div>
                 )}
 
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm">
+                    <span className="text-zinc-300">Homepage blog posts</span>
+                    <span className={posts.filter((item) => item.featured).length >= 3 ? "font-semibold text-amber-400" : "font-semibold text-[var(--accent)]"}>
+                        {posts.filter((item) => item.featured).length}/3 selected
+                    </span>
+                </div>
+
                 {/* Posts Table */}
                 <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60">
 
@@ -224,12 +258,13 @@ export default function PostsClient() {
                         </div>
                     ) : (
                         <div className="max-w-full overflow-x-auto overscroll-x-contain">
-                            <table className="w-full min-w-[750px] text-left">
+                            <table className="w-full min-w-[850px] text-left">
                                 <thead className="bg-zinc-950/60 text-xs uppercase tracking-wider text-zinc-500">
                                     <tr>
                                         <th className="px-5 py-4">Article</th>
                                         <th className="px-5 py-4">Category</th>
                                         <th className="px-5 py-4">Status</th>
+                                        <th className="px-5 py-4">Homepage</th>
                                         <th className="px-5 py-4">Date</th>
                                         <th className="px-5 py-4 text-right">Actions</th>
                                     </tr>
@@ -269,6 +304,19 @@ export default function PostsClient() {
                                                 >
                                                     {post.status}
                                                 </span>
+                                            </td>
+
+                                            <td className="px-5 py-4">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => toggleFeatured(post)}
+                                                    disabled={updatingFeatured === post._id || (!post.featured && posts.filter((item) => item.featured).length >= 3)}
+                                                    title={post.featured ? "Remove from homepage" : "Show on homepage"}
+                                                    className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs transition hover:border-amber-400/50 disabled:cursor-not-allowed disabled:opacity-40"
+                                                >
+                                                    {updatingFeatured === post._id ? <Loader2 size={14} className="animate-spin" /> : <span className={post.featured ? "text-amber-400" : "text-zinc-500"}>★</span>}
+                                                    {post.featured ? "Selected" : "Select"}
+                                                </button>
                                             </td>
 
                                             <td className="px-5 py-4 text-xs text-zinc-400">
