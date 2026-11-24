@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BadgeCheck, Check, Loader2, Plus, RefreshCw, Search, Star, Trash2, X } from "lucide-react";
+import ReviewImageField from "../../../components/ReviewImageField";
 
 const emptyForm = { name: "", imageUrl: "", rating: 5, review: "", status: "approved" };
 
@@ -141,7 +142,7 @@ export default function ReviewsClient() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-2 text-sm text-zinc-300">Reviewer name<input required minLength={2} maxLength={60} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputClass} placeholder="Client name" /></label>
-              <label className="space-y-2 text-sm text-zinc-300">Profile picture URL<input required type="url" value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} className={inputClass} placeholder="https://..." /></label>
+              <ReviewImageField value={form.imageUrl} onChange={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))} uploadEndpoint="/api/admin/reviews/uploads/signature" />
               <label className="space-y-2 text-sm text-zinc-300">Star rating<select value={form.rating} onChange={(e) => setForm({ ...form, rating: Number(e.target.value) })} className={inputClass}>{[5,4,3,2,1].map((n) => <option key={n} value={n}>{n} Star{n > 1 ? "s" : ""}</option>)}</select></label>
               <label className="space-y-2 text-sm text-zinc-300">Review status<select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className={inputClass}><option value="approved">Approved</option><option value="pending">Pending</option><option value="rejected">Rejected</option></select></label>
             </div>
