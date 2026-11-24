@@ -39,6 +39,9 @@ export async function uploadToCloudinary(
   uploadData.append("api_key", signatureData.apiKey);
   uploadData.append("timestamp", signatureData.timestamp);
   uploadData.append("folder", signatureData.folder);
+  if (signatureData.allowed_formats) {
+    uploadData.append("allowed_formats", signatureData.allowed_formats);
+  }
   uploadData.append("signature", signatureData.signature);
 
   // Upload directly to Cloudinary
