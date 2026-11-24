@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -94,6 +98,41 @@ function SectionHeading({ eyebrow, title, accent, description }) {
           {description}
         </p>
       ) : null}
+    </div>
+  );
+}
+
+function MobileAutoCarousel({ items, renderItem, delay = 4500 }) {
+  return (
+    <div className="md:hidden">
+      <Swiper
+        modules={[Autoplay, Pagination]}
+        loop={items.length > 1}
+        autoplay={
+          items.length > 1
+            ? {
+                delay,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }
+            : false
+        }
+        speed={650}
+        spaceBetween={14}
+        slidesPerView={1.08}
+        pagination={{ clickable: true }}
+        watchOverflow
+        className="homepage-mobile-swiper !overflow-visible"
+      >
+        {items.map((item, index) => (
+          <SwiperSlide
+            key={item._id || item.slug || item.title || index}
+            className="!h-auto"
+          >
+            {renderItem(item)}
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </div>
   );
 }
@@ -365,7 +404,12 @@ export default function HomepageSections() {
             ))}
           </div>
         ) : projects.length ? (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <MobileAutoCarousel
+            items={projects}
+            delay={4500}
+            renderItem={(project) => <ProjectCard project={project} />}
+          />
+          <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
             {projects.map((project) => (
               <ProjectCard
                 key={project._id || project.slug}
@@ -396,7 +440,34 @@ export default function HomepageSections() {
             accent="writing code"
             description="A good result comes from understanding the problem, making clear decisions, and caring about the details."
           />
-          <div className="mx-auto grid max-w-5xl gap-4 md:grid-cols-3">
+          <div className="mx-auto max-w-5xl md:hidden">
+            <MobileAutoCarousel
+              items={strengths}
+              delay={4000}
+              renderItem={(strength, index) => {
+                const Icon = strength.icon;
+                return (
+                  <article className="h-full rounded-2xl border border-white/10 bg-[#101612] p-6">
+                    <div className="mb-5 flex items-center justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
+                        <Icon size={21} />
+                      </span>
+                      <span className="text-sm font-semibold tracking-widest text-zinc-600">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-semibold text-white">
+                      {strength.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-zinc-400">
+                      {strength.description}
+                    </p>
+                  </article>
+                );
+              }}
+            />
+          </div>
+          <div className="mx-auto hidden max-w-5xl gap-4 md:grid md:grid-cols-3">
             {strengths.map((strength, index) => {
               const Icon = strength.icon;
               return (
@@ -454,7 +525,12 @@ export default function HomepageSections() {
             ))}
           </div>
         ) : posts.length ? (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <MobileAutoCarousel
+            items={posts}
+            delay={5000}
+            renderItem={(post) => <BlogCard post={post} />}
+          />
+          <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
             {posts.map((post) => (
               <BlogCard key={post._id || post.slug} post={post} />
             ))}
