@@ -57,7 +57,7 @@ img, video, canvas, svg { max-width: 100%; }
 .theme-muted { color: var(--muted); }
 
 
-/* Testimonials: seamless, slow two-way marquee */
+/* Testimonials: continuous, seamless two-way marquee */
 .review-marquee-mask {
   width: 100%;
   overflow: hidden;
@@ -67,16 +67,24 @@ img, video, canvas, svg { max-width: 100%; }
 .review-marquee-track {
   display: flex;
   width: max-content;
-  gap: 1rem;
-  animation: review-marquee-left 75s linear infinite;
+  flex-wrap: nowrap;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
   will-change: transform;
+  animation: review-marquee-left 58s linear infinite;
 }
-.review-marquee-reverse {
+.review-marquee-track.review-marquee-reverse {
   animation-name: review-marquee-right;
-  animation-duration: 82s;
+  animation-duration: 64s;
 }
-.review-marquee-mask:hover .review-marquee-track {
-  animation-play-state: paused;
+.review-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  gap: 1rem;
+  width: max-content;
+  min-width: 100vw;
+  padding-right: 1rem;
 }
 .review-marquee-card {
   width: min(340px, calc(100vw - 3rem));
@@ -89,13 +97,18 @@ img, video, canvas, svg { max-width: 100%; }
   box-shadow: 0 12px 35px rgba(0,0,0,.16);
 }
 @keyframes review-marquee-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 @keyframes review-marquee-right {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .review-marquee-mask:hover .review-marquee-track {
+    animation-play-state: paused;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .review-marquee-track { animation: none; }
+  .review-marquee-track { animation: none; transform: none; }
 }
