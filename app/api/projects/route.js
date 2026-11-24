@@ -11,7 +11,9 @@ export async function GET(request) {
     const search = searchParams.get("search")?.trim() || "";
     const category = searchParams.get("category")?.trim() || "";
 
+    const homepageOnly = searchParams.get("homepage") === "true";
     const filter = { status: "published" };
+    if (homepageOnly) filter.featured = true;
     if (category) filter.category = category;
 
     if (search) {
