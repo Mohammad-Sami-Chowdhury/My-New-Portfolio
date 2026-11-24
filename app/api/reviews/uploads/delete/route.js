@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { deleteReviewImage } from "../../../../../lib/reviewImage";
+import { deleteReviewImage } from "../../../../lib/reviewImage";
 
 export async function POST(request) {
   try {
