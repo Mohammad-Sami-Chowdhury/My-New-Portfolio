@@ -141,7 +141,7 @@ function ServiceCard({ service, index }) {
   const Icon = service.icon;
 
   return (
-    <article className="h-full rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:border-[var(--accent)] hover:bg-white/[0.045]">
+    <article className="h-full rounded-2xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:border-[var(--accent)] hover:bg-white/5">
       <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent)] text-[var(--accent)]">
         <Icon size={22} />
       </div>
@@ -170,7 +170,7 @@ function ServiceCard({ service, index }) {
 
 function ProjectCard({ project }) {
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/40 hover:bg-white/[0.045]">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/5">
       <Link
         href={`/projects/${project.slug}`}
         className="relative block aspect-[16/10] overflow-hidden bg-white/5"
@@ -242,7 +242,7 @@ function ProjectCard({ project }) {
 
 function BlogCard({ post }) {
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/40">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-accent/40">
       <Link
         href={`/blog/${post.slug}`}
         className="relative block aspect-[16/9] overflow-hidden bg-white/5"
@@ -368,7 +368,7 @@ export default function HomepageSections() {
         </div>
       </section>
 
-      <section className="w-full border-y border-white/[0.06] bg-white/[0.015] py-16 sm:py-20">
+      <section className="w-full border-y border-white/10 bg-white/5 py-16 sm:py-20">
         <div className="container mx-auto">
           <SectionHeading
             eyebrow="Tools I work with"
@@ -414,7 +414,7 @@ export default function HomepageSections() {
             {[0, 1, 2].map((item) => (
               <div
                 key={item}
-                className="h-[390px] animate-pulse rounded-2xl border border-white/10 bg-white/[0.03]"
+                className="h-[390px] animate-pulse rounded-2xl border border-white/10 bg-white/5"
               />
             ))}
           </div>
@@ -435,7 +435,7 @@ export default function HomepageSections() {
             </div>
           </>
         ) : (
-          <p className="rounded-2xl border border-white/10 bg-white/[0.025] px-5 py-10 text-center text-sm text-zinc-400">
+          <p className="rounded-2xl border border-white/10 bg-white/5 px-5 py-10 text-center text-sm text-zinc-400">
             Featured projects will appear here soon.
           </p>
         )}
@@ -449,7 +449,7 @@ export default function HomepageSections() {
         </div>
       </section>
 
-      <section className="w-full border-y border-white/[0.06] bg-white/[0.015] py-16 sm:py-20">
+      <section className="w-full border-y border-white/10 bg-white/5 py-16 sm:py-20">
         <div className="container mx-auto">
           <SectionHeading
             eyebrow="The way I work"
@@ -537,7 +537,7 @@ export default function HomepageSections() {
             {[0, 1, 2].map((item) => (
               <div
                 key={item}
-                className="h-[350px] animate-pulse rounded-2xl border border-white/10 bg-white/[0.03]"
+                className="h-[350px] animate-pulse rounded-2xl border border-white/10 bg-white/5"
               />
             ))}
           </div>
@@ -555,7 +555,7 @@ export default function HomepageSections() {
             </div>
           </>
         ) : (
-          <p className="rounded-2xl border border-white/10 bg-white/[0.025] px-5 py-10 text-center text-sm text-zinc-400">
+          <p className="rounded-2xl border border-white/10 bg-white/5 px-5 py-10 text-center text-sm text-zinc-400">
             New articles will appear here when they are published.
           </p>
         )}
