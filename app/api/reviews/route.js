@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { connectDB } from "../../lib/db";
 import Review from "../../models/Review";
+import { deleteReviewImage } from "../../lib/reviewImage";
 
 export const dynamic = "force-dynamic";
 
@@ -23,19 +24,19 @@ export async function GET() {
     return NextResponse.json({ success: true, reviews });
   } catch (error) {
     console.error("Public reviews fetch error:", error);
-    return NextResponse.json(
-      { success: false, message: "Unable to load reviews" },
-      { status: 500 }
-    );
+    return NextResponse.json({ success: false, message: "Unable to load reviews" }, { status: 500 });
   }
 }
 
 export async function POST(request) {
+  let submittedImageUrl = "";
   try {
     const body = await request.json();
+    submittedImageUrl = typeof body?.imageUrl === "string" ? body.imageUrl : "";
     const result = reviewSchema.safeParse(body);
 
     if (!result.success) {
+      await deleteReviewImage(submittedImageUrl);
       return NextResponse.json(
         { success: false, message: "Please check your review details.", errors: result.error.flatten() },
         { status: 400 }
@@ -50,6 +51,7 @@ export async function POST(request) {
       { status: 201 }
     );
   } catch (error) {
+    await deleteReviewImage(submittedImageUrl);
     console.error("Review submission error:", error);
     return NextResponse.json(
       { success: false, message: "Unable to submit your review right now." },
