@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import Nav from "./Nav";
@@ -20,6 +20,7 @@ const PAGE_TITLES = {
   "/ai": "SamiAI",
   "/admin": "Admin Dashboard",
   "/admin/login": "Admin Login",
+  "/sami-control-room-7x9k": "Admin Login",
   "/admin/projects": "Manage Projects",
   "/admin/blog": "Manage Blog",
 };
@@ -35,8 +36,48 @@ const getReadableTitle = (pathname) => {
 
 const Header = () => {
   const pathname = usePathname();
+  const router = useRouter();
+  const logoTapCount = useRef(0);
+  const logoTapTimer = useRef(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
+
+  useEffect(() => {
+    const handleAdminShortcut = (event) => {
+      if (
+        event.ctrlKey &&
+        event.shiftKey &&
+        event.key.toLowerCase() === "a" &&
+        !event.repeat
+      ) {
+        event.preventDefault();
+        router.push("/sami-control-room-7x9k");
+      }
+    };
+
+    window.addEventListener("keydown", handleAdminShortcut);
+    return () => window.removeEventListener("keydown", handleAdminShortcut);
+  }, [router]);
+
+  const handleLogoTap = (event) => {
+    logoTapCount.current += 1;
+
+    if (logoTapTimer.current) {
+      window.clearTimeout(logoTapTimer.current);
+    }
+
+    if (logoTapCount.current >= 5) {
+      event.preventDefault();
+      logoTapCount.current = 0;
+      router.push("/sami-control-room-7x9k");
+      return;
+    }
+
+    logoTapTimer.current = window.setTimeout(() => {
+      logoTapCount.current = 0;
+      logoTapTimer.current = null;
+    }, 3000);
+  };
 
   // Blog pages use their own Next.js metadata, including dynamic post titles.
   useEffect(() => {
@@ -86,7 +127,7 @@ const Header = () => {
       style={{ color: "var(--foreground)", borderColor: "var(--border)", backgroundColor: "var(--page-bg)" }}
     >
       <div className="container mx-auto flex min-w-0 items-center justify-between gap-2">
-        <Link href="/">
+        <Link href="/" onClick={handleLogoTap}>
           <h1 className="whitespace-nowrap text-xl font-semibold sm:text-2xl lg:text-4xl">
             Sami Dev<span className="text-accent">.</span>
           </h1>
@@ -94,29 +135,9 @@ const Header = () => {
 
         <div className="hidden min-w-0 items-center gap-3 2xl:gap-5 xl:flex">
           <Nav />
-          {authChecked &&
-            (isAuthenticated ? (
-              <Button asChild variant="outline">
-                <Link href="/admin">Admin</Link>
-              </Button>
-            ) : (
-              <Button asChild variant="outline">
-                <Link href="/admin/login">Login</Link>
-              </Button>
-            ))}
         </div>
 
         <div className="flex items-center gap-2 xl:hidden">
-          {authChecked &&
-            (isAuthenticated ? (
-              <Button asChild variant="outline" size="sm">
-                <Link href="/admin">Admin</Link>
-              </Button>
-            ) : (
-              <Button asChild variant="outline" size="sm">
-                <Link href="/admin/login">Login</Link>
-              </Button>
-            ))}
           <MobileNav />
         </div>
       </div>
