@@ -5,51 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { BadgeCheck, MessageSquareQuote, Star } from "lucide-react";
 
-function ReviewSkeletonCard() {
-  return (
-    <article
-      className="review-marquee-card animate-pulse"
-      aria-hidden="true"
-    >
-      <div className="flex items-center gap-3">
-        <div className="h-12 w-12 shrink-0 rounded-full bg-white/10" />
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="h-3 w-28 rounded-full bg-white/10" />
-          <div className="h-2.5 w-20 rounded-full bg-white/5" />
-        </div>
-      </div>
-      <div className="mt-4 flex gap-1">
-        {Array.from({ length: 5 }, (_, index) => (
-          <div key={index} className="h-3.5 w-3.5 rounded-sm bg-white/10" />
-        ))}
-      </div>
-      <div className="mt-3 space-y-2">
-        <div className="h-2.5 w-full rounded-full bg-white/10" />
-        <div className="h-2.5 w-[92%] rounded-full bg-white/10" />
-        <div className="h-2.5 w-[68%] rounded-full bg-white/10" />
-      </div>
-    </article>
-  );
-}
-
-function SkeletonMarqueeRow({ reverse = false }) {
-  return (
-    <div className="review-marquee-mask" aria-label="Loading reviews">
-      <div
-        className={`review-marquee-track ${reverse ? "review-marquee-reverse" : ""}`}
-      >
-        {[0, 1].map((copy) => (
-          <div className="review-marquee-group" key={copy} aria-hidden="true">
-            {Array.from({ length: 4 }, (_, index) => (
-              <ReviewSkeletonCard key={index} />
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function ReviewCard({ review }) {
   return (
     <article className="review-marquee-card">
@@ -149,14 +104,14 @@ export default function ReviewsSection() {
     };
   }, []);
 
-  if (!loading && reviews.length === 0) return null;
+  if (loading || reviews.length === 0) return null;
   const firstRow = reviews.filter((_, index) => index % 2 === 0);
   const secondRow = reviews.filter((_, index) => index % 2 === 1);
   return (
     <section className="w-full overflow-hidden py-16 sm:py-20">
       <div className="container mx-auto">
         <div className="mb-9 flex flex-col items-center text-center">
-          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--accent)]/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
             <MessageSquareQuote size={14} /> Testimonials
           </span>
           <h2 className="h2 text-center">
@@ -169,17 +124,8 @@ export default function ReviewsSection() {
         </div>
       </div>
       <div className="space-y-4">
-        {loading ? (
-          <>
-            <SkeletonMarqueeRow />
-            <SkeletonMarqueeRow reverse />
-          </>
-        ) : (
-          <>
-            <MarqueeRow reviews={firstRow} />
-            <MarqueeRow reviews={secondRow.length ? secondRow : firstRow} reverse />
-          </>
-        )}
+        <MarqueeRow reviews={firstRow} />
+        <MarqueeRow reviews={secondRow.length ? secondRow : firstRow} reverse />
       </div>
       <div className="container mx-auto mt-9 flex justify-center">
         <Link
