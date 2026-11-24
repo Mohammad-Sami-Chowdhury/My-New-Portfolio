@@ -100,6 +100,7 @@ export default function RootLayout({ children }) {
                   ];
                   if (allowedColors.includes(saved)) {
                     document.documentElement.style.setProperty("--accent", saved);
+                    document.documentElement.style.setProperty("--accent-rgb", saved.slice(1).match(/.{2}/g).map(function (part) { return parseInt(part, 16); }).join(" "));
                     document.documentElement.style.setProperty("--accent-hover", saved);
                   }
                 } catch (error) {}
