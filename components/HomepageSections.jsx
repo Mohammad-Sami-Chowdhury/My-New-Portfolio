@@ -289,7 +289,7 @@ export default function HomepageSections() {
   useEffect(() => {
     let active = true;
 
-    fetch("/api/projects", { cache: "no-store" })
+    fetch("/api/projects?homepage=true", { cache: "no-store" })
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok)
@@ -298,19 +298,14 @@ export default function HomepageSections() {
       })
       .then((data) => {
         if (!active) return;
-        const allProjects = data.projects || [];
-        const featured = allProjects.filter((project) => project.featured);
-        const others = allProjects.filter((project) => !project.featured);
-
-        // Show featured projects first, then fill the remaining slots.
-        setProjects([...featured, ...others].slice(0, 3));
+        setProjects((data.projects || []).slice(0, 3));
       })
       .catch((error) => console.error("Homepage projects:", error))
       .finally(() => {
         if (active) setProjectsLoading(false);
       });
 
-    fetch("/api/blog?limit=3", { cache: "no-store" })
+    fetch("/api/blog?homepage=true", { cache: "no-store" })
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok)
@@ -319,15 +314,7 @@ export default function HomepageSections() {
       })
       .then((data) => {
         if (!active) return;
-        const combined = [
-          ...(data.featuredPost ? [data.featuredPost] : []),
-          ...(data.posts || []),
-        ];
-        const unique = combined.filter(
-          (post, index, array) =>
-            array.findIndex((item) => item.slug === post.slug) === index,
-        );
-        setPosts(unique.slice(0, 3));
+        setPosts((data.featuredPosts || []).slice(0, 3));
       })
       .catch((error) => console.error("Homepage blog posts:", error))
       .finally(() => {
