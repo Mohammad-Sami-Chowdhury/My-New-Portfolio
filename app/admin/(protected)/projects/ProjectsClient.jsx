@@ -15,6 +15,7 @@ export default function ProjectsClient() {
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState("");
   const [error, setError] = useState("");
+  const [updatingFeatured, setUpdatingFeatured] = useState("");
 
   async function fetchProjects() {
     try {
@@ -32,6 +33,32 @@ export default function ProjectsClient() {
   }
 
   useEffect(() => { fetchProjects(); }, []);
+
+  async function toggleFeatured(project) {
+    const featuredCount = projects.filter((item) => item.featured).length;
+    if (!project.featured && featuredCount >= 3) {
+      alert("You can select a maximum of 3 homepage projects. Turn off another project first.");
+      return;
+    }
+
+    try {
+      setUpdatingFeatured(project._id);
+      const response = await fetch(`/api/admin/projects/${project._id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ featured: !project.featured }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || "Failed to update homepage selection");
+      setProjects((previous) => previous.map((item) =>
+        item._id === project._id ? { ...item, featured: !project.featured } : item
+      ));
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setUpdatingFeatured("");
+    }
+  }
 
   async function handleDelete(id) {
     if (!window.confirm("Are you sure you want to delete this project?")) return;
@@ -90,6 +117,13 @@ export default function ProjectsClient() {
 
         {error && <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">{error}</div>}
 
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm">
+          <span className="text-zinc-300">Homepage projects</span>
+          <span className={projects.filter((item) => item.featured).length >= 3 ? "font-semibold text-amber-400" : "font-semibold text-[var(--accent)]"}>
+            {projects.filter((item) => item.featured).length}/3 selected
+          </span>
+        </div>
+
         <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60">
           <div className="border-b border-zinc-800 px-5 py-4">
             <h2 className="font-semibold">All Projects</h2>
@@ -117,7 +151,18 @@ export default function ProjectsClient() {
                       <td className="px-5 py-4"><p className="font-medium">{project.title}</p><p className="mt-1 max-w-sm truncate text-xs text-zinc-500">/{project.slug}</p></td>
                       <td className="px-5 py-4"><span className="rounded-lg bg-zinc-800 px-3 py-1.5 text-xs text-zinc-300">{project.category}</span></td>
                       <td className="px-5 py-4"><span className={`rounded-full px-3 py-1 text-xs font-medium ${project.status === "published" ? "bg-green-500/10 text-green-400" : "bg-yellow-500/10 text-yellow-400"}`}>{project.status}</span></td>
-                      <td className="px-5 py-4">{project.featured ? <Star size={16} className="fill-amber-400 text-amber-400" /> : <span className="text-zinc-600">—</span>}</td>
+                      <td className="px-5 py-4">
+                        <button
+                          type="button"
+                          onClick={() => toggleFeatured(project)}
+                          disabled={updatingFeatured === project._id || (!project.featured && projects.filter((item) => item.featured).length >= 3)}
+                          title={project.featured ? "Remove from homepage" : "Show on homepage"}
+                          className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs transition hover:border-amber-400/50 disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                          {updatingFeatured === project._id ? <Loader2 size={14} className="animate-spin" /> : <Star size={14} className={project.featured ? "fill-amber-400 text-amber-400" : "text-zinc-500"} />}
+                          {project.featured ? "Selected" : "Select"}
+                        </button>
+                      </td>
                       <td className="px-5 py-4 text-xs text-zinc-400">{project.updatedAt ? new Date(project.updatedAt).toLocaleDateString() : "—"}</td>
                       <td className="px-5 py-4"><div className="flex justify-end gap-2">
                         <button onClick={() => router.push(`/admin/projects/${project._id}/edit`)} title="Edit project" className="rounded-lg border border-zinc-700 p-2 text-[var(--accent)] transition hover:bg-[var(--accent-hover)]/10"><Edit3 size={16} /></button>
