@@ -83,6 +83,19 @@ export async function PUT(request, { params }) {
       if (existing) return NextResponse.json({ success: false, message: "This project slug is already in use" }, { status: 409 });
     }
 
+    if (data.featured === true && !project.featured) {
+      const featuredCount = await Project.countDocuments({
+        featured: true,
+        _id: { $ne: id },
+      });
+      if (featuredCount >= 3) {
+        return NextResponse.json(
+          { success: false, message: "You can feature a maximum of 3 projects on the homepage. Unfeature one first." },
+          { status: 400 }
+        );
+      }
+    }
+
     const oldPublicId = project.coverImage?.publicId || "";
     const wasPublished = project.status === "published";
     Object.assign(project, data);
