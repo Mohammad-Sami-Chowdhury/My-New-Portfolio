@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { connectDB } from "../../../lib/db";
 import { verifyAdminToken } from "../../../lib/auth";
 import Review from "../../../models/Review";
+import { deleteReviewImage } from "../../../lib/reviewImage";
 
 export const dynamic = "force-dynamic";
 
@@ -22,10 +23,7 @@ const reviewSchema = z.object({
 
 export async function GET() {
   try {
-    if (!isAdmin()) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
-
+    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
     await connectDB();
     const reviews = await Review.find({}).sort({ createdAt: -1 }).lean();
     return NextResponse.json({ success: true, reviews });
@@ -36,13 +34,15 @@ export async function GET() {
 }
 
 export async function POST(request) {
+  let submittedImageUrl = "";
   try {
-    if (!isAdmin()) {
-      return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
-    }
+    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
-    const result = reviewSchema.safeParse(await request.json());
+    const body = await request.json();
+    submittedImageUrl = typeof body?.imageUrl === "string" ? body.imageUrl : "";
+    const result = reviewSchema.safeParse(body);
     if (!result.success) {
+      await deleteReviewImage(submittedImageUrl);
       return NextResponse.json(
         { success: false, message: "Invalid review data", errors: result.error.flatten() },
         { status: 400 }
@@ -53,6 +53,7 @@ export async function POST(request) {
     const review = await Review.create(result.data);
     return NextResponse.json({ success: true, message: "Review added successfully", review }, { status: 201 });
   } catch (error) {
+    await deleteReviewImage(submittedImageUrl);
     console.error("Admin review create error:", error);
     return NextResponse.json({ success: false, message: "Failed to add review" }, { status: 500 });
   }
