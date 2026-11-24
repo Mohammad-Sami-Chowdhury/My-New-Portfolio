@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BadgeCheck, Check, Loader2, Plus, RefreshCw, Search, Star, Trash2, X } from "lucide-react";
 import ReviewImageField from "../../../components/ReviewImageField";
+import ReviewAIAssistant from "../../../components/ReviewAIAssistant";
 
 const emptyForm = { name: "", imageUrl: "", rating: 5, review: "", status: "approved" };
 
@@ -169,6 +170,7 @@ export default function ReviewsClient() {
               <label className="space-y-2 text-sm text-zinc-300">Review status<select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })} className={inputClass}><option value="approved">Approved</option><option value="pending">Pending</option><option value="rejected">Rejected</option></select></label>
             </div>
             <label className="block space-y-2 text-sm text-zinc-300">Review<textarea required minLength={10} maxLength={1200} rows={4} value={form.review} onChange={(e) => setForm({ ...form, review: e.target.value })} className={inputClass} placeholder="Write the review..." /></label>
+            <ReviewAIAssistant value={form.review} onChange={(review) => setForm((current) => ({ ...current, review }))} endpoint="/api/admin/reviews/ai" />
             <div className="flex flex-col gap-3 sm:flex-row">
               <button disabled={saving} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-black disabled:opacity-60">{saving ? <Loader2 size={17} className="animate-spin" /> : <Check size={17} />}{editingId ? "Save Changes" : "Add Review"}</button>
               <button type="button" onClick={resetForm} className="rounded-xl border border-zinc-700 px-5 py-3 text-sm text-zinc-300 hover:bg-white/5">Cancel</button>
