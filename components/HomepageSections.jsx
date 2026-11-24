@@ -119,7 +119,7 @@ function MobileAutoCarousel({ items, renderItem, delay = 4500 }) {
         }
         speed={650}
         spaceBetween={14}
-        slidesPerView={1.08}
+        slidesPerView={1}
         pagination={{ clickable: true }}
         watchOverflow
         className="homepage-mobile-swiper !overflow-visible"
@@ -134,6 +134,37 @@ function MobileAutoCarousel({ items, renderItem, delay = 4500 }) {
         ))}
       </Swiper>
     </div>
+  );
+}
+
+function ServiceCard({ service, index }) {
+  const Icon = service.icon;
+
+  return (
+    <article className="h-full rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:border-[var(--accent)] hover:bg-white/[0.045]">
+      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent)] text-[var(--accent)]">
+        <Icon size={22} />
+      </div>
+      <span className="text-xs font-semibold tracking-widest text-zinc-600">
+        0{index + 1}
+      </span>
+      <h3 className="mt-2 text-xl font-semibold text-white">
+        {service.title}
+      </h3>
+      <p className="mt-3 text-sm leading-7 text-zinc-400">
+        {service.description}
+      </p>
+      <div className="mt-5 flex flex-wrap gap-2">
+        {service.tags.map((tag) => (
+          <span
+            key={tag}
+            className="rounded-full bg-white/5 px-3 py-1 text-xs text-zinc-300"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+    </article>
   );
 }
 
@@ -317,39 +348,23 @@ export default function HomepageSections() {
           accent="digital products"
           description="I help bring web application ideas to life with clean interfaces, dependable functionality, and connected systems."
         />
-        <div className="grid gap-4 md:grid-cols-3">
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <article
-                key={service.title}
-                className="rounded-2xl border border-white/10 bg-white/[0.025] p-6 transition duration-300 hover:border-[var(--accent)] hover:bg-white/[0.045]"
-              >
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent)] text-[var(--accent)]">
-                  <Icon size={22} />
-                </div>
-                <span className="text-xs font-semibold tracking-widest text-zinc-600">
-                  0{index + 1}
-                </span>
-                <h3 className="mt-2 text-xl font-semibold text-white">
-                  {service.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-zinc-400">
-                  {service.description}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {service.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-white/5 px-3 py-1 text-xs text-zinc-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
+        <div className="md:hidden">
+          <MobileAutoCarousel
+            items={services}
+            delay={4500}
+            renderItem={(service, index) => (
+              <ServiceCard service={service} index={index} />
+            )}
+          />
+        </div>
+        <div className="hidden gap-4 md:grid md:grid-cols-3">
+          {services.map((service, index) => (
+            <ServiceCard
+              key={service.title}
+              service={service}
+              index={index}
+            />
+          ))}
         </div>
       </section>
 
@@ -404,19 +419,21 @@ export default function HomepageSections() {
             ))}
           </div>
         ) : projects.length ? (
-          <MobileAutoCarousel
-            items={projects}
-            delay={4500}
-            renderItem={(project) => <ProjectCard project={project} />}
-          />
-          <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
-            {projects.map((project) => (
-              <ProjectCard
-                key={project._id || project.slug}
-                project={project}
-              />
-            ))}
-          </div>
+          <>
+            <MobileAutoCarousel
+              items={projects}
+              delay={4500}
+              renderItem={(project) => <ProjectCard project={project} />}
+            />
+            <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
+              {projects.map((project) => (
+                <ProjectCard
+                  key={project._id || project.slug}
+                  project={project}
+                />
+              ))}
+            </div>
+          </>
         ) : (
           <p className="rounded-2xl border border-white/10 bg-white/[0.025] px-5 py-10 text-center text-sm text-zinc-400">
             Featured projects will appear here soon.
@@ -525,16 +542,18 @@ export default function HomepageSections() {
             ))}
           </div>
         ) : posts.length ? (
-          <MobileAutoCarousel
-            items={posts}
-            delay={5000}
-            renderItem={(post) => <BlogCard post={post} />}
-          />
-          <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
-            {posts.map((post) => (
-              <BlogCard key={post._id || post.slug} post={post} />
-            ))}
-          </div>
+          <>
+            <MobileAutoCarousel
+              items={posts}
+              delay={5000}
+              renderItem={(post) => <BlogCard post={post} />}
+            />
+            <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
+              {posts.map((post) => (
+                <BlogCard key={post._id || post.slug} post={post} />
+              ))}
+            </div>
+          </>
         ) : (
           <p className="rounded-2xl border border-white/10 bg-white/[0.025] px-5 py-10 text-center text-sm text-zinc-400">
             New articles will appear here when they are published.
