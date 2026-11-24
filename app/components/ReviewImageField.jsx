@@ -6,8 +6,25 @@ import { uploadToCloudinary } from "../lib/uploadToCloudinary";
 
 export default function ReviewImageField({ value, onChange, uploadEndpoint, inputClass = "" }) {
   const fileRef = useRef(null);
+  const uploadedUrls = useRef(new Set());
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
+
+  const cleanupEndpoint = uploadEndpoint?.replace(/\/signature$/, "/delete");
+
+  async function cleanupTemporaryImage(url) {
+    if (!url || !uploadedUrls.current.has(url)) return;
+    try {
+      await fetch(cleanupEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ imageUrl: url }),
+      });
+      uploadedUrls.current.delete(url);
+    } catch (cleanupError) {
+      console.error("Temporary review image cleanup failed:", cleanupError);
+    }
+  }
 
   async function handleFile(event) {
     const file = event.target.files?.[0];
@@ -15,14 +32,23 @@ export default function ReviewImageField({ value, onChange, uploadEndpoint, inpu
     if (!file) return;
     setError("");
     setUploading(true);
+    const previousValue = value;
     try {
       const uploaded = await uploadToCloudinary(file, uploadEndpoint);
+      uploadedUrls.current.add(uploaded.url);
       onChange(uploaded.url);
+      await cleanupTemporaryImage(previousValue);
     } catch (err) {
       setError(err.message || "Image upload failed.");
     } finally {
       setUploading(false);
     }
+  }
+
+  async function handleRemove() {
+    const previousValue = value;
+    onChange("");
+    await cleanupTemporaryImage(previousValue);
   }
 
   return (
@@ -37,7 +63,7 @@ export default function ReviewImageField({ value, onChange, uploadEndpoint, inpu
             {uploading ? <Loader2 size={16} className="animate-spin" /> : <Upload size={16} />}
             {uploading ? "Uploading..." : "Upload image"}
           </button>
-          {value && <button type="button" onClick={() => onChange("")} className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-sm text-zinc-400 hover:text-red-300"><X size={15} /> Remove</button>}
+          {value && <button type="button" onClick={handleRemove} className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-sm text-zinc-400 hover:text-red-300"><X size={15} /> Remove</button>}
         </div>
         <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={handleFile} className="hidden" />
       </div>
