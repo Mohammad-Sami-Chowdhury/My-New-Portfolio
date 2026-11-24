@@ -10,7 +10,7 @@ export default function ProtectedAdminLayout({ children }) {
   const admin = verifyAdminToken(token);
 
   if (!admin) {
-    redirect("/admin/login");
+    redirect("/sami-control-room-7x9k");
   }
 
   return children;
