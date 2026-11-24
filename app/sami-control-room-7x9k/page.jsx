@@ -1,4 +1,9 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import LoginForm from "../admin/login/LoginForm";
+import { verifyAdminToken } from "../lib/auth";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Admin Login",
@@ -9,6 +14,13 @@ export const metadata = {
 };
 
 export default function HiddenAdminLoginPage() {
+  const token = cookies().get("admin_session")?.value;
+  const admin = verifyAdminToken(token);
+
+  if (admin) {
+    redirect("/admin");
+  }
+
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#080D0B] px-4 py-8">
       <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#171717] p-5 shadow-2xl sm:p-8">
