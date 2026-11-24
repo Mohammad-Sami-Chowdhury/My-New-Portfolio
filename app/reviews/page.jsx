@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Loader2, Star } from "lucide-react";
 import ReviewImageField from "../components/ReviewImageField";
-import ReviewAIAssistant from "../components/ReviewAIAssistant";
 
 const initialForm = { name: "", imageUrl: "", rating: 5, review: "" };
 
@@ -92,8 +91,6 @@ export default function ReviewsPage() {
             <textarea id="review-text" name="review" value={form.review} onChange={updateField} required minLength={10} maxLength={1200} rows={6} placeholder="Tell us about your experience..." className={`${inputClass} resize-y`} />
             <p className="mt-2 text-right text-xs text-zinc-500">{form.review.length}/1200</p>
           </div>
-
-          <ReviewAIAssistant value={form.review} onChange={(review) => setForm((current) => ({ ...current, review }))} endpoint="/api/reviews/ai" />
 
           {error && <p role="alert" className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
           {message && <div role="status" className="flex gap-3 rounded-xl border border-green-500/20 bg-green-500/10 p-4 text-sm leading-6 text-green-300"><CheckCircle2 className="mt-0.5 shrink-0" size={18} /><span>{message}</span></div>}
