@@ -129,7 +129,7 @@ function MobileAutoCarousel({ items, renderItem, delay = 4500 }) {
             key={item._id || item.slug || item.title || index}
             className="!h-auto"
           >
-            {renderItem(item)}
+            {renderItem(item, index)}
           </SwiperSlide>
         ))}
       </Swiper>
