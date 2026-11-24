@@ -11,6 +11,20 @@ export async function GET(request) {
 
     const { searchParams } = new URL(request.url);
 
+    const homepageOnly = searchParams.get("homepage") === "true";
+    if (homepageOnly) {
+      const featuredPosts = await Post.find({
+        status: "published",
+        featured: true,
+      })
+        .select("title slug excerpt coverImage category tags featured readingTime publishedAt createdAt")
+        .sort({ publishedAt: -1, createdAt: -1 })
+        .limit(3)
+        .lean();
+
+      return NextResponse.json({ success: true, featuredPosts });
+    }
+
     const search = searchParams.get("search")?.trim() || "";
     const category = searchParams.get("category")?.trim() || "";
     const page = Math.max(1, Number(searchParams.get("page")) || 1);
