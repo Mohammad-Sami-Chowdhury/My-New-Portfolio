@@ -71,12 +71,12 @@ function ServiceCard({ service }) {
   return (
     <motion.article
       variants={cardVariants}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/[0.09] bg-white/[0.025] p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[var(--accent)]/40 hover:bg-white/[0.045] sm:p-8"
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/5 sm:p-8"
     >
-      <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-[var(--accent)]/[0.07] blur-3xl transition-opacity duration-500 group-hover:bg-[var(--accent)]/[0.13]" />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-accent/10 blur-3xl transition-opacity duration-500 group-hover:bg-accent/15" />
 
       <div className="relative flex items-start justify-between">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.08] text-[var(--accent)] transition-all duration-500 group-hover:scale-105 group-hover:border-[var(--accent)]/40 group-hover:bg-[var(--accent)]/[0.13]">
+        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-[var(--accent)] transition-all duration-500 group-hover:scale-105 group-hover:border-accent/40 group-hover:bg-accent/15">
           <Icon size={25} strokeWidth={1.7} />
         </div>
         <span className="font-mono text-sm tracking-[0.2em] text-white/30 transition-colors duration-300 group-hover:text-[var(--accent)]">
@@ -97,14 +97,14 @@ function ServiceCard({ service }) {
         {service.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-full border border-white/[0.08] bg-white/[0.035] px-3 py-1.5 text-xs text-white/60 transition-colors duration-300 group-hover:border-white/[0.13] group-hover:text-white/75"
+            className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/60 transition-colors duration-300 group-hover:border-white/15 group-hover:text-white/75"
           >
             {tag}
           </span>
         ))}
       </div>
 
-      <div className="relative mt-8 border-t border-white/[0.08] pt-5">
+      <div className="relative mt-8 border-t border-white/10 pt-5">
         <Link
           href="/contact"
           className="inline-flex items-center gap-2 text-sm font-medium text-white/70 transition-all duration-300 hover:gap-3 hover:text-[var(--accent)]"
@@ -120,7 +120,7 @@ function ServiceCard({ service }) {
 export default function Services() {
   return (
     <section className="relative overflow-hidden py-14 sm:py-20 lg:py-24">
-      <div className="pointer-events-none absolute left-1/2 top-20 h-72 w-72 -translate-x-1/2 rounded-full bg-[var(--accent)]/[0.055] blur-[110px]" />
+      <div className="pointer-events-none absolute left-1/2 top-20 h-72 w-72 -translate-x-1/2 rounded-full bg-accent/5 blur-[110px]" />
 
       <div className="container relative mx-auto px-4 sm:px-6">
         <motion.div
@@ -129,7 +129,7 @@ export default function Services() {
           transition={{ duration: 0.55, ease: "easeOut" }}
           className="mx-auto mb-12 max-w-3xl text-center sm:mb-16"
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/[0.07] px-4 py-2 text-xs font-medium tracking-[0.16em] text-[var(--accent)]">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-xs font-medium tracking-[0.16em] text-[var(--accent)]">
             <Sparkles size={14} />
             WHAT I CAN DO
           </div>
@@ -160,9 +160,9 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
-          className="relative mt-8 overflow-hidden rounded-3xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.055] p-7 sm:mt-12 sm:p-10"
+          className="relative mt-8 overflow-hidden rounded-3xl border border-accent/20 bg-accent/5 p-7 sm:mt-12 sm:p-10"
         >
-          <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full bg-[var(--accent)]/[0.09] blur-3xl" />
+          <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
           <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="max-w-2xl">
               <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-[var(--accent)]">
