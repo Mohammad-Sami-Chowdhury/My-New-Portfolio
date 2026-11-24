@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { verifyAdminToken } from "../../../../../lib/auth";
-import { generateReviewDraft } from "../../../../../lib/reviewAi";
+import { verifyAdminToken } from "../../../../lib/auth";
+import { generateReviewDraft } from "../../../../lib/reviewAi";
 
 export const dynamic = "force-dynamic";
 
