@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Tabs, TabsContent, TabsTrigger, TabsList } from "@/components/ui/tabs";
 import {
   Tooltip,
@@ -247,6 +248,32 @@ function TimelineCards({ items, type }) {
 }
 
 const Resume = () => {
+  const [calendarSize, setCalendarSize] = useState({
+    blockSize: 5,
+    blockMargin: 2,
+    fontSize: 9,
+  });
+
+  useEffect(() => {
+    const updateCalendarSize = () => {
+      const width = window.innerWidth;
+
+      if (width < 380) {
+        setCalendarSize({ blockSize: 3, blockMargin: 1, fontSize: 7 });
+      } else if (width < 640) {
+        setCalendarSize({ blockSize: 4, blockMargin: 1, fontSize: 8 });
+      } else if (width < 1024) {
+        setCalendarSize({ blockSize: 6, blockMargin: 2, fontSize: 9 });
+      } else {
+        setCalendarSize({ blockSize: 10, blockMargin: 3, fontSize: 11 });
+      }
+    };
+
+    updateCalendarSize();
+    window.addEventListener("resize", updateCalendarSize);
+    return () => window.removeEventListener("resize", updateCalendarSize);
+  }, []);
+
   return (
     <motion.main
       initial={{ opacity: 0 }}
@@ -553,14 +580,14 @@ const Resume = () => {
                       <ExternalLink size={12} />
                     </a>
                   </div>
-                  <div className="w-full min-w-0 overflow-x-auto pb-2">
-                    <div className="min-w-[620px]">
+                  <div className="w-full min-w-0 overflow-hidden pb-1">
+                    <div className="w-full min-w-0 [&_svg]:h-auto [&_svg]:max-w-full">
                       <GitHubCalendar
                         username="Mohammad-Sami-Chowdhury"
                         colorScheme="dark"
-                        blockSize={10}
-                        blockMargin={3}
-                        fontSize={11}
+                        blockSize={calendarSize.blockSize}
+                        blockMargin={calendarSize.blockMargin}
+                        fontSize={calendarSize.fontSize}
                         showWeekdayLabels
                         theme={{
                           dark: [
