@@ -23,10 +23,10 @@ const Home = () => {
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={reduceMotion ? false : { opacity: 0 }}
       animate={{
         opacity: 1,
-        transition: { delay: 0, duration: 0.4, ease: "easeIn" },
+        transition: { delay: 0, duration: reduceMotion ? 0 : 0.4, ease: "easeIn" },
       }}
       className="min-h-full w-full"
     >
