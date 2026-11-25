@@ -1,6 +1,5 @@
 "use client";
 
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsTrigger, TabsList } from "@/components/ui/tabs";
 import {
   Tooltip,
@@ -11,7 +10,6 @@ import {
 import { motion } from "framer-motion";
 import GitHubCalendar from "react-github-calendar";
 import {
-  ArrowDownToLine,
   ArrowUpRight,
   Award,
   BriefcaseBusiness,
