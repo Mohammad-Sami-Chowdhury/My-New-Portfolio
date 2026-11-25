@@ -29,6 +29,7 @@ const initialState = {
   githubUrl: "",
   status: "draft",
   featured: false,
+  sendNotification: false,
 };
 
 export default function ProjectForm({ projectId }) {
@@ -88,6 +89,7 @@ export default function ProjectForm({ projectId }) {
           githubUrl: item.githubUrl || "",
           status: item.status || "draft",
           featured: Boolean(item.featured),
+          sendNotification: false,
         });
         setInitialDescription(item.description || "");
       } catch (err) {
@@ -212,6 +214,7 @@ export default function ProjectForm({ projectId }) {
       githubUrl: form.githubUrl.trim(),
       status: form.status,
       featured: form.featured,
+      sendNotification: form.sendNotification,
     };
 
     try {
@@ -379,6 +382,14 @@ export default function ProjectForm({ projectId }) {
               Mark as featured project
             </label>
           </div>
+
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-4 text-sm text-zinc-200">
+            <input type="checkbox" name="sendNotification" checked={form.sendNotification} onChange={updateField} className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+            <span>
+              <span className="block font-medium">Send push notification to subscribers</span>
+              <span className="mt-1 block text-xs leading-5 text-zinc-400">Only sends when this project is published. Leave unchecked to publish silently.</span>
+            </span>
+          </label>
 
           <div className="flex flex-col-reverse gap-3 border-t border-zinc-800 pt-6 sm:flex-row sm:justify-end">
             <Link href="/admin/projects" className="rounded-xl border border-zinc-700 px-5 py-3 text-center text-sm font-semibold transition hover:bg-zinc-800">Cancel</Link>
