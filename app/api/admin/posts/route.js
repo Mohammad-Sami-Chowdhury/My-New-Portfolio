@@ -6,6 +6,7 @@ import { cookies } from "next/headers";
 import { connectDB } from "../../../lib/db";
 import { verifyAdminToken } from "../../../lib/auth";
 import Post from "../../../models/Post";
+import { sendPushNotification } from "../../../lib/pushNotifications";
 
 // Validate admin session
 function isAdmin() {
@@ -33,6 +34,7 @@ const postSchema = z.object({
     tags: z.array(z.string().trim()).default([]),
     status: z.enum(["draft", "published"]).default("draft"),
     featured: z.boolean().default(false),
+    sendNotification: z.boolean().default(false),
 
     // Reading Time
     readingTime: z.coerce
@@ -117,6 +119,8 @@ export async function POST(request) {
         await connectDB();
 
         const data = result.data;
+        const shouldSendNotification = data.sendNotification === true;
+        delete data.sendNotification;
 
         const slug = generateSlug(data.slug || data.title);
 
@@ -160,11 +164,27 @@ export async function POST(request) {
                 data.status === "published" ? new Date() : null,
         });
 
+        let pushNotification = null;
+        if (data.status === "published" && shouldSendNotification) {
+            try {
+                pushNotification = await sendPushNotification({
+                    title: data.title,
+                    body: data.excerpt,
+                    url: `/blog/${slug}`,
+                    tag: `blog-${post._id}`,
+                });
+            } catch (pushError) {
+                console.error("Blog push notification failed:", pushError);
+                pushNotification = { sent: 0, failed: 0, error: pushError.message };
+            }
+        }
+
         return NextResponse.json(
             {
                 success: true,
                 message: "Post created successfully",
                 post,
+                pushNotification,
             },
             { status: 201 }
         );
