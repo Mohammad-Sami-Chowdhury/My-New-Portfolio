@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "../../../../lib/db";
-import PushSubscription from "../../../../models/PushSubscription";
+import { connectDB } from "../../../lib/db";
+import PushSubscription from "../../../models/PushSubscription";
 
 export const dynamic = "force-dynamic";
 
