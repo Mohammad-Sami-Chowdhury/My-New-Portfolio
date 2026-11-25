@@ -6,11 +6,12 @@ import Stats from "@/components/Stats";
 import ReviewsSection from "../components/review/ReviewsSection";
 import HomepageSections, { HomepageCTA } from "../components/HomepageSections";
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { FiDownload } from "react-icons/fi";
 import { TypeAnimation } from "react-type-animation";
 
 const Home = () => {
+  const reduceMotion = useReducedMotion();
   const handleDownload = () => {
     const link = document.createElement("a");
     link.href = "/resume.pdf";
@@ -22,17 +23,22 @@ const Home = () => {
 
   return (
     <motion.section
-      initial={{ opacity: 0 }}
+      initial={reduceMotion ? false : { opacity: 0 }}
       animate={{
         opacity: 1,
-        transition: { delay: 0, duration: 0.4, ease: "easeIn" },
+        transition: { delay: 0, duration: reduceMotion ? 0 : 0.4, ease: "easeIn" },
       }}
       className="min-h-full w-full"
     >
       <div className="container mx-auto h-full">
         <div className="flex flex-col items-center justify-between gap-8 py-8 sm:py-10 xl:flex-row xl:gap-10 xl:pt-8 xl:pb-24">
           {/* Text */}
-          <div className="order-2 w-full min-w-0 text-center xl:order-none xl:text-left">
+          <motion.div
+            className="order-2 w-full min-w-0 text-center xl:order-none xl:text-left"
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+          >
             <span className="text-base sm:text-lg xl:text-xl">
               <TypeAnimation
                 sequence={[
@@ -83,12 +89,17 @@ const Home = () => {
                 />
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Image */}
-          <div className="order-1 mt-2 mb-2 w-full max-w-[280px] sm:max-w-[340px] xl:order-none xl:mt-0 xl:mb-0 xl:max-w-none">
+          <motion.div
+            className="order-1 mt-2 mb-2 w-full max-w-[280px] sm:max-w-[340px] xl:order-none xl:mt-0 xl:mb-0 xl:max-w-none"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
+          >
             <Photo />
-          </div>
+          </motion.div>
         </div>
       </div>
 

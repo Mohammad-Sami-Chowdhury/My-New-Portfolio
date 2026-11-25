@@ -134,3 +134,16 @@ img, video, canvas, svg { max-width: 100%; }
   border-radius: 999px;
   background: var(--accent);
 }
+
+
+/* Subtle testimonial card hover polish */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .review-marquee-card {
+    transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease;
+  }
+  .review-marquee-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,225,135,.35);
+    box-shadow: 0 18px 42px rgba(0,0,0,.24), 0 0 24px rgba(0,225,135,.05);
+  }
+}
