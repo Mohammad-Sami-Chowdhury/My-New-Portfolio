@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import emailjs from "emailjs-com";
@@ -21,252 +21,300 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
+import {
+  ArrowUpRight,
+  Check,
+  Clock3,
+  Globe2,
+  LoaderCircle,
+  Send,
+  Sparkles,
+} from "lucide-react";
 
 const info = [
-  { icon: <FaPhoneAlt />, title: "Phone", description: "+880 1886 245 755" },
   {
     icon: <FaEnvelope />,
     title: "Email",
     description: "contact.mohammadsami@gmail.com",
+    href: "mailto:contact.mohammadsami@gmail.com",
+    note: "Best way to reach me",
+  },
+  {
+    icon: <FaPhoneAlt />,
+    title: "Phone",
+    description: "+880 1886 245 755",
+    href: "tel:+8801886245755",
+    note: "Available for project discussions",
   },
   {
     icon: <FaMapMarkerAlt />,
-    title: "Address",
+    title: "Location",
     description: "Mohammadpur, Dhaka-1207, Bangladesh",
+    note: "Working with clients worldwide",
   },
 ];
 
-const Contact = () => {
-  const [formData, setFormData] = useState({
-    firstname: "",
-    lastname: "",
-    email: "",
-    phone: "",
-    service: "",
-    message: "",
-  });
-  const [submitted, setSubmitted] = useState(false);
+const initialForm = {
+  firstname: "",
+  lastname: "",
+  email: "",
+  phone: "",
+  service: "",
+  message: "",
+};
 
-  const router = useRouter();
+export default function Contact() {
+  const [formData, setFormData] = useState(initialForm);
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (submitted) {
-      const timer = setTimeout(() => {
-        router.push("/");
-      }, 3000);
-
-      return () => clearTimeout(timer);
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
+    if (status === "error") {
+      setStatus("idle");
+      setError("");
     }
-  }, [submitted, router]);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (status === "sending") return;
 
-    emailjs
-      .send(
+    setStatus("sending");
+    setError("");
+
+    try {
+      await emailjs.send(
         "service_5sbo44p",
         "template_ow16ug5",
         formData,
         "-SXJsg7MDOWflwTIg"
-      )
-      .then(() => {
-        setSubmitted(true);
-        setFormData({
-          firstname: "",
-          lastname: "",
-          email: "",
-          phone: "",
-          service: "",
-          message: "",
-        });
-      })
-      .catch(() => {
-        alert("Failed to send the message. Please try again.");
-      });
+      );
+      setStatus("success");
+      setFormData(initialForm);
+    } catch (sendError) {
+      console.error("Contact form submission failed:", sendError);
+      setStatus("error");
+      setError("Your message couldn't be sent right now. Please try again or email me directly.");
+    }
   };
 
-  if (submitted) {
-    return (
-      <motion.section
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, transition: { duration: 0.5 } }}
-        className="py-6"
-      >
-        <div className="container mx-auto flex flex-col items-center">
-          <div className="mb-6 flex w-full max-w-lg items-center gap-4 rounded-xl border border-accent bg-white/10 p-4 sm:p-6">
-            <div className="text-accent text-3xl">
-              <FaCheckCircle />
-            </div>
-            <p className="text-center text-accent">
-              Thanks for contacting me! I will get back to you soon.
-            </p>
-          </div>
-
-          <div className="flex flex-col xl:flex-col gap-6 mt-5">
-            {info.map((item, index) => (
-              <div key={index} className="flex items-center gap-4">
-                <div className="w-12 h-12 xl:w-16 xl:h-16 bg-[#27272c] text-accent rounded-xl flex items-center justify-center">
-                  <div className="text-xl xl:text-2xl">{item.icon}</div>
-                </div>
-                <div className="flex flex-col">
-                  <p className="text-white/60 text-sm xl:text-xl">
-                    {item.title}
-                  </p>
-                  <p className="break-all text-sm text-white sm:text-base xl:text-lg">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </motion.section>
-    );
-  }
-
   return (
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{
-        opacity: 1,
-        transition: { delay: 0, duration: 0.4, ease: "easeIn" },
-      }}
-      className="min-h-[80vh] flex flex-col justify-center 
-      py-12 xl:px-0"
-    >
-      <div className="container mx-auto">
-        <div className="flex flex-col gap-6 lg:gap-8 xl:flex-row xl:gap-[30px]">
-          {/* Form */}
-          <div className="w-full min-w-0 xl:w-[54%]">
-            <form
-              onSubmit={handleSubmit}
-              className="flex flex-col gap-5 rounded-xl bg-[#27272c] p-4 sm:gap-6 sm:p-6 lg:p-8 xl:p-10"
-            >
-              <h3 className="text-2xl leading-tight text-accent sm:text-3xl xl:text-4xl">
-                Let&apos;s Work Together
-              </h3>
-              <p className="text-sm leading-6 text-white/60 sm:text-base">
-                Please complete the form below to get in touch with me.
-              </p>
+    <main className="min-h-screen overflow-hidden bg-[#080D0B] px-4 pb-20 pt-24 text-white sm:px-6 sm:pt-28 lg:px-8">
+      <div className="pointer-events-none absolute left-1/2 top-24 -z-0 h-72 w-72 -translate-x-1/2 rounded-full bg-accent/[0.08] blur-[110px]" />
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Input
-                  name="firstname"
-                  type="text"
-                  placeholder="Firstname"
-                  value={formData.firstname}
-                  onChange={handleChange}
-                  required
-                />
-                <Input
-                  name="lastname"
-                  type="text"
-                  placeholder="Lastname"
-                  value={formData.lastname}
-                  onChange={handleChange}
-                  required
-                />
-                <Input
-                  name="email"
-                  type="email"
-                  placeholder="Email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                />
-                <Input
-                  name="phone"
-                  type="tel"
-                  placeholder="Phone Number"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <motion.header
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="mb-12 max-w-3xl"
+        >
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.07] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <Sparkles size={14} />
+            Get in touch
+          </span>
+          <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            Let&apos;s build something{" "}
+            <span className="text-accent">meaningful.</span>
+          </h1>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-white/55 sm:text-base sm:leading-8">
+            Have a project in mind, a question, or simply want to connect?
+            Share a few details and I&apos;ll get back to you as soon as I can.
+          </p>
+        </motion.header>
 
-              {/* Select */}
-              <Select
-                name="service"
-                value={formData.service}
-                onChange={handleChange}
-                onValueChange={(value) =>
-                  setFormData({ ...formData, service: value })
-                }
-                required
+        <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
+          <motion.section
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+            className="rounded-3xl border border-accent/15 bg-gradient-to-br from-white/[0.055] to-white/[0.02] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.18)] sm:p-8 lg:p-10"
+          >
+            <div className="mb-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Send a message</p>
+              <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Tell me about your idea</h2>
+              <p className="mt-2 text-sm leading-6 text-white/45">Fields marked as required help me understand your project.</p>
+            </div>
+
+            {status === "success" ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                role="status"
+                aria-live="polite"
+                className="rounded-2xl border border-accent/30 bg-accent/[0.08] p-6 sm:p-8"
               >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select a service" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectLabel>Select a service</SelectLabel>
-                    <SelectItem value="Front-end Development">
-                      Front-end Development
-                    </SelectItem>
-                    <SelectItem value="Back-end Development">
-                      Back-end Development
-                    </SelectItem>
-                    <SelectItem value="Full-stack Development">
-                      Full-stack Development
-                    </SelectItem>
-                    <SelectItem value="App Development">
-                      App Development
-                    </SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-
-              <Textarea
-                name="message"
-                className="h-[200px]"
-                placeholder="Type your message here."
-                value={formData.message}
-                onChange={handleChange}
-                required
-              />
-
-              <div className="flex justify-center">
-                <Button
-                  type="submit"
-                  size="md"
-                  className="w-full md:w-1/2 h-12"
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+                  <CheckCircleIcon />
+                </span>
+                <h3 className="mt-5 text-xl font-bold">Message sent successfully!</h3>
+                <p className="mt-2 text-sm leading-7 text-white/60">
+                  Thank you for reaching out. I&apos;ll review your message and get back to you soon.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:gap-3"
                 >
-                  Send Message
-                </Button>
-              </div>
-            </form>
-          </div>
+                  Send another message <ArrowUpRight size={16} />
+                </button>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Input
+                    name="firstname"
+                    type="text"
+                    placeholder="First name"
+                    value={formData.firstname}
+                    onChange={handleChange}
+                    autoComplete="given-name"
+                    required
+                    className="h-12 rounded-xl border-white/10 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
+                  />
+                  <Input
+                    name="lastname"
+                    type="text"
+                    placeholder="Last name"
+                    value={formData.lastname}
+                    onChange={handleChange}
+                    autoComplete="family-name"
+                    required
+                    className="h-12 rounded-xl border-white/10 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
+                  />
+                  <Input
+                    name="email"
+                    type="email"
+                    placeholder="Email address"
+                    value={formData.email}
+                    onChange={handleChange}
+                    autoComplete="email"
+                    required
+                    className="h-12 rounded-xl border-white/10 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
+                  />
+                  <Input
+                    name="phone"
+                    type="tel"
+                    placeholder="Phone number"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    autoComplete="tel"
+                    required
+                    className="h-12 rounded-xl border-white/10 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
+                  />
+                </div>
 
-          {/* Contact Info */}
-          <div className="mb-4 flex w-full flex-1 items-center justify-center xl:mb-0 xl:justify-end">
-            <ul className="flex w-full flex-col gap-6 sm:gap-8 lg:max-w-xl">
-              {info.map((item, index) => (
-                <li key={index} className="flex min-w-0 items-center gap-3 sm:gap-5">
-                  <div className="w-[52px] h-[52px] xl:w-[72px] xl:h-[72px] bg-[#27272c] text-accent rounded-xl flex items-center justify-center">
-                    <div className="text-[28px]">{item.icon}</div>
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-white/60 text-sm xl:text-xl">
-                      {item.title}
-                    </p>
-                    <p className="break-all text-sm text-white sm:text-base xl:text-lg">
-                      {item.description}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+                <Select
+                  value={formData.service}
+                  onValueChange={(value) => {
+                    setFormData((current) => ({ ...current, service: value }));
+                    setStatus("idle");
+                    setError("");
+                  }}
+                  required
+                >
+                  <SelectTrigger className="h-12 rounded-xl border-white/10 bg-black/20 text-white/75 focus:ring-accent">
+                    <SelectValue placeholder="What service are you interested in?" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      <SelectLabel>Choose a service</SelectLabel>
+                      <SelectItem value="Front-end Development">Front-end Development</SelectItem>
+                      <SelectItem value="Back-end Development">Back-end Development</SelectItem>
+                      <SelectItem value="Full-stack Development">Full-stack Development</SelectItem>
+                      <SelectItem value="App Development">App Development</SelectItem>
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+
+                <Textarea
+                  name="message"
+                  placeholder="Tell me a little about your project..."
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  className="min-h-[170px] resize-y rounded-xl border-white/10 bg-black/20 leading-7 placeholder:text-white/35 focus-visible:ring-accent"
+                />
+
+                {status === "error" && (
+                  <p role="alert" className="rounded-xl border border-red-400/25 bg-red-400/[0.07] px-4 py-3 text-sm leading-6 text-red-300">
+                    {error}
+                  </p>
+                )}
+
+                <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-xs leading-5 text-white/35">Your details are only used to respond to your message.</p>
+                  <Button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className="h-12 w-full rounded-xl bg-accent px-6 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                  >
+                    {status === "sending" ? (
+                      <><LoaderCircle className="mr-2 h-4 w-4 animate-spin" /> Sending...</>
+                    ) : (
+                      <><Send className="mr-2 h-4 w-4" /> Send Message</>
+                    )}
+                  </Button>
+                </div>
+              </form>
+            )}
+          </motion.section>
+
+          <motion.aside
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16 }}
+            className="space-y-5"
+          >
+            <div className="rounded-3xl border border-white/[0.09] bg-white/[0.025] p-6 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Contact details</p>
+              <h2 className="mt-2 text-2xl font-bold">Let&apos;s connect</h2>
+              <p className="mt-3 text-sm leading-7 text-white/50">Choose whichever way is most convenient. I&apos;d be happy to hear from you.</p>
+
+              <div className="mt-7 space-y-3">
+                {info.map((item) => {
+                  const Card = (
+                    <div className="flex min-w-0 items-center gap-4 rounded-2xl border border-white/[0.07] bg-black/20 p-4 transition duration-300 hover:border-accent/30 hover:bg-accent/[0.035]">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/[0.08] text-lg text-accent">
+                        {item.icon}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-semibold text-white">{item.title}</span>
+                        <span className="mt-1 block break-words text-sm leading-6 text-white/55">{item.description}</span>
+                        <span className="mt-1 block text-xs text-white/30">{item.note}</span>
+                      </span>
+                      {item.href && <ArrowUpRight size={16} className="shrink-0 text-white/35" />}
+                    </div>
+                  );
+
+                  return item.href ? (
+                    <a key={item.title} href={item.href} className="block rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                      {Card}
+                    </a>
+                  ) : <div key={item.title}>{Card}</div>;
+                })}
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-accent/20 bg-gradient-to-br from-accent/[0.10] via-accent/[0.035] to-transparent p-6 sm:p-8">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
+                <Clock3 size={20} />
+              </span>
+              <h3 className="mt-4 text-lg font-bold">Have a project in mind?</h3>
+              <p className="mt-2 text-sm leading-7 text-white/55">Share your goals, timeline, and what you&apos;re looking to build. We can take it from there.</p>
+              <div className="mt-5 flex items-center gap-2 text-xs text-accent">
+                <Globe2 size={14} /> Open to remote collaboration
+              </div>
+            </div>
+          </motion.aside>
         </div>
       </div>
-    </motion.section>
+    </main>
   );
-};
+}
 
-export default Contact;
+function CheckCircleIcon() {
+  return <FaCheckCircle className="text-2xl" />;
+}
