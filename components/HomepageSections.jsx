@@ -142,7 +142,7 @@ function ServiceCard({ service, index }) {
   const Icon = service.icon;
 
   return (
-    <article className="h-full rounded-2xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:border-[var(--accent)] hover:bg-white/5">
+    <article className="h-full rounded-2xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:bg-white/5 hover:shadow-[0_16px_40px_rgba(0,225,135,0.07)]">
       <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent)] text-[var(--accent)]">
         <Icon size={22} />
       </div>
@@ -563,6 +563,7 @@ export default function HomepageSections() {
 
 export function HomepageCTA() {
   return (
+    <ScrollReveal y={18}>
     <section className="container mx-auto w-full pb-16 sm:pb-20">
       <div className="relative overflow-hidden rounded-3xl border border-[var(--accent)] bg-[radial-gradient(ellipse_at_top_right,rgba(0,225,135,0.13),transparent_55%),linear-gradient(135deg,#111a14,#0c100e)] px-6 py-10 text-center sm:px-10 sm:py-14">
         <div className="relative mx-auto max-w-2xl">
@@ -586,5 +587,6 @@ export function HomepageCTA() {
         </div>
       </div>
     </section>
+    </ScrollReveal>
   );
 }
