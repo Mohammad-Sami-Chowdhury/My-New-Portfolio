@@ -201,9 +201,8 @@ export async function PUT(request, { params }) {
     // Store Previous Image Public ID
     const oldPublicId = post.coverImage?.publicId || "";
 
-    // Store Previous Publishing Status
+    // Keep track of the previous publishing status for the published date.
     const wasPublished = post.status === "published";
-    const isPublishingNow = data.status === "published" && !wasPublished;
 
     // Update Post Data
     Object.assign(post, data);
@@ -221,7 +220,8 @@ export async function PUT(request, { params }) {
     await post.save();
 
     let pushNotification = null;
-    if (isPublishingNow && shouldSendNotification) {
+    // Send on any save of a published post when the admin explicitly opts in.
+    if (post.status === "published" && shouldSendNotification) {
       try {
         pushNotification = await sendPushNotification({
           title: post.title,
