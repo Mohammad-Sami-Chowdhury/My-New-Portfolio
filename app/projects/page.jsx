@@ -34,7 +34,7 @@ function ProjectCard({ project, index, reduceMotion }) {
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, delay: Math.min(index % 3, 2) * 0.07 }}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.025] transition-colors duration-300 hover:border-[rgba(0,225,135,.35)] hover:bg-white/[0.045]"
+      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[rgba(0,225,135,0.18)] bg-white/[0.025] transition-colors duration-300 hover:border-[rgba(0,225,135,0.48)] hover:bg-white/[0.045]"
     >
       <Link
         href={`/projects/${project.slug}`}
@@ -57,7 +57,7 @@ function ProjectCard({ project, index, reduceMotion }) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#080D0B]/55 via-transparent to-transparent" />
         <div className="absolute left-4 top-4 flex flex-wrap gap-2">
           {project.featured && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-[#07150f]/85 px-3 py-1 text-[11px] font-semibold tracking-wide text-accent backdrop-blur">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,225,135,0.38)] bg-[#07150f]/90 px-3 py-1 text-[11px] font-semibold tracking-wide text-accent backdrop-blur">
               <Sparkles size={12} /> FEATURED
             </span>
           )}
@@ -211,7 +211,7 @@ export default function ProjectsPage() {
   const featuredCount = projects.filter((project) => project.featured).length;
 
   return (
-    <main className="min-h-screen overflow-x-clip pb-20 pt-10 text-white sm:pt-14">
+    <main className="min-h-screen overflow-x-clip pb-20 pt-20 text-white sm:pt-24">
       <div className="container mx-auto">
         <section className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-white/[0.045] via-white/[0.02] to-transparent px-5 py-9 sm:px-9 sm:py-12 lg:px-12 lg:py-14">
           <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-accent/[0.08] blur-3xl" />
@@ -303,7 +303,7 @@ export default function ProjectsPage() {
           {error ? (
             <div className="mt-8 rounded-2xl border border-red-400/20 bg-red-400/[0.05] px-5 py-10 text-center">
               <p className="font-semibold text-white">We couldn’t load the projects.</p>
-              <p className="mt-2 text-sm text-white/50">{error}</p>
+              <p className="mt-3 text-sm leading-relaxed text-white/50">{error}</p>
               <button
                 type="button"
                 onClick={() => loadProjects()}
@@ -343,11 +343,11 @@ export default function ProjectsPage() {
           )}
         </section>
 
-        <section className="mt-14 overflow-hidden rounded-2xl border border-accent/15 bg-gradient-to-r from-accent/[0.08] via-white/[0.025] to-transparent px-5 py-7 sm:mt-20 sm:px-8 sm:py-9">
+        <section className="mt-14 overflow-hidden rounded-2xl border border-accent/15 bg-gradient-to-r from-accent/[0.08] via-white/[0.025] to-transparent px-6 py-8 sm:mt-20 sm:px-10 sm:py-10">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Have an idea?</p>
-              <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">Let’s build something meaningful.</h2>
+              <h2 className="mt-2 text-xl font-bold leading-snug text-white sm:text-2xl">Let’s build something meaningful.</h2>
               <p className="mt-2 text-sm text-white/50">Have a project in mind? I’d be happy to hear about it.</p>
             </div>
             <Link
