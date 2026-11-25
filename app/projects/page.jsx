@@ -83,7 +83,8 @@ function ProjectCard({ project, index, reduceMotion }) {
           </h2>
         </Link>
         <p className="mt-3 line-clamp-3 min-h-[4.5rem] text-sm leading-6 text-white/55">
-          {description || "Explore the details of this project and the technologies behind it."}
+          {description ||
+            "Explore the details of this project and the technologies behind it."}
         </p>
 
         {technologies.length > 0 && (
@@ -104,12 +105,16 @@ function ProjectCard({ project, index, reduceMotion }) {
           </div>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
+        <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
           <Link
             href={`/projects/${project.slug}`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-accent"
           >
-            Explore project <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+            Explore project{" "}
+            <ArrowRight
+              size={15}
+              className="transition-transform group-hover:translate-x-1"
+            />
           </Link>
           <div className="flex items-center gap-2">
             {project.liveUrl && (
@@ -172,13 +177,18 @@ export default function ProjectsPage() {
     setLoading(true);
     setError("");
     try {
-      const response = await fetch("/api/projects", { signal, cache: "no-store" });
+      const response = await fetch("/api/projects", {
+        signal,
+        cache: "no-store",
+      });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.message || "Unable to load projects.");
+      if (!response.ok)
+        throw new Error(data.message || "Unable to load projects.");
       setProjects(Array.isArray(data.projects) ? data.projects : []);
       setCategories(Array.isArray(data.categories) ? data.categories : []);
     } catch (err) {
-      if (err.name !== "AbortError") setError(err.message || "Something went wrong.");
+      if (err.name !== "AbortError")
+        setError(err.message || "Something went wrong.");
     } finally {
       if (!signal?.aborted) setLoading(false);
     }
@@ -222,24 +232,31 @@ export default function ProjectsPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
                 Selected works
               </span>
-              <p className="mt-6 text-sm font-medium text-white/45">Ideas turned into digital experiences.</p>
+              <p className="mt-6 text-sm font-medium text-white/45">
+                Ideas turned into digital experiences.
+              </p>
               <h1 className="mt-2 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
                 My Creative <span className="text-accent">Works.</span>
               </h1>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-white/55 sm:text-base">
-                A collection of applications, experiments and solutions I have built with curiosity, creativity and code.
+                A collection of applications, experiments and solutions I have
+                built with curiosity, creativity and code.
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 sm:min-w-[260px]">
               <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-4">
                 <Layers3 className="mb-3 h-5 w-5 text-accent" />
-                <p className="text-2xl font-bold tabular-nums">{loading ? "—" : projects.length}</p>
+                <p className="text-2xl font-bold tabular-nums">
+                  {loading ? "—" : projects.length}
+                </p>
                 <p className="mt-1 text-xs text-white/45">Published projects</p>
               </div>
               <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-4">
                 <Sparkles className="mb-3 h-5 w-5 text-accent" />
-                <p className="text-2xl font-bold tabular-nums">{loading ? "—" : featuredCount}</p>
+                <p className="text-2xl font-bold tabular-nums">
+                  {loading ? "—" : featuredCount}
+                </p>
                 <p className="mt-1 text-xs text-white/45">Featured works</p>
               </div>
             </div>
@@ -249,10 +266,16 @@ export default function ProjectsPage() {
         <section className="mt-10 sm:mt-14" aria-label="Browse projects">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Portfolio</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Explore my projects</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                Portfolio
+              </p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                Explore my projects
+              </h2>
               <p className="mt-2 text-sm text-white/45">
-                {loading ? "Discovering projects..." : `Showing ${filteredProjects.length} of ${projects.length} projects`}
+                {loading
+                  ? "Discovering projects..."
+                  : `Showing ${filteredProjects.length} of ${projects.length} projects`}
               </p>
             </div>
 
@@ -302,8 +325,12 @@ export default function ProjectsPage() {
 
           {error ? (
             <div className="mt-8 rounded-2xl border border-red-400/20 bg-red-400/[0.05] px-5 py-10 text-center">
-              <p className="font-semibold text-white">We couldn’t load the projects.</p>
-              <p className="mt-3 text-sm leading-relaxed text-white/50">{error}</p>
+              <p className="font-semibold text-white">
+                We couldn’t load the projects.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-white/50">
+                {error}
+              </p>
               <button
                 type="button"
                 onClick={() => loadProjects()}
@@ -314,7 +341,9 @@ export default function ProjectsPage() {
             </div>
           ) : loading ? (
             <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, index) => <ProjectSkeleton key={index} />)}
+              {Array.from({ length: 6 }).map((_, index) => (
+                <ProjectSkeleton key={index} />
+              ))}
             </div>
           ) : filteredProjects.length > 0 ? (
             <div className="mt-8 grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -330,11 +359,18 @@ export default function ProjectsPage() {
           ) : (
             <div className="mt-8 rounded-2xl border border-dashed border-white/15 px-5 py-16 text-center">
               <Search className="mx-auto h-8 w-8 text-white/25" />
-              <h3 className="mt-4 text-lg font-semibold text-white">No projects found</h3>
-              <p className="mt-2 text-sm text-white/45">Try another keyword or choose a different category.</p>
+              <h3 className="mt-4 text-lg font-semibold text-white">
+                No projects found
+              </h3>
+              <p className="mt-2 text-sm text-white/45">
+                Try another keyword or choose a different category.
+              </p>
               <button
                 type="button"
-                onClick={() => { setSearch(""); setActiveCategory("All"); }}
+                onClick={() => {
+                  setSearch("");
+                  setActiveCategory("All");
+                }}
                 className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
               >
                 Clear filters <ArrowRight size={15} />
@@ -346,9 +382,15 @@ export default function ProjectsPage() {
         <section className="mt-14 overflow-hidden rounded-2xl border border-accent/15 bg-gradient-to-r from-accent/[0.08] via-white/[0.025] to-transparent px-6 py-8 sm:mt-20 sm:px-10 sm:py-10">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Have an idea?</p>
-              <h2 className="mt-2 text-xl font-bold leading-snug text-white sm:text-2xl">Let’s build something meaningful.</h2>
-              <p className="mt-2 text-sm text-white/50">Have a project in mind? I’d be happy to hear about it.</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                Have an idea?
+              </p>
+              <h2 className="mt-2 text-xl font-bold leading-snug text-white sm:text-2xl">
+                Let’s build something meaningful.
+              </h2>
+              <p className="mt-2 text-sm text-white/50">
+                Have a project in mind? I’d be happy to hear about it.
+              </p>
             </div>
             <Link
               href="/contact"
