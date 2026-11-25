@@ -4,7 +4,26 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight, Github, Loader2 } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  CalendarDays,
+  Code2,
+  ExternalLink,
+  Github,
+  Layers3,
+  Loader2,
+} from "lucide-react";
+
+function formatDate(value) {
+  if (!value) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+  return new Intl.DateTimeFormat("en", {
+    month: "short",
+    year: "numeric",
+  }).format(date);
+}
 
 export default function ProjectDetailsPage() {
   const { slug } = useParams();
@@ -14,86 +33,183 @@ export default function ProjectDetailsPage() {
 
   useEffect(() => {
     if (!slug) return;
+    const controller = new AbortController();
 
     async function loadProject() {
       try {
-        const response = await fetch(`/api/projects/${encodeURIComponent(slug)}`, { cache: "no-store" });
+        setLoading(true);
+        setError("");
+        const response = await fetch(
+          `/api/projects/${encodeURIComponent(slug)}`,
+          { cache: "no-store", signal: controller.signal }
+        );
         const data = await response.json();
         if (!response.ok) throw new Error(data.message || "Project not found");
         setProject(data.project);
       } catch (err) {
-        setError(err.message);
+        if (err.name !== "AbortError") setError(err.message || "Unable to load project.");
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     }
 
     loadProject();
+    return () => controller.abort();
   }, [slug]);
 
   if (loading) {
-    return <main className="flex min-h-[70vh] items-center justify-center text-white/70"><Loader2 className="mr-3 animate-spin" /> Loading project...</main>;
+    return (
+      <main className="flex min-h-[70vh] items-center justify-center text-white/60">
+        <Loader2 className="mr-3 h-5 w-5 animate-spin text-accent" /> Loading project...
+      </main>
+    );
   }
 
   if (error || !project) {
     return (
       <main className="flex min-h-[70vh] flex-col items-center justify-center px-5 text-center text-white">
-        <h1 className="text-3xl font-bold">Project not found</h1>
-        <p className="mt-3 text-white/60">{error || "This project may be unavailable."}</p>
-        <Link href="/projects" className="mt-6 rounded-xl bg-accent px-5 py-3 font-semibold text-primary">Back to Projects</Link>
+        <div className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.04]">
+          <Layers3 className="h-6 w-6 text-accent" />
+        </div>
+        <h1 className="mt-5 text-3xl font-bold">Project not found</h1>
+        <p className="mt-3 max-w-md text-sm leading-6 text-white/50">
+          {error || "This project may have been removed or is currently unavailable."}
+        </p>
+        <Link href="/projects" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-[#06130d] transition hover:brightness-95">
+          <ArrowLeft size={16} /> Back to Projects
+        </Link>
       </main>
     );
   }
 
+  const publishedDate = formatDate(project.publishedAt || project.createdAt);
+
   return (
-    <main className="min-h-screen w-full overflow-x-clip px-4 py-8 text-white sm:px-6 sm:py-12 lg:px-8">
-      <article className="mx-auto max-w-5xl">
-        <Link href="/projects" className="mb-8 inline-flex items-center gap-2 text-sm text-white/60 transition hover:text-accent">
-          <ArrowLeft size={17} /> Back to Projects
+    <main className="min-h-screen overflow-x-clip pb-20 pt-8 text-white sm:pt-12">
+      <article className="container mx-auto max-w-6xl">
+        <Link
+          href="/projects"
+          className="group mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.025] px-4 py-2 text-sm text-white/60 transition hover:border-accent/30 hover:text-accent"
+        >
+          <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-1" />
+          All projects
         </Link>
 
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-accent">{project.category}</p>
-        <h1 className="max-w-4xl break-words text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">{project.title}</h1>
-        {project.excerpt && <p className="mt-5 max-w-3xl text-base leading-7 text-white/60 sm:text-lg">{project.excerpt}</p>}
+        <header className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-white/[0.045] via-white/[0.02] to-transparent px-5 py-8 sm:px-9 sm:py-11 lg:px-12">
+          <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-accent/[0.08] blur-3xl" />
+          <div className="relative max-w-4xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full border border-accent/25 bg-accent/[0.07] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent">
+                {project.category || "Project"}
+              </span>
+              {project.featured && (
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-white/60">
+                  Featured work
+                </span>
+              )}
+            </div>
+
+            <h1 className="mt-5 break-words text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+              {project.title}
+            </h1>
+            {project.excerpt && (
+              <p className="mt-5 max-w-3xl text-sm leading-7 text-white/55 sm:text-base sm:leading-8">
+                {project.excerpt}
+              </p>
+            )}
+
+            <div className="mt-7 flex flex-wrap items-center gap-3 text-xs text-white/40">
+              {publishedDate && (
+                <span className="inline-flex items-center gap-2">
+                  <CalendarDays size={14} /> {publishedDate}
+                </span>
+              )}
+              {!!project.techStack?.length && (
+                <span className="inline-flex items-center gap-2">
+                  <Code2 size={14} /> {project.techStack.length} technologies
+                </span>
+              )}
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-[#06130d] transition hover:-translate-y-0.5 hover:brightness-95"
+                >
+                  Live preview <ExternalLink size={16} />
+                </a>
+              )}
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.035] px-5 py-3 text-sm font-semibold text-white transition hover:border-accent/40 hover:text-accent"
+                >
+                  <Github size={16} /> Source code <ArrowUpRight size={15} />
+                </a>
+              )}
+            </div>
+          </div>
+        </header>
 
         {project.coverImage?.url && (
-          <div className="relative mt-8 h-[260px] w-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 sm:mt-10 sm:h-[380px] md:h-[480px]">
+          <div className="group relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] sm:mt-8">
             <Image
               src={project.coverImage.url}
               alt={project.coverImage.alt || project.title}
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 1024px"
+              sizes="(max-width: 1024px) 100vw, 1152px"
               className="object-contain"
             />
           </div>
         )}
 
-        <div className="tiptap project-content blog-content mt-8 max-w-3xl break-words text-sm leading-7 text-white/70 sm:mt-10 sm:text-base sm:leading-8" dangerouslySetInnerHTML={{ __html: project.description || "" }} />
-
-        {!!project.techStack?.length && (
-          <section className="mt-10">
-            <h2 className="mb-4 text-xl font-semibold">Technologies Used</h2>
-            <ul className="flex flex-wrap gap-3">
-              {project.techStack.map((tech) => (
-                <li key={tech} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-accent">{tech}</li>
-              ))}
-            </ul>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
+          <section className="min-w-0">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-7 w-1 rounded-full bg-accent" />
+              <h2 className="text-xl font-bold sm:text-2xl">About this project</h2>
+            </div>
+            <div
+              className="tiptap project-content blog-content max-w-none break-words text-sm leading-7 text-white/70 sm:text-base sm:leading-8 [&_h1]:text-white [&_h2]:text-white [&_h3]:text-white [&_strong]:text-white [&_li::marker]:text-accent"
+              dangerouslySetInnerHTML={{ __html: project.description || "" }}
+            />
           </section>
-        )}
 
-        <div className="mt-10 flex flex-wrap gap-4">
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 font-semibold text-primary transition hover:opacity-90">
-              Live Project <ArrowUpRight size={18} />
-            </a>
-          )}
-          {project.githubUrl && (
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 font-semibold transition hover:border-accent hover:text-accent">
-              GitHub Repository <Github size={18} />
-            </a>
+          {!!project.techStack?.length && (
+            <aside className="h-fit rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6">
+              <div className="flex items-center gap-2">
+                <Code2 size={17} className="text-accent" />
+                <h2 className="font-semibold text-white">Built with</h2>
+              </div>
+              <ul className="mt-5 flex flex-wrap gap-2 lg:flex-col">
+                {project.techStack.map((tech) => (
+                  <li key={tech} className="rounded-lg border border-white/[0.08] bg-black/15 px-3 py-2 text-sm text-white/65 lg:w-full">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </aside>
           )}
         </div>
+
+        <footer className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-white">Want to explore more?</p>
+            <p className="mt-1 text-xs text-white/45">Discover more projects from my portfolio.</p>
+          </div>
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:gap-3"
+          >
+            Browse all projects <ArrowUpRight size={16} />
+          </Link>
+        </footer>
       </article>
     </main>
   );
