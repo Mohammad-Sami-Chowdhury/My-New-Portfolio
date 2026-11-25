@@ -79,7 +79,7 @@ const about = {
     { fieldName: "Languages", fieldValue: "English, Bangla", icon: Globe2 },
     {
       fieldName: "Hobbies",
-      fieldValue: "Coding, Singing",
+      fieldValue: "Coding, Singing, Gaming",
       icon: Heart,
     },
   ],
@@ -128,7 +128,7 @@ const education = {
     {
       institution: "Annada Govt. High School",
       degree: "6th - 10th Standard.",
-      result: "4.61 CGPA",
+      result: "4.61 GPA",
       duration: "Jan 2019 - Feb 2024",
     },
   ],
@@ -143,6 +143,7 @@ const skillGroups = [
       { icon: <FaHtml5 />, name: "HTML5" },
       { icon: <FaCss3 />, name: "CSS3" },
       { icon: <SiJavascript />, name: "JavaScript" },
+      { icon: <SiTypescript />, name: "TypeScript" },
       { icon: <FaReact />, name: "React.js" },
       { icon: <SiNextdotjs />, name: "Next.js" },
       { icon: <SiTailwindcss />, name: "Tailwind CSS" },
@@ -317,7 +318,7 @@ const Resume = () => {
                 icon: BriefcaseBusiness,
               },
               { value: "MERN", label: "Development focus", icon: Layers3 },
-              { value: "16", label: "Technologies", icon: Terminal },
+              { value: "17", label: "Technologies", icon: Terminal },
             ].map((stat) => (
               <div key={stat.label} className="flex items-center gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-accent/[0.07] text-accent">
