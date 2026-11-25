@@ -37,6 +37,9 @@ function urlBase64ToUint8Array(base64String) {
   return Uint8Array.from([...rawData].map((char) => char.charCodeAt(0)));
 }
 
+const PROMPT_DISMISS_KEY = "sami-push-prompt-dismissed-at";
+const PROMPT_DISMISS_DURATION_MS = 24 * 60 * 60 * 1000;
+
 async function registerPushWorker() {
   const registration = await navigator.serviceWorker.register("/push/sw.js", {
     scope: "/push/",
@@ -72,7 +75,12 @@ export default function PushNotificationPrompt() {
       if (pathname.startsWith("/admin")) return;
       // Do not show setup UI or attempt server sync while the device is offline.
       if (!navigator.onLine) return;
-      if (sessionStorage.getItem("sami-push-dismissed-v2") === "1") return;
+      const dismissedAt = Number(localStorage.getItem(PROMPT_DISMISS_KEY));
+      const timeSinceDismissal = Date.now() - dismissedAt;
+      if (dismissedAt && timeSinceDismissal >= 0 && timeSinceDismissal < PROMPT_DISMISS_DURATION_MS) {
+        return;
+      }
+      if (dismissedAt) localStorage.removeItem(PROMPT_DISMISS_KEY);
 
       const canPush =
         "serviceWorker" in navigator &&
@@ -190,7 +198,7 @@ export default function PushNotificationPrompt() {
             <button
               type="button"
               onClick={() => {
-                sessionStorage.setItem("sami-push-dismissed-v2", "1");
+                localStorage.setItem(PROMPT_DISMISS_KEY, String(Date.now()));
                 setVisible(false);
               }}
               aria-label="Dismiss notification prompt"
