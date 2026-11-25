@@ -6,7 +6,7 @@ import { Bell, BellRing, X } from "lucide-react";
 
 function waitForActiveWorker(registration) {
   const worker =
-    registration.active || registration.installing || registration.waiting;
+    registration.installing || registration.waiting || registration.active;
 
   if (!worker) {
     return Promise.reject(new Error("Push service worker could not start."));
