@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { connectDB } from "../../../lib/db";
 import { verifyAdminToken } from "../../../lib/auth";
 import Project from "../../../models/Project";
+import { sendPushNotification } from "../../../lib/pushNotifications";
 
 export const dynamic = "force-dynamic";
 
@@ -47,6 +48,7 @@ const projectSchema = z.object({
   githubUrl: optionalUrl,
   status: z.enum(["draft", "published"]).default("draft"),
   featured: z.boolean().default(false),
+  sendNotification: z.boolean().default(false),
 });
 
 function generateSlug(value) {
@@ -116,6 +118,8 @@ export async function POST(request) {
     await connectDB();
 
     const data = result.data;
+    const shouldSendNotification = data.sendNotification === true;
+    delete data.sendNotification;
     const slug = generateSlug(data.slug || data.title);
 
     if (!slug) {
@@ -150,11 +154,27 @@ export async function POST(request) {
       publishedAt: data.status === "published" ? new Date() : null,
     });
 
+    let pushNotification = null;
+    if (data.status === "published" && shouldSendNotification) {
+      try {
+        pushNotification = await sendPushNotification({
+          title: data.title,
+          body: data.excerpt,
+          url: `/projects/${slug}`,
+          tag: `project-${project._id}`,
+        });
+      } catch (pushError) {
+        console.error("Project push notification failed:", pushError);
+        pushNotification = { sent: 0, failed: 0, error: pushError.message };
+      }
+    }
+
     return NextResponse.json(
       {
         success: true,
         message: "Project created successfully",
         project,
+        pushNotification,
       },
       { status: 201 }
     );
