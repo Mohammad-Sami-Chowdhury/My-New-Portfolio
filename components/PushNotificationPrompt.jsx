@@ -4,6 +4,18 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Bell, BellRing, X } from "lucide-react";
 
+function waitForActiveWorker(registration) {
+  if (registration.active) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const worker = registration.installing || registration.waiting;
+    if (!worker) return reject(new Error("Push service worker could not start."));
+    worker.addEventListener("statechange", () => {
+      if (worker.state === "activated") resolve();
+      if (worker.state === "redundant") reject(new Error("Push service worker failed to activate."));
+    });
+  });
+}
+
 function urlBase64ToUint8Array(base64String) {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
@@ -30,6 +42,10 @@ export default function PushNotificationPrompt() {
 
       if (!canPush) return;
 
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      if (isIOS && !isStandalone) return;
+
       try {
         const configResponse = await fetch("/api/push/config", { cache: "no-store" });
         if (!configResponse.ok) return;
@@ -40,7 +56,7 @@ export default function PushNotificationPrompt() {
         const registration = await navigator.serviceWorker.register("/push-sw.js", {
           scope: "/push/",
         });
-        await navigator.serviceWorker.ready;
+        await waitForActiveWorker(registration);
 
         const existing = await registration.pushManager.getSubscription();
         if (existing) {
@@ -95,6 +111,7 @@ export default function PushNotificationPrompt() {
       const registration = await navigator.serviceWorker.register("/push-sw.js", {
         scope: "/push/",
       });
+      await waitForActiveWorker(registration);
       const subscription = await registration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: urlBase64ToUint8Array(config.publicKey),
