@@ -58,6 +58,7 @@ export default function EditPostForm({ postId }) {
         coverImageAlt: "",
         status: "draft",
         featured: false,
+        sendNotification: false,
         seoTitle: "",
         seoDescription: "",
         seoKeywords: "",
@@ -119,6 +120,7 @@ export default function EditPostForm({ postId }) {
                     coverImageAlt: post.coverImage?.alt || "",
                     status: post.status || "draft",
                     featured: post.featured || false,
+                    sendNotification: false,
                     seoTitle: post.seoTitle || "",
                     seoDescription: post.seoDescription || "",
                     seoKeywords: Array.isArray(post.seoKeywords) ? post.seoKeywords.join(", ") : "",
@@ -357,6 +359,7 @@ export default function EditPostForm({ postId }) {
                     content: parsedContent,
                     status: form.status,
                     featured: form.featured,
+                    sendNotification: form.sendNotification,
                     seoTitle: form.seoTitle,
                     seoDescription: form.seoDescription,
                     seoKeywords: form.seoKeywords.split(",").map((keyword) => keyword.trim()).filter(Boolean),
@@ -739,6 +742,14 @@ export default function EditPostForm({ postId }) {
                             className="h-4 w-4 accent-[var(--accent)]"
                         />
                         Featured Post
+                    </label>
+
+                    <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-4 text-sm">
+                        <input type="checkbox" name="sendNotification" checked={form.sendNotification} onChange={handleChange} className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+                        <span>
+                            <span className="block font-medium">Send push notification to subscribers</span>
+                            <span className="mt-1 block text-xs leading-5 text-gray-400">Only sends when moving a draft to Published. Editing an already published post will not resend notifications.</span>
+                        </span>
                     </label>
 
                     {/* SEO Title */}
