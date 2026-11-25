@@ -102,7 +102,6 @@ export async function PUT(request, { params }) {
 
     const oldPublicId = project.coverImage?.publicId || "";
     const wasPublished = project.status === "published";
-    const isPublishingNow = data.status === "published" && !wasPublished;
     Object.assign(project, data);
 
     if (data.status === "published" && !wasPublished) project.publishedAt = new Date();
@@ -111,7 +110,8 @@ export async function PUT(request, { params }) {
     await project.save();
 
     let pushNotification = null;
-    if (isPublishingNow && shouldSendNotification) {
+    // Send on any save of a published project when the admin explicitly opts in.
+    if (project.status === "published" && shouldSendNotification) {
       try {
         pushNotification = await sendPushNotification({
           title: project.title,
