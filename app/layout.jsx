@@ -6,6 +6,7 @@ import PageTransition from "@/components/PageTransition";
 import Footer from "../components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import AccentColorWidget from "@/components/AccentColorWidget";
+import PushNotificationPrompt from "@/components/PushNotificationPrompt";
 
 const SITE_URL = "https://mohammadsami.vercel.app";
 
@@ -122,6 +123,7 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <Header />
           <AccentColorWidget />
+          <PushNotificationPrompt />
           <PageTransition>{children}</PageTransition>
           <Footer />
         </ThemeProvider>
