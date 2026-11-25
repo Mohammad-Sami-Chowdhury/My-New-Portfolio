@@ -35,6 +35,7 @@ export default function PushNotificationPrompt() {
 
     async function prepare() {
       if (pathname.startsWith("/admin")) return;
+      if (sessionStorage.getItem("sami-push-dismissed") === "1") return;
       const canPush =
         "serviceWorker" in navigator &&
         "PushManager" in window &&
@@ -146,7 +147,10 @@ export default function PushNotificationPrompt() {
             <h2 className="font-semibold">Get updates from Sami Dev.</h2>
             <button
               type="button"
-              onClick={() => setVisible(false)}
+              onClick={() => {
+                sessionStorage.setItem("sami-push-dismissed", "1");
+                setVisible(false);
+              }}
               aria-label="Dismiss notification prompt"
               className="rounded-lg p-1 text-zinc-400 transition hover:bg-white/10 hover:text-white"
             >
