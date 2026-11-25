@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ScrollReveal from "@/components/ScrollReveal";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -346,11 +347,9 @@ export default function HomepageSections() {
         </div>
         <div className="hidden gap-4 md:grid md:grid-cols-3">
           {services.map((service, index) => (
-            <ServiceCard
-              key={service.title}
-              service={service}
-              index={index}
-            />
+            <ScrollReveal key={service.title} delay={index * 0.1} className="h-full">
+              <ServiceCard service={service} index={index} />
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -364,9 +363,9 @@ export default function HomepageSections() {
             description="A selection of tools and technologies I use to build and improve digital experiences."
           />
           <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {technologies.map((technology) => (
+            {technologies.map((technology, index) => (
+              <ScrollReveal key={technology.name} delay={(index % 4) * 0.07}>
               <div
-                key={technology.name}
                 className="group flex min-h-[76px] items-center gap-3 rounded-xl border border-white/10 bg-[#101612] px-4 py-3 transition hover:border-[var(--accent)]"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--accent)]">
@@ -381,6 +380,7 @@ export default function HomepageSections() {
                   </span>
                 </span>
               </div>
+              </ScrollReveal>
             ))}
           </div>
           <p className="mt-6 text-center text-xs text-zinc-500">
@@ -413,11 +413,10 @@ export default function HomepageSections() {
               renderItem={(project) => <ProjectCard project={project} />}
             />
             <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
-              {projects.map((project) => (
-                <ProjectCard
-                  key={project._id || project.slug}
-                  project={project}
-                />
+              {projects.map((project, index) => (
+                <ScrollReveal key={project._id || project.slug} delay={index * 0.1} className="h-full">
+                  <ProjectCard project={project} />
+                </ScrollReveal>
               ))}
             </div>
           </>
@@ -475,8 +474,8 @@ export default function HomepageSections() {
             {strengths.map((strength, index) => {
               const Icon = strength.icon;
               return (
+                <ScrollReveal key={strength.title} delay={index * 0.1} className="h-full">
                 <article
-                  key={strength.title}
                   className="rounded-2xl border border-white/10 bg-[#101612] p-6"
                 >
                   <div className="mb-5 flex items-center justify-between">
@@ -494,6 +493,7 @@ export default function HomepageSections() {
                     {strength.description}
                   </p>
                 </article>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -536,8 +536,10 @@ export default function HomepageSections() {
               renderItem={(post) => <BlogCard post={post} />}
             />
             <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
-              {posts.map((post) => (
-                <BlogCard key={post._id || post.slug} post={post} />
+              {posts.map((post, index) => (
+                <ScrollReveal key={post._id || post.slug} delay={index * 0.1} className="h-full">
+                  <BlogCard post={post} />
+                </ScrollReveal>
               ))}
             </div>
           </>
