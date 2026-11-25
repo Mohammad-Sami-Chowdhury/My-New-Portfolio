@@ -70,6 +70,8 @@ export default function PushNotificationPrompt() {
 
     async function prepare() {
       if (pathname.startsWith("/admin")) return;
+      // Do not show setup UI or attempt server sync while the device is offline.
+      if (!navigator.onLine) return;
       if (sessionStorage.getItem("sami-push-dismissed-v2") === "1") return;
 
       const canPush =
@@ -100,11 +102,9 @@ export default function PushNotificationPrompt() {
           try {
             await saveSubscription(existing);
           } catch (error) {
+            // An existing browser subscription is already enabled. A temporary
+            // server/network failure must not make the user subscribe again.
             console.error("Refresh push subscription error:", error);
-            if (active) {
-              setMessage("Your notification subscription needs to be refreshed. Tap below to retry.");
-              setVisible(true);
-            }
           }
           return;
         }
@@ -121,8 +121,12 @@ export default function PushNotificationPrompt() {
     }
 
     prepare();
+
+    // If the page was opened offline, retry the subscription sync once online.
+    window.addEventListener("online", prepare);
     return () => {
       active = false;
+      window.removeEventListener("online", prepare);
     };
   }, [pathname]);
 
