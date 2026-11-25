@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Bell, BellRing, X } from "lucide-react";
 
 function urlBase64ToUint8Array(base64String) {
@@ -11,6 +12,7 @@ function urlBase64ToUint8Array(base64String) {
 }
 
 export default function PushNotificationPrompt() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -20,6 +22,7 @@ export default function PushNotificationPrompt() {
     let active = true;
 
     async function prepare() {
+      if (pathname.startsWith("/admin")) return;
       const canPush =
         "serviceWorker" in navigator &&
         "PushManager" in window &&
@@ -64,7 +67,7 @@ export default function PushNotificationPrompt() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [pathname]);
 
   async function enableNotifications() {
     if (!supported || busy) return;
