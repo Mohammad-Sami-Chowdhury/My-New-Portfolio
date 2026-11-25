@@ -104,7 +104,7 @@ function ProjectCard({ project, index, reduceMotion }) {
           </div>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/[0.08] pt-5 mt-6">
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
           <Link
             href={`/projects/${project.slug}`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-accent"
