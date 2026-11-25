@@ -74,6 +74,7 @@ export default function NewPostForm() {
         coverImageAlt: "",
         status: "draft",
         featured: false,
+        sendNotification: false,
         readingTime: 1,
         seoTitle: "",
         seoDescription: "",
@@ -469,6 +470,7 @@ export default function NewPostForm() {
 
                 status: form.status,
                 featured: form.featured,
+                sendNotification: form.sendNotification,
                 readingTime: Number(form.readingTime),
 
                 seoTitle: form.seoTitle.trim(),
@@ -1050,6 +1052,14 @@ export default function NewPostForm() {
                             />
 
                             Mark as Featured Post
+                        </label>
+
+                        <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-4 text-sm">
+                            <input type="checkbox" name="sendNotification" checked={form.sendNotification} onChange={handleChange} className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+                            <span>
+                                <span className="block font-medium text-white">Send push notification to subscribers</span>
+                                <span className="mt-1 block text-xs leading-5 text-gray-400">Only sends when this post is published. Leave unchecked to publish silently.</span>
+                            </span>
                         </label>
                     </section>
 
