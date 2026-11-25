@@ -82,10 +82,10 @@ export default function BlogListing({ initialData }) {
       initial={{ opacity: 0, y: 25 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="group overflow-hidden rounded-2xl border border-white/10 bg-[#171717] transition-all duration-300 hover:border-accent/50 hover:-translate-y-1"
+      className="group overflow-hidden rounded-2xl border border-accent/15 bg-white/[0.025] shadow-[0_14px_45px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:bg-accent/[0.025]"
     >
       <Link href={`/blog/${post.slug}`} className="block">
-        <div className="relative aspect-[16/10] overflow-hidden bg-[#222]">
+        <div className="relative aspect-[16/10] overflow-hidden bg-white/[0.035]">
           {post.coverImage?.url ? (
             <Image
               src={post.coverImage.url}
@@ -100,7 +100,7 @@ export default function BlogListing({ initialData }) {
             </div>
           )}
 
-          <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/70 px-3 py-1 text-xs text-[var(--accent)] backdrop-blur">
+          <span className="absolute left-4 top-4 rounded-full border border-accent/35 bg-[#080D0B]/85 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-accent backdrop-blur">
             {post.category}
           </span>
         </div>
@@ -144,28 +144,28 @@ export default function BlogListing({ initialData }) {
   const hasFilters = Boolean(initialSearch || initialCategory);
 
   return (
-    <main className="min-h-screen bg-[#080D0B] px-4 pb-20 pt-28 text-white sm:px-6 lg:px-8">
+    <main className="min-h-screen overflow-hidden bg-[#080D0B] px-4 pb-20 pt-24 text-white sm:px-6 sm:pt-28 lg:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Hero Section */}
-        <section className="mb-14 text-center">
+        <section className="relative mb-14 overflow-hidden rounded-3xl border border-accent/15 bg-gradient-to-br from-accent/[0.09] via-white/[0.025] to-transparent px-6 py-10 text-left sm:px-10 sm:py-14 lg:px-14 lg:py-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mx-auto max-w-3xl"
+            className="max-w-3xl"
           >
-            <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-4 py-2 text-sm text-[var(--accent)]">
+            <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/[0.08] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
               <BookOpen size={16} />
               My Blog & Articles
             </span>
 
-            <h1 className="mb-6 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            <h1 className="mb-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               Thoughts, Ideas &
               <span className="block text-[var(--accent)]">
                 Knowledge Sharing.
               </span>
             </h1>
 
-            <p className="mx-auto max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
+            <p className="max-w-2xl text-sm leading-7 text-white/55 sm:text-base sm:leading-8">
               Explore my latest articles, programming tutorials,
               development experiences, and technology insights.
             </p>
@@ -173,7 +173,7 @@ export default function BlogListing({ initialData }) {
         </section>
 
         {/* Search & Category Filter */}
-        <section className="mb-10">
+        <section className="mb-10 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 sm:p-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <form
               onSubmit={handleSearch}
@@ -190,7 +190,7 @@ export default function BlogListing({ initialData }) {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search articles..."
-                  className="w-full rounded-xl border border-white/10 bg-[#171717] py-3 pl-12 pr-4 text-sm text-white outline-none transition focus:border-[var(--accent)]"
+                  className="w-full rounded-xl border border-white/10 bg-[#080D0B]/70 py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-accent/50 focus:ring-2 focus:ring-accent/10"
                 />
               </div>
 
@@ -208,7 +208,7 @@ export default function BlogListing({ initialData }) {
               <select
                 value={category}
                 onChange={handleCategoryChange}
-                className="min-w-0 w-full max-w-full rounded-xl border border-white/10 bg-[#171717] px-3 py-3 text-sm text-gray-300 outline-none focus:border-[var(--accent)] sm:max-w-[220px] sm:px-4"
+                className="min-w-0 w-full max-w-full rounded-xl border border-white/10 bg-[#080D0B]/70 px-3 py-3.5 text-sm text-gray-300 outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/10 sm:max-w-[220px] sm:px-4"
               >
                 <option value="">All Categories</option>
                 {categories.map((item) => (
@@ -244,9 +244,9 @@ export default function BlogListing({ initialData }) {
 
             <Link
               href={`/blog/${featuredPost.slug}`}
-              className="group grid overflow-hidden rounded-3xl border border-white/10 bg-[#171717] transition hover:border-accent/50 md:grid-cols-2"
+              className="group grid overflow-hidden rounded-3xl border border-accent/20 bg-white/[0.025] shadow-[0_20px_70px_rgba(0,0,0,0.16)] transition duration-300 hover:border-accent/45 hover:bg-accent/[0.02] md:grid-cols-2"
             >
-              <div className="relative min-h-[260px] overflow-hidden bg-[#222]">
+              <div className="relative min-h-[260px] overflow-hidden bg-white/[0.035]">
                 {featuredPost.coverImage?.url ? (
                   <Image
                     src={featuredPost.coverImage.url}
@@ -263,7 +263,7 @@ export default function BlogListing({ initialData }) {
               </div>
 
               <div className="flex flex-col justify-center p-7 sm:p-10">
-                <span className="mb-5 w-fit rounded-full px-4 py-2 text-xs text-[var(--accent)]">
+                <span className="mb-5 w-fit rounded-full border border-accent/30 bg-accent/[0.08] px-4 py-2 text-xs font-semibold tracking-wide text-accent">
                   Featured Article
                 </span>
 
@@ -312,7 +312,7 @@ export default function BlogListing({ initialData }) {
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl border border-white/10 bg-[#171717] px-6 py-20 text-center">
+            <div className="rounded-3xl border border-accent/15 bg-white/[0.025] px-6 py-20 text-center">
               <BookOpen
                 size={45}
                 className="mx-auto mb-5 text-[var(--accent)]"
