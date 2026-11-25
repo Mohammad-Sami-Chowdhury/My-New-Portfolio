@@ -7,6 +7,7 @@ import { connectDB } from "../../../../lib/db";
 import { verifyAdminToken } from "../../../../lib/auth";
 import cloudinary from "../../../../lib/cloudinary";
 import Post from "../../../../models/Post";
+import { sendPushNotification } from "../../../../lib/pushNotifications";
 
 // Admin Authentication
 function isAdmin() {
@@ -53,6 +54,7 @@ const updateSchema = z.object({
 
   status: z.enum(["draft", "published"]).optional(),
   featured: z.boolean().optional(),
+  sendNotification: z.boolean().optional().default(false),
   seoTitle: z.string().max(70).optional(),
   seoDescription: z.string().max(160).optional(),
   seoKeywords: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
@@ -155,6 +157,8 @@ export async function PUT(request, { params }) {
     }
 
     const data = result.data;
+    const shouldSendNotification = data.sendNotification === true;
+    delete data.sendNotification;
 
     // Generate Slug
     if (data.title && !data.slug) {
@@ -199,6 +203,7 @@ export async function PUT(request, { params }) {
 
     // Store Previous Publishing Status
     const wasPublished = post.status === "published";
+    const isPublishingNow = data.status === "published" && !wasPublished;
 
     // Update Post Data
     Object.assign(post, data);
@@ -214,6 +219,21 @@ export async function PUT(request, { params }) {
 
     // Save Updated Post First
     await post.save();
+
+    let pushNotification = null;
+    if (isPublishingNow && shouldSendNotification) {
+      try {
+        pushNotification = await sendPushNotification({
+          title: post.title,
+          body: post.excerpt,
+          url: `/blog/${post.slug}`,
+          tag: `blog-${post._id}`,
+        });
+      } catch (pushError) {
+        console.error("Blog push notification failed:", pushError);
+        pushNotification = { sent: 0, failed: 0, error: pushError.message };
+      }
+    }
 
     // Get New Image Public ID
     const newPublicId = post.coverImage?.publicId || "";
@@ -253,6 +273,7 @@ export async function PUT(request, { params }) {
       success: true,
       message: "Post updated successfully",
       post,
+      pushNotification,
     });
 
   } catch (error) {
