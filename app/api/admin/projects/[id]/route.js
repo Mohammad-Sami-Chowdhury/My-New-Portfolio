@@ -7,6 +7,7 @@ import { connectDB } from "../../../../lib/db";
 import { verifyAdminToken } from "../../../../lib/auth";
 import cloudinary from "../../../../lib/cloudinary";
 import Project from "../../../../models/Project";
+import { sendPushNotification } from "../../../../lib/pushNotifications";
 
 function isAdmin() {
   const token = cookies().get("admin_session")?.value;
@@ -42,6 +43,7 @@ const updateSchema = z.object({
   githubUrl: optionalUrl,
   status: z.enum(["draft", "published"]).optional(),
   featured: z.boolean().optional(),
+  sendNotification: z.boolean().optional().default(false),
 });
 
 export async function GET(request, { params }) {
@@ -75,6 +77,8 @@ export async function PUT(request, { params }) {
     if (!project) return NextResponse.json({ success: false, message: "Project not found" }, { status: 404 });
 
     const data = result.data;
+    const shouldSendNotification = data.sendNotification === true;
+    delete data.sendNotification;
     if (data.title && !data.slug) data.slug = generateSlug(data.title);
     else if (data.slug) data.slug = generateSlug(data.slug);
 
@@ -98,12 +102,28 @@ export async function PUT(request, { params }) {
 
     const oldPublicId = project.coverImage?.publicId || "";
     const wasPublished = project.status === "published";
+    const isPublishingNow = data.status === "published" && !wasPublished;
     Object.assign(project, data);
 
     if (data.status === "published" && !wasPublished) project.publishedAt = new Date();
     if (data.status === "draft") project.publishedAt = null;
 
     await project.save();
+
+    let pushNotification = null;
+    if (isPublishingNow && shouldSendNotification) {
+      try {
+        pushNotification = await sendPushNotification({
+          title: project.title,
+          body: project.excerpt,
+          url: `/projects/${project.slug}`,
+          tag: `project-${project._id}`,
+        });
+      } catch (pushError) {
+        console.error("Project push notification failed:", pushError);
+        pushNotification = { sent: 0, failed: 0, error: pushError.message };
+      }
+    }
 
     const newPublicId = project.coverImage?.publicId || "";
     if (oldPublicId && oldPublicId !== newPublicId && oldPublicId.startsWith("portfolio-projects/")) {
@@ -114,7 +134,7 @@ export async function PUT(request, { params }) {
       }
     }
 
-    return NextResponse.json({ success: true, message: "Project updated successfully", project });
+    return NextResponse.json({ success: true, message: "Project updated successfully", project, pushNotification });
   } catch (error) {
     console.error("Update project error:", error);
     return NextResponse.json({ success: false, message: "Failed to update project" }, { status: 500 });
