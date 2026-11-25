@@ -101,7 +101,7 @@ export default function Contact() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080D0B] px-4 pb-20 pt-24 text-white sm:px-6 sm:pt-28 lg:px-8">
+    <main className="min-h-screen overflow-x-clip bg-[#080D0B] px-3 pb-16 pt-20 text-white sm:px-6 sm:pb-20 sm:pt-28 lg:px-8">
       <div className="pointer-events-none absolute left-1/2 top-24 -z-0 h-72 w-72 -translate-x-1/2 rounded-full bg-accent/[0.08] blur-[110px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -109,13 +109,13 @@ export default function Contact() {
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="mb-12 max-w-3xl"
+          className="mb-8 max-w-3xl sm:mb-12"
         >
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.07] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
             <Sparkles size={14} />
             Get in touch
           </span>
-          <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+          <h1 className="text-3xl font-bold leading-tight sm:text-5xl lg:text-6xl">
             Let&apos;s build something{" "}
             <span className="text-accent">meaningful.</span>
           </h1>
@@ -125,12 +125,12 @@ export default function Contact() {
           </p>
         </motion.header>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-8">
           <motion.section
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="rounded-3xl border border-accent/15 bg-gradient-to-br from-white/[0.055] to-white/[0.02] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.18)] sm:p-8 lg:p-10"
+            className="min-w-0 rounded-2xl border border-accent/15 bg-gradient-to-br from-white/[0.055] to-white/[0.02] p-4 shadow-[0_24px_80px_rgba(0,0,0,0.18)] sm:rounded-3xl sm:p-8 lg:p-10"
           >
             <div className="mb-8">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Send a message</p>
@@ -162,7 +162,7 @@ export default function Contact() {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="min-w-0 space-y-5">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Input
                     name="firstname"
@@ -215,7 +215,7 @@ export default function Contact() {
                   }}
                   required
                 >
-                  <SelectTrigger className="h-12 rounded-xl border-white/10 bg-black/20 text-white/75 focus:ring-accent">
+                  <SelectTrigger className="h-12 min-w-0 rounded-xl border-white/10 bg-black/20 text-xs text-white/75 focus:ring-accent sm:text-sm">
                     <SelectValue placeholder="What service are you interested in?" />
                   </SelectTrigger>
                   <SelectContent>
@@ -268,7 +268,7 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.16 }}
             className="space-y-5"
           >
-            <div className="rounded-3xl border border-white/[0.09] bg-white/[0.025] p-6 sm:p-8">
+            <div className="min-w-0 rounded-2xl border border-white/[0.09] bg-white/[0.025] p-4 sm:rounded-3xl sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Contact details</p>
               <h2 className="mt-2 text-2xl font-bold">Let&apos;s connect</h2>
               <p className="mt-3 text-sm leading-7 text-white/50">Choose whichever way is most convenient. I&apos;d be happy to hear from you.</p>
@@ -276,7 +276,7 @@ export default function Contact() {
               <div className="mt-7 space-y-3">
                 {info.map((item) => {
                   const Card = (
-                    <div className="flex min-w-0 items-center gap-4 rounded-2xl border border-white/[0.07] bg-black/20 p-4 transition duration-300 hover:border-accent/30 hover:bg-accent/[0.035]">
+                    <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/[0.07] bg-black/20 p-3 transition duration-300 hover:border-accent/30 hover:bg-accent/[0.035] sm:gap-4 sm:p-4">
                       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/[0.08] text-lg text-accent">
                         {item.icon}
                       </span>
@@ -298,7 +298,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-accent/20 bg-gradient-to-br from-accent/[0.10] via-accent/[0.035] to-transparent p-6 sm:p-8">
+            <div className="min-w-0 rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/[0.10] via-accent/[0.035] to-transparent p-5 sm:rounded-3xl sm:p-8">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent">
                 <Clock3 size={20} />
               </span>
