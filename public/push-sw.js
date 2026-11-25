@@ -32,10 +32,8 @@ self.addEventListener("notificationclick", (event) => {
 
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
-      const existing = windows.find((client) => client.url.startsWith(self.location.origin));
-      if (existing) {
-        return existing.navigate(targetUrl).then(() => existing.focus());
-      }
+      const existing = windows.find((client) => client.url === targetUrl);
+      if (existing) return existing.focus();
       return clients.openWindow(targetUrl);
     })
   );
