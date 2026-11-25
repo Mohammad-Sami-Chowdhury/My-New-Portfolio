@@ -70,7 +70,7 @@ export default function PushNotificationPrompt() {
 
     async function prepare() {
       if (pathname.startsWith("/admin")) return;
-      if (sessionStorage.getItem("sami-push-dismissed") === "1") return;
+      if (sessionStorage.getItem("sami-push-dismissed-v2") === "1") return;
 
       const canPush =
         "serviceWorker" in navigator &&
@@ -183,7 +183,7 @@ export default function PushNotificationPrompt() {
             <button
               type="button"
               onClick={() => {
-                sessionStorage.setItem("sami-push-dismissed", "1");
+                sessionStorage.setItem("sami-push-dismissed-v2", "1");
                 setVisible(false);
               }}
               aria-label="Dismiss notification prompt"
