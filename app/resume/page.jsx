@@ -383,7 +383,7 @@ const Resume = () => {
                   <TabsTrigger
                     key={tab.value}
                     value={tab.value}
-                    className="group flex min-h-[58px] justify-start gap-3 rounded-xl border border-transparent bg-white/[0.025] px-3 py-3 text-left text-white/55 shadow-none transition-all duration-300 hover:border-white/10 hover:bg-white/[0.05] data-[state=active]:border-accent/25 data-[state=active]:bg-accent/[0.10] data-[state=active]:text-accent data-[state=active]:shadow-[inset_3px_0_0_#00E187] sm:min-h-[64px] xl:w-full"
+                    className="group flex min-h-[58px] justify-start gap-3 rounded-xl border border-transparent bg-white/[0.025] px-3 py-3 text-left text-white/55 shadow-none transition-all duration-300 hover:border-white/10 hover:bg-white/[0.05] data-[state=active]:border-accent/25 data-[state=active]:bg-accent/[0.10] data-[state=active]:text-accent data-[state=active]:shadow-[inset_3px_0_0_var(--accent)] sm:min-h-[64px] xl:w-full"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/[0.05] text-white/45 transition-colors group-data-[state=active]:bg-accent/15 group-data-[state=active]:text-accent">
                       <tab.icon size={17} />
