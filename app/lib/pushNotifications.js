@@ -1,6 +1,7 @@
 import webpush from "web-push";
 import { connectDB } from "./db";
 import PushSubscription from "../models/PushSubscription";
+import { isValidPushEndpoint } from "./pushEndpoint";
 
 function getWebPush() {
   const publicKey = process.env.VAPID_PUBLIC_KEY;
@@ -20,6 +21,11 @@ export async function sendPushNotification({ title, body, url, tag }) {
   await connectDB();
 
   const subscriptions = await PushSubscription.find({}).lean();
+  const validSubscriptions = subscriptions.filter((subscription) =>
+    isValidPushEndpoint(subscription.endpoint)
+  );
+  const invalidCount = subscriptions.length - validSubscriptions.length;
+
   const payload = JSON.stringify({
     title,
     body: body || "A new update is available on Sami Dev.",
@@ -30,7 +36,7 @@ export async function sendPushNotification({ title, body, url, tag }) {
   });
 
   const results = await Promise.allSettled(
-    subscriptions.map(async (subscription) => {
+    validSubscriptions.map(async (subscription) => {
       try {
         await push.sendNotification(
           {
@@ -40,7 +46,7 @@ export async function sendPushNotification({ title, body, url, tag }) {
           },
           payload
         );
-        return { endpoint: subscription.endpoint, sent: true };
+        return true;
       } catch (error) {
         if (error.statusCode === 404 || error.statusCode === 410) {
           await PushSubscription.deleteOne({ endpoint: subscription.endpoint });
@@ -50,9 +56,24 @@ export async function sendPushNotification({ title, body, url, tag }) {
     })
   );
 
+  const sent = results.filter((result) => result.status === "fulfilled").length;
+  const rejected = results.filter((result) => result.status === "rejected");
+  const errors = rejected.slice(0, 5).map((result) => ({
+    statusCode: result.reason?.statusCode || null,
+    message: result.reason?.message || "Push delivery failed.",
+  }));
+
+  if (invalidCount > 0) {
+    console.warn("Skipped invalid push subscription endpoints:", invalidCount);
+  }
+  if (errors.length > 0) {
+    console.error("Push delivery failures:", errors);
+  }
+
   return {
     total: subscriptions.length,
-    sent: results.filter((result) => result.status === "fulfilled").length,
-    failed: results.filter((result) => result.status === "rejected").length,
+    sent,
+    failed: rejected.length + invalidCount,
+    errors,
   };
 }

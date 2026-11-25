@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "../../../lib/db";
 import PushSubscription from "../../../models/PushSubscription";
+import { isValidPushEndpoint } from "../../../lib/pushEndpoint";
 
 export const dynamic = "force-dynamic";
 
@@ -11,10 +12,11 @@ export async function POST(request) {
 
     if (
       !subscription ||
-      typeof subscription.endpoint !== "string" ||
-      !subscription.endpoint.startsWith("https://") ||
+      !isValidPushEndpoint(subscription.endpoint) ||
       typeof subscription.keys?.p256dh !== "string" ||
-      typeof subscription.keys?.auth !== "string"
+      typeof subscription.keys?.auth !== "string" ||
+      subscription.keys.p256dh.length > 512 ||
+      subscription.keys.auth.length > 512
     ) {
       return NextResponse.json(
         { success: false, message: "Invalid push subscription." },
@@ -35,7 +37,7 @@ export async function POST(request) {
         },
         userAgent: request.headers.get("user-agent") || "",
       },
-      { upsert: true, new: true, runValidators: true }
+      { upsert: true, returnDocument: "after", runValidators: true }
     );
 
     return NextResponse.json({ success: true, message: "Notifications enabled." });
@@ -53,7 +55,7 @@ export async function DELETE(request) {
     const body = await request.json();
     const endpoint = body?.endpoint;
 
-    if (typeof endpoint !== "string" || !endpoint.startsWith("https://")) {
+    if (!isValidPushEndpoint(endpoint)) {
       return NextResponse.json({ success: false, message: "Invalid subscription." }, { status: 400 });
     }
 

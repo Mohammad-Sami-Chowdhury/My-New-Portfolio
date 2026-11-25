@@ -13,7 +13,5 @@ const PushSubscriptionSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-PushSubscriptionSchema.index({ endpoint: 1 }, { unique: true });
-
 export default mongoose.models.PushSubscription ||
   mongoose.model("PushSubscription", PushSubscriptionSchema);

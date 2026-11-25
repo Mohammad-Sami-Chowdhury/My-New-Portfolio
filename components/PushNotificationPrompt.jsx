@@ -5,14 +5,28 @@ import { usePathname } from "next/navigation";
 import { Bell, BellRing, X } from "lucide-react";
 
 function waitForActiveWorker(registration) {
-  if (registration.active) return Promise.resolve();
+  const worker =
+    registration.active || registration.installing || registration.waiting;
+
+  if (!worker) {
+    return Promise.reject(new Error("Push service worker could not start."));
+  }
+
+  if (worker.state === "activated") return Promise.resolve();
+
   return new Promise((resolve, reject) => {
-    const worker = registration.installing || registration.waiting;
-    if (!worker) return reject(new Error("Push service worker could not start."));
-    worker.addEventListener("statechange", () => {
-      if (worker.state === "activated") resolve();
-      if (worker.state === "redundant") reject(new Error("Push service worker failed to activate."));
-    });
+    const handleStateChange = () => {
+      if (worker.state === "activated") {
+        worker.removeEventListener("statechange", handleStateChange);
+        resolve();
+      } else if (worker.state === "redundant") {
+        worker.removeEventListener("statechange", handleStateChange);
+        reject(new Error("Push service worker failed to activate."));
+      }
+    };
+
+    worker.addEventListener("statechange", handleStateChange);
+    handleStateChange();
   });
 }
 
@@ -21,6 +35,27 @@ function urlBase64ToUint8Array(base64String) {
   const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
   const rawData = window.atob(base64);
   return Uint8Array.from([...rawData].map((char) => char.charCodeAt(0)));
+}
+
+async function registerPushWorker() {
+  const registration = await navigator.serviceWorker.register("/push/sw.js", {
+    scope: "/push/",
+  });
+  await waitForActiveWorker(registration);
+  return registration;
+}
+
+async function saveSubscription(subscription) {
+  const response = await fetch("/api/push/subscribe", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ subscription }),
+  });
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Could not save your subscription.");
+  }
 }
 
 export default function PushNotificationPrompt() {
@@ -36,6 +71,7 @@ export default function PushNotificationPrompt() {
     async function prepare() {
       if (pathname.startsWith("/admin")) return;
       if (sessionStorage.getItem("sami-push-dismissed") === "1") return;
+
       const canPush =
         "serviceWorker" in navigator &&
         "PushManager" in window &&
@@ -44,7 +80,10 @@ export default function PushNotificationPrompt() {
       if (!canPush) return;
 
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      const isStandalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        navigator.standalone === true;
+
       if (isIOS && !isStandalone) return;
 
       try {
@@ -54,18 +93,19 @@ export default function PushNotificationPrompt() {
         if (!config.publicKey || !active) return;
 
         setSupported(true);
-        const registration = await navigator.serviceWorker.register("/push-sw.js", {
-          scope: "/push/",
-        });
-        await waitForActiveWorker(registration);
-
+        const registration = await registerPushWorker();
         const existing = await registration.pushManager.getSubscription();
+
         if (existing) {
-          await fetch("/api/push/subscribe", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ subscription: existing }),
-          });
+          try {
+            await saveSubscription(existing);
+          } catch (error) {
+            console.error("Refresh push subscription error:", error);
+            if (active) {
+              setMessage("Your notification subscription needs to be refreshed. Tap below to retry.");
+              setVisible(true);
+            }
+          }
           return;
         }
 
@@ -109,24 +149,19 @@ export default function PushNotificationPrompt() {
         throw new Error(config.message || "Push notifications are not configured.");
       }
 
-      const registration = await navigator.serviceWorker.register("/push-sw.js", {
-        scope: "/push/",
-      });
-      await waitForActiveWorker(registration);
-      const subscription = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(config.publicKey),
-      });
+      const registration = await registerPushWorker();
+      let subscription = await registration.pushManager.getSubscription();
 
-      const response = await fetch("/api/push/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subscription }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.message || "Could not save your subscription.");
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: urlBase64ToUint8Array(config.publicKey),
+        });
+      }
 
+      await saveSubscription(subscription);
       setVisible(false);
+      setMessage("");
     } catch (error) {
       setMessage(error.message || "Could not enable notifications.");
     } finally {
