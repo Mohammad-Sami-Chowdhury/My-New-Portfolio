@@ -34,7 +34,7 @@ function ProjectCard({ project, index, reduceMotion }) {
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, delay: Math.min(index % 3, 2) * 0.07 }}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[rgba(0,225,135,0.18)] bg-white/[0.025] transition-colors duration-300 hover:border-[rgba(0,225,135,0.48)] hover:bg-white/[0.045]"
+      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-accent/20 bg-white/[0.025] transition-colors duration-300 hover:border-accent/50 hover:bg-accent/[0.025]"
     >
       <Link
         href={`/projects/${project.slug}`}
@@ -57,7 +57,7 @@ function ProjectCard({ project, index, reduceMotion }) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#080D0B]/55 via-transparent to-transparent" />
         <div className="absolute left-4 top-4 flex flex-wrap gap-2">
           {project.featured && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(0,225,135,0.38)] bg-[#07150f]/90 px-3 py-1 text-[11px] font-semibold tracking-wide text-accent backdrop-blur">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/45 bg-accent/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-accent backdrop-blur">
               <Sparkles size={12} /> FEATURED
             </span>
           )}
