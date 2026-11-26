@@ -5,6 +5,7 @@ import { connectDB } from "../../../lib/db";
 import { verifyAdminToken } from "../../../lib/auth";
 import Review from "../../../models/Review";
 import { deleteReviewImage } from "../../../lib/reviewImage";
+import { sendPushNotification } from "../../../lib/pushNotifications";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,7 @@ const reviewSchema = z.object({
   rating: z.coerce.number().int().min(1).max(5),
   review: z.string().trim().min(10).max(1200),
   status: z.enum(["pending", "approved", "rejected"]).default("approved"),
+  sendNotification: z.boolean().default(false),
 });
 
 export async function GET() {
@@ -50,8 +52,25 @@ export async function POST(request) {
     }
 
     await connectDB();
-    const review = await Review.create(result.data);
-    return NextResponse.json({ success: true, message: "Review added successfully", review }, { status: 201 });
+    const { sendNotification: shouldSendNotification, ...reviewData } = result.data;
+    const review = await Review.create(reviewData);
+
+    let pushNotification = null;
+    if (review.status === "approved" && shouldSendNotification) {
+      try {
+        pushNotification = await sendPushNotification({
+          title: "A New Review on Sami Dev",
+          body: `${review.name} shared a ${review.rating}-star review.`,
+          url: "/#reviews",
+          tag: `review-${review._id}`,
+        });
+      } catch (pushError) {
+        console.error("Review push notification failed:", pushError);
+        pushNotification = { sent: 0, failed: 0, error: pushError.message };
+      }
+    }
+
+    return NextResponse.json({ success: true, message: "Review added successfully", review, pushNotification }, { status: 201 });
   } catch (error) {
     await deleteReviewImage(submittedImageUrl);
     console.error("Admin review create error:", error);
