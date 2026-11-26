@@ -2,72 +2,92 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
 import { CiMenuFries } from "react-icons/ci";
+import {
+  HiHome,
+  HiDocumentText,
+  HiFolder,
+  HiBriefcase,
+  HiBookOpen,
+  HiMail,
+  HiSparkles,
+} from "react-icons/hi";
+
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
-import { useState } from "react";
-import { Button } from "./ui/button";
 
 const links = [
-  {
-    name: "home",
-    path: "/",
-  },
-  {
-    name: "resume",
-    path: "/resume",
-  },
-  {
-    name: "projects",
-    path: "/projects",
-  },
-  {
-    name: "services",
-    path: "/services",
-  },
-  {
-    name: "blogs",
-    path: "/blog",
-  },
-  {
-    name: "contact",
-    path: "/contact",
-  },
+  { name: "Home", path: "/", icon: HiHome },
+  { name: "Resume", path: "/resume", icon: HiDocumentText },
+  { name: "Projects", path: "/projects", icon: HiFolder },
+  { name: "Services", path: "/services", icon: HiBriefcase },
+  { name: "Blogs", path: "/blog", icon: HiBookOpen },
+  { name: "Contact", path: "/contact", icon: HiMail },
+  { name: "SamiAI", path: "/ai", icon: HiSparkles },
 ];
+
+const isActiveLink = (pathname, path) => {
+  if (path === "/") return pathname === "/";
+  return pathname === path || pathname.startsWith(`${path}/`);
+};
 
 const MobileNav = () => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  const closeNav = () => setIsOpen(false);
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger className="flex min-h-11 min-w-11 items-center justify-center">
-        <CiMenuFries className="text-[32px] text-accent" />
+      <SheetTrigger className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border)] text-accent transition-colors hover:bg-white/5">
+        <CiMenuFries className="text-[28px]" />
       </SheetTrigger>
-      <SheetContent className="flex flex-col">
-        {/* logo */}
-        <div className="mt-20 mb-0 text-center sm:mt-24">
-          <Link href="/">
-            <h1 className="text-3xl font-semibold sm:text-4xl">
-              Sami Dev<span className="text-accent">.</span>
-            </h1>
+
+      <SheetContent className="flex flex-col gap-7 border-l border-[var(--border)] bg-[var(--page-bg)] px-6 pt-16 text-[var(--foreground)]">
+        <div>
+          <Link
+            href="/"
+            onClick={() => setIsOpen(false)}
+            className="text-3xl font-semibold tracking-tight"
+          >
+            Sami Dev<span className="text-accent">.</span>
           </Link>
+
+          <p className="mt-2 text-sm opacity-60">Explore my portfolio</p>
         </div>
 
-        <nav className="flex flex-col items-center justify-center gap-6 sm:gap-8">
-          {links.map((link, index) => (
-            <Link
-              href={link.path}
-              key={index}
-              onClick={closeNav} // Close nav on click
-              className={`${
-                link.path === pathname && "text-accent border-b-2 border-accent"
-              } text-xl capitalize hover:text-accent transition-all`}
-            >
-              {link.name}
-            </Link>
-          ))}
+        <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+          {links.map(({ name, path, icon: Icon }) => {
+            const active = isActiveLink(pathname, path);
+
+            return (
+              <Link
+                key={path}
+                href={path}
+                onClick={() => setIsOpen(false)}
+                aria-current={active ? "page" : undefined}
+                className={`group flex min-h-12 items-center gap-4 rounded-xl border px-4 py-3 font-medium transition-all duration-200 ${
+                  active
+                    ? "border-accent bg-accent text-black"
+                    : "border-transparent hover:border-[var(--border)] hover:bg-white/5 hover:text-accent"
+                }`}
+              >
+                <Icon
+                  size={21}
+                  className="shrink-0 transition-transform duration-200 group-hover:scale-110"
+                />
+
+                <span>{name}</span>
+
+                {active && (
+                  <span className="ml-auto size-2 rounded-full bg-black" />
+                )}
+              </Link>
+            );
+          })}
         </nav>
       </SheetContent>
     </Sheet>

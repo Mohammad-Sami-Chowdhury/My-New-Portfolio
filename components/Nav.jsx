@@ -3,51 +3,43 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const links = [
-  {
-    name: "home",
-    path: "/",
-  },
-  {
-    name: "resume",
-    path: "/resume",
-  },
-  {
-    name: "projects",
-    path: "/projects",
-  },
-  {
-    name: "services",
-    path: "/services",
-  },
-  {
-    name: "blogs",
-    path: "/blog",
-  },
-  {
-    name: "contact",
-    path: "/contact",
-  },
+export const links = [
+  { name: "Home", path: "/" },
+  { name: "Resume", path: "/resume" },
+  { name: "Projects", path: "/projects" },
+  { name: "Services", path: "/services" },
+  { name: "Blogs", path: "/blog" },
+  { name: "Contact", path: "/contact" },
 ];
+
+export const isActiveLink = (pathname, path) => {
+  if (path === "/") return pathname === "/";
+  return pathname === path || pathname.startsWith(`${path}/`);
+};
 
 const Nav = () => {
   const pathname = usePathname();
 
   return (
-    <nav className="flex gap-8">
-      {links.map((link, index) => {
-        const isActive =
-          link.path === "/" ? pathname === "/" : pathname.startsWith(link.path);
+    <nav
+      aria-label="Main navigation"
+      className="flex items-center gap-1 rounded-full border border-[var(--border)] p-1"
+    >
+      {links.map(({ name, path }) => {
+        const active = isActiveLink(pathname, path);
 
         return (
           <Link
-            href={link.path}
-            key={index}
-            className={`${
-              isActive ? "text-accent border-b-2 border-accent" : ""
-            } capitalize font-medium hover:text-accent transition-all`}
+            key={path}
+            href={path}
+            aria-current={active ? "page" : undefined}
+            className={`rounded-full px-3 py-2 text-sm font-medium transition-colors 2xl:px-4 ${
+              active
+                ? "bg-accent text-black"
+                : "hover:bg-white/5 hover:text-accent"
+            }`}
           >
-            {link.name}
+            {name}
           </Link>
         );
       })}

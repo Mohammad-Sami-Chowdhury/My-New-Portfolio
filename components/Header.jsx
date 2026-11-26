@@ -3,10 +3,12 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
+import { Sparkles } from "lucide-react";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 
 const SITE_NAME = "Mohammad Sami Chowdhury";
+const ADMIN_ROUTE = "/sami-control-room-7x9k";
 
 const PAGE_TITLES = {
   "/": "Home",
@@ -28,6 +30,7 @@ const getReadableTitle = (pathname) => {
   if (PAGE_TITLES[pathname]) return PAGE_TITLES[pathname];
 
   const lastSegment = pathname.split("/").filter(Boolean).pop() || "Home";
+
   return lastSegment
     .replace(/[-_]/g, " ")
     .replace(/\b\w/g, (character) => character.toUpperCase());
@@ -48,13 +51,24 @@ const Header = () => {
         !event.repeat
       ) {
         event.preventDefault();
-        router.push("/sami-control-room-7x9k");
+        router.push(ADMIN_ROUTE);
       }
     };
 
     window.addEventListener("keydown", handleAdminShortcut);
-    return () => window.removeEventListener("keydown", handleAdminShortcut);
+
+    return () => {
+      window.removeEventListener("keydown", handleAdminShortcut);
+    };
   }, [router]);
+
+  useEffect(() => {
+    return () => {
+      if (logoTapTimer.current) {
+        window.clearTimeout(logoTapTimer.current);
+      }
+    };
+  }, []);
 
   const handleLogoTap = (event) => {
     logoTapCount.current += 1;
@@ -66,7 +80,8 @@ const Header = () => {
     if (logoTapCount.current >= 5) {
       event.preventDefault();
       logoTapCount.current = 0;
-      router.push("/sami-control-room-7x9k");
+      logoTapTimer.current = null;
+      router.push(ADMIN_ROUTE);
       return;
     }
 
@@ -76,30 +91,51 @@ const Header = () => {
     }, 3000);
   };
 
-  // Blog pages use their own Next.js metadata, including dynamic post titles.
   useEffect(() => {
-    if (pathname === "/blog" || pathname.startsWith("/blog/")) return;
+    if (pathname === "/blog" || pathname.startsWith("/blog/")) {
+      return;
+    }
 
     document.title = `${getReadableTitle(pathname)} | ${SITE_NAME}`;
   }, [pathname]);
 
   return (
     <header
-      className="border-b py-4 sm:py-5 xl:py-4"
-      style={{ color: "var(--foreground)", borderColor: "var(--border)", backgroundColor: "var(--page-bg)" }}
+      className="sticky top-0 z-50 border-b backdrop-blur-xl"
+      style={{
+        color: "var(--foreground)",
+        borderColor: "var(--border)",
+        backgroundColor: "var(--page-bg)",
+      }}
     >
-      <div className="container mx-auto flex min-w-0 items-center justify-between gap-2">
-        <Link href="/" onClick={handleLogoTap}>
-          <h1 className="whitespace-nowrap text-xl font-semibold sm:text-2xl lg:text-4xl">
-            Sami Dev<span className="text-accent">.</span>
-          </h1>
+      <div className="container mx-auto flex min-h-[68px] items-center justify-between gap-4 px-4 sm:px-6 xl:min-h-[76px]">
+        <Link
+          href="/"
+          onClick={handleLogoTap}
+          className="group flex shrink-0 items-center gap-2"
+          aria-label="Sami Dev home"
+        >
+          <span className="whitespace-nowrap text-2xl font-semibold tracking-tight sm:text-3xl">
+            Sami Dev
+            <span className="text-accent transition-opacity group-hover:opacity-70">
+              .
+            </span>
+          </span>
         </Link>
 
-        <div className="hidden min-w-0 items-center gap-3 2xl:gap-5 xl:flex">
+        <div className="hidden min-w-0 items-center gap-4 xl:flex">
           <Nav />
+
+          <Link
+            href="/ai"
+            className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-accent px-4 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-black"
+          >
+            <Sparkles size={16} />
+            SamiAI
+          </Link>
         </div>
 
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex items-center xl:hidden">
           <MobileNav />
         </div>
       </div>
