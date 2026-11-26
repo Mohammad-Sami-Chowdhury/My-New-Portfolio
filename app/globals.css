@@ -147,3 +147,50 @@ img, video, canvas, svg { max-width: 100%; }
     box-shadow: 0 18px 42px rgba(0,0,0,.24), 0 0 24px rgba(0,225,135,.05);
   }
 }
+
+
+/* vCard follows the global accent theme */
+.vcard-page {
+  background: linear-gradient(135deg, var(--page-bg), color-mix(in srgb, var(--page-bg) 82%, var(--accent) 18%), #000);
+}
+.vcard-card {
+  border-color: color-mix(in srgb, var(--border) 75%, var(--accent) 25%);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+.vcard-profile-header {
+  background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--accent) 9%, transparent));
+}
+.vcard-tabs { background: color-mix(in srgb, var(--surface) 88%, transparent); }
+.vcard-tab-active {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+.vcard-tab-inactive { color: var(--muted); }
+.vcard-tab-inactive:hover { color: var(--foreground); background: color-mix(in srgb, var(--surface) 75%, white 8%); }
+.vcard-accent-text { color: var(--accent) !important; }
+.vcard-accent-icon {
+  background: color-mix(in srgb, var(--accent) 17%, transparent);
+  color: var(--accent);
+}
+.vcard-service-item {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--surface) 78%, transparent), color-mix(in srgb, var(--surface-soft) 88%, transparent));
+  border-color: var(--border);
+}
+.vcard-service-item:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+.vcard-accent-dot { background: var(--accent); }
+.vcard-cta {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 17%, transparent), color-mix(in srgb, var(--accent) 9%, transparent));
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.vcard-cta-button {
+  color: #101014;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 75%, black));
+}
+.vcard-cta-button:hover {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 80%, black), color-mix(in srgb, var(--accent) 65%, black));
+}
+.vcard-footer {
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  border-color: var(--border);
+}
