@@ -1,15 +1,31 @@
+import { randomUUID } from "crypto";
 import { NextResponse } from "next/server";
 import cloudinary from "../../../../lib/cloudinary";
+import { createReviewImageCleanupToken } from "../../../../lib/reviewImage";
+import { rateLimit } from "../../../../lib/rateLimit";
 
 export const dynamic = "force-dynamic";
 
-export async function POST() {
+export async function POST(request) {
   try {
+    const rate = await rateLimit(request, {
+      scope: "review-image-signature",
+      limit: 10,
+      windowMs: 10 * 60 * 1000,
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { success: false, message: "Too many upload attempts. Please try again later." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfter) } }
+      );
+    }
+
     const timestamp = Math.round(Date.now() / 1000);
     const folder = "portfolio-reviews";
+    const public_id = `review-${randomUUID()}`;
     const allowed_formats = "jpg,jpeg,png,webp,avif";
     const signature = cloudinary.utils.api_sign_request(
-      { timestamp, folder, allowed_formats },
+      { timestamp, folder, public_id, allowed_formats },
       process.env.CLOUDINARY_API_SECRET
     );
 
@@ -17,7 +33,9 @@ export async function POST() {
       timestamp,
       signature,
       folder,
+      public_id,
       allowed_formats,
+      cleanupToken: createReviewImageCleanupToken(`${folder}/${public_id}`),
       cloudName: process.env.CLOUDINARY_CLOUD_NAME,
       apiKey: process.env.CLOUDINARY_API_KEY,
     });
