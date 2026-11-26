@@ -150,7 +150,7 @@ export default function ReviewsSection() {
   const firstRow = reviews.filter((_, index) => index % 2 === 0);
   const secondRow = reviews.filter((_, index) => index % 2 === 1);
   return (
-    <section className="w-full overflow-hidden py-16 sm:py-20">
+    <section id="reviews" className="w-full overflow-hidden py-16 sm:py-20">
       <div className="container mx-auto">
         <div className="mb-9 flex flex-col items-center text-center">
           <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] bg-accent/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
