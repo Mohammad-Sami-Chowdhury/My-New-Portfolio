@@ -22,6 +22,7 @@ const emptyForm = {
   rating: 5,
   review: "",
   status: "approved",
+  sendNotification: false,
 };
 
 export default function ReviewsClient() {
@@ -34,6 +35,7 @@ export default function ReviewsClient() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [showForm, setShowForm] = useState(false);
+  const [notifyOnApprove, setNotifyOnApprove] = useState({});
 
   async function loadReviews() {
     setLoading(true);
@@ -81,6 +83,7 @@ export default function ReviewsClient() {
       rating: item.rating,
       review: item.review,
       status: item.status,
+      sendNotification: false,
     });
     setShowForm(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -117,12 +120,12 @@ export default function ReviewsClient() {
     }
   }
 
-  async function updateStatus(id, status) {
+  async function updateStatus(id, status, sendNotification = false) {
     try {
       const response = await fetch(`/api/admin/reviews/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status }),
+        body: JSON.stringify({ status, sendNotification }),
       });
       const data = await response.json();
       if (!response.ok)
@@ -294,6 +297,20 @@ export default function ReviewsClient() {
                 placeholder="Write the review..."
               />
             </label>
+            {!editingId && form.status === "approved" && (
+              <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-4 text-sm text-zinc-200">
+                <input
+                  type="checkbox"
+                  checked={form.sendNotification}
+                  onChange={(e) => setForm((current) => ({ ...current, sendNotification: e.target.checked }))}
+                  className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
+                />
+                <span>
+                  <span className="block font-medium">Send push notification to subscribers</span>
+                  <span className="mt-1 block text-xs leading-5 text-zinc-400">Send a notification when this review is added. Leave unchecked to add silently.</span>
+                </span>
+              </label>
+            )}
             <div className="flex flex-col gap-3 sm:flex-row">
               <button
                 disabled={saving}
@@ -410,13 +427,24 @@ export default function ReviewsClient() {
                   </div>
                   <div className="flex shrink-0 flex-wrap gap-2 lg:justify-end">
                     {item.status !== "approved" && (
-                      <button
-                        onClick={() => updateStatus(item._id, "approved")}
-                        title="Approve review"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-green-500/20 px-3 py-2 text-xs font-semibold text-green-400 hover:bg-green-500/10"
-                      >
-                        <Check size={15} /> Approve
-                      </button>
+                      <div className="inline-flex items-center gap-2 rounded-lg border border-green-500/20 px-2 py-1.5">
+                        <label className="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-300" title="Send push notification when approving">
+                          <input
+                            type="checkbox"
+                            checked={Boolean(notifyOnApprove[item._id])}
+                            onChange={(e) => setNotifyOnApprove((current) => ({ ...current, [item._id]: e.target.checked }))}
+                            className="h-3.5 w-3.5 accent-green-500"
+                          />
+                          <span>Notify</span>
+                        </label>
+                        <button
+                          onClick={() => updateStatus(item._id, "approved", Boolean(notifyOnApprove[item._id]))}
+                          title="Approve review"
+                          className="inline-flex items-center gap-1.5 rounded-md bg-green-500/10 px-2 py-1 text-xs font-semibold text-green-400 hover:bg-green-500/20"
+                        >
+                          <Check size={15} /> Approve
+                        </button>
+                      </div>
                     )}
                     {item.status !== "rejected" && (
                       <button
