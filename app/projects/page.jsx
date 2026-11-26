@@ -219,6 +219,17 @@ export default function ProjectsPage() {
   }, [projects, activeCategory, search]);
 
   const featuredCount = projects.filter((project) => project.featured).length;
+  const hasFilters = Boolean(search.trim() || activeCategory !== "All");
+  const featuredProject = hasFilters
+    ? null
+    : projects.find((project) => project.featured) || null;
+  const visibleProjects = featuredProject
+    ? filteredProjects.filter(
+        (project) =>
+          project._id !== featuredProject._id &&
+          project.slug !== featuredProject.slug
+      )
+    : filteredProjects;
 
   return (
     <main className="min-h-screen overflow-x-clip pb-20 pt-20 text-white sm:pt-24">
@@ -323,6 +334,107 @@ export default function ProjectsPage() {
             })}
           </div>
 
+          {featuredProject && (
+            <section className="mt-8 mb-12 sm:mb-14">
+              <div className="mb-6 flex items-center gap-3">
+                <span className="h-6 w-1 rounded-full bg-accent" />
+                <h2 className="text-xl font-bold">Featured Project</h2>
+              </div>
+
+              <div className="group grid overflow-hidden rounded-3xl border border-accent/20 bg-white/[0.025] shadow-[0_20px_70px_rgba(0,0,0,0.16)] transition duration-300 hover:border-accent/45 hover:bg-accent/[0.02] md:grid-cols-2">
+                <Link
+                  href={`/projects/${featuredProject.slug}`}
+                  aria-label={`Explore featured project: ${featuredProject.title}`}
+                  className="relative block min-h-[260px] overflow-hidden bg-white/[0.035] md:min-h-[390px]"
+                >
+                  {featuredProject.coverImage?.url ? (
+                    <Image
+                      src={featuredProject.coverImage.url}
+                      alt={featuredProject.coverImage.alt || featuredProject.title}
+                      fill
+                      priority
+                      sizes="(max-width: 768px) 100vw, 1200px"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex min-h-[260px] h-full items-center justify-center">
+                      <Code2 size={58} className="text-accent" strokeWidth={1.2} />
+                    </div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080D0B]/35 via-transparent to-transparent" />
+                </Link>
+
+                <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-10">
+                  <span className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-accent/35 bg-accent/[0.08] px-4 py-2 text-xs font-semibold tracking-wide text-accent">
+                    <Sparkles size={14} /> Featured Project
+                  </span>
+
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                    {featuredProject.category || "Project"}
+                  </p>
+                  <Link href={`/projects/${featuredProject.slug}`} className="group/title">
+                    <h3 className="mb-4 text-2xl font-bold leading-tight text-white transition-colors group-hover/title:text-accent sm:text-3xl lg:text-4xl">
+                      {featuredProject.title}
+                    </h3>
+                  </Link>
+                  <p className="mb-6 line-clamp-4 text-sm leading-7 text-white/55 sm:text-base">
+                    {featuredProject.excerpt ||
+                      plainText(featuredProject.description || "") ||
+                      "Explore the details of this project and the technologies behind it."}
+                  </p>
+
+                  {(featuredProject.techStack || []).length > 0 && (
+                    <div className="mb-7 flex flex-wrap gap-2">
+                      {featuredProject.techStack.slice(0, 6).map((technology) => (
+                        <span
+                          key={technology}
+                          className="rounded-md border border-white/[0.08] bg-white/[0.035] px-2.5 py-1.5 text-[11px] font-medium text-white/65"
+                        >
+                          {technology}
+                        </span>
+                      ))}
+                      {featuredProject.techStack.length > 6 && (
+                        <span className="px-1 py-1.5 text-[11px] text-white/40">
+                          +{featuredProject.techStack.length - 6}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                      href={`/projects/${featuredProject.slug}`}
+                      className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-[#06130d] transition hover:-translate-y-0.5 hover:brightness-95"
+                    >
+                      Explore Project <ArrowUpRight size={17} />
+                    </Link>
+                    {featuredProject.liveUrl && (
+                      <a
+                        href={featuredProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm font-semibold text-white/70 transition hover:border-accent/40 hover:text-accent"
+                      >
+                        Live Preview <ExternalLink size={15} />
+                      </a>
+                    )}
+                    {featuredProject.githubUrl && (
+                      <a
+                        href={featuredProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${featuredProject.title} GitHub repository`}
+                        className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-white/65 transition hover:border-accent/40 hover:text-accent"
+                      >
+                        <Github size={17} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
           {error ? (
             <div className="mt-8 rounded-2xl border border-red-400/20 bg-red-400/[0.05] px-5 py-10 text-center">
               <p className="font-semibold text-white">
@@ -345,9 +457,9 @@ export default function ProjectsPage() {
                 <ProjectSkeleton key={index} />
               ))}
             </div>
-          ) : filteredProjects.length > 0 ? (
+          ) : visibleProjects.length > 0 ? (
             <div className="mt-8 grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
-              {filteredProjects.map((project, index) => (
+              {visibleProjects.map((project, index) => (
                 <ProjectCard
                   key={project._id || project.slug}
                   project={project}
@@ -356,7 +468,7 @@ export default function ProjectsPage() {
                 />
               ))}
             </div>
-          ) : (
+          ) : featuredProject ? null : (
             <div className="mt-8 rounded-2xl border border-dashed border-white/15 px-5 py-16 text-center">
               <Search className="mx-auto h-8 w-8 text-white/25" />
               <h3 className="mt-4 text-lg font-semibold text-white">
