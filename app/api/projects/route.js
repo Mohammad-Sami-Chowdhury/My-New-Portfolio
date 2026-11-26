@@ -24,7 +24,6 @@ export async function GET(request) {
       filter.$or = [
         { title: { $regex: escapedSearch, $options: "i" } },
         { excerpt: { $regex: escapedSearch, $options: "i" } },
-        { excerpt: { $regex: escapedSearch, $options: "i" } },
         { description: { $regex: escapedSearch, $options: "i" } },
         { category: { $regex: escapedSearch, $options: "i" } },
         { techStack: { $regex: escapedSearch, $options: "i" } },
