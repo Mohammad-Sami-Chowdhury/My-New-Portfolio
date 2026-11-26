@@ -1,3 +1,4 @@
+import { rateLimit } from "../../../lib/rateLimit";
 
 const SYSTEM_PROMPT = `
 You are SamiAI, the AI assistant on Sami's personal portfolio website.
@@ -32,45 +33,48 @@ Rules:
 
 export async function POST(request) {
   try {
-    const apiKey = process.env.GROQ_API_KEY;
-
-    if (!apiKey) {
+    const rate = await rateLimit(request, {
+      scope: "samiai-chat",
+      limit: 20,
+      windowMs: 60 * 1000,
+    });
+    if (!rate.allowed) {
       return Response.json(
-        { error: "Groq API key is not configured." },
-        { status: 500 }
+        { error: "You are sending messages too quickly. Please wait a moment." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfter) } }
       );
+    }
+
+    const apiKey = process.env.GROQ_API_KEY;
+    if (!apiKey) {
+      return Response.json({ error: "Groq API key is not configured." }, { status: 500 });
     }
 
     const body = await request.json();
     const messages = body.messages;
 
-    if (!Array.isArray(messages) || messages.length === 0) {
-      return Response.json(
-        { error: "Messages are required." },
-        { status: 400 }
-      );
+    if (!Array.isArray(messages) || messages.length === 0 || messages.length > 50) {
+      return Response.json({ error: "A valid message history is required." }, { status: 400 });
     }
 
     const allowedMessages = messages
-      .filter(
-        (message) =>
-          ["user", "assistant"].includes(message.role) &&
-          typeof message.content === "string"
+      .filter((message) =>
+        message &&
+        ["user", "assistant"].includes(message.role) &&
+        typeof message.content === "string" &&
+        message.content.trim().length > 0
       )
       .slice(-12)
       .map((message) => ({
         role: message.role,
-        content: message.content.slice(0, 8000),
+        content: message.content.slice(0, 4000),
       }));
 
     if (
       allowedMessages.length === 0 ||
       allowedMessages[allowedMessages.length - 1].role !== "user"
     ) {
-      return Response.json(
-        { error: "A valid user message is required." },
-        { status: 400 }
-      );
+      return Response.json({ error: "A valid user message is required." }, { status: 400 });
     }
 
     const groqResponse = await fetch(
@@ -82,27 +86,22 @@ export async function POST(request) {
           Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model:
-            process.env.GROQ_MODEL,
+          model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
           messages: [
-            {
-              role: "system",
-              content: SYSTEM_PROMPT,
-            },
+            { role: "system", content: SYSTEM_PROMPT },
             ...allowedMessages,
           ],
           temperature: 0.7,
           max_completion_tokens: 2048,
           stream: true,
         }),
+        cache: "no-store",
       }
     );
 
     if (!groqResponse.ok) {
       const error = await groqResponse.text();
-
       console.error("Groq API error:", error);
-
       return Response.json(
         { error: "AI service is currently unavailable." },
         { status: groqResponse.status }
@@ -118,10 +117,6 @@ export async function POST(request) {
     });
   } catch (error) {
     console.error("Chat API error:", error);
-
-    return Response.json(
-      { error: "Something went wrong." },
-      { status: 500 }
-    );
+    return Response.json({ error: "Something went wrong." }, { status: 500 });
   }
 }
