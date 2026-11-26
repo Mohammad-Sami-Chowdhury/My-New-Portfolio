@@ -108,7 +108,7 @@ const Header = () => {
         className="container mx-auto flex min-h-[64px] max-w-7xl items-center justify-between gap-4 rounded-full border px-4 sm:min-h-[70px] sm:px-6 xl:min-h-[76px]"
         style={{
           borderColor: "color-mix(in srgb, var(--border) 78%, transparent)",
-          backgroundColor: "color-mix(in srgb, var(--page-bg) 76%, transparent)",
+          backgroundColor: "color-mix(in srgb, var(--page-bg) 50%, transparent)",
           backdropFilter: "blur(24px) saturate(180%)",
           WebkitBackdropFilter: "blur(24px) saturate(180%)",
           boxShadow:

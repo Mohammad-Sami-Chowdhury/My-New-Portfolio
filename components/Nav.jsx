@@ -24,6 +24,13 @@ const Nav = () => {
     <nav
       aria-label="Main navigation"
       className="flex items-center gap-1 rounded-full border border-[var(--border)] p-1"
+      style={{
+        borderColor: "color-mix(in srgb, var(--border) 78%, transparent)",
+        backdropFilter: "blur(24px) saturate(180%)",
+        WebkitBackdropFilter: "blur(24px) saturate(180%)",
+        boxShadow:
+          "0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
+      }}
     >
       {links.map(({ name, path }) => {
         const active = isActiveLink(pathname, path);
