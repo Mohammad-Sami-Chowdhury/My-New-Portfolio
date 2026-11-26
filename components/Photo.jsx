@@ -1,26 +1,26 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 
-
 const Photo = () => {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <div className="relative aspect-square w-full h-full max-w-full">
+    <div className="relative aspect-square h-full w-full max-w-full">
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={reduceMotion ? false : { opacity: 0 }}
         animate={{
           opacity: 1,
-          transition: { delay: 0, duration: 0.4, ease: "easeIn" },
+          transition: { delay: 0, duration: reduceMotion ? 0 : 0.4, ease: "easeIn" },
         }}
       >
-        {/* image */}
         <motion.div
-          className="h-full w-full max-w-full mix-blend-lighten absolute"
-          initial={{ opacity: 0 }}
+          className="absolute h-full w-full max-w-full mix-blend-lighten"
+          initial={reduceMotion ? false : { opacity: 0 }}
           animate={{
             opacity: 1,
-            transition: { delay: 0, duration: 0.4, ease: "easeInOut" },
+            transition: { delay: 0, duration: reduceMotion ? 0 : 0.4, ease: "easeInOut" },
           }}
         >
           <Image
@@ -33,7 +33,6 @@ const Photo = () => {
           />
         </motion.div>
 
-        {/* circle */}
         <motion.svg
           className="h-full w-full max-w-full"
           fill="transparent"
@@ -48,16 +47,20 @@ const Photo = () => {
             strokeWidth="5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            initial = {{strokeDasharray: "24 10 0 0"}}
-            animate = {{
-                strokeDasharray: ["15 120 25 25", "16 25 92 72", "4 250 22 22"],
-                rotate: [120, 360]
-            }}
-            transition={{
-                duration: 20,
-                repeat: Infinity,
-                repeatType: "reverse"
-            }}
+            initial={false}
+            animate={
+              reduceMotion
+                ? { rotate: 0, strokeDasharray: "24 10 0 0" }
+                : {
+                    strokeDasharray: ["15 120 25 25", "16 25 92 72", "4 250 22 22"],
+                    rotate: [120, 360],
+                  }
+            }
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { duration: 20, repeat: Infinity, repeatType: "reverse" }
+            }
           />
         </motion.svg>
       </motion.div>
