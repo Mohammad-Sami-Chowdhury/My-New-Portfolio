@@ -1,4 +1,4 @@
-import { rateLimit } from "../../../lib/rateLimit";
+import { rateLimit } from "../../lib/rateLimit";
 
 const SYSTEM_PROMPT = `
 You are SamiAI, the AI assistant on Sami's personal portfolio website.
