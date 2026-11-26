@@ -92,10 +92,10 @@ END:VCARD`;
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-gradient-to-br from-[#0f0f0f] via-[#121212] to-black px-3 py-6 sm:p-4">
-      <div className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-gray-700/50 bg-gray-800/50 shadow-2xl backdrop-blur-lg">
+    <div id="vcard-page" className="vcard-page min-h-screen w-full overflow-x-clip px-3 py-6 sm:p-4">
+      <div className="vcard-card mx-auto w-full max-w-md overflow-hidden rounded-2xl border shadow-2xl backdrop-blur-lg">
         {/* Profile Header */}
-        <div className="relative bg-gradient-to-r from-[#00ff995d] to-[#00cc7a36] p-5 text-center sm:p-6">
+        <div className="vcard-profile-header relative p-5 text-center sm:p-6">
           <Image
             className="w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-4 border-4 border-white/30 object-cover"
             src="https://res.cloudinary.com/dspjhuxeu/image/upload/v1759501971/406c9c77-3110-4641-8cb3-0d1d6ae2f265_1_ot2iyl.jpg"
@@ -117,7 +117,7 @@ END:VCARD`;
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex bg-gray-800/70">
+        <div className="vcard-tabs flex">
           {[
             { key: "contact", icon: <FaPhoneAlt />, label: "Contact" },
             { key: "social", icon: <FaGlobe />, label: "Social" },
@@ -127,8 +127,8 @@ END:VCARD`;
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
               className={`flex-1 p-3 flex flex-col items-center gap-1 transition-all duration-300 ${activeTab === tab.key
-                  ? "bg-[#00FF99]/20 text-[#00FF99] border-b-2 border-[#00FF99]"
-                  : "text-gray-400 hover:text-white hover:bg-gray-700/50"
+                  ? "vcard-tab-active"
+                  : "vcard-tab-inactive"
                 }`}
             >
               <div className="text-lg">{tab.icon}</div>
@@ -142,7 +142,7 @@ END:VCARD`;
           {activeTab === "contact" && (
             <div className="space-y-4">
               <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                <FaBriefcase className="text-[#00FF99]" />
+                <FaBriefcase className="vcard-accent-text" />
                 Get In Touch
               </h3>
               {contactInfo.map((item, index) => (
@@ -151,7 +151,7 @@ END:VCARD`;
                   onClick={() => handleContactClick(item.action)}
                   className="flex min-w-0 items-center gap-3 p-3 bg-gray-700/30 hover:bg-gray-700/50 rounded-xl cursor-pointer transition-all duration-300 hover:transform hover:scale-105"
                 >
-                  <div className="w-12 h-12 bg-[#00FF99]/20 text-[#00FF99] rounded-xl flex items-center justify-center">
+                  <div className="vcard-accent-icon w-12 h-12 rounded-xl flex items-center justify-center">
                     <div className="text-lg">{item.icon}</div>
                   </div>
                   <div className="flex-1 min-w-0">
@@ -201,10 +201,10 @@ END:VCARD`;
                 {services.map((service, index) => (
                   <div
                     key={index}
-                    className="p-4 bg-gradient-to-r from-gray-700/20 to-gray-600/20 rounded-xl border border-gray-600/30 hover:border-[#00FF99]/50 transition-all duration-300"
+                    className="vcard-service-item p-4 rounded-xl border transition-all duration-300"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-2 h-2 bg-[#00FF99] rounded-full"></div>
+                      <div className="vcard-accent-dot w-2 h-2 rounded-full"></div>
                       <p className="text-white font-medium text-sm">
                         {service}
                       </p>
@@ -214,7 +214,7 @@ END:VCARD`;
               </div>
 
               {/* Call to Action */}
-              <div className="mt-6 p-4 bg-gradient-to-r from-[#00FF99]/20 to-[#00cc7a]/20 rounded-xl border border-[#00FF99]/30">
+              <div className="vcard-cta mt-6 p-4 rounded-xl border">
                 <p className="text-center text-gray-300 text-sm mb-3">
                   Ready to start your project?
                 </p>
@@ -224,7 +224,7 @@ END:VCARD`;
                       "mailto:contact.mohammadsami@gmail.com?subject=Project Inquiry"
                     )
                   }
-                  className="w-full bg-gradient-to-r from-[#00FF99] to-[#00cc7a] hover:from-[#00cc7a] hover:to-[#00b36b] text-black py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
+                  className="vcard-cta-button w-full py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
                 >
                   Let's Work Together
                 </button>
@@ -234,7 +234,7 @@ END:VCARD`;
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-gray-800/50 text-center border-t border-gray-700/50">
+        <div className="vcard-footer p-4 text-center border-t">
           <p className="text-gray-400 text-xs">
             © 2025 Mohammad Sami - Full Stack Developer
           </p>
