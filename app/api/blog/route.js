@@ -13,14 +13,24 @@ export async function GET(request) {
 
     const homepageOnly = searchParams.get("homepage") === "true";
     if (homepageOnly) {
-      const featuredPosts = await Post.find({
-        status: "published",
-        featured: true,
-      })
-        .select("title slug excerpt coverImage category tags featured readingTime publishedAt createdAt")
-        .sort({ publishedAt: -1, createdAt: -1 })
-        .limit(3)
-        .lean();
+      const featuredPosts = await Post.aggregate([
+        { $match: { status: "published" } },
+        { $sample: { size: 3 } },
+        {
+          $project: {
+            title: 1,
+            slug: 1,
+            excerpt: 1,
+            coverImage: 1,
+            category: 1,
+            tags: 1,
+            featured: 1,
+            readingTime: 1,
+            publishedAt: 1,
+            createdAt: 1,
+          },
+        },
+      ]);
 
       return NextResponse.json({ success: true, featuredPosts });
     }
