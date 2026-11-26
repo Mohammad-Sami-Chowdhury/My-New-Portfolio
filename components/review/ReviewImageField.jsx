@@ -13,6 +13,7 @@ export default function ReviewImageField({
 }) {
   const fileRef = useRef(null);
   const uploadedUrls = useRef(new Set());
+  const cleanupTokens = useRef(new Map());
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
 
@@ -21,12 +22,19 @@ export default function ReviewImageField({
   async function cleanupTemporaryImage(url) {
     if (!url || !uploadedUrls.current.has(url)) return;
     try {
-      await fetch(cleanupEndpoint, {
+      const response = await fetch(cleanupEndpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ imageUrl: url }),
+        body: JSON.stringify({
+          imageUrl: url,
+          cleanupToken: cleanupTokens.current.get(url) || undefined,
+        }),
       });
+      if (!response.ok) {
+        throw new Error("Image cleanup was rejected.");
+      }
       uploadedUrls.current.delete(url);
+      cleanupTokens.current.delete(url);
     } catch (cleanupError) {
       console.error("Temporary review image cleanup failed:", cleanupError);
     }
@@ -42,6 +50,9 @@ export default function ReviewImageField({
     try {
       const uploaded = await uploadToCloudinary(file, uploadEndpoint);
       uploadedUrls.current.add(uploaded.url);
+      if (uploaded.cleanupToken) {
+        cleanupTokens.current.set(uploaded.url, uploaded.cleanupToken);
+      }
       onChange(uploaded.url);
       await cleanupTemporaryImage(previousValue);
     } catch (err) {
