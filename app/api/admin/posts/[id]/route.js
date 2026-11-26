@@ -190,9 +190,9 @@ export async function PUT(request, { params }) {
         featured: true,
         _id: { $ne: id },
       });
-      if (featuredCount >= 3) {
+      if (featuredCount >= 1) {
         return NextResponse.json(
-          { success: false, message: "You can feature a maximum of 3 blog posts on the homepage. Unfeature one first." },
+          { success: false, message: "Only 1 blog post can be featured on the homepage. Unfeature the current post first." },
           { status: 400 }
         );
       }
