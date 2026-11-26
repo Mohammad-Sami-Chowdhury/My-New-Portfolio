@@ -46,7 +46,7 @@ const MobileNav = () => {
         <CiMenuFries className="text-[28px]" />
       </SheetTrigger>
 
-      <SheetContent className="!bottom-auto !left-auto !right-0 !top-1/2 !h-[min(75dvh,640px)] !max-h-[85dvh] !w-[min(85vw,380px)] !max-w-[380px] !-translate-y-1/2 overflow-y-auto rounded-l-3xl rounded-r-none border border-r-0 border-[var(--border)] bg-[var(--page-bg)] px-5 pb-6 pt-16 text-[var(--foreground)] shadow-2xl">
+      <SheetContent className="!bottom-auto !left-auto !right-0 !top-1/2 !h-[min(85dvh,720px)] !max-h-[85dvh] !w-[min(85vw,380px)] !max-w-[380px] !-translate-y-1/2 overflow-y-auto rounded-l-3xl rounded-r-none border border-r-0 border-[var(--border)] bg-[var(--page-bg)] px-5 pb-6 pt-16 text-[var(--foreground)] shadow-2xl">
         <div>
           <Link
             href="/"
@@ -56,7 +56,7 @@ const MobileNav = () => {
             Sami Dev<span className="text-accent">.</span>
           </Link>
 
-          <p className="mt-2 text-sm opacity-60">Explore my portfolio</p>
+          <p className="mt-2 mb-4 text-sm opacity-60">Explore my portfolio</p>
         </div>
 
         <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
