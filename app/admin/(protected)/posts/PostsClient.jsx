@@ -55,8 +55,8 @@ export default function PostsClient() {
 
     async function toggleFeatured(post) {
         const featuredCount = posts.filter((item) => item.featured).length;
-        if (!post.featured && featuredCount >= 3) {
-            alert("You can select a maximum of 3 homepage blog posts. Turn off another post first.");
+        if (!post.featured && featuredCount >= 1) {
+            alert("Only 1 blog post can be featured on the homepage. Unfeature the current post first.");
             return;
         }
 
@@ -213,8 +213,8 @@ export default function PostsClient() {
 
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm">
                     <span className="text-zinc-300">Homepage blog posts</span>
-                    <span className={posts.filter((item) => item.featured).length >= 3 ? "font-semibold text-amber-400" : "font-semibold text-[var(--accent)]"}>
-                        {posts.filter((item) => item.featured).length}/3 selected
+                    <span className={posts.filter((item) => item.featured).length >= 1 ? "font-semibold text-amber-400" : "font-semibold text-[var(--accent)]"}>
+                        {posts.filter((item) => item.featured).length}/1 selected
                     </span>
                 </div>
 
@@ -310,7 +310,7 @@ export default function PostsClient() {
                                                 <button
                                                     type="button"
                                                     onClick={() => toggleFeatured(post)}
-                                                    disabled={updatingFeatured === post._id || (!post.featured && posts.filter((item) => item.featured).length >= 3)}
+                                                    disabled={updatingFeatured === post._id || (!post.featured && posts.filter((item) => item.featured).length >= 1)}
                                                     title={post.featured ? "Remove from homepage" : "Show on homepage"}
                                                     className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs transition hover:border-amber-400/50 disabled:cursor-not-allowed disabled:opacity-40"
                                                 >
