@@ -6,6 +6,7 @@ import { connectDB } from "../../../../lib/db";
 import { verifyAdminToken } from "../../../../lib/auth";
 import Review from "../../../../models/Review";
 import { deleteReviewImage } from "../../../../lib/reviewImage";
+import { sendPushNotification } from "../../../../lib/pushNotifications";
 
 function isAdmin() {
   const token = cookies().get("admin_session")?.value;
@@ -18,6 +19,7 @@ const updateSchema = z.object({
   rating: z.coerce.number().int().min(1).max(5).optional(),
   review: z.string().trim().min(10).max(1200).optional(),
   status: z.enum(["pending", "approved", "rejected"]).optional(),
+  sendNotification: z.boolean().optional().default(false),
 }).refine((data) => Object.keys(data).length > 0, {
   message: "At least one field is required",
 });
@@ -44,13 +46,31 @@ export async function PATCH(request, { params }) {
 
     previousImageUrl = existing.imageUrl;
     submittedImageUrl = result.data.imageUrl || "";
-    const review = await Review.findByIdAndUpdate(id, { $set: result.data }, { new: true, runValidators: true });
+    const { sendNotification: shouldSendNotification, ...updateData } = result.data;
+    const shouldNotify = existing.status !== "approved" && updateData.status === "approved" && shouldSendNotification;
+    const review = await Review.findByIdAndUpdate(id, { $set: updateData }, { new: true, runValidators: true });
     if (!review) return NextResponse.json({ success: false, message: "Review not found" }, { status: 404 });
 
     if (submittedImageUrl && submittedImageUrl !== previousImageUrl) {
       await deleteReviewImage(previousImageUrl);
     }
-    return NextResponse.json({ success: true, message: "Review updated successfully", review });
+
+    let pushNotification = null;
+    if (shouldNotify) {
+      try {
+        pushNotification = await sendPushNotification({
+          title: "A New Review on Sami Dev",
+          body: `${review.name} shared a ${review.rating}-star review.`,
+          url: "/#reviews",
+          tag: `review-${review._id}`,
+        });
+      } catch (pushError) {
+        console.error("Review push notification failed:", pushError);
+        pushNotification = { sent: 0, failed: 0, error: pushError.message };
+      }
+    }
+
+    return NextResponse.json({ success: true, message: "Review updated successfully", review, pushNotification });
   } catch (error) {
     if (submittedImageUrl && submittedImageUrl !== previousImageUrl) {
       await deleteReviewImage(submittedImageUrl);
