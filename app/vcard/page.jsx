@@ -168,7 +168,7 @@ END:VCARD`;
           {activeTab === "social" && (
             <div className="space-y-4">
               <h3 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                <FaGlobe className="text-[#00FF99]" />
+                <FaGlobe className="vcard-accent-text" />
                 Connect With Me
               </h3>
               {socialLinks.map((item, index) => (
@@ -177,7 +177,7 @@ END:VCARD`;
                   onClick={() => handleContactClick(item.action)}
                   className="flex items-center gap-4 p-3 bg-gray-700/30 hover:bg-gray-700/50 rounded-xl cursor-pointer transition-all duration-300 hover:transform hover:scale-105"
                 >
-                  <div className="w-12 h-12 bg-[#00FF99]/20 text-[#00FF99] rounded-xl flex items-center justify-center">
+                  <div className="vcard-accent-icon w-12 h-12 rounded-xl flex items-center justify-center">
                     <div className="text-lg">{item.icon}</div>
                   </div>
                   <div className="flex-1">
