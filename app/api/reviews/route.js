@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { connectDB } from "../../lib/db";
 import Review from "../../models/Review";
-import { deleteReviewImage } from "../../lib/reviewImage";
+import { rateLimit } from "../../lib/rateLimit";
 
 export const dynamic = "force-dynamic";
 
@@ -29,14 +29,23 @@ export async function GET() {
 }
 
 export async function POST(request) {
-  let submittedImageUrl = "";
   try {
+    const rate = await rateLimit(request, {
+      scope: "public-review-submit",
+      limit: 3,
+      windowMs: 60 * 60 * 1000,
+    });
+    if (!rate.allowed) {
+      return NextResponse.json(
+        { success: false, message: "You have submitted too many reviews. Please try again later." },
+        { status: 429, headers: { "Retry-After": String(rate.retryAfter) } }
+      );
+    }
+
     const body = await request.json();
-    submittedImageUrl = typeof body?.imageUrl === "string" ? body.imageUrl : "";
     const result = reviewSchema.safeParse(body);
 
     if (!result.success) {
-      await deleteReviewImage(submittedImageUrl);
       return NextResponse.json(
         { success: false, message: "Please check your review details.", errors: result.error.flatten() },
         { status: 400 }
@@ -51,7 +60,6 @@ export async function POST(request) {
       { status: 201 }
     );
   } catch (error) {
-    await deleteReviewImage(submittedImageUrl);
     console.error("Review submission error:", error);
     return NextResponse.json(
       { success: false, message: "Unable to submit your review right now." },
