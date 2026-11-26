@@ -19,7 +19,7 @@ const updateSchema = z.object({
   rating: z.coerce.number().int().min(1).max(5).optional(),
   review: z.string().trim().min(10).max(1200).optional(),
   status: z.enum(["pending", "approved", "rejected"]).optional(),
-  sendNotification: z.boolean().optional().default(false),
+  sendNotification: z.boolean().optional(),
 }).refine((data) => Object.keys(data).length > 0, {
   message: "At least one field is required",
 });
