@@ -46,7 +46,7 @@ const MobileNav = () => {
         <CiMenuFries className="text-[28px]" />
       </SheetTrigger>
 
-      <SheetContent className="flex flex-col gap-7 border-l border-[var(--border)] bg-[var(--page-bg)] px-6 pt-16 text-[var(--foreground)]">
+      <SheetContent className="!inset-auto !left-1/2 !top-1/2 !h-auto !max-h-[85dvh] !w-[calc(100%-2rem)] !max-w-[380px] !-translate-x-1/2 !-translate-y-1/2 overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--page-bg)] px-5 pb-6 pt-16 text-[var(--foreground)] shadow-2xl">
         <div>
           <Link
             href="/"
