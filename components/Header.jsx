@@ -101,14 +101,20 @@ const Header = () => {
 
   return (
     <header
-      className="sticky top-0 z-50 border-b backdrop-blur-xl"
-      style={{
-        color: "var(--foreground)",
-        borderColor: "var(--border)",
-        backgroundColor: "var(--page-bg)",
-      }}
+      className="sticky top-0 z-50 px-3 pt-3 sm:px-6"
+      style={{ color: "var(--foreground)" }}
     >
-      <div className="container mx-auto flex min-h-[68px] items-center justify-between gap-4 px-4 sm:px-6 xl:min-h-[76px]">
+      <div
+        className="container mx-auto flex min-h-[64px] max-w-7xl items-center justify-between gap-4 rounded-full border px-4 sm:min-h-[70px] sm:px-6 xl:min-h-[76px]"
+        style={{
+          borderColor: "color-mix(in srgb, var(--border) 78%, transparent)",
+          backgroundColor: "color-mix(in srgb, var(--page-bg) 76%, transparent)",
+          backdropFilter: "blur(24px) saturate(180%)",
+          WebkitBackdropFilter: "blur(24px) saturate(180%)",
+          boxShadow:
+            "0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
+        }}
+      >
         <Link
           href="/"
           onClick={handleLogoTap}
