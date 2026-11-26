@@ -13,7 +13,6 @@ export async function GET(request) {
 
     const homepageOnly = searchParams.get("homepage") === "true";
     const filter = { status: "published" };
-    if (homepageOnly) filter.featured = true;
     if (category) filter.category = category;
 
     if (search) {
@@ -30,11 +29,34 @@ export async function GET(request) {
       ];
     }
 
+    const projectsQuery = homepageOnly
+      ? Project.aggregate([
+          { $match: filter },
+          { $sample: { size: 3 } },
+          {
+            $project: {
+              title: 1,
+              slug: 1,
+              category: 1,
+              excerpt: 1,
+              description: 1,
+              techStack: 1,
+              coverImage: 1,
+              liveUrl: 1,
+              githubUrl: 1,
+              featured: 1,
+              publishedAt: 1,
+              createdAt: 1,
+            },
+          },
+        ])
+      : Project.find(filter)
+          .select("title slug category excerpt description techStack coverImage liveUrl githubUrl featured publishedAt createdAt")
+          .sort({ featured: -1, publishedAt: -1, createdAt: -1 })
+          .lean();
+
     const [projects, categories] = await Promise.all([
-      Project.find(filter)
-        .select("title slug category excerpt description techStack coverImage liveUrl githubUrl featured publishedAt createdAt")
-        .sort({ featured: -1, publishedAt: -1, createdAt: -1 })
-        .lean(),
+      projectsQuery,
       Project.distinct("category", { status: "published" }),
     ]);
 
