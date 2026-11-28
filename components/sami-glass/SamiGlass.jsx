@@ -261,8 +261,8 @@ export default function SamiGlass({
       gl.uniform2f(uniforms.pointer, pointer.x, pointer.y);
       gl.uniform1f(uniforms.time, (now - startedAt) / 1000);
       gl.uniform1f(uniforms.intensity, Math.min(1.5, Math.max(0, intensityRef.current)));
-      gl.uniform1f(uniforms.refraction, Math.min(64, Math.max(0, refractionRef.current)));
-      gl.uniform1f(uniforms.chromatic, Math.min(8, Math.max(0, chromaticRef.current)));
+      gl.uniform1f(uniforms.refraction, Math.min(64, Math.max(0, refractionRef.current)) * dpr);
+      gl.uniform1f(uniforms.chromatic, Math.min(8, Math.max(0, chromaticRef.current)) * dpr);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -281,13 +281,21 @@ export default function SamiGlass({
       }
       const image = new Image();
       textureImage = image;
-      if (!backgroundImage.startsWith("/") && !backgroundImage.startsWith("data:")) {
-        image.crossOrigin = "anonymous";
+      try {
+        const sourceUrl = new URL(backgroundImage, window.location.href);
+        if (sourceUrl.origin !== window.location.origin) image.crossOrigin = "anonymous";
+      } catch {
+        root.dataset.glassFallback = "true";
+        return;
       }
       image.onload = () => {
         if (disposed || textureImage !== image) return;
         if (texture) gl.deleteTexture(texture);
         texture = gl.createTexture();
+        if (!texture) {
+          root.dataset.glassFallback = "true";
+          return;
+        }
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, texture);
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -295,11 +303,34 @@ export default function SamiGlass({
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-        gl.useProgram(program);
-        gl.uniform2f(uniforms.textureSize, image.naturalWidth, image.naturalHeight);
-        gl.uniform1f(uniforms.hasBackground, 1);
-        scheduleRender();
+        try {
+          const maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+          const scale = Math.min(1, maxTextureSize / Math.max(image.naturalWidth, image.naturalHeight));
+          let source = image;
+          let sourceWidth = image.naturalWidth;
+          let sourceHeight = image.naturalHeight;
+          if (scale < 1) {
+            const scaledCanvas = document.createElement("canvas");
+            sourceWidth = Math.max(1, Math.floor(image.naturalWidth * scale));
+            sourceHeight = Math.max(1, Math.floor(image.naturalHeight * scale));
+            scaledCanvas.width = sourceWidth;
+            scaledCanvas.height = sourceHeight;
+            const context = scaledCanvas.getContext("2d");
+            if (!context) throw new Error("Unable to create texture downscale context");
+            context.drawImage(image, 0, 0, sourceWidth, sourceHeight);
+            source = scaledCanvas;
+          }
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+          gl.useProgram(program);
+          gl.uniform2f(uniforms.textureSize, sourceWidth, sourceHeight);
+          gl.uniform1f(uniforms.hasBackground, 1);
+          scheduleRender();
+        } catch (error) {
+          console.warn("[SamiGlass] Texture upload failed; using CSS fallback.", error);
+          gl.deleteTexture(texture);
+          texture = null;
+          root.dataset.glassFallback = "true";
+        }
       };
       image.onerror = () => {
         if (disposed) return;
