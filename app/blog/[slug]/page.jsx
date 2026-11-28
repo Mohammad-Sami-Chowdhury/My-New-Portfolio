@@ -2,6 +2,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { GlassPanel } from "@/components/sami-glass";
 import { connectDB } from "../../lib/db";
 import Post from "../../models/Post";
 import {
@@ -301,7 +302,7 @@ export default async function BlogDetailsPage({ params }) {
 
     return (
         <main className="min-h-screen w-full overflow-x-clip bg-[#080D0B] px-4 pb-20 pt-24 text-white sm:px-6 sm:pt-28">
-            <article className="mx-auto max-w-4xl">
+            <GlassPanel as="article" optical={false} className="mx-auto max-w-4xl p-5 sm:p-8">
 
                 {/* Back Button */}
                 <Link
@@ -392,7 +393,7 @@ export default async function BlogDetailsPage({ params }) {
                     </Link>
                 </div>
 
-            </article>
+            </GlassPanel>
 
             {/* Structured Data */}
             <script
