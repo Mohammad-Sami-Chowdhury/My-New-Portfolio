@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { GlassNavbar } from "@/components/sami-glass";
 
 export const links = [
   { name: "Home", path: "/" },
@@ -21,7 +22,9 @@ const Nav = () => {
   const pathname = usePathname();
 
   return (
-    <nav
+    <GlassNavbar
+      as="nav"
+      optical={false}
       aria-label="Main navigation"
       className="flex items-center gap-1 rounded-full border border-[var(--border)] p-1"
       style={{
@@ -50,7 +53,7 @@ const Nav = () => {
           </Link>
         );
       })}
-    </nav>
+    </GlassNavbar>
   );
 };
 
