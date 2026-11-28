@@ -42,7 +42,7 @@
 }
 .sami-glass__shader {
   z-index: 1;
-  opacity: .92;
+  opacity: .96;
 }
 .sami-glass__sheen {
   z-index: 2;
