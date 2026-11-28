@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import CodeSnippets from "@/components/CodeSnippets";
+import { GlassPanel } from "@/components/sami-glass";
 
 export default function Page() {
   return (
@@ -16,9 +17,9 @@ export default function Page() {
                  px-2 sm:px-4 md:px-6 lg:px-8 xl:px-10 
                  py-4 sm:py-4 md:py-4 lg:py-4"
     >
-      <div className="w-full max-w-7xl">
+      <GlassPanel as="div" optical={false} className="w-full max-w-7xl p-0">
         <CodeSnippets />
-      </div>
+      </GlassPanel>
     </motion.div>
   );
 }
