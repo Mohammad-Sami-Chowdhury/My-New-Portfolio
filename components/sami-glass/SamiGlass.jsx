@@ -6,421 +6,128 @@ import "./sami-glass.css";
 const VERTEX_SHADER = `
 attribute vec2 aPosition;
 varying vec2 vUv;
-void main() {
-  vUv = aPosition * 0.5 + 0.5;
-  gl_Position = vec4(aPosition, 0.0, 1.0);
-}
+void main(){ vUv=aPosition*.5+.5; gl_Position=vec4(aPosition,0.,1.); }
 `;
 
 const FRAGMENT_SHADER = `
-precision mediump float;
+precision highp float;
 varying vec2 vUv;
-uniform vec2 uResolution;
-uniform vec2 uPointer;
-uniform vec2 uTextureSize;
-uniform float uTime;
-uniform float uIntensity;
-uniform float uRefraction;
-uniform float uChromatic;
-uniform float uHasBackground;
+uniform vec2 uResolution,uPointer,uTextureSize;
+uniform float uIntensity,uRefraction,uChromatic,uHasBackground,uThickness,uElasticity,uTime,uRoughness;
 uniform sampler2D uBackground;
-
-float roundedBox(vec2 p, vec2 b, float r) {
-  vec2 q = abs(p) - b + r;
-  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+float roundedBox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+vec2 coverUv(vec2 uv){
+ float sa=uResolution.x/max(uResolution.y,1.), ia=uTextureSize.x/max(uTextureSize.y,1.);
+ if(sa>ia) uv.y=(uv.y-.5)*ia/sa+.5; else uv.x=(uv.x-.5)*sa/ia+.5;
+ return clamp(uv,.001,.999);
 }
-
-// Cover-crop the source texture without stretching it.
-vec2 coverUv(vec2 uv) {
-  float screenAspect = uResolution.x / max(uResolution.y, 1.0);
-  float imageAspect = uTextureSize.x / max(uTextureSize.y, 1.0);
-  if (screenAspect > imageAspect) {
-    uv.y = (uv.y - 0.5) * imageAspect / screenAspect + 0.5;
-  } else {
-    uv.x = (uv.x - 0.5) * screenAspect / imageAspect + 0.5;
-  }
-  return clamp(uv, 0.001, 0.999);
-}
-
-vec4 backgroundAt(vec2 uv) {
-  return texture2D(uBackground, coverUv(uv));
-}
-
-void main() {
-  vec2 uv = vUv;
-  float aspect = uResolution.x / max(uResolution.y, 1.0);
-  vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
-
-  // A soft convex lens profile: strongest near the centre,
-  // fading smoothly towards the edge of the glass surface.
-  float radius = length(p / vec2(max(aspect * 0.5, 0.001), 0.5));
-  float lens = pow(max(0.0, 1.0 - smoothstep(0.0, 1.0, radius)), 1.45);
-  vec2 radial = p / max(length(p), 0.0001);
-  vec2 pointer = (uPointer - 0.5) * vec2(aspect, 1.0);
-  float pointerInfluence = exp(-length(p - pointer) * 3.0);
-
-  vec2 bend = -radial * (uRefraction / max(uResolution, vec2(1.0))) * lens;
-  bend += (pointer - p) * (0.0035 * pointerInfluence * lens);
-
-  vec2 dispersion = radial * (uChromatic / max(uResolution, vec2(1.0))) * lens;
-  vec2 sampleUv = uv + bend;
-
-  vec3 refracted;
-  refracted.r = backgroundAt(sampleUv + dispersion).r;
-  refracted.g = backgroundAt(sampleUv).g;
-  refracted.b = backgroundAt(sampleUv - dispersion).b;
-
-  float edgeDistance = roundedBox(p, vec2(aspect * 0.5 - 0.008, 0.492), 0.055);
-  float edge = 1.0 - smoothstep(0.0, 0.012, abs(edgeDistance));
-  float fresnel = pow(clamp(1.0 - lens, 0.0, 1.0), 2.0);
-  float topLight = pow(clamp(1.0 - uv.y, 0.0, 1.0), 3.0);
-  float pointerGlow = exp(-length(p - pointer) * 4.5);
-
-  vec3 cool = vec3(0.48, 0.78, 1.0);
-  vec3 warm = vec3(1.0, 0.63, 0.82);
-  vec3 tint = mix(cool, warm, smoothstep(0.1, 0.9, uv.x));
-  float highlight = topLight * 0.10 + pointerGlow * 0.12 + fresnel * 0.12;
-  vec3 opticalColor = refracted + tint * (edge * 0.18 + highlight);
-
-  if (uHasBackground > 0.5) {
-    gl_FragColor = vec4(opticalColor, 1.0);
-  } else {
-    float alpha = clamp(edge * 0.42 + highlight * uIntensity, 0.0, 0.68);
-    gl_FragColor = vec4(tint * (edge * 0.48 + highlight) * uIntensity, alpha);
-  }
+vec4 bg(vec2 uv){return texture2D(uBackground,coverUv(uv));}
+void main(){
+ vec2 uv=vUv; float aspect=uResolution.x/max(uResolution.y,1.);
+ vec2 p=(uv-.5)*vec2(aspect,1.);
+ vec2 pointer=(uPointer-.5)*vec2(aspect,1.);
+ float radius=length(p/vec2(max(aspect*.5,.001),.5));
+ float edgeProfile=1.-smoothstep(.72,1.,radius);
+ float centerProfile=pow(max(0.,1.-radius*radius),1.65);
+ float distanceToPointer=length(p-pointer);
+ float pressure=exp(-distanceToPointer*5.5);
+ // Elastic surface: pointer pressure creates a travelling dent/ridge.
+ float wave=sin(distanceToPointer*23.-uTime*5.)*exp(-distanceToPointer*8.);
+ float dent=pressure*(.16+wave*.035)*uElasticity;
+ float height=centerProfile*uThickness + dent*edgeProfile;
+ float epsilon=.003;
+ float hx=(pow(max(0.,1.-length((p+vec2(epsilon,0.))/vec2(max(aspect*.5,.001),.5)) ),1.65)-pow(max(0.,1.-length((p-vec2(epsilon,0.))/vec2(max(aspect*.5,.001),.5))),1.65))/(2.*epsilon);
+ float hy=(pow(max(0.,1.-length((p+vec2(0.,epsilon))/vec2(max(aspect*.5,.001),.5))),1.65)-pow(max(0.,1.-length((p-vec2(0.,epsilon))/vec2(max(aspect*.5,.001),.5))),1.65))/(2.*epsilon);
+ vec2 normal=normalize(vec2(-hx,-hy)+vec2((pointer.x-p.x)*pressure*uElasticity*2.,(pointer.y-p.y)*pressure*uElasticity*2.)+vec2(.0001));
+ // Snell-inspired screen-space bend; thickness and curvature control optical strength.
+ float ior=1.0+(uThickness*.16);
+ vec2 bend=normal*(uRefraction/max(uResolution,vec2(1.)))*edgeProfile*ior;
+ bend+=(pointer-p)*(.0025*pressure*uElasticity);
+ vec2 dispersion=normal*(uChromatic/max(uResolution,vec2(1.)))*edgeProfile;
+ vec2 sampleUv=uv+bend;
+ vec3 refracted=vec3(bg(sampleUv+dispersion).r,bg(sampleUv).g,bg(sampleUv-dispersion).b);
+ float edgeDistance=roundedBox(p,vec2(aspect*.5-.008,.492),.055);
+ float edge=1.-smoothstep(0.,.012,abs(edgeDistance));
+ float fresnel=pow(clamp(1.-abs(normal.z),0.,1.),2.);
+ float rim=pow(clamp(1.-centerProfile,0.,1.),2.);
+ vec3 cool=vec3(.48,.78,1.),warm=vec3(1.,.63,.82);
+ vec3 tint=mix(cool,warm,smoothstep(.1,.9,uv.x));
+ float specular=pow(max(0.,dot(normalize(vec3(normal,.8)),normalize(vec3(-.35,.55,.9)))),mix(12.,64.,1.-uRoughness));
+ float highlight=pow(1.-uv.y,3.)*.10+pressure*.12+fresnel*.14+specular*.16;
+ vec3 opticalColor=refracted+tint*(edge*.16+highlight+rim*.08);
+ if(uHasBackground>.5) gl_FragColor=vec4(opticalColor,1.);
+ else {float alpha=clamp(edge*.42+highlight*uIntensity,0.,.68);gl_FragColor=vec4(tint*(edge*.48+highlight)*uIntensity,alpha);}
 }
 `;
 
-function compileShader(gl, type, source) {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.error("[SamiGlass] Shader compile error:", gl.getShaderInfoLog(shader));
-    gl.deleteShader(shader);
-    return null;
-  }
-  return shader;
-}
+function compile(gl,type,source){const shader=gl.createShader(type);if(!shader)return null;gl.shaderSource(shader,source);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)){console.error("[SamiGlass] Shader compile:",gl.getShaderInfoLog(shader));gl.deleteShader(shader);return null;}return shader;}
+function makeProgram(gl){const v=compile(gl,gl.VERTEX_SHADER,VERTEX_SHADER),f=compile(gl,gl.FRAGMENT_SHADER,FRAGMENT_SHADER);if(!v||!f){if(v)gl.deleteShader(v);if(f)gl.deleteShader(f);return null;}const p=gl.createProgram();gl.attachShader(p,v);gl.attachShader(p,f);gl.linkProgram(p);gl.deleteShader(v);gl.deleteShader(f);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){console.error("[SamiGlass] Program link:",gl.getProgramInfoLog(p));gl.deleteProgram(p);return null;}return p;}
 
-function createProgram(gl) {
-  const vertex = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
-  const fragment = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
-  if (!vertex || !fragment) {
-    if (vertex) gl.deleteShader(vertex);
-    if (fragment) gl.deleteShader(fragment);
-    return null;
-  }
-  const program = gl.createProgram();
-  gl.attachShader(program, vertex);
-  gl.attachShader(program, fragment);
-  gl.linkProgram(program);
-  gl.deleteShader(vertex);
-  gl.deleteShader(fragment);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.error("[SamiGlass] Program link error:", gl.getProgramInfoLog(program));
-    gl.deleteProgram(program);
-    return null;
-  }
-  return program;
+// Inline computed styles so SVG foreignObject can rasterize a controlled DOM snapshot.
+function cloneStyledNode(source){
+ const clone=source.cloneNode(true);
+ const copy=(a,b)=>{if(a.nodeType!==1||b.nodeType!==1)return;const computed=getComputedStyle(a);let css="";for(let i=0;i<computed.length;i++){const key=computed[i];css+=key+":"+computed.getPropertyValue(key)+";";}b.setAttribute("style",css);const aa=a.children,bb=b.children;for(let i=0;i<Math.min(aa.length,bb.length);i++)copy(aa[i],bb[i]);};
+ copy(source,clone);return clone;
+}
+async function captureDomElement(element){
+ const rect=element.getBoundingClientRect(),width=Math.max(1,Math.ceil(rect.width)),height=Math.max(1,Math.ceil(rect.height));
+ const clone=cloneStyledNode(element);clone.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
+ const markup=new XMLSerializer().serializeToString(clone);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><foreignObject width="100%" height="100%">${markup}</foreignObject></svg>`;
+ const url=URL.createObjectURL(new Blob([svg],{type:"image/svg+xml;charset=utf-8"}));
+ try{const image=new Image();await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=reject;image.src=url;});const canvas=document.createElement("canvas");const scale=Math.min(1,2048/Math.max(width,height));canvas.width=Math.max(1,Math.round(width*scale));canvas.height=Math.max(1,Math.round(height*scale));const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Canvas unavailable");ctx.drawImage(image,0,0,canvas.width,canvas.height);return canvas;}finally{URL.revokeObjectURL(url);}
 }
 
 export default function SamiGlass({
-  children,
-  className = "",
-  intensity = 1,
-  refraction = 22,
-  chromaticAberration = 1.6,
-  backgroundImage,
-  interactive = true,
-  adaptive = true,
-  optical = true,
-  as: Tag = "div",
-  style,
-  ...props
-}) {
-  const rootRef = useRef(null);
-  const canvasRef = useRef(null);
-  const intensityRef = useRef(intensity);
-  const refractionRef = useRef(refraction);
-  const chromaticRef = useRef(chromaticAberration);
-  intensityRef.current = intensity;
-  refractionRef.current = refraction;
-  chromaticRef.current = chromaticAberration;
-
-  useEffect(() => {
-    const root = rootRef.current;
-    const canvas = canvasRef.current;
-    if (!root || !canvas) return undefined;
-    if (!optical) {
-      root.dataset.glassFallback = "true";
-      return undefined;
-    }
-
-    let gl = null;
-    let program = null;
-    let buffer = null;
-    let texture = null;
-    let raf = 0;
-    let disposed = false;
-    let visible = true;
-    let lastFrame = 0;
-    let textureImage = null;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
-    const glContext = canvas.getContext("webgl", {
-      alpha: true,
-      antialias: false,
-      depth: false,
-      stencil: false,
-      powerPreference: "low-power",
-      premultipliedAlpha: true,
-    });
-
-    if (!glContext) {
-      root.dataset.glassFallback = "true";
-      return undefined;
-    }
-    gl = glContext;
-
-    program = createProgram(gl);
-    if (!program) {
-      root.dataset.glassFallback = "true";
-      return undefined;
-    }
-    delete root.dataset.glassFallback;
-
-    buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-      -1, -1, 1, -1, -1, 1, 1, 1,
-    ]), gl.STATIC_DRAW);
-
-    gl.useProgram(program);
-    const position = gl.getAttribLocation(program, "aPosition");
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-
-    const uniforms = {
-      resolution: gl.getUniformLocation(program, "uResolution"),
-      pointer: gl.getUniformLocation(program, "uPointer"),
-      textureSize: gl.getUniformLocation(program, "uTextureSize"),
-      time: gl.getUniformLocation(program, "uTime"),
-      intensity: gl.getUniformLocation(program, "uIntensity"),
-      refraction: gl.getUniformLocation(program, "uRefraction"),
-      chromatic: gl.getUniformLocation(program, "uChromatic"),
-      hasBackground: gl.getUniformLocation(program, "uHasBackground"),
-      background: gl.getUniformLocation(program, "uBackground"),
-    };
-
-    const pointer = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
-    const maxDpr = adaptive ? (coarsePointer ? 1 : 1.35) : 1.5;
-    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
-    const fps = adaptive && coarsePointer ? 30 : 45;
-    const frameInterval = 1000 / fps;
-    const startedAt = performance.now();
-
-    gl.useProgram(program);
-    gl.uniform1i(uniforms.background, 0);
-    gl.uniform1f(uniforms.hasBackground, 0);
-    gl.uniform2f(uniforms.textureSize, 1, 1);
-
-    function scheduleRender() {
-      if (!disposed && visible && !raf) raf = requestAnimationFrame(render);
-    }
-
-    function resize() {
-      const rect = root.getBoundingClientRect();
-      const width = Math.max(1, Math.round(rect.width * dpr));
-      const height = Math.max(1, Math.round(rect.height * dpr));
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-        gl.viewport(0, 0, width, height);
-        gl.useProgram(program);
-        gl.uniform2f(uniforms.resolution, width, height);
-        scheduleRender();
-      }
-    }
-
-    function render(now) {
-      raf = 0;
-      if (disposed || !visible || gl.isContextLost()) return;
-      if (now - lastFrame < frameInterval) {
-        scheduleRender();
-        return;
-      }
-      lastFrame = now;
-
-      pointer.x += (pointer.targetX - pointer.x) * 0.18;
-      pointer.y += (pointer.targetY - pointer.y) * 0.18;
-
-      gl.useProgram(program);
-      gl.uniform2f(uniforms.pointer, pointer.x, pointer.y);
-      gl.uniform1f(uniforms.time, (now - startedAt) / 1000);
-      gl.uniform1f(uniforms.intensity, Math.min(1.5, Math.max(0, intensityRef.current)));
-      gl.uniform1f(uniforms.refraction, Math.min(64, Math.max(0, refractionRef.current)) * dpr);
-      gl.uniform1f(uniforms.chromatic, Math.min(8, Math.max(0, chromaticRef.current)) * dpr);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-
-      const pointerMoving =
-        Math.abs(pointer.targetX - pointer.x) > 0.001 ||
-        Math.abs(pointer.targetY - pointer.y) > 0.001;
-      if (pointerMoving && !reducedMotion) scheduleRender();
-    }
-
-    function loadBackground() {
-      if (!backgroundImage) {
-        gl.uniform1f(uniforms.hasBackground, 0);
-        scheduleRender();
-        return;
-      }
-      const image = new Image();
-      textureImage = image;
-      try {
-        const sourceUrl = new URL(backgroundImage, window.location.href);
-        if (sourceUrl.origin !== window.location.origin) image.crossOrigin = "anonymous";
-      } catch {
-        root.dataset.glassFallback = "true";
-        return;
-      }
-      image.onload = () => {
-        if (disposed || textureImage !== image) return;
-        if (texture) gl.deleteTexture(texture);
-        texture = gl.createTexture();
-        if (!texture) {
-          root.dataset.glassFallback = "true";
-          return;
-        }
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-        try {
-          const maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
-          const scale = Math.min(1, maxTextureSize / Math.max(image.naturalWidth, image.naturalHeight));
-          let source = image;
-          let sourceWidth = image.naturalWidth;
-          let sourceHeight = image.naturalHeight;
-          if (scale < 1) {
-            const scaledCanvas = document.createElement("canvas");
-            sourceWidth = Math.max(1, Math.floor(image.naturalWidth * scale));
-            sourceHeight = Math.max(1, Math.floor(image.naturalHeight * scale));
-            scaledCanvas.width = sourceWidth;
-            scaledCanvas.height = sourceHeight;
-            const context = scaledCanvas.getContext("2d");
-            if (!context) throw new Error("Unable to create texture downscale context");
-            context.drawImage(image, 0, 0, sourceWidth, sourceHeight);
-            source = scaledCanvas;
-          }
-          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-          gl.useProgram(program);
-          gl.uniform2f(uniforms.textureSize, sourceWidth, sourceHeight);
-          gl.uniform1f(uniforms.hasBackground, 1);
-          scheduleRender();
-        } catch (error) {
-          console.warn("[SamiGlass] Texture upload failed; using CSS fallback.", error);
-          gl.deleteTexture(texture);
-          texture = null;
-          root.dataset.glassFallback = "true";
-        }
-      };
-      image.onerror = () => {
-        if (disposed) return;
-        root.dataset.glassFallback = "true";
-        console.warn("[SamiGlass] Background image could not be loaded. Check its URL and CORS headers.");
-      };
-      image.src = backgroundImage;
-    }
-
-    const onPointerMove = (event) => {
-      if (!interactive || coarsePointer || reducedMotion) return;
-      const rect = root.getBoundingClientRect();
-      pointer.targetX = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-      pointer.targetY = 1 - Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
-      scheduleRender();
-    };
-    const onPointerLeave = () => {
-      pointer.targetX = 0.5;
-      pointer.targetY = 0.5;
-      scheduleRender();
-    };
-    const onContextLost = (event) => {
-      event.preventDefault();
-      if (raf) cancelAnimationFrame(raf);
-      raf = 0;
-      root.dataset.glassFallback = "true";
-    };
-    const onContextRestored = () => {
-      // Recreate the WebGL resources by reloading the page/component.
-      root.dataset.glassFallback = "true";
-    };
-
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) {
-        lastFrame = 0;
-        scheduleRender();
-      } else if (raf) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-      }
-    }, { threshold: 0.01 });
-    const resizeObserver = new ResizeObserver(resize);
-
-    intersectionObserver.observe(root);
-    resizeObserver.observe(root);
-    root.addEventListener("pointermove", onPointerMove, { passive: true });
-    root.addEventListener("pointerleave", onPointerLeave, { passive: true });
-    canvas.addEventListener("webglcontextlost", onContextLost, false);
-    canvas.addEventListener("webglcontextrestored", onContextRestored, false);
-
-    resize();
-    loadBackground();
-    scheduleRender();
-
-    return () => {
-      disposed = true;
-      if (raf) cancelAnimationFrame(raf);
-      intersectionObserver.disconnect();
-      resizeObserver.disconnect();
-      root.removeEventListener("pointermove", onPointerMove);
-      root.removeEventListener("pointerleave", onPointerLeave);
-      canvas.removeEventListener("webglcontextlost", onContextLost);
-      canvas.removeEventListener("webglcontextrestored", onContextRestored);
-      if (texture) gl.deleteTexture(texture);
-      if (buffer) gl.deleteBuffer(buffer);
-      if (program) gl.deleteProgram(program);
-      const loseContext = gl.getExtension("WEBGL_lose_context");
-      loseContext?.loseContext();
-    };
-  }, [adaptive, backgroundImage, interactive, optical]);
-
-  return (
-    <Tag
-      ref={rootRef}
-      className={`sami-glass ${className}`.trim()}
-      style={{
-        ...style,
-        ...(backgroundImage ? {
-          backgroundImage: `url(${JSON.stringify(backgroundImage)})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        } : {}),
-      }}
-      data-has-background={backgroundImage ? "true" : undefined}
-      {...props}
-    >
-      <canvas ref={canvasRef} className="sami-glass__shader" aria-hidden="true" />
-      <span className="sami-glass__sheen" aria-hidden="true" />
-      <span className="sami-glass__content">{children}</span>
-    </Tag>
-  );
+ children,className="",intensity=1,refraction=22,chromaticAberration=1.6,
+ backgroundImage,captureTarget,interactive=true,adaptive=true,optical=true,
+ thickness=1,elasticity=.8,roughness=.18,as:Tag="div",style,...props
+}){
+ const rootRef=useRef(null),canvasRef=useRef(null);
+ const values=useRef({intensity,refraction,chromaticAberration,thickness,elasticity,roughness});
+ values.current={intensity,refraction,chromaticAberration,thickness,elasticity,roughness};
+ useEffect(()=>{
+  const root=rootRef.current,canvas=canvasRef.current;if(!root||!canvas||!optical){if(root)root.dataset.glassFallback="true";return;}
+  const gl=canvas.getContext("webgl",{alpha:true,antialias:false,depth:false,stencil:false,powerPreference:"low-power",premultipliedAlpha:true});
+  if(!gl){root.dataset.glassFallback="true";return;}
+  const program=makeProgram(gl);if(!program){root.dataset.glassFallback="true";return;}
+  let disposed=false,visible=true,raf=0,lastFrame=0,texture=null,sourceImage=null,captureBusy=false,captureQueued=false;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches,coarse=window.matchMedia("(pointer: coarse)").matches;
+  const dpr=Math.min(devicePixelRatio||1,adaptive?(coarse?1:1.35):1.75),fps=adaptive?(coarse?24:45):60,interval=1000/fps;
+  const pointer={x:.5,y:.5,tx:.5,ty:.5};const started=performance.now();
+  gl.useProgram(program);
+  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const pos=gl.getAttribLocation(program,"aPosition");gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+  const U={resolution:"uResolution",pointer:"uPointer",textureSize:"uTextureSize",intensity:"uIntensity",refraction:"uRefraction",chromatic:"uChromatic",has:"uHasBackground",background:"uBackground",thickness:"uThickness",elasticity:"uElasticity",time:"uTime",roughness:"uRoughness"};
+  const u={};Object.keys(U).forEach(k=>u[k]=gl.getUniformLocation(program,U[k]));
+  gl.uniform1i(u.background,0);gl.uniform1f(u.has,0);gl.uniform2f(u.textureSize,1,1);
+  const schedule=()=>{if(!disposed&&visible&&!raf)raf=requestAnimationFrame(draw);};
+  function draw(now){raf=0;if(disposed||!visible||gl.isContextLost())return;if(now-lastFrame<interval){schedule();return;}lastFrame=now;
+   pointer.x+=(pointer.tx-pointer.x)*.16;pointer.y+=(pointer.ty-pointer.y)*.16;
+   const v=values.current;gl.useProgram(program);gl.uniform2f(u.pointer,pointer.x,pointer.y);gl.uniform1f(u.time,(now-started)/1000);
+   gl.uniform1f(u.intensity,Math.max(0,Math.min(1.5,v.intensity)));gl.uniform1f(u.refraction,Math.max(0,Math.min(64,v.refraction))*dpr);
+   gl.uniform1f(u.chromatic,Math.max(0,Math.min(8,v.chromaticAberration))*dpr);gl.uniform1f(u.thickness,Math.max(.1,Math.min(3,v.thickness)));
+   gl.uniform1f(u.elasticity,Math.max(0,Math.min(2,v.elasticity)));gl.uniform1f(u.roughness,Math.max(0,Math.min(1,v.roughness)));
+   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+   if(!reduced&&(Math.abs(pointer.tx-pointer.x)>.001||Math.abs(pointer.ty-pointer.y)>.001))schedule();
+  }
+  function resize(){const r=root.getBoundingClientRect(),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);gl.uniform2f(u.resolution,w,h);schedule();}}
+  function upload(source,w,h){if(disposed)return;if(texture)gl.deleteTexture(texture);texture=gl.createTexture();if(!texture){root.dataset.glassFallback="true";return;}gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);gl.uniform2f(u.textureSize,w,h);gl.uniform1f(u.has,1);delete root.dataset.glassFallback;schedule();}catch(error){console.warn("[SamiGlass] Texture upload failed:",error);root.dataset.glassFallback="true";}}
+  async function refreshCapture(){if(!captureTarget||captureBusy||disposed||!visible)return;const target=document.querySelector(captureTarget);if(!target)return;captureBusy=true;try{const shot=await captureDomElement(target);if(!disposed)upload(shot,shot.width,shot.height);}catch(error){console.warn("[SamiGlass] DOM capture unavailable; using CSS glass fallback. Cross-origin media or unsupported foreignObject content may prevent capture.",error);root.dataset.glassFallback="true";}finally{captureBusy=false;if(captureQueued){captureQueued=false;refreshCapture();}}}
+  function queueCapture(){if(captureBusy){captureQueued=true;return;}refreshCapture();}
+  function loadImage(){if(!backgroundImage){if(captureTarget)queueCapture();return;}const image=new Image();sourceImage=image;try{const url=new URL(backgroundImage,location.href);if(url.origin!==location.origin)image.crossOrigin="anonymous";}catch{return;}image.onload=()=>{if(disposed||sourceImage!==image)return;const max=gl.getParameter(gl.MAX_TEXTURE_SIZE),scale=Math.min(1,max/Math.max(image.naturalWidth,image.naturalHeight));let source=image,w=image.naturalWidth,h=image.naturalHeight;if(scale<1){const c=document.createElement("canvas");w=Math.floor(w*scale);h=Math.floor(h*scale);c.width=w;c.height=h;c.getContext("2d")?.drawImage(image,0,0,w,h);source=c;}upload(source,w,h);};image.onerror=()=>{root.dataset.glassFallback="true";};image.src=backgroundImage;}
+  const onMove=e=>{if(!interactive||coarse||reduced)return;const r=root.getBoundingClientRect();pointer.tx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));pointer.ty=1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));schedule();};
+  const onLeave=()=>{pointer.tx=.5;pointer.ty=.5;schedule();};
+  const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){lastFrame=0;schedule();if(captureTarget)queueCapture();}else if(raf){cancelAnimationFrame(raf);raf=0;}},{threshold:.01});
+  const ro=new ResizeObserver(()=>{resize();if(captureTarget)queueCapture();});io.observe(root);ro.observe(root);
+  const mutation=captureTarget?new MutationObserver(queueCapture):null;if(mutation){const target=document.querySelector(captureTarget);if(target)mutation.observe(target,{subtree:true,childList:true,attributes:true,characterData:true});}
+  const onScroll=()=>{if(captureTarget)queueCapture();};window.addEventListener("scroll",onScroll,{passive:true,capture:true});
+  root.addEventListener("pointermove",onMove,{passive:true});root.addEventListener("pointerleave",onLeave,{passive:true});
+  resize();loadImage();schedule();
+  return()=>{disposed=true;if(raf)cancelAnimationFrame(raf);io.disconnect();ro.disconnect();mutation?.disconnect();window.removeEventListener("scroll",onScroll,true);root.removeEventListener("pointermove",onMove);root.removeEventListener("pointerleave",onLeave);if(texture)gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);};
+ },[adaptive,backgroundImage,captureTarget,interactive,optical]);
+ return <Tag ref={rootRef} className={`sami-glass ${className}`.trim()} style={{...style,...(backgroundImage?{backgroundImage:`url(${JSON.stringify(backgroundImage)})`,backgroundSize:"cover",backgroundPosition:"center"}:{})}} data-has-background={backgroundImage?"true":undefined} {...props}>
+  <canvas ref={canvasRef} className="sami-glass__shader" aria-hidden="true"/>
+  <span className="sami-glass__sheen" aria-hidden="true"/><span className="sami-glass__content">{children}</span>
+ </Tag>;
 }
