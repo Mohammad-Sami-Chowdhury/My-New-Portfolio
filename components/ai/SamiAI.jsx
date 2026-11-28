@@ -1,5 +1,7 @@
 "use client";
 
+import { GlassPanel, GlassInput, GlassButton } from "@/components/sami-glass";
+
 import { useState, useEffect } from "react";
 
 import { Bot, Send, Plus, Sparkles, User, Loader2 } from "lucide-react";
@@ -213,7 +215,7 @@ export default function SamiAI() {
   };
 
   return (
-    <section className="flex min-h-[85vh] w-full min-w-0 flex-col px-3 sm:px-4">
+    <GlassPanel as="section" optical={false} className="flex min-h-[85vh] w-full min-w-0 flex-col px-3 py-4 sm:px-4">
       {/* Header */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 sm:mb-6 sm:pb-5">
         <div className="flex min-w-0 items-center gap-3">
@@ -228,14 +230,14 @@ export default function SamiAI() {
           </div>
         </div>
 
-        <button
+        <GlassButton
           onClick={newChat}
           disabled={loading}
           className="flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm transition hover:border-accent disabled:opacity-40"
         >
           <Plus size={16} />
           New chat
-        </button>
+        </GlassButton>
       </div>
 
       {/* Chat Messages */}
@@ -332,15 +334,16 @@ export default function SamiAI() {
         className="sticky bottom-0 mt-6 bg-[#080D0B] pt-3 sm:mt-8 sm:pt-4"
       >
         <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-white/10 p-2 focus-within:border-accent/60 sm:gap-3">
-          <input
+          <GlassInput
             value={input}
             onChange={(event) => setInput(event.target.value)}
             placeholder="Ask SamiAI anything..."
             disabled={loading}
-            className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm outline-none"
+            inputClassName="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm outline-none"
+            className="min-w-0 flex-1"
           />
 
-          <button
+          <GlassButton
             type="submit"
             disabled={!input.trim() || loading}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-black disabled:opacity-40 sm:h-11 sm:w-11"
@@ -350,13 +353,13 @@ export default function SamiAI() {
             ) : (
               <Send size={19} />
             )}
-          </button>
+          </GlassButton>
         </div>
 
         <p className="mt-3 text-center text-xs text-white/30">
           SamiAI can make mistakes. Verify important information.
         </p>
       </form>
-    </section>
+    </GlassPanel>
   );
 }
