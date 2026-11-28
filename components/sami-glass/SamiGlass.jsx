@@ -80,7 +80,7 @@ async function captureDomElement(element){
 
 export default function SamiGlass({
  children,className="",intensity=1,refraction=22,chromaticAberration=1.6,
- backgroundImage,captureTarget,interactive=true,adaptive=true,optical=true,
+ backgroundImage,captureTarget,interactive=true,adaptive=true,optical=true,disableOnCoarsePointer=false,
  thickness=1,elasticity=.8,roughness=.18,as:Tag="div",style,...props
 }){
  const rootRef=useRef(null),canvasRef=useRef(null);
@@ -88,6 +88,7 @@ export default function SamiGlass({
  values.current={intensity,refraction,chromaticAberration,thickness,elasticity,roughness};
  useEffect(()=>{
   const root=rootRef.current,canvas=canvasRef.current;if(!root||!canvas||!optical){if(root)root.dataset.glassFallback="true";return;}
+  if(disableOnCoarsePointer&&window.matchMedia("(pointer: coarse)").matches){root.dataset.glassFallback="true";return;}
   const gl=canvas.getContext("webgl",{alpha:true,antialias:false,depth:false,stencil:false,powerPreference:"low-power",premultipliedAlpha:true});
   if(!gl){root.dataset.glassFallback="true";return;}
   const program=makeProgram(gl);if(!program){root.dataset.glassFallback="true";return;}
@@ -125,7 +126,7 @@ export default function SamiGlass({
   root.addEventListener("pointermove",onMove,{passive:true});root.addEventListener("pointerleave",onLeave,{passive:true});
   resize();loadImage();schedule();
   return()=>{disposed=true;if(raf)cancelAnimationFrame(raf);io.disconnect();ro.disconnect();mutation?.disconnect();window.removeEventListener("scroll",onScroll,true);root.removeEventListener("pointermove",onMove);root.removeEventListener("pointerleave",onLeave);if(texture)gl.deleteTexture(texture);gl.deleteBuffer(buffer);gl.deleteProgram(program);};
- },[adaptive,backgroundImage,captureTarget,interactive,optical]);
+ },[adaptive,backgroundImage,captureTarget,disableOnCoarsePointer,interactive,optical]);
  return <Tag ref={rootRef} className={`sami-glass ${className}`.trim()} style={{...style,...(backgroundImage?{backgroundImage:`url(${JSON.stringify(backgroundImage)})`,backgroundSize:"cover",backgroundPosition:"center"}:{})}} data-has-background={backgroundImage?"true":undefined} {...props}>
   <canvas ref={canvasRef} className="sami-glass__shader" aria-hidden="true"/>
   <span className="sami-glass__sheen" aria-hidden="true"/><span className="sami-glass__content">{children}</span>
