@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { GlassCard } from "@/components/sami-glass";
 import { motion } from "framer-motion";
 import {
   ArrowDownRight,
@@ -69,9 +70,10 @@ function ServiceCard({ service }) {
   const Icon = service.icon;
 
   return (
+    <GlassCard as="div" optical={false} className="h-full p-0">
     <motion.article
       variants={cardVariants}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/5 sm:p-8"
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 transition-all duration-500 hover:-translate-y-1 sm:p-8"
     >
       <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-accent/10 blur-3xl transition-opacity duration-500 group-hover:bg-accent/15" />
 
@@ -114,6 +116,7 @@ function ServiceCard({ service }) {
         </Link>
       </div>
     </motion.article>
+    </GlassCard>
   );
 }
 
