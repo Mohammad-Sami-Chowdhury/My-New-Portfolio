@@ -135,7 +135,9 @@ export default function SamiGlass({
   backgroundImage,
   interactive = true,
   adaptive = true,
+  optical = true,
   as: Tag = "div",
+  style,
   ...props
 }) {
   const rootRef = useRef(null);
@@ -151,6 +153,10 @@ export default function SamiGlass({
     const root = rootRef.current;
     const canvas = canvasRef.current;
     if (!root || !canvas) return undefined;
+    if (!optical) {
+      root.dataset.glassFallback = "true";
+      return undefined;
+    }
 
     let gl = null;
     let program = null;
@@ -215,8 +221,6 @@ export default function SamiGlass({
     const fps = adaptive && coarsePointer ? 30 : 45;
     const frameInterval = 1000 / fps;
     const startedAt = performance.now();
-    let canvasWidth = 1;
-    let canvasHeight = 1;
 
     gl.useProgram(program);
     gl.uniform1i(uniforms.background, 0);
@@ -234,8 +238,6 @@ export default function SamiGlass({
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
-        canvasWidth = width;
-        canvasHeight = height;
         gl.viewport(0, 0, width, height);
         gl.useProgram(program);
         gl.uniform2f(uniforms.resolution, width, height);
@@ -368,12 +370,21 @@ export default function SamiGlass({
       const loseContext = gl.getExtension("WEBGL_lose_context");
       loseContext?.loseContext();
     };
-  }, [adaptive, backgroundImage, interactive]);
+  }, [adaptive, backgroundImage, interactive, optical]);
 
   return (
     <Tag
       ref={rootRef}
       className={`sami-glass ${className}`.trim()}
+      style={{
+        ...style,
+        ...(backgroundImage ? {
+          backgroundImage: `url(${JSON.stringify(backgroundImage)})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        } : {}),
+      }}
+      data-has-background={backgroundImage ? "true" : undefined}
       {...props}
     >
       <canvas ref={canvasRef} className="sami-glass__shader" aria-hidden="true" />
