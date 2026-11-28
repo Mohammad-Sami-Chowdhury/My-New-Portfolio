@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { GlassPanel, GlassButton, GlassInput } from "@/components/sami-glass";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -45,13 +46,13 @@ export default function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
+    <GlassPanel as="form" optical={false} onSubmit={handleSubmit} className="space-y-5 p-5 sm:p-6">
       <div>
         <label className="mb-2 block text-sm text-gray-300">
           Email Address
         </label>
 
-        <input
+        <GlassInput
           type="email"
           required
           autoComplete="username"
@@ -63,7 +64,8 @@ export default function LoginForm() {
               email: e.target.value,
             })
           }
-          className="w-full rounded-lg border border-white/10 bg-[#222] px-4 py-3 text-white outline-none transition focus:border-[var(--accent)]"
+          className="w-full rounded-lg border border-white/10 bg-[#222] px-4"
+          inputClassName="py-3 text-white"
         />
       </div>
 
@@ -72,7 +74,7 @@ export default function LoginForm() {
           Password
         </label>
 
-        <input
+        <GlassInput
           type="password"
           required
           autoComplete="current-password"
@@ -84,7 +86,8 @@ export default function LoginForm() {
               password: e.target.value,
             })
           }
-          className="w-full rounded-lg border border-white/10 bg-[#222] px-4 py-3 text-white outline-none transition focus:border-[var(--accent)]"
+          className="w-full rounded-lg border border-white/10 bg-[#222] px-4"
+          inputClassName="py-3 text-white"
         />
       </div>
 
@@ -92,13 +95,13 @@ export default function LoginForm() {
         <p className="text-sm text-red-400">{error}</p>
       )}
 
-      <button
+      <GlassButton
         type="submit"
         disabled={loading}
         className="w-full rounded-lg bg-[var(--accent)] py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Signing in..." : "Sign In"}
-      </button>
-    </form>
+      </GlassButton>
+    </GlassPanel>
   );
 }
