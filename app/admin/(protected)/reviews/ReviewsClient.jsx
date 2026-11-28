@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import ReviewImageField from "../../../../components/review/ReviewImageField";
+import { GlassCard, GlassPanel, GlassButton } from "@/components/sami-glass";
 
 const emptyForm = {
   name: "",
@@ -173,7 +174,7 @@ export default function ReviewsClient() {
               reviews.
             </p>
           </div>
-          <button
+          <GlassButton
             onClick={() => {
               resetForm();
               setShowForm(true);
@@ -181,25 +182,29 @@ export default function ReviewsClient() {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-black hover:bg-[var(--accent-hover)]"
           >
             <Plus size={18} /> Add Review
-          </button>
+          </GlassButton>
         </div>
 
         <div className="mb-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {Object.entries(counts).map(([label, value]) => (
-            <div
+            <GlassCard
               key={label}
+              as="div"
+              optical={false}
               className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4"
             >
               <p className="text-xs capitalize text-zinc-400">
                 {label} reviews
               </p>
               <p className="mt-2 text-3xl font-bold">{value}</p>
-            </div>
+            </GlassCard>
           ))}
         </div>
 
         {showForm && (
-          <form
+          <GlassPanel
+            as="form"
+            optical={false}
             onSubmit={saveReview}
             className="mb-8 space-y-5 rounded-2xl border border-accent/20 bg-zinc-900/70 p-5 sm:p-7"
           >
@@ -331,7 +336,7 @@ export default function ReviewsClient() {
                 Cancel
               </button>
             </div>
-          </form>
+          </GlassPanel>
         )}
 
         {error && (
