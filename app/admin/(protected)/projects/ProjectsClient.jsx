@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { GlassCard, GlassPanel, GlassButton, GlassInput } from "@/components/sami-glass";
 import {
   Plus, Search, Edit3, Trash2, FolderKanban, Eye,
   RefreshCw, Loader2, Star,
@@ -108,11 +109,11 @@ export default function ProjectsClient() {
         <div className="mb-6 flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search projects by title, slug or category..." className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[var(--accent)]" />
+            <GlassInput value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search projects by title, slug or category..." className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-0 pl-11 pr-4" inputClassName="py-3 text-sm" />
           </div>
-          <button onClick={fetchProjects} disabled={loading} className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50">
+          <GlassButton onClick={fetchProjects} disabled={loading} className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50">
             <RefreshCw size={16} /> Refresh
-          </button>
+          </GlassButton>
         </div>
 
         {error && <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">{error}</div>}
@@ -124,7 +125,7 @@ export default function ProjectsClient() {
           </span>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60">
+        <GlassPanel as="div" optical={false} className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60 p-0">
           <div className="border-b border-zinc-800 px-5 py-4">
             <h2 className="font-semibold">All Projects</h2>
             <p className="mt-1 text-xs text-zinc-500">{filtered.length} projects found</p>
@@ -174,12 +175,12 @@ export default function ProjectsClient() {
               </table>
             </div>
           )}
-        </div>
+        </GlassPanel>
       </div>
     </main>
   );
 }
 
 function StatCard({ title, value, icon }) {
-  return <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5"><div className="mb-4 flex items-center justify-between"><p className="text-sm text-zinc-400">{title}</p><span className="rounded-lg p-2 text-[var(--accent)]">{icon}</span></div><p className="text-3xl font-bold">{value}</p></div>;
+  return <GlassCard as="div" optical={false} className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5"><div className="mb-4 flex items-center justify-between"><p className="text-sm text-zinc-400">{title}</p><span className="rounded-lg p-2 text-[var(--accent)]">{icon}</span></div><p className="text-3xl font-bold">{value}</p></GlassCard>;
 }
