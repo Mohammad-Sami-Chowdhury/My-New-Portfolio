@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { GlassCard, GlassPanel, GlassButton, GlassInput } from "@/components/sami-glass";
 
 import {
     Plus,
@@ -147,13 +148,10 @@ export default function PostsClient() {
                         </p>
                     </div>
 
-                    <Link
-                        href="/admin/posts/new"
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)] sm:w-auto sm:px-5"
-                    >
+                    <GlassButton as="a" href="/admin/posts/new" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)] sm:w-auto sm:px-5">
                         <Plus size={18} />
                         Create New Post
-                    </Link>
+                    </GlassButton>
                 </div>
 
                 {/* Statistics */}
@@ -185,23 +183,24 @@ export default function PostsClient() {
                             className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
                         />
 
-                        <input
+                        <GlassInput
                             type="text"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search posts by title, slug or category..."
-                            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[var(--accent)]"
+                            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-0 pl-11 pr-4"
+                            inputClassName="py-3 text-sm"
                         />
                     </div>
 
-                    <button
+                    <GlassButton
                         onClick={fetchPosts}
                         disabled={loading}
                         className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50"
                     >
                         <RefreshCw size={16} />
                         Refresh
-                    </button>
+                    </GlassButton>
                 </div>
 
                 {/* Error */}
@@ -219,7 +218,7 @@ export default function PostsClient() {
                 </div>
 
                 {/* Posts Table */}
-                <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60">
+                <GlassPanel as="div" optical={false} className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60 p-0">
 
                     <div className="border-b border-zinc-800 px-5 py-4">
                         <h2 className="font-semibold">All Articles</h2>
@@ -359,7 +358,7 @@ export default function PostsClient() {
                             </table>
                         </div>
                     )}
-                </div>
+                </GlassPanel>
             </div>
         </main>
     );
@@ -367,7 +366,7 @@ export default function PostsClient() {
 
 function StatCard({ title, value, icon }) {
     return (
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5">
+        <GlassCard as="div" optical={false} className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5">
             <div className="mb-4 flex items-center justify-between">
                 <p className="text-sm text-zinc-400">{title}</p>
                 <span className="rounded-lg p-2 text-[var(--accent)]">
@@ -376,6 +375,6 @@ function StatCard({ title, value, icon }) {
             </div>
 
             <p className="text-3xl font-bold">{value}</p>
-        </div>
+        </GlassCard>
     );
 }
