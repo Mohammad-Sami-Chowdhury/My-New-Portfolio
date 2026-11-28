@@ -50,17 +50,17 @@ export default function GlassLabPage() {
         </SamiGlass>
 
         <div className="grid w-full gap-4 sm:grid-cols-3">
-          <SamiGlass className="p-5" backgroundImage="/glass-lab-background.svg" refraction={refraction} chromaticAberration={dispersion}>
+          <SamiGlass className="p-5" optical={false}>
             <p className="text-xs text-white/70">01 · Refraction</p>
             <h3 className="mt-3 font-medium">Bent background</h3>
             <p className="mt-2 text-xs leading-6 text-white/65">A lens-shaped UV displacement samples the supplied image texture.</p>
           </SamiGlass>
-          <SamiGlass className="p-5" backgroundImage="/glass-lab-background.svg" chromaticAberration={dispersion}>
+          <SamiGlass className="p-5" optical={false}>
             <p className="text-xs text-white/70">02 · Dispersion</p>
             <h3 className="mt-3 font-medium">RGB separation</h3>
             <p className="mt-2 text-xs leading-6 text-white/65">Red, green and blue are sampled at slightly different coordinates.</p>
           </SamiGlass>
-          <SamiGlass className="p-5" backgroundImage="/glass-lab-background.svg" refraction={refraction}>
+          <SamiGlass className="p-5" optical={false}>
             <p className="text-xs text-white/70">03 · Adaptive</p>
             <h3 className="mt-3 font-medium">On-demand rendering</h3>
             <p className="mt-2 text-xs leading-6 text-white/65">The shader redraws on resize and interaction rather than running continuously.</p>
@@ -68,7 +68,7 @@ export default function GlassLabPage() {
         </div>
 
         <section className="grid w-full gap-4 sm:grid-cols-3">
-          <SamiGlass className="p-5" backgroundImage="/glass-lab-background.svg">
+          <SamiGlass className="p-5" optical={false}>
             <label htmlFor="glass-intensity" className="flex items-center justify-between text-sm">
               <span>Highlight intensity</span><span className="font-mono">{intensity.toFixed(1)}×</span>
             </label>
