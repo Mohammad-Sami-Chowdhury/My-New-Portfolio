@@ -10,7 +10,7 @@ void main(){ vUv=aPosition*.5+.5; gl_Position=vec4(aPosition,0.,1.); }
 `;
 
 const FRAGMENT_SHADER = `
-precision highp float;
+precision mediump float;
 varying vec2 vUv;
 uniform vec2 uResolution,uPointer,uTextureSize;
 uniform float uIntensity,uRefraction,uChromatic,uHasBackground,uThickness,uElasticity,uTime,uRoughness;
@@ -116,7 +116,7 @@ export default function SamiGlass({
   async function refreshCapture(){if(!captureTarget||captureBusy||disposed||!visible)return;const target=document.querySelector(captureTarget);if(!target)return;captureBusy=true;try{const shot=await captureDomElement(target);if(!disposed)upload(shot,shot.width,shot.height);}catch(error){console.warn("[SamiGlass] DOM capture unavailable; using CSS glass fallback. Cross-origin media or unsupported foreignObject content may prevent capture.",error);root.dataset.glassFallback="true";}finally{captureBusy=false;if(captureQueued){captureQueued=false;refreshCapture();}}}
   function queueCapture(){if(captureBusy){captureQueued=true;return;}refreshCapture();}
   function loadImage(){if(!backgroundImage){if(captureTarget)queueCapture();return;}const image=new Image();sourceImage=image;try{const url=new URL(backgroundImage,location.href);if(url.origin!==location.origin)image.crossOrigin="anonymous";}catch{return;}image.onload=()=>{if(disposed||sourceImage!==image)return;const max=gl.getParameter(gl.MAX_TEXTURE_SIZE),scale=Math.min(1,max/Math.max(image.naturalWidth,image.naturalHeight));let source=image,w=image.naturalWidth,h=image.naturalHeight;if(scale<1){const c=document.createElement("canvas");w=Math.floor(w*scale);h=Math.floor(h*scale);c.width=w;c.height=h;c.getContext("2d")?.drawImage(image,0,0,w,h);source=c;}upload(source,w,h);};image.onerror=()=>{root.dataset.glassFallback="true";};image.src=backgroundImage;}
-  const onMove=e=>{if(!interactive||coarse||reduced)return;const r=root.getBoundingClientRect();pointer.tx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));pointer.ty=1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));schedule();};
+  const onMove=e=>{if(!interactive||reduced)return;const r=root.getBoundingClientRect();pointer.tx=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));pointer.ty=1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));schedule();};
   const onLeave=()=>{pointer.tx=.5;pointer.ty=.5;schedule();};
   const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible){lastFrame=0;schedule();if(captureTarget)queueCapture();}else if(raf){cancelAnimationFrame(raf);raf=0;}},{threshold:.01});
   const ro=new ResizeObserver(()=>{resize();if(captureTarget)queueCapture();});io.observe(root);ro.observe(root);
