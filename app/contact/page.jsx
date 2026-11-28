@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { GlassButton, GlassPanel } from "@/components/sami-glass";
 import { Input } from "@/components/ui/input";
-import { GlassPanel } from "@/components/sami-glass";
+
 import emailjs from "emailjs-com";
 import {
   Select,
@@ -247,7 +247,7 @@ export default function Contact() {
 
                 <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-xs leading-5 text-white/35">Your details are only used to respond to your message.</p>
-                  <Button
+                  <GlassButton
                     type="submit"
                     disabled={status === "sending"}
                     className="h-12 w-full rounded-xl bg-accent px-6 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
@@ -257,7 +257,7 @@ export default function Contact() {
                     ) : (
                       <><Send className="mr-2 h-4 w-4" /> Send Message</>
                     )}
-                  </Button>
+                  </GlassButton>
                 </div>
               </GlassPanel>
             )}
