@@ -2,7 +2,7 @@
 
 import Photo from "@/components/Photo";
 import Social from "@/components/Social";
-import { Button } from "@/components/ui/button";
+import { GlassButton, SamiGlass } from "@/components/sami-glass";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiDownload } from "react-icons/fi";
 import { TypeAnimation } from "react-type-animation";
@@ -36,6 +36,7 @@ export default function HomeHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           >
+            <SamiGlass className="p-5 sm:p-7 xl:p-8" refraction={8} chromaticAberration={0.6} thickness={0.8} elasticity={0.45} adaptive disableOnCoarsePointer>
             <span className="text-base sm:text-lg xl:text-xl">
               {reduceMotion ? (
                 "MERN-Stack Developer"
@@ -72,15 +73,13 @@ export default function HomeHero() {
             </p>
 
             <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-center xl:justify-start xl:gap-8">
-              <Button
-                variant="outline"
-                size="lg"
-                className="uppercase flex items-center gap-2"
+              <GlassButton
+                className="uppercase flex items-center gap-2 px-5 py-3"
                 onClick={handleDownload}
               >
                 <span>Download CV</span>
                 <FiDownload className="text-xl" />
-              </Button>
+              </GlassButton>
 
               <div className="mb-2 xl:mb-0">
                 <Social
@@ -89,6 +88,7 @@ export default function HomeHero() {
                 />
               </div>
             </div>
+            </SamiGlass>
           </motion.div>
 
           <motion.div
