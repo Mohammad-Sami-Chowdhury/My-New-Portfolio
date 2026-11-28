@@ -74,13 +74,13 @@ export default function GlassLabPage() {
             </label>
             <input id="glass-intensity" className="mt-4 w-full accent-cyan-300" type="range" min="0.2" max="1.5" step="0.1" value={intensity} onChange={(event) => setIntensity(Number(event.target.value))} />
           </SamiGlass>
-          <SamiGlass className="p-5" backgroundImage="/glass-lab-background.svg">
+          <SamiGlass className="p-5" optical={false}>
             <label htmlFor="glass-refraction" className="flex items-center justify-between text-sm">
               <span>Refraction</span><span className="font-mono">{refraction}px</span>
             </label>
             <input id="glass-refraction" className="mt-4 w-full accent-cyan-300" type="range" min="0" max="64" step="1" value={refraction} onChange={(event) => setRefraction(Number(event.target.value))} />
           </SamiGlass>
-          <SamiGlass className="p-5" backgroundImage="/glass-lab-background.svg">
+          <SamiGlass className="p-5" optical={false}>
             <label htmlFor="glass-dispersion" className="flex items-center justify-between text-sm">
               <span>RGB dispersion</span><span className="font-mono">{dispersion.toFixed(1)}px</span>
             </label>
