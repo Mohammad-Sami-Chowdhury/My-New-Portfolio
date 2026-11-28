@@ -8,6 +8,7 @@ import LinkExtension from "@tiptap/extension-link";
 import Underline from "@tiptap/extension-underline";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { GlassPanel, GlassButton } from "@/components/sami-glass";
 import { ArrowLeft, Loader2, Save, X, Bold, Italic, Underline as UnderlineIcon, Heading1, Heading2, List, ListOrdered, Image as ImageIcon, Link as LinkIcon, Quote, Undo, Redo } from "lucide-react";
 import { uploadToCloudinary } from "../../../lib/uploadToCloudinary";
 import Image from "next/image";
@@ -256,7 +257,7 @@ export default function ProjectForm({ projectId }) {
 
         {error && <div className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">{error}</div>}
 
-        <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-6 md:p-8">
+        <GlassPanel as="form" optical={false} onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 sm:p-6 md:p-8">
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Project Title" name="title" value={form.title} onChange={updateField} required placeholder="My Awesome Project" />
             <Field label="Project Slug" name="slug" value={form.slug} onChange={updateField} placeholder="my-awesome-project" />
@@ -393,12 +394,12 @@ export default function ProjectForm({ projectId }) {
 
           <div className="flex flex-col-reverse gap-3 border-t border-zinc-800 pt-6 sm:flex-row sm:justify-end">
             <Link href="/admin/projects" className="rounded-xl border border-zinc-700 px-5 py-3 text-center text-sm font-semibold transition hover:bg-zinc-800">Cancel</Link>
-            <button type="submit" disabled={saving || uploading || uploadingEditorImage || !editor} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)] disabled:opacity-50">
+            <GlassButton type="submit" disabled={saving || uploading || uploadingEditorImage || !editor} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)] disabled:opacity-50">
               {saving ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
               {saving ? "Saving..." : isEditing ? "Update Project" : "Create Project"}
-            </button>
+            </GlassButton>
           </div>
-        </form>
+        </GlassPanel>
       </div>
     </main>
   );
