@@ -48,7 +48,7 @@ void main(){
  vec3 refracted=vec3(bg(sampleUv+dispersion).r,bg(sampleUv).g,bg(sampleUv-dispersion).b);
  float edgeDistance=roundedBox(p,vec2(aspect*.5-.008,.492),.055);
  float edge=1.-smoothstep(0.,.012,abs(edgeDistance));
- float fresnel=pow(clamp(1.-abs(normal.z),0.,1.),2.);
+ float fresnel=pow(clamp(length(vec2(hx,hy))*0.7,0.,1.),2.);
  float rim=pow(clamp(1.-centerProfile,0.,1.),2.);
  vec3 cool=vec3(.48,.78,1.),warm=vec3(1.,.63,.82);
  vec3 tint=mix(cool,warm,smoothstep(.1,.9,uv.x));
