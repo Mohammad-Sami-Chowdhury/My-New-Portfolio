@@ -16,7 +16,7 @@ import {
 } from "react-icons/hi";
 
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
-import { GlassButton, GlassNavbar, GlassPanel } from "@/components/sami-glass";
+import { GlassNavbar, GlassPanel } from "@/components/sami-glass";
 
 const links = [
   { name: "Home", path: "/", icon: HiHome },
@@ -43,10 +43,8 @@ const MobileNav = () => {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger asChild>
-        <GlassButton aria-label="Open navigation menu" className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border)] p-2 text-accent transition-colors hover:bg-white/5">
-          <CiMenuFries className="text-[28px]" />
-        </GlassButton>
+      <SheetTrigger aria-label="Open navigation menu" className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border)] text-accent transition-colors hover:bg-white/5">
+        <CiMenuFries className="text-[28px]" />
       </SheetTrigger>
 
       <SheetContent className="!bottom-auto !left-auto !right-0 !top-1/2 !h-[min(85dvh,720px)] !max-h-[85dvh] !w-[min(85vw,380px)] !max-w-[380px] !-translate-y-1/2 overflow-y-auto rounded-l-3xl rounded-r-none border border-r-0 border-[var(--border)] bg-[var(--page-bg)] px-5 pb-6 pt-16 text-[var(--foreground)] shadow-2xl">
