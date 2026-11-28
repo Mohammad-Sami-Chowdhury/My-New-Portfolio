@@ -22,3 +22,13 @@
 @media(hover:hover) and (pointer:fine){.sami-glass{transition:border-color .25s ease,box-shadow .25s ease}.sami-glass:hover{border-color:rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 22px 65px rgba(0,0,0,.25),0 0 34px rgba(125,185,255,.075)}}
 @media(prefers-reduced-transparency:reduce){.sami-glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(24,29,37,.94)}}
 @media(prefers-reduced-motion:reduce){.sami-glass,.sami-glass-button{transition:none!important}}
+
+/* Accessible form primitive */
+.sami-glass-input-field{display:grid;gap:.45rem;min-width:0}
+.sami-glass-input-label{display:block;font-size:.875rem;font-weight:500;color:inherit;opacity:.82}
+.sami-glass-input-wrap{min-width:0;transition:border-color .2s ease,box-shadow .2s ease}
+.sami-glass-input-wrap:focus-within{border-color:rgba(150,210,255,.72);box-shadow:0 0 0 3px rgba(105,180,255,.16),inset 0 1px 0 rgba(255,255,255,.28)}
+.sami-glass-input:disabled{cursor:not-allowed;opacity:.55}
+.sami-glass-button:disabled{cursor:not-allowed;opacity:.5;filter:saturate(.6)}
+.sami-glass-navbar{width:100%;min-width:0}
+.sami-glass-card,.sami-glass-panel{min-width:0}
