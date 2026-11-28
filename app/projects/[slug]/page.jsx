@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { GlassPanel } from "@/components/sami-glass";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -182,7 +183,7 @@ export default function ProjectDetailsPage() {
           </section>
 
           {!!project.techStack?.length && (
-            <aside className="h-fit rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-6">
+            <GlassPanel as="aside" optical={false} className="h-fit p-5 sm:p-6">
               <div className="flex items-center gap-2">
                 <Code2 size={17} className="text-accent" />
                 <h2 className="font-semibold text-white">Built with</h2>
@@ -194,7 +195,7 @@ export default function ProjectDetailsPage() {
                   </li>
                 ))}
               </ul>
-            </aside>
+            </GlassPanel>
           )}
         </div>
 
