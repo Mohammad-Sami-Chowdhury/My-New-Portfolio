@@ -94,6 +94,8 @@ export default function SamiGlass({
 }) {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
+  const intensityRef = useRef(intensity);
+  intensityRef.current = intensity;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -203,7 +205,7 @@ export default function SamiGlass({
       gl.uniform2f(uniforms.pointer, pointer.x, pointer.y);
       gl.uniform1f(uniforms.time, (now - startTime) / 1000);
       gl.uniform1f(uniforms.reduced, reducedMotion ? 1 : 0);
-      gl.uniform1f(uniforms.intensity, Math.min(1.5, Math.max(0, intensity)));
+      gl.uniform1f(uniforms.intensity, Math.min(1.5, Math.max(0, intensityRef.current)));
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -231,7 +233,7 @@ export default function SamiGlass({
       const loseContext = gl.getExtension("WEBGL_lose_context");
       loseContext?.loseContext();
     };
-  }, [adaptive, intensity, interactive]);
+  }, [adaptive, interactive]);
 
   return (
     <Tag
