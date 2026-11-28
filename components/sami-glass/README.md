@@ -28,7 +28,7 @@ import { SamiGlass, GlassCard, GlassButton } from "@/components/sami-glass";
 - `captureTarget`: CSS selector for a DOM element to snapshot into a texture using SVG foreignObject. This is a best-effort snapshot, not a browser compositor API; complex CSS, video, canvas, external fonts and cross-origin media may not capture. Mutations and scrolling trigger recapture, so use a small stable target.
 - `refraction` (0–64), `chromaticAberration` (0–8), `intensity` (0–1.5).
 - `thickness` (0.1–3), `elasticity` (0–2), `roughness` (0–1).
-- `interactive`, `adaptive`, `optical` (CSS-only when false).
+- `interactive`, `adaptive`, `optical` (CSS-only when false), `disableOnCoarsePointer` (skip WebGL on touch-first devices).
 
 ## Physics and optical model
 
@@ -75,3 +75,9 @@ import { GlassCard, GlassPanel, GlassButton, GlassInput, GlassNavbar } from "@/c
   <GlassButton onClick={handleSubmit}>Send message</GlassButton>
 </GlassPanel>
 ```
+
+
+## Portfolio integration
+
+The shared header, desktop and mobile navigation, footer, homepage cards, project cards, service cards, blog cards, contact/review forms, resume navigation, vCard, SamiAI and code-snippet workspace now consume these primitives. Decorative cards, panels, navbars and buttons default to CSS-only rendering (`optical={false}`) to avoid multiplying WebGL contexts across a page. Use `SamiGlass` for selected hero/demo surfaces where the optical shader is needed.
+
