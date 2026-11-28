@@ -31,6 +31,7 @@ import {
   Terminal,
   UserRound,
 } from "lucide-react";
+import { GlassPanel } from "@/components/sami-glass";
 import {
   FaHtml5,
   FaCss3,
@@ -369,7 +370,7 @@ const Resume = () => {
           className="grid items-start gap-6 xl:grid-cols-[250px_minmax(0,1fr)] xl:gap-8"
         >
           <aside className="xl:sticky xl:top-28">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#111713]/90 p-3 shadow-[0_16px_45px_rgba(0,0,0,0.16)] backdrop-blur-xl">
+            <GlassPanel as="div" optical={false} className="rounded-2xl p-3">
               <div className="hidden px-3 pb-3 pt-2 xl:block">
                 <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/35">
                   Explore profile
@@ -419,7 +420,7 @@ const Resume = () => {
                   Get in touch <ArrowUpRight size={13} />
                 </a>
               </div>
-            </div>
+            </GlassPanel>
           </aside>
 
           <div className="min-w-0">
