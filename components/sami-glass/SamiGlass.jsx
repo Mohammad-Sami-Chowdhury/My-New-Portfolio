@@ -31,7 +31,7 @@ void main() {
   vec2 p = (uv - 0.5) * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
   float aspect = uResolution.x / max(uResolution.y, 1.0);
   float edge = roundedBox(p, vec2(aspect * 0.5 - 0.008, 0.492), 0.055);
-  float aa = max(fwidth(edge), 0.0015);
+  float aa = 0.0035;
   float rim = 1.0 - smoothstep(-aa * 1.5, aa * 1.5, abs(edge));
   float inside = 1.0 - smoothstep(-aa, aa, edge);
 
@@ -194,7 +194,7 @@ export default function SamiGlass({
 
     function render(now) {
       if (disposed || !visible) return;
-      frame = requestAnimationFrame(render);
+      if (!reducedMotion) frame = requestAnimationFrame(render);
       if (now - lastFrame < frameInterval) return;
       lastFrame = now;
       pointer.x += (pointer.targetX - pointer.x) * 0.085;
