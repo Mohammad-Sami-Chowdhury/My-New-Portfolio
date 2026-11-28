@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Loader2, Star } from "lucide-react";
 import ReviewImageField from "../../components/review/ReviewImageField";
+import { GlassPanel, GlassInput, GlassButton } from "@/components/sami-glass";
 
 const initialForm = { name: "", imageUrl: "", rating: 5, review: "" };
 
@@ -59,10 +60,10 @@ export default function ReviewsPage() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-white/10 bg-[#111713] p-5 shadow-2xl shadow-black/20 sm:p-8">
+        <GlassPanel as="form" optical={false} onSubmit={handleSubmit} className="space-y-6 p-5 sm:p-8">
           <div>
             <label htmlFor="review-name" className="mb-2 block text-sm font-medium text-zinc-300">Your name</label>
-            <input id="review-name" name="name" value={form.name} onChange={updateField} required minLength={2} maxLength={60} placeholder="Enter your full name" className={inputClass} />
+            <GlassInput id="review-name" name="name" value={form.name} onChange={updateField} required minLength={2} maxLength={60} placeholder="Enter your full name" inputClassName={inputClass} />
           </div>
 
           <ReviewImageField value={form.imageUrl} onChange={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))} uploadEndpoint="/api/reviews/uploads/signature" />
@@ -95,11 +96,11 @@ export default function ReviewsPage() {
           {error && <p role="alert" className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
           {message && <div role="status" className="flex gap-3 rounded-xl border border-green-500/20 bg-green-500/10 p-4 text-sm leading-6 text-green-300"><CheckCircle2 className="mt-0.5 shrink-0" size={18} /><span>{message}</span></div>}
 
-          <button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3.5 text-sm font-bold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60">
+          <GlassButton type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3.5 text-sm font-bold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60">
             {submitting ? <><Loader2 size={18} className="animate-spin" /> Submitting...</> : "Submit Review"}
-          </button>
+          </GlassButton>
           <p className="text-center text-xs leading-5 text-zinc-500">Reviews are checked by the site admin before they become public.</p>
-        </form>
+        </GlassPanel>
       </div>
     </main>
   );
