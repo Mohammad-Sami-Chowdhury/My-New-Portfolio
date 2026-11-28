@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
+import { GlassNavbar, GlassButton } from "@/components/sami-glass";
 
 const SITE_NAME = "Mohammad Sami Chowdhury";
 const ADMIN_ROUTE = "/sami-control-room-7x9k";
@@ -104,7 +105,9 @@ const Header = () => {
       className="sticky top-0 z-50 px-3 pt-3 sm:px-6"
       style={{ color: "var(--foreground)" }}
     >
-      <div
+      <GlassNavbar
+        as="div"
+        optical={false}
         className="container mx-auto flex min-h-[64px] max-w-7xl items-center justify-between gap-4 rounded-full border px-4 sm:min-h-[70px] sm:px-6 xl:min-h-[76px]"
         style={{
           borderColor: "color-mix(in srgb, var(--border) 78%, transparent)",
@@ -132,19 +135,20 @@ const Header = () => {
         <div className="hidden min-w-0 items-center gap-4 xl:flex">
           <Nav />
 
-          <Link
+          <GlassButton
+            as="a"
             href="/ai"
-            className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-accent px-4 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-black"
+            className="min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold text-accent hover:text-black"
           >
             <Sparkles size={16} />
             SamiAI
-          </Link>
+          </GlassButton>
         </div>
 
         <div className="flex items-center xl:hidden">
           <MobileNav />
         </div>
-      </div>
+      </GlassNavbar>
     </header>
   );
 };
