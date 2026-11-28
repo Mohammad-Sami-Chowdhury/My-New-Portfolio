@@ -45,3 +45,33 @@ WebGL cannot directly sample arbitrary live DOM. `captureTarget` serializes a st
 - CSS backdrop-filter remains the fallback when WebGL, texture upload or DOM capture is unavailable.
 - Prefer one or two optical surfaces per viewport; use `optical={false}` for decorative primitives.
 - Validate on real iOS/Android devices before shipping; adaptive limits are safeguards, not an FPS or thermal guarantee.
+
+
+## Component API
+
+Import the complete library from `@/components/sami-glass`.
+
+- `SamiGlass`: configurable WebGL lens surface.
+- `GlassCard`: semantic article card; supports an `as` element override.
+- `GlassPanel`: semantic section panel; supports an `as` element override.
+- `GlassButton`: native button surface with standard button, form and accessibility props.
+- `GlassInput`: accessible labelled native input inside a CSS-only glass shell. Accepts standard input props, `inputClassName`, and optional `wrapperProps`.
+- `GlassNavbar`: semantic navigation surface; supports an `as` element override.
+
+Decorative primitives intentionally use the shared CSS glass treatment rather than starting a WebGL context each time. Use `SamiGlass` directly for the full optical shader.
+
+```jsx
+import { GlassCard, GlassPanel, GlassButton, GlassInput, GlassNavbar } from "@/components/sami-glass";
+
+<GlassNavbar aria-label="Main navigation">
+  <a href="/">Sami Dev.</a>
+  <a href="/projects">Projects</a>
+</GlassNavbar>
+<GlassPanel>
+  <GlassCard>
+    <h2>Contact</h2>
+    <GlassInput label="Email" type="email" placeholder="you@example.com" />
+  </GlassCard>
+  <GlassButton onClick={handleSubmit}>Send message</GlassButton>
+</GlassPanel>
+```
