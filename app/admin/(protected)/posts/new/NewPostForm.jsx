@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { GlassPanel, GlassButton } from "@/components/sami-glass";
 import Link from "next/link";
 import NextImage from "next/image";
 import { useEditor, EditorContent } from "@tiptap/react";
@@ -550,7 +551,7 @@ export default function NewPostForm() {
                     </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <GlassPanel as="form" optical={false} onSubmit={handleSubmit} className="space-y-6 p-4 sm:p-6">
 
                     {/* Hidden Editor Image Input */}
                     <input
@@ -1116,7 +1117,7 @@ export default function NewPostForm() {
                     {/* Submit Buttons */}
                     <div className="flex flex-col gap-3 pb-10 sm:flex-row sm:flex-wrap">
 
-                        <button
+                        <GlassButton
                             type="submit"
                             disabled={
                                 saving ||
@@ -1137,7 +1138,7 @@ export default function NewPostForm() {
                                     Create Post
                                 </>
                             )}
-                        </button>
+                        </GlassButton>
 
                         <Link
                             href="/admin/posts"
@@ -1147,7 +1148,7 @@ export default function NewPostForm() {
                         </Link>
 
                     </div>
-                </form>
+                </GlassPanel>
             </div>
         </main>
     );
