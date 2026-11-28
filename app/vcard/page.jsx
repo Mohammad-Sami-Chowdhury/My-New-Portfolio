@@ -14,6 +14,7 @@ import {
   FaBriefcase,
 } from "react-icons/fa";
 import Image from "next/image";
+import { GlassCard, GlassButton } from "@/components/sami-glass";
 
 const InfoCard = () => {
   const [activeTab, setActiveTab] = useState("contact");
@@ -93,7 +94,7 @@ END:VCARD`;
 
   return (
     <div id="vcard-page" className="vcard-page min-h-screen w-full overflow-x-clip px-3 py-6 sm:p-4">
-      <div className="vcard-card mx-auto w-full max-w-md overflow-hidden rounded-2xl border shadow-2xl backdrop-blur-lg">
+      <GlassCard as="div" optical={false} className="vcard-card mx-auto w-full max-w-md overflow-hidden rounded-2xl border p-0 shadow-2xl backdrop-blur-lg">
         {/* Profile Header */}
         <div className="vcard-profile-header relative p-5 text-center sm:p-6">
           <Image
@@ -107,13 +108,13 @@ END:VCARD`;
           <p className="text-[#e0ffe0] text-sm">MERN Stack Developer</p>
 
           {/* Save Contact Button */}
-          <button
+          <GlassButton
             onClick={saveContact}
             className="mt-4 bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg flex items-center gap-2 mx-auto transition-all duration-300"
           >
             <FaDownload className="text-sm" />
             Save Contact
-          </button>
+          </GlassButton>
         </div>
 
         {/* Navigation Tabs */}
@@ -240,6 +241,7 @@ END:VCARD`;
           </p>
         </div>
       </div>
+    </GlassCard>
     </div>
   );
 };
