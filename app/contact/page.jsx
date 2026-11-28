@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { GlassPanel } from "@/components/sami-glass";
 import emailjs from "emailjs-com";
 import {
   Select,
@@ -162,7 +163,7 @@ export default function Contact() {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="min-w-0 space-y-5">
+              <GlassPanel as="form" optical={false} onSubmit={handleSubmit} className="min-w-0 space-y-5 p-4 sm:p-6">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Input
                     name="firstname"
@@ -258,7 +259,7 @@ export default function Contact() {
                     )}
                   </Button>
                 </div>
-              </form>
+              </GlassPanel>
             )}
           </motion.section>
 
