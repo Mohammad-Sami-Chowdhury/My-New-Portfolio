@@ -38,7 +38,7 @@ export function sanitizeBlogHtml(input) {
   if (typeof input !== "string") return "";
   return input
     .slice(0, 120000)
-    .replace(/<!--[\\s\\S]*?-->/g, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/<(script|style|iframe|object|embed|svg|math|form|video|audio)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "")
     .replace(/<(script|style|iframe|object|embed|svg|math|form|video|audio)\b[^>]*\/?\s*>/gi, "")
     .replace(/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/gi, (match, closing, rawTag, attrs) => {
