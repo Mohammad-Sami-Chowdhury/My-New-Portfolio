@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { generateReviewDraft } from "../../../lib/reviewAi";
 import { rateLimit } from "../../../lib/rateLimit";
+import { readJsonBody } from "../../../lib/requestBody";
 
 export const dynamic = "force-dynamic";
 
@@ -18,8 +19,9 @@ export async function POST(request) {
       );
     }
 
-    const body = await request.json();
-    const review = await generateReviewDraft(body || {});
+    const parsed = await readJsonBody(request, 8 * 1024);
+    if (!parsed.ok) return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
+    const review = await generateReviewDraft(parsed.data || {});
     return NextResponse.json({ success: true, review });
   } catch (error) {
     const status = Number.isInteger(error.status) ? error.status : 500;
