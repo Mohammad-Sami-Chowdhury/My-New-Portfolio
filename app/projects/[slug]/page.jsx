@@ -12,6 +12,8 @@ import {
 import { connectDB } from "../../lib/db";
 import Project from "../../models/Project";
 
+export const dynamic = "force-dynamic";
+
 function formatDate(value) {
   if (!value) return null;
   const date = new Date(value);
