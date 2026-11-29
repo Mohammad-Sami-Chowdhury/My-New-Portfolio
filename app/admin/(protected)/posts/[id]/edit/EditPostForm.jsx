@@ -470,7 +470,7 @@ export default function EditPostForm({ postId }) {
                             value={form.title}
                             onChange={handleChange}
                             required
-                            maxLength={180}
+                            maxLength={250}
                             placeholder="Enter post title"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
@@ -503,11 +503,12 @@ export default function EditPostForm({ postId }) {
                             value={form.excerpt}
                             onChange={handleChange}
                             required
-                            maxLength={300}
+                            maxLength={2000}
                             rows={3}
                             placeholder="Short description of your post"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <p className="mt-1 text-right text-xs text-gray-500">{form.excerpt.length.toLocaleString()} / 2,000 characters</p>
                     </div>
 
                     {/* Category */}
