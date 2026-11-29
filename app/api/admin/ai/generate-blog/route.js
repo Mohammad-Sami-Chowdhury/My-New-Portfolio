@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 import { verifyAdminToken } from "../../../../lib/auth";
 import { rateLimit } from "../../../../lib/rateLimit";
 import { readJsonBody } from "../../../../lib/requestBody";
+import { isSameOriginRequest } from "../../../../lib/requestSecurity";
+import { sanitizeBlogHtml } from "../../../../lib/sanitizeBlogHtml";
 
 function isAdmin() {
     const token = cookies().get("admin_session")?.value;
@@ -28,6 +30,8 @@ export async function POST(request) {
                 { status: 401 }
             );
         }
+
+        if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
 
         const rate = await rateLimit(request, { scope: "admin-ai-blog", limit: 6, windowMs: 10 * 60 * 1000 });
         if (!rate.allowed) {
@@ -207,7 +211,7 @@ Requirements:
                 tags: Array.isArray(blog.tags)
                     ? blog.tags.filter((tag) => typeof tag === "string").slice(0, 7).map((tag) => tag.slice(0, 40))
                     : [],
-                contentHtml: blog.contentHtml.slice(0, 120000),
+                contentHtml: sanitizeBlogHtml(blog.contentHtml),
                 seoTitle: String(blog.seoTitle || "").slice(0, 70),
                 seoDescription: String(blog.seoDescription || "").slice(0, 160),
                 seoKeywords: Array.isArray(blog.seoKeywords)
