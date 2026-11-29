@@ -9,6 +9,7 @@ import cloudinary from "../../../../lib/cloudinary";
 import Post from "../../../../models/Post";
 import { sendPushNotification } from "../../../../lib/pushNotifications";
 import { hasSafeJsonShape, readJsonBody } from "../../../../lib/requestBody";
+import { isSameOriginRequest } from "../../../../lib/requestSecurity";
 
 // Admin Authentication
 function isAdmin() {
@@ -74,6 +75,8 @@ export async function GET(request, { params }) {
       );
     }
 
+    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
+
     const { id } = params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -131,6 +134,7 @@ export async function PUT(request, { params }) {
       );
     }
 
+    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
     const parsed = await readJsonBody(request, 600 * 1024);
     if (!parsed.ok) {
       return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
