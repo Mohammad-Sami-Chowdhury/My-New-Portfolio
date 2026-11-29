@@ -12,7 +12,7 @@ const SITE_URL = "https://mohammadsami.vercel.app";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: "100 800",
+  weight: "variable",
   variable: "--font-jetbrainsMono",
 });
 
