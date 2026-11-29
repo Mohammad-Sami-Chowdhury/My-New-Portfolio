@@ -23,7 +23,7 @@ export async function GET() {
       .limit(60)
       .lean();
 
-    return NextResponse.json({ success: true, reviews });
+    return NextResponse.json({ success: true, reviews }, { headers: { "Cache-Control": "public, s-maxage=30, stale-while-revalidate=60" } });
   } catch (error) {
     console.error("Public reviews fetch error:", error);
     return NextResponse.json({ success: false, message: "Unable to load reviews" }, { status: 500 });
