@@ -489,8 +489,19 @@ export default function NewPostForm() {
             const data = await response.json();
 
             if (!response.ok) {
+                const fieldErrors = data.errors?.fieldErrors
+                    ? Object.entries(data.errors.fieldErrors)
+                        .flatMap(([field, messages]) =>
+                            (messages || []).map((message) => `${field}: ${message}`)
+                        )
+                    : [];
+                const formErrors = data.errors?.formErrors || [];
+                const details = [...fieldErrors, ...formErrors].join("\n");
+
                 throw new Error(
-                    data.message || data.error || "Failed to create post."
+                    [data.message || data.error || "Failed to create post.", details]
+                        .filter(Boolean)
+                        .join("\n")
                 );
             }
 
