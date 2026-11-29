@@ -4,9 +4,10 @@ function safeHref(value) {
   if (typeof value !== "string") return null;
   const href = value.trim();
   if (!href || href.startsWith("//")) return null;
-  if (href.startsWith("/") || href.startsWith("#")) return href;
+  if (href.startsWith("#")) return href;
   try {
-    const url = new URL(href);
+    const url = new URL(href, "https://portfolio.invalid");
+    if (url.origin === "https://portfolio.invalid" && !href.startsWith("//")) return href;
     return ["https:", "http:", "mailto:"].includes(url.protocol) ? href : null;
   } catch {
     return null;
