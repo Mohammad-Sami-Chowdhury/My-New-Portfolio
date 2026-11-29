@@ -75,7 +75,6 @@ export async function GET(request, { params }) {
       );
     }
 
-    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
 
     const { id } = params;
 
@@ -307,6 +306,7 @@ export async function DELETE(request, { params }) {
       );
     }
 
+    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
     const { id } = params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
