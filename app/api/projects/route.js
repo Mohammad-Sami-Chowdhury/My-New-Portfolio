@@ -10,6 +10,9 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
     const search = searchParams.get("search")?.trim() || "";
     const category = searchParams.get("category")?.trim() || "";
+    if (search.length > 100 || category.length > 80) {
+      return NextResponse.json({ success: false, message: "Search or category filter is too long." }, { status: 400 });
+    }
 
     const homepageOnly = searchParams.get("homepage") === "true";
     const filter = { status: "published" };
@@ -53,6 +56,7 @@ export async function GET(request) {
       : Project.find(filter)
           .select("title slug category excerpt description techStack coverImage liveUrl githubUrl featured publishedAt createdAt")
           .sort({ featured: -1, publishedAt: -1, createdAt: -1 })
+          .limit(60)
           .lean();
 
     const [projects, categories] = await Promise.all([
@@ -60,7 +64,10 @@ export async function GET(request) {
       Project.distinct("category", { status: "published" }),
     ]);
 
-    return NextResponse.json({ success: true, projects, categories: categories.sort(), count: projects.length });
+    return NextResponse.json(
+      { success: true, projects, categories: categories.sort(), count: projects.length },
+      { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
+    );
   } catch (error) {
     console.error("Public projects API error:", error);
     return NextResponse.json({ success: false, message: "Failed to fetch projects" }, { status: 500 });
