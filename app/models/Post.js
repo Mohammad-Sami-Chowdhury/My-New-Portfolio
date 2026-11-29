@@ -7,7 +7,7 @@ const PostSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
-      maxlength: 180,
+      maxlength: 250,
     },
 
     slug: {
@@ -21,7 +21,7 @@ const PostSchema = new mongoose.Schema(
     excerpt: {
       type: String,
       required: true,
-      maxlength: 300,
+      maxlength: 2000,
     },
 
     content: {
