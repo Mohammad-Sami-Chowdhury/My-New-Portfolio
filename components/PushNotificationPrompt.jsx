@@ -15,15 +15,24 @@ function waitForActiveWorker(registration) {
   if (worker.state === "activated") return Promise.resolve();
 
   return new Promise((resolve, reject) => {
-    const handleStateChange = () => {
-      if (worker.state === "activated") {
-        worker.removeEventListener("statechange", handleStateChange);
-        resolve();
-      } else if (worker.state === "redundant") {
-        worker.removeEventListener("statechange", handleStateChange);
-        reject(new Error("Push service worker failed to activate."));
-      }
+    const timeoutId = setTimeout(() => {
+      worker.removeEventListener("statechange", handleStateChange);
+      reject(new Error("Push service worker activation timed out."));
+    }, 8000);
+
+    const finish = (callback, value) => {
+      clearTimeout(timeoutId);
+      worker.removeEventListener("statechange", handleStateChange);
+      callback(value);
     };
+
+    function handleStateChange() {
+      if (worker.state === "activated") {
+        finish(resolve);
+      } else if (worker.state === "redundant") {
+        finish(reject, new Error("Push service worker failed to activate."));
+      }
+    }
 
     worker.addEventListener("statechange", handleStateChange);
     handleStateChange();
@@ -53,6 +62,7 @@ async function saveSubscription(subscription) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ subscription }),
+    signal: AbortSignal.timeout(6000),
   });
   const result = await response.json();
 
@@ -97,27 +107,32 @@ export default function PushNotificationPrompt() {
       if (isIOS && !isStandalone) return;
 
       try {
-        const configResponse = await fetch("/api/push/config", { cache: "no-store" });
+        const configResponse = await fetch("/api/push/config", {
+          cache: "no-store",
+          signal: AbortSignal.timeout(6000),
+        });
         if (!configResponse.ok) return;
         const config = await configResponse.json();
         if (!config.publicKey || !active) return;
 
         setSupported(true);
-        const registration = await registerPushWorker();
-        const existing = await registration.pushManager.getSubscription();
 
-        if (existing) {
-          try {
-            await saveSubscription(existing);
-          } catch (error) {
-            // An existing browser subscription is already enabled. A temporary
-            // server/network failure must not make the user subscribe again.
-            console.error("Refresh push subscription error:", error);
-          }
-          return;
-        }
-
+        // Do not install a service worker just to display the opt-in prompt.
+        // Existing subscribers are synchronized only when permission was
+        // already granted by the browser.
         if (Notification.permission === "granted") {
+          const registration = await registerPushWorker();
+          const existing = await registration.pushManager.getSubscription();
+
+          if (existing) {
+            try {
+              await saveSubscription(existing);
+            } catch (error) {
+              console.error("Refresh push subscription error:", error);
+            }
+            return;
+          }
+
           setVisible(true);
           setMessage("Notifications are allowed. Finish enabling portfolio updates.");
         } else if (Notification.permission === "default") {
@@ -155,7 +170,10 @@ export default function PushNotificationPrompt() {
         return;
       }
 
-      const configResponse = await fetch("/api/push/config", { cache: "no-store" });
+      const configResponse = await fetch("/api/push/config", {
+        cache: "no-store",
+        signal: AbortSignal.timeout(6000),
+      });
       const config = await configResponse.json();
       if (!configResponse.ok || !config.publicKey) {
         throw new Error(config.message || "Push notifications are not configured.");
