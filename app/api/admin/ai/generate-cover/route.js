@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
 import { verifyAdminToken } from "../../../../lib/auth";
+import { rateLimit } from "../../../../lib/rateLimit";
+import { readJsonBody } from "../../../../lib/requestBody";
+import { isSameOriginRequest } from "../../../../lib/requestSecurity";
 
 function isAdmin() {
     const token = cookies().get("admin_session")?.value;
@@ -39,7 +42,7 @@ function detectImageMimeType(base64) {
         return "image/webp";
     }
 
-    return "image/png";
+    return null;
 }
 
 export async function POST(request) {
@@ -50,6 +53,10 @@ export async function POST(request) {
                 { status: 401 }
             );
         }
+
+        if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
+        const rate = await rateLimit(request, { scope: "admin-ai-cover", limit: 3, windowMs: 60 * 60 * 1000 });
+        if (!rate.allowed) return NextResponse.json({ success: false, message: "Too many cover generation requests. Please try again later." }, { status: 429, headers: { "Retry-After": String(rate.retryAfter) } });
 
         const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
         const apiToken = process.env.CLOUDFLARE_API_TOKEN;
@@ -64,12 +71,14 @@ export async function POST(request) {
             );
         }
 
-        const body = await request.json();
+        const parsed = await readJsonBody(request, 8 * 1024);
+        if (!parsed.ok) return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
+        const body = parsed.data;
         const topic = typeof body.topic === "string" ? body.topic.trim() : "";
         const title = typeof body.title === "string" ? body.title.trim() : "";
         const excerpt = typeof body.excerpt === "string" ? body.excerpt.trim() : "";
 
-        if (!topic || topic.length > 1200) {
+        if (!topic || topic.length > 1200 || title.length > 180 || excerpt.length > 300) {
             return NextResponse.json(
                 { success: false, message: "A valid blog topic is required." },
                 { status: 400 }
@@ -136,7 +145,7 @@ Creative direction:
 
         const imageBase64 = imageData.result?.image;
 
-        if (!imageBase64) {
+        if (typeof imageBase64 !== "string" || imageBase64.length > 12 * 1024 * 1024) {
             return NextResponse.json(
                 {
                     success: false,
@@ -146,10 +155,13 @@ Creative direction:
             );
         }
 
+        const mimeType = detectImageMimeType(imageBase64);
+        if (!mimeType) return NextResponse.json({ success: false, message: "Cloudflare returned an unsupported image format." }, { status: 502 });
+
         return NextResponse.json({
             success: true,
             imageBase64,
-            mimeType: detectImageMimeType(imageBase64),
+            mimeType,
         });
     } catch (error) {
         console.error("AI cover generation error:", error);
