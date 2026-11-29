@@ -9,7 +9,6 @@ import Post from "../../../models/Post";
 import { sendPushNotification } from "../../../lib/pushNotifications";
 import { hasSafeJsonShape, readJsonBody } from "../../../lib/requestBody";
 import { isSameOriginRequest } from "../../../lib/requestSecurity";
-import { isSameOriginRequest } from "../../../lib/requestSecurity";
 
 // Validate admin session
 function isAdmin() {
@@ -104,7 +103,6 @@ export async function POST(request) {
             );
         }
 
-        if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
         if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
         const parsed = await readJsonBody(request, 600 * 1024);
         if (!parsed.ok) {
