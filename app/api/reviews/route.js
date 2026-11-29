@@ -3,6 +3,7 @@ import { z } from "zod";
 import { connectDB } from "../../lib/db";
 import Review from "../../models/Review";
 import { rateLimit } from "../../lib/rateLimit";
+import { readJsonBody } from "../../lib/requestBody";
 
 export const dynamic = "force-dynamic";
 
@@ -42,8 +43,9 @@ export async function POST(request) {
       );
     }
 
-    const body = await request.json();
-    const result = reviewSchema.safeParse(body);
+    const parsed = await readJsonBody(request, 8 * 1024);
+    if (!parsed.ok) return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
+    const result = reviewSchema.safeParse(parsed.data);
 
     if (!result.success) {
       return NextResponse.json(
