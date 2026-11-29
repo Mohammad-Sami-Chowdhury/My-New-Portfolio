@@ -8,6 +8,8 @@ import { verifyAdminToken } from "../../../../lib/auth";
 import cloudinary from "../../../../lib/cloudinary";
 import Post from "../../../../models/Post";
 import { sendPushNotification } from "../../../../lib/pushNotifications";
+import { hasSafeJsonShape, readJsonBody } from "../../../../lib/requestBody";
+import { isSameOriginRequest } from "../../../../lib/requestSecurity";
 
 // Admin Authentication
 function isAdmin() {
@@ -30,10 +32,10 @@ function generateSlug(value) {
 
 // Update Validation Schema
 const updateSchema = z.object({
-  title: z.string().trim().min(3).max(180).optional(),
+  title: z.string().trim().min(3).max(250).optional(),
   slug: z.string().trim().optional(),
-  excerpt: z.string().trim().min(10).max(300).optional(),
-  content: z.record(z.unknown()).optional(),
+  excerpt: z.string().trim().min(10).max(2000).optional(),
+  content: z.record(z.unknown()).refine((value) => hasSafeJsonShape(value), "Blog content is too large or deeply nested.").optional(),
 
   coverImage: z.object({
     url: z.string().default(""),
@@ -72,6 +74,7 @@ export async function GET(request, { params }) {
         { status: 401 }
       );
     }
+
 
     const { id } = params;
 
@@ -130,9 +133,13 @@ export async function PUT(request, { params }) {
       );
     }
 
-    const body = await request.json();
+    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
+    const parsed = await readJsonBody(request, 600 * 1024);
+    if (!parsed.ok) {
+      return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
+    }
 
-    const result = updateSchema.safeParse(body);
+    const result = updateSchema.safeParse(parsed.data);
 
     if (!result.success) {
       return NextResponse.json(
@@ -299,6 +306,7 @@ export async function DELETE(request, { params }) {
       );
     }
 
+    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
     const { id } = params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
