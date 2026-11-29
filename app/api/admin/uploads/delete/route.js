@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 
 import cloudinary from "../../../../lib/cloudinary";
 import { verifyAdminToken } from "../../../../lib/auth";
+import { readJsonBody } from "../../../../lib/requestBody";
+import { isSameOriginRequest } from "../../../../lib/requestSecurity";
 
 export async function POST(request) {
     try {
@@ -15,8 +17,10 @@ export async function POST(request) {
             );
         }
 
-        const body = await request.json();
-        const publicId = body?.publicId;
+        if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
+        const parsed = await readJsonBody(request, 8 * 1024);
+        if (!parsed.ok) return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
+        const publicId = parsed.data?.publicId;
 
         // Restrict deletion to this app's blog-cover folder.
         if (
