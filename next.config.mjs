@@ -1,17 +1,13 @@
 import withPWAInit from "@ducanh2912/next-pwa";
 
-// Keep the app shell and the push-notification worker independent.
-// Avoid navigation-time precache work and automatic reloads that can interrupt
-// an active session when connectivity changes.
+// Keep the app shell and push worker independent from navigation-time precaching.
 const withPWA = withPWAInit({
   dest: "public",
   disable: process.env.NODE_ENV !== "production",
   register: true,
   reloadOnOnline: false,
   cacheOnFrontEndNav: false,
-  fallbacks: {
-    document: "/~offline",
-  },
+  fallbacks: { document: "/~offline" },
   workboxOptions: {
     skipWaiting: true,
     clientsClaim: true,
@@ -19,9 +15,32 @@ const withPWA = withPWAInit({
   },
 });
 
+const securityHeaders = [
+  { key: "X-DNS-Prefetch-Control", value: "on" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+];
+
 export default withPWA({
+  poweredByHeader: false,
   trailingSlash: true,
   images: {
-    unoptimized: true,
+    unoptimized: false,
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 86400,
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com" },
+    ],
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: securityHeaders,
+      },
+    ];
   },
 });
