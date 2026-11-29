@@ -58,7 +58,6 @@ jobs:
       - name: Resolve patched dependency tree
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          npm audit fix --no-fund
       - name: Install locked dependencies
         run: npm ci
       - name: Lint
