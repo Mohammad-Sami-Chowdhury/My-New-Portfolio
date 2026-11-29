@@ -23,13 +23,13 @@ export function sanitizeBlogHtml(input) {
     .replace(/<(\/?)([a-z][a-z0-9]*)\b([^>]*)>/gi, (match, closing, rawTag, attrs) => {
       const tag = rawTag.toLowerCase();
       if (!ALLOWED_TAGS.has(tag)) return "";
-      if (closing) return \`</\${tag}>\`;
-      if (tag !== "a") return \`<\${tag}>\`;
+      if (closing) return "</" + tag + ">";
+      if (tag !== "a") return "<" + tag + ">";
 
       const hrefMatch = attrs.match(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
       const href = safeHref(hrefMatch?.[1] || hrefMatch?.[2] || hrefMatch?.[3] || "");
       return href
-        ? \`<a href="\${href.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" rel="nofollow noopener noreferrer">\`
+        ? '<a href="' + href.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '" rel="nofollow noopener noreferrer">'
         : "<a>";
     });
 }
