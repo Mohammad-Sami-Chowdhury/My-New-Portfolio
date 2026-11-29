@@ -10,6 +10,7 @@ import Project from "../../../../models/Project";
 import { sendPushNotification } from "../../../../lib/pushNotifications";
 import { readJsonBody } from "../../../../lib/requestBody";
 import { isSameOriginRequest } from "../../../../lib/requestSecurity";
+import { sanitizeBlogHtml } from "../../../../lib/sanitizeBlogHtml";
 
 function isAdmin() {
   const token = cookies().get("admin_session")?.value;
@@ -82,6 +83,7 @@ export async function PUT(request, { params }) {
     if (!project) return NextResponse.json({ success: false, message: "Project not found" }, { status: 404 });
 
     const data = result.data;
+    if (typeof data.description === "string") data.description = sanitizeBlogHtml(data.description);
     const shouldSendNotification = data.sendNotification === true;
     delete data.sendNotification;
     if (data.title && !data.slug) data.slug = generateSlug(data.title);
