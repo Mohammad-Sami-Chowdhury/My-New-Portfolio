@@ -8,6 +8,8 @@ import { verifyAdminToken } from "../../../../lib/auth";
 import cloudinary from "../../../../lib/cloudinary";
 import Project from "../../../../models/Project";
 import { sendPushNotification } from "../../../../lib/pushNotifications";
+import { readJsonBody } from "../../../../lib/requestBody";
+import { isSameOriginRequest } from "../../../../lib/requestSecurity";
 
 function isAdmin() {
   const token = cookies().get("admin_session")?.value;
@@ -67,7 +69,10 @@ export async function PUT(request, { params }) {
     const { id } = await params;
     if (!mongoose.Types.ObjectId.isValid(id)) return NextResponse.json({ success: false, message: "Invalid project ID" }, { status: 400 });
 
-    const result = updateSchema.safeParse(await request.json());
+    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
+    const parsed = await readJsonBody(request, 48 * 1024);
+    if (!parsed.ok) return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
+    const result = updateSchema.safeParse(parsed.data);
     if (!result.success) return NextResponse.json({
       success: false, message: "Invalid project data", errors: result.error.flatten(),
     }, { status: 400 });
@@ -144,6 +149,7 @@ export async function PUT(request, { params }) {
 export async function DELETE(request, { params }) {
   try {
     if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
     const { id } = await params;
     if (!mongoose.Types.ObjectId.isValid(id)) return NextResponse.json({ success: false, message: "Invalid project ID" }, { status: 400 });
 
