@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
 import { verifyAdminToken } from "../../../../lib/auth";
+import { rateLimit } from "../../../../lib/rateLimit";
+import { readJsonBody } from "../../../../lib/requestBody";
 
 function isAdmin() {
     const token = cookies().get("admin_session")?.value;
@@ -27,6 +29,11 @@ export async function POST(request) {
             );
         }
 
+        const rate = await rateLimit(request, { scope: "admin-ai-blog", limit: 6, windowMs: 10 * 60 * 1000 });
+        if (!rate.allowed) {
+            return NextResponse.json({ success: false, message: "Too many AI generation requests. Please try again later." }, { status: 429, headers: { "Retry-After": String(rate.retryAfter) } });
+        }
+
         const apiKey = process.env.GROQ_API_KEY;
 
         if (!apiKey) {
@@ -36,7 +43,9 @@ export async function POST(request) {
             );
         }
 
-        const body = await request.json();
+        const parsed = await readJsonBody(request, 8 * 1024);
+        if (!parsed.ok) return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
+        const body = parsed.data;
         const topic = typeof body.topic === "string" ? body.topic.trim() : "";
         const style = allowedStyles.includes(body.style) ? body.style : "professional";
         const language = body.language === "Bengali" ? "Bengali" : "English";
@@ -171,6 +180,7 @@ Requirements:
             blog.excerpt.trim().length < 10 ||
             typeof blog.contentHtml !== "string" ||
             blog.contentHtml.trim().length < 80 ||
+            blog.contentHtml.length > 120000 ||
             typeof blog.category !== "string"
         ) {
             return NextResponse.json(
@@ -197,7 +207,7 @@ Requirements:
                 tags: Array.isArray(blog.tags)
                     ? blog.tags.filter((tag) => typeof tag === "string").slice(0, 7).map((tag) => tag.slice(0, 40))
                     : [],
-                contentHtml: blog.contentHtml,
+                contentHtml: blog.contentHtml.slice(0, 120000),
                 seoTitle: String(blog.seoTitle || "").slice(0, 70),
                 seoDescription: String(blog.seoDescription || "").slice(0, 160),
                 seoKeywords: Array.isArray(blog.seoKeywords)
