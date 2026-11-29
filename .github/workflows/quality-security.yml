@@ -15,6 +15,16 @@ jobs:
   checks:
     name: Clean install, lint, and dependency audit
     runs-on: ubuntu-latest
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand({ ping: 1 })'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,3 +39,15 @@ jobs:
         run: npm run lint
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
+      - name: Build production application
+        run: npm run build
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/portfolio_ci
+          AUTH_SECRET: ci-only-auth-secret-with-more-than-32-characters
+          CLOUDINARY_CLOUD_NAME: demo
+          CLOUDINARY_API_KEY: "123456789012345"
+          CLOUDINARY_API_SECRET: ci-only-placeholder
+          GROQ_API_KEY: ci-only-placeholder
+          CLOUDFLARE_ACCOUNT_ID: ci-only-placeholder
+          CLOUDFLARE_API_TOKEN: ci-only-placeholder
+          NEXT_PUBLIC_SITE_URL: https://example.com
