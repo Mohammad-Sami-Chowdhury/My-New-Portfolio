@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 const reviewSchema = z.object({
   name: z.string().trim().min(2).max(60),
-  imageUrl: z.string().trim().url().max(2048),
+  imageUrl: z.string().trim().url().max(2048).refine((value) => { try { const url = new URL(value); return url.protocol === "https:" && url.hostname === "res.cloudinary.com"; } catch { return false; } }, "Review images must be hosted securely on Cloudinary."),
   rating: z.coerce.number().int().min(1).max(5),
   review: z.string().trim().min(10).max(1200),
 });
@@ -20,6 +20,7 @@ export async function GET() {
     const reviews = await Review.find({ status: "approved" })
       .sort({ createdAt: -1 })
       .select("name imageUrl rating review createdAt")
+      .limit(60)
       .lean();
 
     return NextResponse.json({ success: true, reviews });
