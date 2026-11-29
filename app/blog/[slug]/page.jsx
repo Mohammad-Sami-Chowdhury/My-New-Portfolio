@@ -238,7 +238,11 @@ function RenderContent({ node }) {
         case "image": {
             const src = node.attrs?.src;
 
-            if (!src || !src.startsWith("https://")) {
+            if (!src) return null;
+            try {
+                const imageUrl = new URL(src);
+                if (imageUrl.protocol !== "https:" || imageUrl.hostname !== "res.cloudinary.com") return null;
+            } catch {
                 return null;
             }
 
