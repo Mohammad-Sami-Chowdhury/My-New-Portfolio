@@ -6,6 +6,8 @@ import { verifyAdminToken } from "../../../lib/auth";
 import Review from "../../../models/Review";
 import { deleteReviewImage } from "../../../lib/reviewImage";
 import { sendPushNotification } from "../../../lib/pushNotifications";
+import { readJsonBody } from "../../../lib/requestBody";
+import { isSameOriginRequest } from "../../../lib/requestSecurity";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +18,7 @@ function isAdmin() {
 
 const reviewSchema = z.object({
   name: z.string().trim().min(2).max(60),
-  imageUrl: z.string().trim().url().max(2048),
+  imageUrl: z.string().trim().url().max(2048).refine((value) => { try { const url = new URL(value); return url.protocol === "https:" && url.hostname === "res.cloudinary.com"; } catch { return false; } }),
   rating: z.coerce.number().int().min(1).max(5),
   review: z.string().trim().min(10).max(1200),
   status: z.enum(["pending", "approved", "rejected"]).default("approved"),
@@ -40,7 +42,10 @@ export async function POST(request) {
   try {
     if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
-    const body = await request.json();
+    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
+    const parsed = await readJsonBody(request, 12 * 1024);
+    if (!parsed.ok) return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
+    const body = parsed.data;
     submittedImageUrl = typeof body?.imageUrl === "string" ? body.imageUrl : "";
     const result = reviewSchema.safeParse(body);
     if (!result.success) {
