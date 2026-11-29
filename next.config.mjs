@@ -12,7 +12,7 @@ const withSerwist = withSerwistInit({
   scope: "/",
   swUrl: "/sw.js",
   globPublicPatterns: ["manifest.json", "favicon.ico", "icons/**/*"],
-  additionalPrecacheEntries: [{ url: "/~offline", revision: "offline-v1" }],
+  additionalPrecacheEntries: [{ url: "/~offline/", revision: "offline-v1" }],
 });
 
 const securityHeaders = [
