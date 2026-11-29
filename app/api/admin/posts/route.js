@@ -7,6 +7,7 @@ import { connectDB } from "../../../lib/db";
 import { verifyAdminToken } from "../../../lib/auth";
 import Post from "../../../models/Post";
 import { sendPushNotification } from "../../../lib/pushNotifications";
+import { hasSafeJsonShape, readJsonBody } from "../../../lib/requestBody";
 
 // Validate admin session
 function isAdmin() {
@@ -22,7 +23,7 @@ const postSchema = z.object({
     title: z.string().trim().min(3).max(250),
     slug: z.string().trim().optional(),
     excerpt: z.string().trim().min(10).max(2000),
-    content: z.record(z.unknown()),
+    content: z.record(z.unknown()).refine((value) => hasSafeJsonShape(value), "Blog content is too large or deeply nested."),
 
     coverImage: z.object({
         url: z.string().url(),
@@ -30,8 +31,8 @@ const postSchema = z.object({
         alt: z.string().optional().default(""),
     }).optional(),
 
-    category: z.string().trim().min(1),
-    tags: z.array(z.string().trim()).default([]),
+    category: z.string().trim().min(1).max(80),
+    tags: z.array(z.string().trim().min(1).max(40)).max(20).default([]),
     status: z.enum(["draft", "published"]).default("draft"),
     featured: z.boolean().default(false),
     sendNotification: z.boolean().default(false),
@@ -101,9 +102,12 @@ export async function POST(request) {
             );
         }
 
-        const body = await request.json();
+        const parsed = await readJsonBody(request, 600 * 1024);
+        if (!parsed.ok) {
+            return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
+        }
 
-        const result = postSchema.safeParse(body);
+        const result = postSchema.safeParse(parsed.data);
 
         if (!result.success) {
             return NextResponse.json(
