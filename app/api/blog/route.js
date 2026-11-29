@@ -35,9 +35,16 @@ export async function GET(request) {
       return NextResponse.json({ success: true, featuredPosts });
     }
 
-    const search = searchParams.get("search")?.trim() || "";
-    const category = searchParams.get("category")?.trim() || "";
-    const page = Math.max(1, Number(searchParams.get("page")) || 1);
+    const search = (searchParams.get("search") || "").trim();
+    const category = (searchParams.get("category") || "").trim();
+    if (search.length > 100 || category.length > 80) {
+      return NextResponse.json({ success: false, message: "Search or category filter is too long." }, { status: 400 });
+    }
+    const requestedPage = Number(searchParams.get("page")) || 1;
+    if (!Number.isInteger(requestedPage) || requestedPage < 1 || requestedPage > 500) {
+      return NextResponse.json({ success: false, message: "Invalid page number." }, { status: 400 });
+    }
+    const page = requestedPage;
     const limit = Math.min(
       24,
       Math.max(1, Number(searchParams.get("limit")) || 9)
