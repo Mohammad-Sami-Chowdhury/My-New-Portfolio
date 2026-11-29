@@ -30,9 +30,9 @@ function generateSlug(value) {
 
 // Update Validation Schema
 const updateSchema = z.object({
-  title: z.string().trim().min(3).max(180).optional(),
+  title: z.string().trim().min(3).max(250).optional(),
   slug: z.string().trim().optional(),
-  excerpt: z.string().trim().min(10).max(300).optional(),
+  excerpt: z.string().trim().min(10).max(2000).optional(),
   content: z.record(z.unknown()).optional(),
 
   coverImage: z.object({
