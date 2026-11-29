@@ -3,6 +3,8 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { createAdminToken } from "../../../lib/auth";
 import { rateLimit } from "../../../lib/rateLimit";
+import { readJsonBody } from "../../../lib/requestBody";
+import { isSameOriginRequest } from "../../../lib/requestSecurity";
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -11,6 +13,10 @@ const loginSchema = z.object({
 
 export async function POST(request) {
   try {
+    if (!isSameOriginRequest(request)) return NextResponse.json({ message: "Invalid request origin." }, { status: 403 });
+    const parsed = await readJsonBody(request, 4 * 1024);
+    if (!parsed.ok) return NextResponse.json({ message: parsed.error }, { status: parsed.status });
+
     const rate = await rateLimit(request, {
       scope: "admin-login",
       limit: 5,
@@ -23,8 +29,7 @@ export async function POST(request) {
       );
     }
 
-    const body = await request.json();
-    const result = loginSchema.safeParse(body);
+    const result = loginSchema.safeParse(parsed.data);
 
     if (!result.success) {
       return NextResponse.json(
