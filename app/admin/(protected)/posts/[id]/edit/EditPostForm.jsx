@@ -369,7 +369,20 @@ export default function EditPostForm({ postId }) {
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.message || "Failed to update post");
+                const fieldErrors = data.errors?.fieldErrors
+                    ? Object.entries(data.errors.fieldErrors)
+                        .flatMap(([field, messages]) =>
+                            (messages || []).map((message) => `${field}: ${message}`)
+                        )
+                    : [];
+                const formErrors = data.errors?.formErrors || [];
+                const details = [...fieldErrors, ...formErrors].join("\n");
+
+                throw new Error(
+                    [data.message || "Failed to update post", details]
+                        .filter(Boolean)
+                        .join("\n")
+                );
             }
 
             // The newly uploaded temporary cover is now attached to the saved post.
