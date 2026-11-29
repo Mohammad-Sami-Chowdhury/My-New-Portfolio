@@ -3,11 +3,13 @@ import { NextResponse } from "next/server";
 import cloudinary from "../../../../lib/cloudinary";
 import { createReviewImageCleanupToken } from "../../../../lib/reviewImage";
 import { rateLimit } from "../../../../lib/rateLimit";
+import { isSameOriginRequest } from "../../../../lib/requestSecurity";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request) {
   try {
+    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
     const rate = await rateLimit(request, {
       scope: "review-image-signature",
       limit: 10,
