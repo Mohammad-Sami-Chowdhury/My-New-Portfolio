@@ -1,4 +1,5 @@
 import { rateLimit } from "../../lib/rateLimit";
+import { readJsonBody } from "../../lib/requestBody";
 
 const SYSTEM_PROMPT = `
 You are SamiAI, the AI assistant on Sami's personal portfolio website.
@@ -50,8 +51,9 @@ export async function POST(request) {
       return Response.json({ error: "Groq API key is not configured." }, { status: 500 });
     }
 
-    const body = await request.json();
-    const messages = body.messages;
+    const parsed = await readJsonBody(request, 64 * 1024);
+    if (!parsed.ok) return Response.json({ error: parsed.error }, { status: parsed.status });
+    const messages = parsed.data?.messages;
 
     if (!Array.isArray(messages) || messages.length === 0 || messages.length > 50) {
       return Response.json({ error: "A valid message history is required." }, { status: 400 });
@@ -62,7 +64,8 @@ export async function POST(request) {
         message &&
         ["user", "assistant"].includes(message.role) &&
         typeof message.content === "string" &&
-        message.content.trim().length > 0
+        message.content.trim().length > 0 &&
+        message.content.length <= 4000
       )
       .slice(-12)
       .map((message) => ({
