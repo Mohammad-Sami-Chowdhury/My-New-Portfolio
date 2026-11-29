@@ -1,18 +1,18 @@
-import withPWAInit from "@ducanh2912/next-pwa";
+import withSerwistInit from "@serwist/next";
 
-// Keep the app shell and push worker independent from navigation-time precaching.
-const withPWA = withPWAInit({
-  dest: "public",
+// Build the service worker only for production builds. Push notifications keep
+// their separate /push/ scope and are not intercepted by the app-shell worker.
+const withSerwist = withSerwistInit({
+  swSrc: "app/sw.js",
+  swDest: "public/sw.js",
   disable: process.env.NODE_ENV !== "production",
   register: true,
   reloadOnOnline: false,
-  cacheOnFrontEndNav: false,
-  fallbacks: { document: "/~offline" },
-  workboxOptions: {
-    skipWaiting: true,
-    clientsClaim: true,
-    cleanupOutdatedCaches: true,
-  },
+  cacheOnNavigation: false,
+  scope: "/",
+  swUrl: "/sw.js",
+  globPublicPatterns: ["manifest.json", "favicon.ico", "icons/**/*"],
+  additionalPrecacheEntries: [{ url: "/~offline", revision: "offline-v1" }],
 });
 
 const securityHeaders = [
@@ -23,9 +23,10 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; frame-ancestors 'none'" },
 ];
 
-export default withPWA({
+export default withSerwist({
   poweredByHeader: false,
   trailingSlash: true,
   images: {
@@ -38,18 +39,9 @@ export default withPWA({
   },
   async headers() {
     return [
-      {
-        source: "/:path*",
-        headers: securityHeaders,
-      },
-      {
-        source: "/api/admin/:path*",
-        headers: [{ key: "Cache-Control", value: "no-store, private" }],
-      },
-      {
-        source: "/api/auth/:path*",
-        headers: [{ key: "Cache-Control", value: "no-store, private" }],
-      },
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/api/admin/:path*", headers: [{ key: "Cache-Control", value: "no-store, private" }] },
+      { source: "/api/auth/:path*", headers: [{ key: "Cache-Control", value: "no-store, private" }] },
     ];
   },
 });
