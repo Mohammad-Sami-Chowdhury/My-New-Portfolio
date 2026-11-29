@@ -25,7 +25,7 @@ function detectImageMimeType(base64) {
         bytes[2] === 0x4e &&
         bytes[3] === 0x47
     ) {
-        return null;
+        return "image/png";
     }
 
     // JPEG signature
@@ -42,7 +42,7 @@ function detectImageMimeType(base64) {
         return "image/webp";
     }
 
-    return "image/png";
+    return null;
 }
 
 export async function POST(request) {
