@@ -32,7 +32,7 @@ export async function GET(request) {
         },
       ]);
 
-      return NextResponse.json({ success: true, featuredPosts });
+      return NextResponse.json({ success: true, featuredPosts }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
     }
 
     const search = (searchParams.get("search") || "").trim();
@@ -121,7 +121,7 @@ export async function GET(request) {
         totalPosts,
         limit,
       },
-    });
+    }, { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
 
   } catch (error) {
     console.error("Public blog API error:", error);
