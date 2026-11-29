@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "../../lib/db";
 import Project from "../../models/Project";
+import { sanitizeBlogHtml } from "../../lib/sanitizeBlogHtml";
 
 export const dynamic = "force-dynamic";
 
@@ -64,8 +65,10 @@ export async function GET(request) {
       Project.distinct("category", { status: "published" }),
     ]);
 
+    const safeProjects = projects.map((project) => ({ ...project, description: sanitizeBlogHtml(project.description || "") }));
+
     return NextResponse.json(
-      { success: true, projects, categories: categories.sort(), count: projects.length },
+      { success: true, projects: safeProjects, categories: categories.sort(), count: safeProjects.length },
       { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
     );
   } catch (error) {
