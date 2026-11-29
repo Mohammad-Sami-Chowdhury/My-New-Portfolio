@@ -6,8 +6,8 @@ export async function uploadToCloudinary(
     throw new Error("Please select an image.");
   }
 
-  if (!file.type.startsWith("image/")) {
-    throw new Error("Only image files are allowed.");
+  if (!["image/jpeg", "image/png", "image/webp", "image/avif"].includes(file.type)) {
+    throw new Error("Only JPG, PNG, WebP, and AVIF images are allowed.");
   }
 
   // 5 MB maximum
