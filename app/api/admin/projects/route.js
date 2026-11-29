@@ -8,6 +8,7 @@ import Project from "../../../models/Project";
 import { sendPushNotification } from "../../../lib/pushNotifications";
 import { readJsonBody } from "../../../lib/requestBody";
 import { isSameOriginRequest } from "../../../lib/requestSecurity";
+import { sanitizeBlogHtml } from "../../../lib/sanitizeBlogHtml";
 
 export const dynamic = "force-dynamic";
 
@@ -122,6 +123,7 @@ export async function POST(request) {
     await connectDB();
 
     const data = result.data;
+    data.description = sanitizeBlogHtml(data.description);
     const shouldSendNotification = data.sendNotification === true;
     delete data.sendNotification;
     const slug = generateSlug(data.slug || data.title);
