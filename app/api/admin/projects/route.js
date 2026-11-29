@@ -6,6 +6,8 @@ import { connectDB } from "../../../lib/db";
 import { verifyAdminToken } from "../../../lib/auth";
 import Project from "../../../models/Project";
 import { sendPushNotification } from "../../../lib/pushNotifications";
+import { readJsonBody } from "../../../lib/requestBody";
+import { isSameOriginRequest } from "../../../lib/requestSecurity";
 
 export const dynamic = "force-dynamic";
 
@@ -101,8 +103,10 @@ export async function POST(request) {
       );
     }
 
-    const body = await request.json();
-    const result = projectSchema.safeParse(body);
+    if (!isSameOriginRequest(request)) return NextResponse.json({ success: false, message: "Invalid request origin." }, { status: 403 });
+    const parsed = await readJsonBody(request, 48 * 1024);
+    if (!parsed.ok) return NextResponse.json({ success: false, message: parsed.error }, { status: parsed.status });
+    const result = projectSchema.safeParse(parsed.data);
 
     if (!result.success) {
       return NextResponse.json(
