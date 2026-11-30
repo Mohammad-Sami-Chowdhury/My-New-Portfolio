@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function LoginForm() {
   const router = useRouter();
@@ -51,7 +53,7 @@ export default function LoginForm() {
           Email Address
         </label>
 
-        <input
+        <Input
           type="email"
           required
           autoComplete="username"
@@ -72,7 +74,7 @@ export default function LoginForm() {
           Password
         </label>
 
-        <input
+        <Input
           type="password"
           required
           autoComplete="current-password"
@@ -92,13 +94,13 @@ export default function LoginForm() {
         <p className="text-sm text-red-400">{error}</p>
       )}
 
-      <button
+      <Button
         type="submit"
         disabled={loading}
         className="w-full rounded-lg bg-[var(--accent)] py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
       >
         {loading ? "Signing in..." : "Sign In"}
-      </button>
+      </Button>
     </form>
   );
 }
