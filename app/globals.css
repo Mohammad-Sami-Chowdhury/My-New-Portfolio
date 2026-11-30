@@ -428,6 +428,16 @@ img, video, canvas, svg { max-width: 100%; }
     --lg-glass-bend: 0;
     --lg-blur: 6px;
   }
+
+  /* Avoid animating a blur filter over every menu row on touch devices. */
+  .sami-mobile-menu .lg-menu-content {
+    filter: none !important;
+    will-change: transform, opacity;
+  }
+
+  .sami-mobile-menu .lg-menu-surface {
+    will-change: transform, opacity;
+  }
 }
 
 /* Responsive Glisse boundary: mobile/tablet use native, lightweight controls. */
