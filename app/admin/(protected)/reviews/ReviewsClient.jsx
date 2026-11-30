@@ -314,6 +314,7 @@ export default function ReviewsClient() {
             )}
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button
+                type="submit"
                 disabled={saving}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-black disabled:opacity-60"
               >
