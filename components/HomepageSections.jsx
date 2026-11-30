@@ -143,16 +143,19 @@ function ServiceCard({ service, index }) {
   const Icon = service.icon;
 
   return (
-    <Glass role="article" interactive className="sami-glass-card h-full rounded-2xl p-6" style={{ borderRadius: 16 }}>
+    <Glass
+      role="article"
+      interactive
+      className="sami-glass-card h-full rounded-2xl p-6"
+      style={{ borderRadius: 16 }}
+    >
       <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent)] text-[var(--accent)]">
         <Icon size={22} />
       </div>
       <span className="text-xs font-semibold tracking-widest text-zinc-600">
         0{index + 1}
       </span>
-      <h3 className="mt-2 text-xl font-semibold text-white">
-        {service.title}
-      </h3>
+      <h3 className="mt-2 text-xl font-semibold text-white">{service.title}</h3>
       <p className="mt-3 text-sm leading-7 text-zinc-400">
         {service.description}
       </p>
@@ -172,7 +175,12 @@ function ServiceCard({ service, index }) {
 
 function ProjectCard({ project }) {
   return (
-    <Glass role="article" interactive className="sami-glass-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl" style={{ borderRadius: 16 }}>
+    <Glass
+      role="article"
+      interactive
+      className="sami-glass-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl"
+      style={{ borderRadius: 16 }}
+    >
       <Link
         href={`/projects/${project.slug}`}
         className="relative block aspect-[16/10] overflow-hidden bg-white/5"
@@ -244,7 +252,12 @@ function ProjectCard({ project }) {
 
 function BlogCard({ post }) {
   return (
-    <Glass role="article" interactive className="sami-glass-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl" style={{ borderRadius: 16 }}>
+    <Glass
+      role="article"
+      interactive
+      className="sami-glass-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl"
+      style={{ borderRadius: 16 }}
+    >
       <Link
         href={`/blog/${post.slug}`}
         className="relative block aspect-[16/9] overflow-hidden bg-white/5"
@@ -348,7 +361,11 @@ export default function HomepageSections() {
         </div>
         <div className="hidden gap-4 md:grid md:grid-cols-3">
           {services.map((service, index) => (
-            <ScrollReveal key={service.title} delay={index * 0.1} className="h-full">
+            <ScrollReveal
+              key={service.title}
+              delay={index * 0.1}
+              className="h-full"
+            >
               <ServiceCard service={service} index={index} />
             </ScrollReveal>
           ))}
@@ -366,21 +383,19 @@ export default function HomepageSections() {
           <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {technologies.map((technology, index) => (
               <ScrollReveal key={technology.name} delay={(index % 4) * 0.07}>
-              <div
-                className="group flex min-h-[76px] items-center gap-3 rounded-xl border border-white/10 bg-[#101612] px-4 py-3 transition hover:border-[var(--accent)]"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--accent)]">
-                  <Braces size={17} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-white">
-                    {technology.name}
+                <div className="group flex min-h-[76px] items-center gap-3 rounded-xl border border-white/10 bg-[#101612] px-4 py-3 transition hover:border-[var(--accent)]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--accent)]">
+                    <Braces size={17} />
                   </span>
-                  <span className="text-[11px] text-zinc-500">
-                    {technology.group}
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-semibold text-white">
+                      {technology.name}
+                    </span>
+                    <span className="text-[11px] text-zinc-500">
+                      {technology.group}
+                    </span>
                   </span>
-                </span>
-              </div>
+                </div>
               </ScrollReveal>
             ))}
           </div>
@@ -415,7 +430,11 @@ export default function HomepageSections() {
             />
             <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
               {projects.map((project, index) => (
-                <ScrollReveal key={project._id || project.slug} delay={index * 0.1} className="h-full">
+                <ScrollReveal
+                  key={project._id || project.slug}
+                  delay={index * 0.1}
+                  className="h-full"
+                >
                   <ProjectCard project={project} />
                 </ScrollReveal>
               ))}
@@ -427,20 +446,24 @@ export default function HomepageSections() {
           </p>
         )}
         <div className="mt-9 flex justify-center">
-          <Glass interactive className="sami-cta-glass inline-flex rounded-full" style={{
-            borderRadius: 999,
-            "--lg-glass": "rgba(8, 13, 11, 0.38)",
-            "--lg-glass-depth": 0.55,
-            "--lg-glass-bend": 1.7,
-            "--lg-glass-dispersion": 1.25,
-            "--lg-glass-zoom": 1.18,
-            "--lg-blur": "0px",
-            "--lg-filter": "saturate(1.2)",
-            "--lg-rim-shine": 0.85,
-          }}>
+          <Glass
+            interactive
+            className="sami-cta-glass inline-flex rounded-full"
+            style={{
+              borderRadius: 999,
+              "--lg-glass": "rgba(8, 13, 11, 0.38)",
+              "--lg-glass-depth": 0.55,
+              "--lg-glass-bend": 1.7,
+              "--lg-glass-dispersion": 1.25,
+              "--lg-glass-zoom": 1.18,
+              "--lg-blur": "0px",
+              "--lg-filter": "saturate(1.2)",
+              "--lg-rim-shine": 0.85,
+            }}
+          >
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/60 bg-transparent px-6 py-3 text-sm font-semibold text-[var(--accent)] transition hover:border-[var(--accent)] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               Explore all projects <ArrowRight size={16} />
             </Link>
@@ -463,7 +486,12 @@ export default function HomepageSections() {
               renderItem={(strength, index) => {
                 const Icon = strength.icon;
                 return (
-                  <Glass role="article" interactive className="sami-glass-card h-full rounded-2xl p-6" style={{ borderRadius: 16 }}>
+                  <Glass
+                    role="article"
+                    interactive
+                    className="sami-glass-card h-full rounded-2xl p-6"
+                    style={{ borderRadius: 16 }}
+                  >
                     <div className="mb-5 flex items-center justify-between">
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
                         <Icon size={21} />
@@ -487,23 +515,32 @@ export default function HomepageSections() {
             {strengths.map((strength, index) => {
               const Icon = strength.icon;
               return (
-                <ScrollReveal key={strength.title} delay={index * 0.1} className="h-full">
-                <Glass role="article" interactive className="sami-glass-card flex h-full min-h-[250px] flex-col rounded-2xl p-6" style={{ borderRadius: 16 }}>
-                  <div className="mb-5 flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
-                      <Icon size={21} />
-                    </span>
-                    <span className="text-sm font-semibold tracking-widest text-zinc-600">
-                      0{index + 1}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">
-                    {strength.title}
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-7 text-zinc-400">
-                    {strength.description}
-                  </p>
-                </Glass>
+                <ScrollReveal
+                  key={strength.title}
+                  delay={index * 0.1}
+                  className="h-full"
+                >
+                  <Glass
+                    role="article"
+                    interactive
+                    className="sami-glass-card flex h-full min-h-[250px] flex-col rounded-2xl p-6"
+                    style={{ borderRadius: 16 }}
+                  >
+                    <div className="mb-5 flex items-center justify-between">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
+                        <Icon size={21} />
+                      </span>
+                      <span className="text-sm font-semibold tracking-widest text-zinc-600">
+                        0{index + 1}
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-semibold text-white">
+                      {strength.title}
+                    </h3>
+                    <p className="mt-3 flex-1 text-sm leading-7 text-zinc-400">
+                      {strength.description}
+                    </p>
+                  </Glass>
                 </ScrollReveal>
               );
             })}
@@ -548,7 +585,11 @@ export default function HomepageSections() {
             />
             <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
               {posts.map((post, index) => (
-                <ScrollReveal key={post._id || post.slug} delay={index * 0.1} className="h-full">
+                <ScrollReveal
+                  key={post._id || post.slug}
+                  delay={index * 0.1}
+                  className="h-full"
+                >
                   <BlogCard post={post} />
                 </ScrollReveal>
               ))}
@@ -560,7 +601,21 @@ export default function HomepageSections() {
           </p>
         )}
         <div className="mt-9 flex justify-center">
-          <Glass interactive className="inline-flex rounded-full" style={{ borderRadius: 999 }}>
+          <Glass
+            interactive
+            className="sami-cta-glass inline-flex rounded-full"
+            style={{
+              borderRadius: 999,
+              "--lg-glass": "rgba(8, 13, 11, 0.38)",
+              "--lg-glass-depth": 0.55,
+              "--lg-glass-bend": 1.7,
+              "--lg-glass-dispersion": 1.25,
+              "--lg-glass-zoom": 1.18,
+              "--lg-blur": "0px",
+              "--lg-filter": "saturate(1.2)",
+              "--lg-rim-shine": 0.85,
+            }}
+          >
             <Link
               href="/blog"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
@@ -577,29 +632,29 @@ export default function HomepageSections() {
 export function HomepageCTA() {
   return (
     <ScrollReveal y={18}>
-    <section className="container mx-auto w-full pb-16 sm:pb-20">
-      <div className="relative overflow-hidden rounded-3xl border border-[var(--accent)] bg-[radial-gradient(ellipse_at_top_right,rgba(0,225,135,0.13),transparent_55%),linear-gradient(135deg,#111a14,#0c100e)] px-6 py-10 text-center sm:px-10 sm:py-14">
-        <div className="relative mx-auto max-w-2xl">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-            <Sparkles size={13} /> Have a project in mind?
-          </span>
-          <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl">
-            Let&apos;s build something
-            <span className="text-[var(--accent)]"> meaningful.</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-zinc-400 sm:text-base">
-            Have an idea, a question, or a project you would like to discuss?
-            I&apos;d be glad to hear about it.
-          </p>
-          <Link
-            href="/contact"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[#06110b] transition hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(0,225,135,0.2)]"
-          >
-            Get in touch <ArrowUpRight size={17} />
-          </Link>
+      <section className="container mx-auto w-full pb-16 sm:pb-20">
+        <div className="relative overflow-hidden rounded-3xl border border-[var(--accent)] bg-[radial-gradient(ellipse_at_top_right,rgba(0,225,135,0.13),transparent_55%),linear-gradient(135deg,#111a14,#0c100e)] px-6 py-10 text-center sm:px-10 sm:py-14">
+          <div className="relative mx-auto max-w-2xl">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+              <Sparkles size={13} /> Have a project in mind?
+            </span>
+            <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl">
+              Let&apos;s build something
+              <span className="text-[var(--accent)]"> meaningful.</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-zinc-400 sm:text-base">
+              Have an idea, a question, or a project you would like to discuss?
+              I&apos;d be glad to hear about it.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[#06110b] transition hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(0,225,135,0.2)]"
+            >
+              Get in touch <ArrowUpRight size={17} />
+            </Link>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     </ScrollReveal>
   );
 }
