@@ -554,7 +554,7 @@ export default function NewPostForm() {
                 <form onSubmit={handleSubmit} className="space-y-6">
 
                     {/* Hidden Editor Image Input */}
-                    <Input
+                    <input
                         ref={editorImageInputRef}
                         type="file"
                         accept="image/*"
@@ -773,7 +773,7 @@ export default function NewPostForm() {
                             Cover Image
                         </h2>
 
-                        <Input
+                        <input
                             ref={coverInputRef}
                             type="file"
                             accept="image/*"
