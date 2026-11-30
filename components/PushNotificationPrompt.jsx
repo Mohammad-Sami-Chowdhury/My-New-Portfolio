@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Bell, BellRing, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 function waitForActiveWorker(registration) {
   const worker =
@@ -195,7 +196,7 @@ export default function PushNotificationPrompt() {
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <h2 className="pt-0.5 text-sm font-semibold">Get updates from Sami Dev.</h2>
-            <button
+            <Button
               type="button"
               onClick={() => {
                 localStorage.setItem(PROMPT_DISMISS_KEY, String(Date.now()));
@@ -205,13 +206,13 @@ export default function PushNotificationPrompt() {
               className="rounded-md p-1 text-zinc-400 transition hover:bg-white/10 hover:text-white"
             >
               <X size={15} />
-            </button>
+            </Button>
           </div>
           <p className="mt-1 text-xs leading-5 text-zinc-400">
             Get notified when a new blog post or project is published.
           </p>
           {message && <p className="mt-2 text-xs text-amber-300">{message}</p>}
-          <button
+          <Button
             type="button"
             onClick={enableNotifications}
             disabled={busy}
@@ -219,7 +220,7 @@ export default function PushNotificationPrompt() {
           >
             <Bell size={14} />
             {busy ? "Enabling..." : "Enable Notifications"}
-          </button>
+          </Button>
         </div>
       </div>
     </aside>
