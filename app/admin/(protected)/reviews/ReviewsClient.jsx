@@ -15,6 +15,8 @@ import {
   X,
 } from "lucide-react";
 import ReviewImageField from "../../../../components/review/ReviewImageField";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 const emptyForm = {
   name: "",
@@ -173,7 +175,7 @@ export default function ReviewsClient() {
               reviews.
             </p>
           </div>
-          <button
+          <Button
             onClick={() => {
               resetForm();
               setShowForm(true);
@@ -181,7 +183,7 @@ export default function ReviewsClient() {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-black hover:bg-[var(--accent-hover)]"
           >
             <Plus size={18} /> Add Review
-          </button>
+          </Button>
         </div>
 
         <div className="mb-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -207,19 +209,19 @@ export default function ReviewsClient() {
               <h2 className="text-lg font-semibold">
                 {editingId ? "Edit Review" : "Add Review Manually"}
               </h2>
-              <button
+              <Button
                 type="button"
                 onClick={resetForm}
                 className="rounded-lg p-2 text-zinc-400 hover:bg-white/5 hover:text-white"
                 aria-label="Close form"
               >
                 <X size={19} />
-              </button>
+              </Button>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="space-y-2 text-sm text-zinc-300">
                 Reviewer name
-                <input
+                <Input
                   required
                   minLength={2}
                   maxLength={60}
@@ -244,7 +246,7 @@ export default function ReviewsClient() {
                   aria-label="Star rating"
                 >
                   {[1, 2, 3, 4, 5].map((n) => (
-                    <button
+                    <Button
                       key={n}
                       type="button"
                       role="radio"
@@ -264,7 +266,7 @@ export default function ReviewsClient() {
                             : "text-zinc-600 hover:text-amber-300"
                         }
                       />
-                    </button>
+                    </Button>
                   ))}
                   <span className="ml-2 text-xs text-zinc-400">
                     {form.rating}/5
@@ -299,7 +301,7 @@ export default function ReviewsClient() {
             </label>
             {!editingId && form.status === "approved" && (
               <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-4 text-sm text-zinc-200">
-                <input
+                <Input
                   type="checkbox"
                   checked={form.sendNotification}
                   onChange={(e) => setForm((current) => ({ ...current, sendNotification: e.target.checked }))}
@@ -312,7 +314,7 @@ export default function ReviewsClient() {
               </label>
             )}
             <div className="flex flex-col gap-3 sm:flex-row">
-              <button
+              <Button
                 disabled={saving}
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-sm font-bold text-black disabled:opacity-60"
               >
@@ -322,14 +324,14 @@ export default function ReviewsClient() {
                   <Check size={17} />
                 )}
                 {editingId ? "Save Changes" : "Add Review"}
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
                 onClick={resetForm}
                 className="rounded-xl border border-zinc-700 px-5 py-3 text-sm text-zinc-300 hover:bg-white/5"
               >
                 Cancel
-              </button>
+              </Button>
             </div>
           </form>
         )}
@@ -356,13 +358,13 @@ export default function ReviewsClient() {
               className={`${inputClass} pl-11`}
             />
           </div>
-          <button
+          <Button
             onClick={loadReviews}
             disabled={loading}
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-800 px-5 py-3 text-sm hover:bg-zinc-900 disabled:opacity-50"
           >
             <RefreshCw size={16} /> Refresh
-          </button>
+          </Button>
         </div>
 
         <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/50">
@@ -429,7 +431,7 @@ export default function ReviewsClient() {
                     {item.status !== "approved" && (
                       <div className="inline-flex items-center gap-2 rounded-lg border border-green-500/20 px-2 py-1.5">
                         <label className="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-300" title="Send push notification when approving">
-                          <input
+                          <Input
                             type="checkbox"
                             checked={Boolean(notifyOnApprove[item._id])}
                             onChange={(e) => setNotifyOnApprove((current) => ({ ...current, [item._id]: e.target.checked }))}
@@ -437,37 +439,37 @@ export default function ReviewsClient() {
                           />
                           <span>Notify</span>
                         </label>
-                        <button
+                        <Button
                           onClick={() => updateStatus(item._id, "approved", Boolean(notifyOnApprove[item._id]))}
                           title="Approve review"
                           className="inline-flex items-center gap-1.5 rounded-md bg-green-500/10 px-2 py-1 text-xs font-semibold text-green-400 hover:bg-green-500/20"
                         >
                           <Check size={15} /> Approve
-                        </button>
+                        </Button>
                       </div>
                     )}
                     {item.status !== "rejected" && (
-                      <button
+                      <Button
                         onClick={() => updateStatus(item._id, "rejected")}
                         title="Reject review"
                         className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/20 px-3 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/10"
                       >
                         <X size={15} /> Reject
-                      </button>
+                      </Button>
                     )}
-                    <button
+                    <Button
                       onClick={() => startEdit(item)}
                       className="rounded-lg border border-zinc-700 px-3 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/5"
                     >
                       Edit
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                       onClick={() => deleteReview(item._id)}
                       title="Delete review"
                       className="rounded-lg border border-red-500/20 p-2 text-red-400 hover:bg-red-500/10"
                     >
                       <Trash2 size={15} />
-                    </button>
+                    </Button>
                   </div>
                 </article>
               ))}
