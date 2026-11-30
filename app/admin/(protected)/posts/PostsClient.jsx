@@ -3,6 +3,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
 
 import {
@@ -185,23 +187,23 @@ export default function PostsClient() {
                             className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
                         />
 
-                        <input
+                        <Input
                             type="text"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search posts by title, slug or category..."
-                            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[var(--accent)]"
+                            className="w-full py-3 pl-11 pr-4 text-sm"
                         />
                     </div>
 
-                    <button
+                    <Button
                         onClick={fetchPosts}
                         disabled={loading}
                         className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50"
                     >
                         <RefreshCw size={16} />
                         Refresh
-                    </button>
+                    </Button>
                 </div>
 
                 {/* Error */}
@@ -307,7 +309,7 @@ export default function PostsClient() {
                                             </td>
 
                                             <td className="px-5 py-4">
-                                                <button
+                                                <Button
                                                     type="button"
                                                     onClick={() => toggleFeatured(post)}
                                                     disabled={updatingFeatured === post._id || (!post.featured && posts.filter((item) => item.featured).length >= 1)}
@@ -316,7 +318,7 @@ export default function PostsClient() {
                                                 >
                                                     {updatingFeatured === post._id ? <Loader2 size={14} className="animate-spin" /> : <span className={post.featured ? "text-amber-400" : "text-zinc-500"}>★</span>}
                                                     {post.featured ? "Selected" : "Select"}
-                                                </button>
+                                                </Button>
                                             </td>
 
                                             <td className="px-5 py-4 text-xs text-zinc-400">
@@ -327,7 +329,7 @@ export default function PostsClient() {
 
                                             <td className="px-5 py-4">
                                                 <div className="flex justify-end gap-2">
-                                                    <button
+                                                    <Button
                                                         onClick={() =>
                                                             router.push(
                                                                 `/admin/posts/${post._id}/edit`
@@ -337,9 +339,9 @@ export default function PostsClient() {
                                                         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-700 text-[var(--accent)] transition hover:bg-[var(--accent-hover)]/10"
                                                     >
                                                         <Edit3 size={16} />
-                                                    </button>
+                                                    </Button>
 
-                                                    <button
+                                                    <Button
                                                         onClick={() => handleDelete(post._id)}
                                                         disabled={deleting === post._id}
                                                         title="Delete post"
@@ -350,7 +352,7 @@ export default function PostsClient() {
                                                         ) : (
                                                             <Trash2 size={16} />
                                                         )}
-                                                    </button>
+                                                    </Button>
                                                 </div>
                                             </td>
                                         </tr>
