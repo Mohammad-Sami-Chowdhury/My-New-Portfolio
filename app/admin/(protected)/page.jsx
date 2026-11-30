@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 import {
   FileText,
   FolderKanban,
@@ -53,14 +54,14 @@ export default function AdminDashboard() {
             </p>
           </div>
 
-          <button
+          <Button
             onClick={handleLogout}
             disabled={loggingOut}
             className="flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm transition hover:border-red-500 hover:text-red-400 disabled:opacity-50"
           >
             <LogOut size={17} />
             {loggingOut ? "Logging out..." : "Logout"}
-          </button>
+          </Button>
         </header>
 
         {/* Overview */}
@@ -91,12 +92,12 @@ export default function AdminDashboard() {
               Create, edit and manage your articles.
             </p>
 
-            <button
+            <Button
               onClick={() => router.push("/admin/posts")}
               className="mt-4 text-sm font-semibold text-[var(--accent)] transition hover:text-[var(--accent-hover)]"
             >
               Manage Posts →
-            </button>
+            </Button>
           </div>
 
           {/* Projects Card */}
@@ -106,12 +107,12 @@ export default function AdminDashboard() {
             <p className="mt-2 text-sm text-gray-400">
               Create, edit and manage your portfolio projects.
             </p>
-            <button
+            <Button
               onClick={() => router.push("/admin/projects")}
               className="mt-4 text-sm font-semibold text-[var(--accent)] transition hover:text-[var(--accent-hover)]"
             >
               Manage Projects →
-            </button>
+            </Button>
           </div>
 
           {/* Reviews Card */}
@@ -121,12 +122,12 @@ export default function AdminDashboard() {
             <p className="mt-2 text-sm text-gray-400">
               Approve visitor reviews and manage your testimonials.
             </p>
-            <button
+            <Button
               onClick={() => router.push("/admin/reviews")}
               className="mt-4 text-sm font-semibold text-[var(--accent)] transition hover:text-[var(--accent-hover)]"
             >
               Manage Reviews →
-            </button>
+            </Button>
           </div>
 
           {/* Settings Card */}
@@ -153,40 +154,40 @@ export default function AdminDashboard() {
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
 
             {/* Create New Post */}
-            <button
+            <Button
               onClick={() => router.push("/admin/posts/new")}
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)] sm:w-auto sm:px-5"
             >
               <Plus size={19} />
               Create New Post
-            </button>
+            </Button>
 
             {/* Manage Projects */}
-            <button
+            <Button
               onClick={() => router.push("/admin/projects")}
               className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-4 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:w-auto sm:px-5"
             >
               <FolderKanban size={19} />
               Manage Projects
-            </button>
+            </Button>
 
             {/* Manage Reviews */}
-            <button
+            <Button
               onClick={() => router.push("/admin/reviews")}
               className="flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <MessageSquareQuote size={19} />
               Manage Reviews
-            </button>
+            </Button>
 
             {/* Manage Blog Posts */}
-            <button
+            <Button
               onClick={() => router.push("/admin/posts")}
               className="flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               <FileText size={19} />
               Manage Blog Posts
-            </button>
+            </Button>
 
           </div>
         </section>

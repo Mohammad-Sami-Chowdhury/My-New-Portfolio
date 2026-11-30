@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ResponsiveGlass as Glass } from "@/components/ResponsiveGlisse";
 import { Tabs, TabsContent, TabsTrigger, TabsList } from "@/components/ui/tabs";
 import {
   Tooltip,
@@ -321,20 +322,34 @@ const Resume = () => {
               </div>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-[#07110b] shadow-[0_8px_28px_rgba(0,225,135,0.18)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#25f3a0]"
-              >
-                <Download size={17} /> Download CV
-              </a>
-              <a
-                href="/contact"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-accent/[0.08]"
-              >
-                Contact Me <ArrowUpRight size={17} />
-              </a>
+              <Glass interactive className="sami-cta-glass inline-flex rounded-xl" style={{
+            borderRadius: 12,
+            "--lg-glass": "rgba(8, 13, 11, 0.38)",
+            "--lg-glass-depth": 0.55,
+            "--lg-glass-bend": 1.7,
+            "--lg-glass-dispersion": 1.25,
+            "--lg-glass-zoom": 1.18,
+            "--lg-blur": "0px",
+            "--lg-filter": "saturate(1.2)",
+            "--lg-rim-shine": 0.85,
+          }}>
+                <a
+                  href="/resume.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-accent/60 bg-transparent px-5 py-3 text-sm font-bold text-accent transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:text-white"
+                >
+                  <Download size={17} /> Download CV
+                </a>
+              </Glass>
+              <Glass interactive className="inline-flex rounded-xl" style={{ borderRadius: 12 }}>
+                <a
+                  href="/contact"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-transparent px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:text-accent"
+                >
+                  Contact Me <ArrowUpRight size={17} />
+                </a>
+              </Glass>
             </div>
           </div>
           <div className="relative z-10 mt-8 grid grid-cols-2 gap-3 border-t border-white/[0.08] pt-6 sm:grid-cols-3">

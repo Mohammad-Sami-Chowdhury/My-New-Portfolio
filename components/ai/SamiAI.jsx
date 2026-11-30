@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 
 import { Bot, Send, Plus, Sparkles, User, Loader2 } from "lucide-react";
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 
 const suggestions = [
   "Tell me about Sami",
@@ -228,14 +229,14 @@ export default function SamiAI() {
           </div>
         </div>
 
-        <button
+        <Button
           onClick={newChat}
           disabled={loading}
           className="flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-sm transition hover:border-accent disabled:opacity-40"
         >
           <Plus size={16} />
           New chat
-        </button>
+        </Button>
       </div>
 
       {/* Chat Messages */}
@@ -256,14 +257,14 @@ export default function SamiAI() {
 
             <div className="grid w-full max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
               {suggestions.map((item) => (
-                <button
+                <Button
                   key={item}
                   onClick={() => sendMessage(item)}
                   disabled={loading}
                   className="rounded-xl border border-white/10 p-4 text-left text-sm transition hover:border-accent/50 hover:bg-white/5"
                 >
                   {item}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
@@ -332,15 +333,16 @@ export default function SamiAI() {
         className="sticky bottom-0 mt-6 bg-[#080D0B] pt-3 sm:mt-8 sm:pt-4"
       >
         <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-white/10 p-2 focus-within:border-accent/60 sm:gap-3">
-          <input
+          <Input
+            type="text"
             value={input}
             onChange={(event) => setInput(event.target.value)}
             placeholder="Ask SamiAI anything..."
             disabled={loading}
-            className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm outline-none"
+            className="min-w-0 flex-1 border-0 bg-transparent px-3 py-2 text-sm outline-none"
           />
 
-          <button
+          <Button
             type="submit"
             disabled={!input.trim() || loading}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-black disabled:opacity-40 sm:h-11 sm:w-11"
@@ -350,7 +352,7 @@ export default function SamiAI() {
             ) : (
               <Send size={19} />
             )}
-          </button>
+          </Button>
         </div>
 
         <p className="mt-3 text-center text-xs text-white/30">

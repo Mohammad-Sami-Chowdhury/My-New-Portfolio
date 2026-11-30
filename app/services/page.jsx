@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ResponsiveGlass as Glass } from "@/components/ResponsiveGlisse";
 import { motion } from "framer-motion";
 import {
   ArrowDownRight,
@@ -69,9 +70,10 @@ function ServiceCard({ service }) {
   const Icon = service.icon;
 
   return (
-    <motion.article
+    <motion.div
       variants={cardVariants}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/5 sm:p-8"
+      className="h-full">
+      <Glass role="article" interactive className="sami-glass-card group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 sm:p-8" style={{ borderRadius: 24 }}
     >
       <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-accent/10 blur-3xl transition-opacity duration-500 group-hover:bg-accent/15" />
 
@@ -113,7 +115,8 @@ function ServiceCard({ service }) {
           <ArrowUpRight size={16} />
         </Link>
       </div>
-    </motion.article>
+    </Glass>
+    </motion.div>
   );
 }
 
@@ -176,13 +179,25 @@ export default function Services() {
                 for your next project.
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(0,225,135,0.2)]"
-            >
-              Let&apos;s Talk
-              <ArrowDownRight size={18} />
-            </Link>
+            <Glass interactive className="sami-cta-glass inline-flex shrink-0 rounded-full" style={{
+            borderRadius: 999,
+            "--lg-glass": "rgba(8, 13, 11, 0.38)",
+            "--lg-glass-depth": 0.55,
+            "--lg-glass-bend": 1.7,
+            "--lg-glass-dispersion": 1.25,
+            "--lg-glass-zoom": 1.18,
+            "--lg-blur": "0px",
+            "--lg-filter": "saturate(1.2)",
+            "--lg-rim-shine": 0.85,
+          }}>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-3 rounded-full border border-[var(--accent)]/60 bg-transparent px-6 py-3.5 text-sm font-semibold text-[var(--accent)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-white"
+              >
+                Let&apos;s Talk
+                <ArrowDownRight size={18} />
+              </Link>
+            </Glass>
           </div>
         </motion.div>
       </div>

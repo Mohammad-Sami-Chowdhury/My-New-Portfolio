@@ -1,5 +1,6 @@
 "use client";
 
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -534,13 +535,13 @@ export default function NewPostForm() {
                     <div className="mb-5 flex items-start justify-between gap-3 rounded-lg border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
                         <span>{error}</span>
 
-                        <button
+                        <Button
                             type="button"
                             onClick={() => setError("")}
                             aria-label="Dismiss error"
                         >
                             <X size={17} />
-                        </button>
+                        </Button>
                     </div>
                 )}
 
@@ -624,7 +625,7 @@ export default function NewPostForm() {
                                 </div>
                             </div>
 
-                            <button
+                            <Button
                                 type="button"
                                 onClick={handleAIGenerate}
                                 disabled={generating || !aiTopic.trim() || !editor}
@@ -641,7 +642,7 @@ export default function NewPostForm() {
                                         Generate Blog & Cover with AI
                                     </>
                                 )}
-                            </button>
+                            </Button>
                         </div>
 
                         <p className="text-xs leading-relaxed text-gray-500">
@@ -660,7 +661,7 @@ export default function NewPostForm() {
                                 Post Title *
                             </label>
 
-                            <input
+                            <Input
                                 name="title"
                                 value={form.title}
                                 onChange={handleChange}
@@ -676,7 +677,7 @@ export default function NewPostForm() {
                                 Slug *
                             </label>
 
-                            <input
+                            <Input
                                 name="slug"
                                 value={form.slug}
                                 onChange={handleSlugChange}
@@ -713,7 +714,7 @@ export default function NewPostForm() {
                                     Category *
                                 </label>
 
-                                <input
+                                <Input
                                     name="category"
                                     value={form.category}
                                     onChange={handleChange}
@@ -728,7 +729,7 @@ export default function NewPostForm() {
                                     Tags
                                 </label>
 
-                                <input
+                                <Input
                                     name="tags"
                                     value={form.tags}
                                     onChange={handleChange}
@@ -747,7 +748,7 @@ export default function NewPostForm() {
                                 Reading Time (Minutes) *
                             </label>
 
-                            <input
+                            <Input
                                 type="number"
                                 name="readingTime"
                                 value={form.readingTime}
@@ -781,7 +782,7 @@ export default function NewPostForm() {
                         />
 
                         {!form.coverImageUrl ? (
-                            <button
+                            <Button
                                 type="button"
                                 onClick={() => coverInputRef.current?.click()}
                                 disabled={uploadingCover}
@@ -814,7 +815,7 @@ export default function NewPostForm() {
                                         </span>
                                     </>
                                 )}
-                            </button>
+                            </Button>
                         ) : (
 
                             <div className="relative overflow-hidden rounded-xl border border-white/10">
@@ -829,14 +830,14 @@ export default function NewPostForm() {
                                     />
                                 </div>
 
-                                <button
+                                <Button
                                     type="button"
                                     onClick={removeCoverImage}
                                     className="absolute right-3 top-3 flex items-center gap-2 rounded-lg bg-black/80 px-3 py-2 text-sm text-white transition hover:bg-red-600"
                                 >
                                     <X size={16} />
                                     Remove
-                                </button>
+                                </Button>
                             </div>
 
                         )}
@@ -845,7 +846,7 @@ export default function NewPostForm() {
                             <label className="mb-2 block text-sm font-medium">
                                 Or paste an Image URL
                             </label>
-                            <input
+                            <Input
                                 type="url"
                                 name="coverImageUrl"
                                 value={form.coverImageUrl}
@@ -863,7 +864,7 @@ export default function NewPostForm() {
                                 Image Alt Text
                             </label>
 
-                            <input
+                            <Input
                                 name="coverImageAlt"
                                 value={form.coverImageAlt}
                                 onChange={handleChange}
@@ -1043,7 +1044,7 @@ export default function NewPostForm() {
                         </div>
 
                         <label className="flex cursor-pointer items-center gap-3 text-sm">
-                            <input
+                            <Input
                                 type="checkbox"
                                 name="featured"
                                 checked={form.featured}
@@ -1055,7 +1056,7 @@ export default function NewPostForm() {
                         </label>
 
                         <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-4 text-sm">
-                            <input type="checkbox" name="sendNotification" checked={form.sendNotification} onChange={handleChange} className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+                            <Input type="checkbox" name="sendNotification" checked={form.sendNotification} onChange={handleChange} className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
                             <span>
                                 <span className="block font-medium text-white">Send push notification to subscribers</span>
                                 <span className="mt-1 block text-xs leading-5 text-gray-400">Only sends when this post is published. Leave unchecked to publish silently.</span>
@@ -1074,7 +1075,7 @@ export default function NewPostForm() {
                                 SEO Title
                             </label>
 
-                            <input
+                            <Input
                                 name="seoTitle"
                                 value={form.seoTitle}
                                 onChange={handleChange}
@@ -1102,7 +1103,7 @@ export default function NewPostForm() {
                             <label className="mb-2 block text-sm font-medium">
                                 SEO Keywords
                             </label>
-                            <input
+                            <Input
                                 name="seoKeywords"
                                 value={form.seoKeywords}
                                 onChange={handleChange}
@@ -1116,7 +1117,7 @@ export default function NewPostForm() {
                     {/* Submit Buttons */}
                     <div className="flex flex-col gap-3 pb-10 sm:flex-row sm:flex-wrap">
 
-                        <button
+                        <Button
                             type="submit"
                             disabled={
                                 saving ||
@@ -1137,7 +1138,7 @@ export default function NewPostForm() {
                                     Create Post
                                 </>
                             )}
-                        </button>
+                        </Button>
 
                         <Link
                             href="/admin/posts"
@@ -1162,7 +1163,7 @@ function ToolbarButton({
     label,
 }) {
     return (
-        <button
+        <Button
             type="button"
             title={label}
             aria-label={label}
@@ -1176,6 +1177,6 @@ function ToolbarButton({
             }`}
         >
             {children}
-        </button>
+        </Button>
     );
 }

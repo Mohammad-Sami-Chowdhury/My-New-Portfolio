@@ -11,6 +11,7 @@ import Link from "next/link";
 import { ArrowLeft, Loader2, Save, X, Bold, Italic, Underline as UnderlineIcon, Heading1, Heading2, List, ListOrdered, Image as ImageIcon, Link as LinkIcon, Quote, Undo, Redo } from "lucide-react";
 import { uploadToCloudinary } from "../../../lib/uploadToCloudinary";
 import Image from "next/image";
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 
 const initialState = {
   title: "",
@@ -38,6 +39,7 @@ export default function ProjectForm({ projectId }) {
   const [form, setForm] = useState(initialState);
   const [initialDescription, setInitialDescription] = useState("");
   const editorImageInputRef = useRef(null);
+  const coverImageInputRef = useRef(null);
   const [uploadingEditorImage, setUploadingEditorImage] = useState(false);
   const editor = useEditor({
     extensions: [
@@ -270,8 +272,8 @@ export default function ProjectForm({ projectId }) {
 
           <div className="border-t border-zinc-800 pt-6">
             <h2 className="mb-4 font-semibold">Project Cover Image</h2>
-            <label className="mb-2 block text-sm font-medium text-zinc-300">Upload image (max 5 MB)</label>
             <input
+              ref={coverImageInputRef}
               type="file"
               accept="image/*"
               disabled={uploading}
@@ -295,10 +297,9 @@ export default function ProjectForm({ projectId }) {
                   event.target.value = "";
                 }
               }}
-              className="block w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-[var(--accent)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+              className="hidden"
             />
-            {uploading && <p className="mt-2 text-sm text-[var(--accent)]">Uploading image...</p>}
-            {form.imageUrl && (
+            {form.imageUrl ? (
               <div className="relative mt-4">
                 <Image
                   src={form.imageUrl}
@@ -307,8 +308,43 @@ export default function ProjectForm({ projectId }) {
                   height={800}
                   className="max-h-64 w-full rounded-xl border border-zinc-700 object-contain"
                 />
-                <button type="button" onClick={() => setForm((previous) => ({ ...previous, imageUrl: "", imagePublicId: "" }))} className="absolute right-3 top-3 rounded-lg bg-black/80 p-2 text-white hover:bg-red-600" aria-label="Remove image"><X size={16} /></button>
+                <Button
+                  type="button"
+                  onClick={() => setForm((previous) => ({ ...previous, imageUrl: "", imagePublicId: "" }))}
+                  className="absolute right-3 top-3 rounded-lg bg-black/80 p-2 text-white hover:bg-red-600"
+                  aria-label="Remove image"
+                >
+                  <X size={16} />
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() => coverImageInputRef.current?.click()}
+                  disabled={uploading}
+                  className="mt-3 inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-4 py-2 text-sm transition hover:border-[var(--accent)] disabled:opacity-50"
+                >
+                  <ImageIcon size={16} /> Change Image
+                </Button>
               </div>
+            ) : (
+              <Button
+                type="button"
+                onClick={() => coverImageInputRef.current?.click()}
+                disabled={uploading}
+                className="flex min-h-48 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-zinc-700 bg-zinc-950 p-6 text-center transition hover:border-[var(--accent)] disabled:opacity-50"
+              >
+                {uploading ? (
+                  <>
+                    <Loader2 size={32} className="mb-3 animate-spin text-[var(--accent)]" />
+                    <span className="text-sm text-zinc-300">Uploading image...</span>
+                  </>
+                ) : (
+                  <>
+                    <ImageIcon size={32} className="mb-3 text-[var(--accent)]" />
+                    <span className="font-medium">Click to upload project cover</span>
+                    <span className="mt-2 text-xs text-zinc-500">PNG, JPG, WEBP (Maximum 5 MB)</span>
+                  </>
+                )}
+              </Button>
             )}
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <Field label="Image URL (or paste external URL)" name="imageUrl" value={form.imageUrl} onChange={updateField} placeholder="https://..." />
@@ -355,7 +391,7 @@ export default function ProjectForm({ projectId }) {
             </div>
             <div>
               <label htmlFor="seoKeywords" className="mb-2 block text-sm font-medium text-zinc-300">SEO Keywords</label>
-              <input id="seoKeywords" name="seoKeywords" value={form.seoKeywords} onChange={updateField} placeholder="Next.js, web development, portfolio" className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
+              <Input id="seoKeywords" name="seoKeywords" value={form.seoKeywords} onChange={updateField} placeholder="Next.js, web development, portfolio" className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
               <p className="mt-1 text-xs text-zinc-500">Separate keywords with commas.</p>
             </div>
           </section>
@@ -393,10 +429,10 @@ export default function ProjectForm({ projectId }) {
 
           <div className="flex flex-col-reverse gap-3 border-t border-zinc-800 pt-6 sm:flex-row sm:justify-end">
             <Link href="/admin/projects" className="rounded-xl border border-zinc-700 px-5 py-3 text-center text-sm font-semibold transition hover:bg-zinc-800">Cancel</Link>
-            <button type="submit" disabled={saving || uploading || uploadingEditorImage || !editor} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)] disabled:opacity-50">
+            <Button type="submit" disabled={saving || uploading || uploadingEditorImage || !editor} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold transition hover:bg-[var(--accent-hover)] disabled:opacity-50">
               {saving ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
               {saving ? "Saving..." : isEditing ? "Update Project" : "Create Project"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>
@@ -406,10 +442,10 @@ export default function ProjectForm({ projectId }) {
 
 function ToolbarButton({ children, onClick, active = false, disabled = false, label }) {
   return (
-    <button type="button" title={label} aria-label={label} disabled={disabled} onMouseDown={(event) => event.preventDefault()} onClick={onClick}
+    <Button type="button" title={label} aria-label={label} disabled={disabled} onMouseDown={(event) => event.preventDefault()} onClick={onClick}
       className={`rounded-lg border p-2 transition disabled:cursor-not-allowed disabled:opacity-40 ${active ? "border-[var(--accent)] text-[var(--accent)]" : "border-zinc-700 text-zinc-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"}`}>
       {children}
-    </button>
+    </Button>
   );
 }
 
@@ -417,7 +453,7 @@ function Field({ label, ...props }) {
   return (
     <div>
       <label htmlFor={props.name} className="mb-2 block text-sm font-medium text-zinc-300">{label}</label>
-      <input id={props.name} {...props} className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
+      <Input id={props.name} {...props} className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
     </div>
   );
 }

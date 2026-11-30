@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ImagePlus, Loader2, Link2, Upload, X } from "lucide-react";
 import { uploadToCloudinary } from "../../app/lib/uploadToCloudinary";
 import Image from "next/image";
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 
 export default function ReviewImageField({
   value,
@@ -90,7 +91,7 @@ export default function ReviewImageField({
           )}
         </div>
         <div className="flex flex-wrap gap-2">
-          <button
+          <Button
             type="button"
             onClick={() => fileRef.current?.click()}
             disabled={uploading}
@@ -102,15 +103,15 @@ export default function ReviewImageField({
               <Upload size={16} />
             )}
             {uploading ? "Uploading..." : "Upload image"}
-          </button>
+          </Button>
           {value && (
-            <button
+            <Button
               type="button"
               onClick={handleRemove}
               className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-sm text-zinc-400 hover:text-red-300"
             >
               <X size={15} /> Remove
-            </button>
+            </Button>
           )}
         </div>
         <input
@@ -126,13 +127,13 @@ export default function ReviewImageField({
           size={16}
           className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
         />
-        <input
+        <Input
           type="url"
           value={value}
           onChange={(event) => onChange(event.target.value)}
           required
           placeholder="Or paste image URL (https://...)"
-          className={`w-full rounded-xl border border-white/10 bg-[#111713] py-3 pl-10 pr-4 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-[var(--accent)] ${inputClass}`}
+          className={`w-full py-3 pl-10 pr-4 text-sm text-white placeholder:text-zinc-600 ${inputClass}`}
         />
       </div>
       <p className="text-xs text-zinc-500">

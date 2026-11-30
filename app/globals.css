@@ -1,3 +1,4 @@
+@import "glisse/styles.css" screen and (min-width: 1280px);
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,6 +13,11 @@
   --accent: #00E187;
   --accent-rgb: 0 225 135;
   --accent-hover: #00c978;
+  --lg-fill: var(--accent);
+  --lg-glass: rgba(255,255,255,.075);
+  --lg-foreground: var(--foreground);
+  --lg-on: var(--accent);
+  --lg-destructive: #fb7185;
 }
 * { box-sizing: border-box; }
 html, body { width: 100%; max-width: 100%; overflow-x: clip; }
@@ -92,10 +98,7 @@ img, video, canvas, svg { max-width: 100%; }
   min-height: 174px;
   flex: 0 0 auto;
   padding: 1.25rem;
-  border: 1px solid rgba(255,255,255,.09);
   border-radius: 1rem;
-  background: linear-gradient(145deg, rgba(30,35,32,.96), rgba(17,23,19,.96));
-  box-shadow: 0 12px 35px rgba(0,0,0,.16);
 }
 @keyframes review-marquee-left {
   from { transform: translate3d(0, 0, 0); }
@@ -193,4 +196,345 @@ img, video, canvas, svg { max-width: 100%; }
 .vcard-footer {
   background: color-mix(in srgb, var(--surface) 75%, transparent);
   border-color: var(--border);
+}
+
+/* Shared liquid-glass surfaces: cards, navigation and menus */
+@layer components {
+  :where(nav, [role="menu"], [role="dialog"], .review-marquee-card, .theme-surface, .theme-surface-soft) {
+    background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 75%, white 12%);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    box-shadow: 0 8px 32px rgba(0,0,0,.18);
+  }
+  :where([role="menuitem"], nav a) {
+    transition: background-color .2s ease, color .2s ease;
+  }
+  :where([role="menuitem"], nav a):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  :where([role="menuitem"], nav a):hover {
+    background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(nav, [role="menu"], [role="dialog"]) { transition: none !important; }
+}
+
+/* Glisse: preserve the existing Sami palette and component geometry */
+.sami-navbar-glass {
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  box-shadow: 0 8px 32px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.sami-glisse-button {
+  border: 1px solid color-mix(in srgb, var(--accent) 52%, var(--border));
+  border-radius: 999px;
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  padding-inline: 1.25rem;
+  min-height: 40px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.16);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.sami-glisse-button[data-variant="filled"] { color: #06110b; }
+.sami-glisse-button:hover {
+  border-color: color-mix(in srgb, var(--accent) 72%, white 10%);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.sami-glisse-button:active { transform: scale(.98); }
+.sami-glisse-input {
+  width: 100%;
+  min-height: 48px;
+  border-radius: .75rem;
+  color: var(--foreground);
+  font: inherit;
+}
+.sami-glass-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, white 12%);
+  background: color-mix(in srgb, var(--surface) 52%, transparent);
+  box-shadow: 0 12px 34px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.08);
+  transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .sami-glass-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+    box-shadow: 0 18px 42px rgba(0,0,0,.22), 0 0 26px color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+}
+
+/* Polish desktop Glisse navigation and improve CV button contrast */
+.sami-desktop-tabbar {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+.sami-desktop-tabbar:focus,
+.sami-desktop-tabbar:focus-visible {
+  outline: none !important;
+}
+
+.sami-download-cv {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.sami-download-cv svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+
+
+/* The shared glass-surface rule must not draw a square frame around the nav wrapper. */
+.sami-nav-wrapper {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  outline: none !important;
+}
+
+
+/* A Glass wrapper is only used for custom Slot children; native Glisse
+   buttons and inputs render their own refractive glass without extra wrappers. */
+.sami-glass-button-shell {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 52%, var(--border));
+  border-radius: 999px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.sami-glass-button-shell > button,
+.sami-glass-button-shell > a {
+  position: relative;
+  width: 100%;
+  min-height: inherit;
+  border: 0 !important;
+  border-radius: inherit;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.sami-glass-button-shell:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Shared refractive panel for the floating accent picker. Do not clip the
+   Glisse lens: its filter needs to render beyond the panel's edge. */
+.sami-accent-glass-panel {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--border) 72%, transparent);
+}
+.sami-accent-glass-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.sami-glass-button-shell {
+  width: fit-content;
+}
+
+
+/* Prevent touch devices' sticky hover state from looking like a selected route. */
+@media (hover: none), (pointer: coarse) {
+  .sami-mobile-menu [role="menuitem"]:not(.lg-menu-item):hover {
+    background-color: transparent !important;
+  }
+}
+
+/* Lightweight mobile presentation: keep the desktop Glisse treatment intact. */
+@media (max-width: 1279px) {
+  :where(nav, [role="menu"], [role="dialog"], .review-marquee-card, .theme-surface, .theme-surface-soft),
+  .sami-navbar-glass,
+  .sami-glass-card,
+  .sami-cta-glass,
+  .sami-glass-button-shell,
+  .sami-accent-glass-panel,
+  .sami-accent-glass-surface,
+  .sami-accent-button-glass {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+  }
+
+  .sami-navbar-glass,
+  .sami-glass-card,
+  .review-marquee-card,
+  .sami-cta-glass,
+  .sami-glass-button-shell,
+  .sami-accent-glass-panel,
+  .sami-accent-button-glass {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .14) !important;
+  }
+
+  .sami-glass-card,
+  .sami-cta-glass,
+  .sami-glass-button-shell,
+  .sami-accent-button-glass {
+    transition: none !important;
+  }
+
+  .review-marquee-track {
+    animation-play-state: running;
+    will-change: transform;
+  }
+
+  .review-marquee-mask {
+    overflow: hidden;
+  }
+
+  .review-marquee-group {
+    min-width: 100vw;
+  }
+}
+
+@media (max-width: 767px) {
+  .sami-navbar-glass {
+    background: rgba(12, 18, 15, .96) !important;
+  }
+
+  .sami-glass-card,
+  .review-marquee-card,
+  .sami-accent-glass-panel {
+    background: #151b17 !important;
+  }
+
+  .sami-cta-glass,
+  .sami-glass-button-shell,
+  .sami-accent-button-glass {
+    background: rgba(255, 255, 255, .045) !important;
+  }
+}
+
+
+/* Keep Glisse's morphing menu, but reduce the costly moving refraction on touch screens. */
+@media (max-width: 1279px) {
+  .sami-mobile-menu .lg-menu-surface.lg-glass {
+    --lg-glass-bend: 0;
+    --lg-blur: 6px;
+  }
+
+  /* Avoid animating a blur filter over every menu row on touch devices. */
+  .sami-mobile-menu .lg-menu-content {
+    filter: none !important;
+    will-change: transform, opacity;
+  }
+
+  .sami-mobile-menu .lg-menu-surface {
+    will-change: transform, opacity;
+  }
+
+  /* Neutral gray selection for the current route; no accent-color tick. */
+  .sami-mobile-menu .lg-menu-item:has(.sami-mobile-menu-active) {
+    background: rgba(255, 255, 255, .105) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .075);
+    border-radius: 12px;
+  }
+
+  .sami-mobile-menu .lg-menu-item:has(.sami-mobile-menu-active):hover {
+    background: rgba(255, 255, 255, .105) !important;
+  }
+}
+
+/* Responsive Glisse boundary: mobile/tablet use native, lightweight controls. */
+@media (max-width: 1279px) {
+  .sami-mobile-glisse-surface {
+    background-color: #151b17 !important;
+    border: 1px solid rgba(255, 255, 255, .09) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .sami-navbar-glass.sami-mobile-glisse-surface {
+    background-color: #0c120f !important;
+    border-color: rgba(255, 255, 255, .1) !important;
+  }
+
+  .sami-accent-button-glass.sami-mobile-glisse-surface {
+    background-color: color-mix(in srgb, var(--accent) 18%, #151b17) !important;
+  }
+
+  .sami-mobile-glisse-button {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    transition: none !important;
+    cursor: pointer;
+  }
+
+  .sami-mobile-glisse-button:not([class*="bg-"]) {
+    background: rgba(255, 255, 255, .045);
+  }
+
+  .sami-mobile-glisse-button:not([class*="text-"]) {
+    color: inherit;
+  }
+
+  .sami-mobile-glisse-button:not([class*="border-"]) {
+    border: 1px solid rgba(255, 255, 255, .12);
+  }
+
+  .sami-mobile-glisse-button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+  }
+
+  .sami-download-cv.sami-mobile-glisse-button {
+    min-height: 48px;
+    padding: .75rem 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 72%, white 8%);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 18%, #101713);
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .sami-download-cv.sami-mobile-glisse-button svg {
+    flex: 0 0 auto;
+    color: #fff !important;
+    stroke: #fff !important;
+  }
+
+  .sami-mobile-glisse-input {
+    display: block;
+    width: 100%;
+    color: var(--foreground);
+    background: #101713;
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    outline-color: var(--accent);
+  }
+
+  [data-glisse-backdrop] {
+    display: none !important;
+  }
 }

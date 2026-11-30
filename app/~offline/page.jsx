@@ -1,6 +1,7 @@
 "use client";
 
 import { RefreshCw, WifiOff } from "lucide-react";
+import { Button } from "glisse";
 
 export default function OfflinePage() {
   const handleRetry = () => {
@@ -48,7 +49,7 @@ export default function OfflinePage() {
           Check your connection and try again.
         </p>
 
-        <button
+        <Button
           type="button"
           onClick={handleRetry}
           className="inline-flex items-center gap-2 rounded-xl px-6 py-3 font-semibold transition-colors hover:bg-zinc-300 focus:outline-none focus:ring-2 focus:ring-zinc-400 focus:ring-offset-2"
@@ -60,7 +61,7 @@ export default function OfflinePage() {
         >
           <RefreshCw size={18} />
           Try Again
-        </button>
+        </Button>
 
         <p className="mt-8 text-sm" style={{ color: "#71717A" }}>
           Sami Dev. · Offline Mode

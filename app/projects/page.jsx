@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ResponsiveGlass as Glass, ResponsiveSearchField as SearchField, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -29,12 +30,13 @@ function ProjectCard({ project, index, reduceMotion }) {
   const technologies = (project.techStack || []).slice(0, 4);
 
   return (
-    <motion.article
+    <motion.div
       initial={reduceMotion ? false : { opacity: 0, y: 22 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, delay: Math.min(index % 3, 2) * 0.07 }}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-accent/20 bg-white/[0.025] transition-colors duration-300 hover:border-accent/50 hover:bg-accent/[0.025]"
+      className="h-full">
+      <Glass role="article" interactive className="sami-glass-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl" style={{ borderRadius: 16 }}
     >
       <Link
         href={`/projects/${project.slug}`}
@@ -142,7 +144,8 @@ function ProjectCard({ project, index, reduceMotion }) {
           </div>
         </div>
       </div>
-    </motion.article>
+    </Glass>
+    </motion.div>
   );
 }
 
@@ -291,8 +294,7 @@ export default function ProjectsPage() {
             </div>
 
             <label className="relative block w-full lg:max-w-sm">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/35" />
-              <input
+              <SearchField
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -300,16 +302,6 @@ export default function ProjectsPage() {
                 aria-label="Search projects or technologies"
                 className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.035] pl-11 pr-11 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-accent/50 focus:ring-2 focus:ring-accent/10"
               />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => setSearch("")}
-                  aria-label="Clear search"
-                  className="absolute right-3 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-white/45 transition hover:bg-white/10 hover:text-white"
-                >
-                  <X size={15} />
-                </button>
-              )}
             </label>
           </div>
 
@@ -317,7 +309,7 @@ export default function ProjectsPage() {
             {["All", ...categories].map((category) => {
               const active = activeCategory === category;
               return (
-                <button
+                <Button
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
@@ -329,7 +321,7 @@ export default function ProjectsPage() {
                   }`}
                 >
                   {category}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -443,13 +435,13 @@ export default function ProjectsPage() {
               <p className="mt-3 text-sm leading-relaxed text-white/50">
                 {error}
               </p>
-              <button
+              <Button
                 type="button"
                 onClick={() => loadProjects()}
                 className="mt-5 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-[#06130d] transition hover:brightness-95"
               >
                 Try again
-              </button>
+              </Button>
             </div>
           ) : loading ? (
             <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -477,7 +469,7 @@ export default function ProjectsPage() {
               <p className="mt-2 text-sm text-white/45">
                 Try another keyword or choose a different category.
               </p>
-              <button
+              <Button
                 type="button"
                 onClick={() => {
                   setSearch("");
@@ -486,7 +478,7 @@ export default function ProjectsPage() {
                 className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
               >
                 Clear filters <ArrowRight size={15} />
-              </button>
+              </Button>
             </div>
           )}
         </section>
@@ -504,12 +496,24 @@ export default function ProjectsPage() {
                 Have a project in mind? I’d be happy to hear about it.
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-[#06130d] transition hover:-translate-y-0.5 hover:brightness-95"
-            >
-              Let’s talk <ArrowUpRight size={17} />
-            </Link>
+            <Glass interactive className="sami-cta-glass inline-flex shrink-0 rounded-xl" style={{
+            borderRadius: 12,
+            "--lg-glass": "rgba(8, 13, 11, 0.38)",
+            "--lg-glass-depth": 0.55,
+            "--lg-glass-bend": 1.7,
+            "--lg-glass-dispersion": 1.25,
+            "--lg-glass-zoom": 1.18,
+            "--lg-blur": "0px",
+            "--lg-filter": "saturate(1.2)",
+            "--lg-rim-shine": 0.85,
+          }}>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-accent/60 bg-transparent px-5 py-3 text-sm font-bold text-accent transition hover:-translate-y-0.5 hover:border-accent hover:text-white"
+              >
+                Let’s talk <ArrowUpRight size={17} />
+              </Link>
+            </Glass>
           </div>
         </section>
       </div>

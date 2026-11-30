@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ResponsiveGlass as Glass } from "@/components/ResponsiveGlisse";
 import { BadgeCheck, MessageSquareQuote, Star } from "lucide-react";
 
 function ReviewCard({ review }) {
   return (
-    <article className="review-marquee-card">
+    <Glass role="article" className="review-marquee-card" style={{ borderRadius: 16 }}>
       <div className="flex items-center gap-3">
         <div className="relative h-12 w-12 shrink-0">
           <Image
@@ -52,7 +53,7 @@ function ReviewCard({ review }) {
       <p className="mt-3 whitespace-normal break-words text-sm leading-7 text-zinc-300">
         “{review.review}”
       </p>
-    </article>
+    </Glass>
   );
 }
 
@@ -83,7 +84,7 @@ function MarqueeRow({ reviews, reverse = false }) {
 
 function ReviewSkeletonCard() {
   return (
-    <article className="review-marquee-card animate-pulse" aria-hidden="true">
+    <Glass className="review-marquee-card animate-pulse" aria-hidden="true" style={{ borderRadius: 16 }}>
       <div className="flex items-center gap-3">
         <div className="h-12 w-12 shrink-0 rounded-full bg-white/10" />
         <div className="flex-1 space-y-2">
@@ -101,7 +102,7 @@ function ReviewSkeletonCard() {
         <div className="h-2.5 w-11/12 rounded bg-white/10" />
         <div className="h-2.5 w-2/3 rounded bg-white/10" />
       </div>
-    </article>
+    </Glass>
   );
 }
 
@@ -179,12 +180,24 @@ export default function ReviewsSection() {
         )}
       </div>
       <div className="container mx-auto mt-9 flex justify-center">
-        <Link
-          href="/reviews"
-          className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-        >
-          Share Your Review
-        </Link>
+        <Glass interactive className="sami-cta-glass inline-flex rounded-full" style={{
+            borderRadius: 999,
+            "--lg-glass": "rgba(8, 13, 11, 0.38)",
+            "--lg-glass-depth": 0.55,
+            "--lg-glass-bend": 1.7,
+            "--lg-glass-dispersion": 1.25,
+            "--lg-glass-zoom": 1.18,
+            "--lg-blur": "0px",
+            "--lg-filter": "saturate(1.2)",
+            "--lg-rim-shine": 0.85,
+          }}>
+          <Link
+            href="/reviews"
+            className="inline-flex items-center justify-center rounded-full border border-white/20 bg-transparent px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            Share Your Review
+          </Link>
+        </Glass>
       </div>
     </section>
   );

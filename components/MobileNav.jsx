@@ -1,10 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-
-import { CiMenuFries } from "react-icons/ci";
+import { usePathname, useRouter } from "next/navigation";
 import {
   HiHome,
   HiDocumentText,
@@ -13,9 +9,9 @@ import {
   HiBookOpen,
   HiMail,
   HiSparkles,
+  HiDotsVertical,
 } from "react-icons/hi";
-
-import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
+import { ResponsiveMenu } from "./ResponsiveGlisse";
 
 const links = [
   { name: "Home", path: "/", icon: HiHome },
@@ -32,66 +28,36 @@ const isActiveLink = (pathname, path) => {
   return pathname === path || pathname.startsWith(`${path}/`);
 };
 
-const MobileNav = () => {
+export default function MobileNav() {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
 
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
+  const items = links.map(({ name, path, icon: Icon }) => {
+    const active = isActiveLink(pathname, path);
+
+    return {
+      icon: <Icon />,
+      label: (
+        <span
+          className={`sami-mobile-menu-label flex w-full items-center justify-between gap-3 ${active ? "sami-mobile-menu-active" : ""}`}
+        >
+          <span>{name}</span>
+        </span>
+      ),
+      onSelect: () => {
+        if (pathname !== path) router.push(path);
+      },
+    };
+  });
 
   return (
-    <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border)] text-accent transition-colors hover:bg-white/5">
-        <CiMenuFries className="text-[28px]" />
-      </SheetTrigger>
-
-      <SheetContent className="!bottom-auto !left-auto !right-0 !top-1/2 !h-[min(85dvh,720px)] !max-h-[85dvh] !w-[min(85vw,380px)] !max-w-[380px] !-translate-y-1/2 overflow-y-auto rounded-l-3xl rounded-r-none border border-r-0 border-[var(--border)] bg-[var(--page-bg)] px-5 pb-6 pt-16 text-[var(--foreground)] shadow-2xl">
-        <div>
-          <Link
-            href="/"
-            onClick={() => setIsOpen(false)}
-            className="text-3xl font-semibold tracking-tight"
-          >
-            Sami Dev<span className="text-accent">.</span>
-          </Link>
-
-          <p className="mt-2 mb-4 text-sm opacity-60">Explore my portfolio</p>
-        </div>
-
-        <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
-          {links.map(({ name, path, icon: Icon }) => {
-            const active = isActiveLink(pathname, path);
-
-            return (
-              <Link
-                key={path}
-                href={path}
-                onClick={() => setIsOpen(false)}
-                aria-current={active ? "page" : undefined}
-                className={`group flex min-h-12 items-center gap-4 rounded-xl border px-4 py-3 font-medium transition-all duration-200 ${
-                  active
-                    ? "border-accent bg-accent text-black"
-                    : "border-transparent hover:border-[var(--border)] hover:bg-white/5 hover:text-accent"
-                }`}
-              >
-                <Icon
-                  size={21}
-                  className="shrink-0 transition-transform duration-200 group-hover:scale-110"
-                />
-
-                <span>{name}</span>
-
-                {active && (
-                  <span className="ml-auto size-2 rounded-full bg-black" />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-      </SheetContent>
-    </Sheet>
+    <div className="sami-mobile-menu relative flex items-center justify-center">
+      <ResponsiveMenu
+        aria-label="Main navigation"
+        icon={<HiDotsVertical />}
+        items={items}
+        align="end"
+      />
+    </div>
   );
-};
-
-export default MobileNav;
+}

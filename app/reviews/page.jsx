@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Loader2, Star } from "lucide-react";
 import ReviewImageField from "../../components/review/ReviewImageField";
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 
 const initialForm = { name: "", imageUrl: "", rating: 5, review: "" };
 
@@ -62,7 +63,7 @@ export default function ReviewsPage() {
         <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-white/10 bg-[#111713] p-5 shadow-2xl shadow-black/20 sm:p-8">
           <div>
             <label htmlFor="review-name" className="mb-2 block text-sm font-medium text-zinc-300">Your name</label>
-            <input id="review-name" name="name" value={form.name} onChange={updateField} required minLength={2} maxLength={60} placeholder="Enter your full name" className={inputClass} />
+            <Input id="review-name" name="name" value={form.name} onChange={updateField} required minLength={2} maxLength={60} placeholder="Enter your full name" className={inputClass} />
           </div>
 
           <ReviewImageField value={form.imageUrl} onChange={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))} uploadEndpoint="/api/reviews/uploads/signature" />
@@ -71,7 +72,7 @@ export default function ReviewsPage() {
             <span className="mb-3 block text-sm font-medium text-zinc-300">Your rating</span>
             <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Star rating">
               {[1, 2, 3, 4, 5].map((rating) => (
-                <button
+                <Button
                   key={rating}
                   type="button"
                   onClick={() => setForm((current) => ({ ...current, rating }))}
@@ -80,7 +81,7 @@ export default function ReviewsPage() {
                   className={`rounded-lg p-2 transition ${Number(form.rating) >= rating ? "text-amber-400" : "text-zinc-600"} hover:scale-110`}
                 >
                   <Star size={30} className={Number(form.rating) >= rating ? "fill-current" : ""} />
-                </button>
+                </Button>
               ))}
               <span className="ml-2 text-sm text-zinc-400">{form.rating} / 5</span>
             </div>
@@ -95,9 +96,9 @@ export default function ReviewsPage() {
           {error && <p role="alert" className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
           {message && <div role="status" className="flex gap-3 rounded-xl border border-green-500/20 bg-green-500/10 p-4 text-sm leading-6 text-green-300"><CheckCircle2 className="mt-0.5 shrink-0" size={18} /><span>{message}</span></div>}
 
-          <button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3.5 text-sm font-bold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60">
+          <Button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3.5 text-sm font-bold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60">
             {submitting ? <><Loader2 size={18} className="animate-spin" /> Submitting...</> : "Submit Review"}
-          </button>
+          </Button>
           <p className="text-center text-xs leading-5 text-zinc-500">Reviews are checked by the site admin before they become public.</p>
         </form>
       </div>

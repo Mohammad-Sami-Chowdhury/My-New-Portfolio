@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ResponsiveGlass as Glass, ResponsiveSearchField as SearchField, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 import { motion } from "framer-motion";
 import {
-  Search,
   ArrowUpRight,
   Clock3,
   CalendarDays,
@@ -78,11 +78,12 @@ export default function BlogListing({ initialData }) {
   };
 
   const PostCard = ({ post, index }) => (
-    <motion.article
+    <motion.div
       initial={{ opacity: 0, y: 25 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="group overflow-hidden rounded-2xl border border-accent/15 bg-white/[0.025] shadow-[0_14px_45px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:bg-accent/[0.025]"
+      className="h-full">
+      <Glass role="article" interactive className="sami-glass-card group overflow-hidden rounded-2xl" style={{ borderRadius: 16 }}
     >
       <Link href={`/blog/${post.slug}`} className="block">
         <div className="relative aspect-[16/10] overflow-hidden bg-white/[0.035]">
@@ -138,7 +139,8 @@ export default function BlogListing({ initialData }) {
           </div>
         </div>
       </Link>
-    </motion.article>
+    </Glass>
+    </motion.div>
   );
 
   const hasFilters = Boolean(initialSearch || initialCategory);
@@ -179,27 +181,20 @@ export default function BlogListing({ initialData }) {
               onSubmit={handleSearch}
               className="flex w-full gap-2 md:max-w-md"
             >
-              <div className="relative flex-1">
-                <Search
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
-                />
-
-                <input
+                <SearchField
                   type="search"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search articles..."
-                  className="w-full rounded-xl border border-white/10 bg-[#080D0B]/70 py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-accent/50 focus:ring-2 focus:ring-accent/10"
+                  className="w-full rounded-xl py-3.5 pl-12 pr-4 text-sm text-white placeholder:text-white/35"
+                  aria-label="Search articles"
                 />
-              </div>
-
-              <button
+              <Button
                 type="submit"
                 className="shrink-0 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)] sm:px-5"
               >
                 Search
-              </button>
+              </Button>
             </form>
 
             <div className="flex w-full items-center gap-3 md:w-auto">
@@ -224,12 +219,12 @@ export default function BlogListing({ initialData }) {
             <span>{pagination.totalPosts} articles available</span>
 
             {hasFilters && (
-              <button
+              <Button
                 onClick={clearFilters}
                 className="text-[var(--accent)] hover:underline"
               >
                 Clear filters
-              </button>
+              </Button>
             )}
           </div>
         </section>
@@ -322,12 +317,12 @@ export default function BlogListing({ initialData }) {
                 No published articles match your search.
               </p>
               {hasFilters && (
-                <button
+                <Button
                   onClick={clearFilters}
                   className="mt-6 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-black"
                 >
                   View All Articles
-                </button>
+                </Button>
               )}
             </div>
           )}

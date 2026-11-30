@@ -2,7 +2,7 @@
 
 import Photo from "@/components/Photo";
 import Social from "@/components/Social";
-import { Button } from "@/components/ui/button";
+import { ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiDownload } from "react-icons/fi";
 import { TypeAnimation } from "react-type-animation";
@@ -75,7 +75,7 @@ export default function HomeHero() {
               <Button
                 variant="outline"
                 size="lg"
-                className="uppercase flex items-center gap-2"
+                className="sami-download-cv uppercase flex items-center gap-2"
                 onClick={handleDownload}
               >
                 <span>Download CV</span>

@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ResponsiveInput as Input, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 import emailjs from "emailjs-com";
 import {
   Select,
@@ -153,13 +152,13 @@ export default function Contact() {
                 <p className="mt-2 text-sm leading-7 text-white/60">
                   Thank you for reaching out. I&apos;ll review your message and get back to you soon.
                 </p>
-                <button
+                <Button
                   type="button"
                   onClick={() => setStatus("idle")}
                   className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:gap-3"
                 >
                   Send another message <ArrowUpRight size={16} />
-                </button>
+                </Button>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="min-w-0 space-y-5">
