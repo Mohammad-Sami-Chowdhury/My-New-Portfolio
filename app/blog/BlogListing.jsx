@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Glass } from "glisse";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { motion } from "framer-motion";
 import {
   Search,
@@ -188,21 +190,21 @@ export default function BlogListing({ initialData }) {
                   className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
                 />
 
-                <input
+                <Input
                   type="search"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search articles..."
-                  className="w-full rounded-xl border border-white/10 bg-[#080D0B]/70 py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-accent/50 focus:ring-2 focus:ring-accent/10"
+                  className="w-full rounded-xl py-3.5 pl-12 pr-4 text-sm text-white placeholder:text-white/35"
                 />
               </div>
 
-              <button
+              <Button
                 type="submit"
                 className="shrink-0 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)] sm:px-5"
               >
                 Search
-              </button>
+              </Button>
             </form>
 
             <div className="flex w-full items-center gap-3 md:w-auto">
@@ -227,12 +229,12 @@ export default function BlogListing({ initialData }) {
             <span>{pagination.totalPosts} articles available</span>
 
             {hasFilters && (
-              <button
+              <Button
                 onClick={clearFilters}
                 className="text-[var(--accent)] hover:underline"
               >
                 Clear filters
-              </button>
+              </Button>
             )}
           </div>
         </section>
@@ -325,12 +327,12 @@ export default function BlogListing({ initialData }) {
                 No published articles match your search.
               </p>
               {hasFilters && (
-                <button
+                <Button
                   onClick={clearFilters}
                   className="mt-6 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-black"
                 >
                   View All Articles
-                </button>
+                </Button>
               )}
             </div>
           )}
