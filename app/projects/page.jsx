@@ -496,10 +496,20 @@ export default function ProjectsPage() {
                 Have a project in mind? I’d be happy to hear about it.
               </p>
             </div>
-            <Glass interactive className="inline-flex shrink-0 rounded-xl" style={{ borderRadius: 12 }}>
+            <Glass interactive className="sami-cta-glass inline-flex shrink-0 rounded-xl" style={{
+            borderRadius: 12,
+            "--lg-glass": "rgba(8, 13, 11, 0.38)",
+            "--lg-glass-depth": 0.55,
+            "--lg-glass-bend": 1.7,
+            "--lg-glass-dispersion": 1.25,
+            "--lg-glass-zoom": 1.18,
+            "--lg-blur": "0px",
+            "--lg-filter": "saturate(1.2)",
+            "--lg-rim-shine": 0.85,
+          }}>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-[#06130d] transition hover:-translate-y-0.5 hover:brightness-95"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-accent/60 bg-transparent px-5 py-3 text-sm font-bold text-accent transition hover:-translate-y-0.5 hover:border-accent hover:text-white"
               >
                 Let’s talk <ArrowUpRight size={17} />
               </Link>
