@@ -9,6 +9,7 @@ export default function PageTransition({ children }) {
   return (
     <motion.div
       key={pathname}
+      data-glisse-backdrop=""
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
