@@ -347,3 +347,11 @@ img, video, canvas, svg { max-width: 100%; }
 .sami-glass-button-shell {
   width: fit-content;
 }
+
+
+/* Prevent touch devices' sticky hover state from looking like a selected route. */
+@media (hover: none), (pointer: coarse) {
+  .sami-mobile-menu [role="menuitem"]:hover {
+    background-color: transparent !important;
+  }
+}

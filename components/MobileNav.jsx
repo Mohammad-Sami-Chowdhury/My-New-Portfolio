@@ -57,7 +57,7 @@ export default function MobileNav() {
   });
 
   return (
-    <div className="flex items-center justify-center">
+    <div className="sami-mobile-menu flex items-center justify-center">
       <Menu
         aria-label="Open navigation menu"
         align="end"
