@@ -216,3 +216,28 @@ img, video, canvas, svg { max-width: 100%; }
     cursor: not-allowed;
   }
 }
+
+
+/* Shared liquid-glass surfaces: cards, navigation and menus */
+@layer components {
+  :where(nav, [role="menu"], [role="dialog"], .review-marquee-card, .theme-surface, .theme-surface-soft) {
+    background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+    border: 1px solid color-mix(in srgb, var(--border) 75%, white 12%);
+    backdrop-filter: blur(24px) saturate(170%);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    box-shadow: 0 8px 32px rgba(0,0,0,.18);
+  }
+  :where([role="menuitem"], nav a) {
+    transition: background-color .2s ease, color .2s ease;
+  }
+  :where([role="menuitem"], nav a):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  :where([role="menuitem"], nav a):hover {
+    background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(nav, [role="menu"], [role="dialog"]) { transition: none !important; }
+}
