@@ -39,6 +39,7 @@ export default function ProjectForm({ projectId }) {
   const [form, setForm] = useState(initialState);
   const [initialDescription, setInitialDescription] = useState("");
   const editorImageInputRef = useRef(null);
+  const coverImageInputRef = useRef(null);
   const [uploadingEditorImage, setUploadingEditorImage] = useState(false);
   const editor = useEditor({
     extensions: [
@@ -271,8 +272,8 @@ export default function ProjectForm({ projectId }) {
 
           <div className="border-t border-zinc-800 pt-6">
             <h2 className="mb-4 font-semibold">Project Cover Image</h2>
-            <label className="mb-2 block text-sm font-medium text-zinc-300">Upload image (max 5 MB)</label>
-            <Input
+            <input
+              ref={coverImageInputRef}
               type="file"
               accept="image/*"
               disabled={uploading}
@@ -296,10 +297,9 @@ export default function ProjectForm({ projectId }) {
                   event.target.value = "";
                 }
               }}
-              className="block w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm text-zinc-300 file:mr-4 file:rounded-lg file:border-0 file:bg-[var(--accent)] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+              className="hidden"
             />
-            {uploading && <p className="mt-2 text-sm text-[var(--accent)]">Uploading image...</p>}
-            {form.imageUrl && (
+            {form.imageUrl ? (
               <div className="relative mt-4">
                 <Image
                   src={form.imageUrl}
@@ -308,8 +308,43 @@ export default function ProjectForm({ projectId }) {
                   height={800}
                   className="max-h-64 w-full rounded-xl border border-zinc-700 object-contain"
                 />
-                <Button type="button" onClick={() => setForm((previous) => ({ ...previous, imageUrl: "", imagePublicId: "" }))} className="absolute right-3 top-3 rounded-lg bg-black/80 p-2 text-white hover:bg-red-600" aria-label="Remove image"><X size={16} /></Button>
+                <Button
+                  type="button"
+                  onClick={() => setForm((previous) => ({ ...previous, imageUrl: "", imagePublicId: "" }))}
+                  className="absolute right-3 top-3 rounded-lg bg-black/80 p-2 text-white hover:bg-red-600"
+                  aria-label="Remove image"
+                >
+                  <X size={16} />
+                </Button>
+                <Button
+                  type="button"
+                  onClick={() => coverImageInputRef.current?.click()}
+                  disabled={uploading}
+                  className="mt-3 inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-4 py-2 text-sm transition hover:border-[var(--accent)] disabled:opacity-50"
+                >
+                  <ImageIcon size={16} /> Change Image
+                </Button>
               </div>
+            ) : (
+              <Button
+                type="button"
+                onClick={() => coverImageInputRef.current?.click()}
+                disabled={uploading}
+                className="flex min-h-48 w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-zinc-700 bg-zinc-950 p-6 text-center transition hover:border-[var(--accent)] disabled:opacity-50"
+              >
+                {uploading ? (
+                  <>
+                    <Loader2 size={32} className="mb-3 animate-spin text-[var(--accent)]" />
+                    <span className="text-sm text-zinc-300">Uploading image...</span>
+                  </>
+                ) : (
+                  <>
+                    <ImageIcon size={32} className="mb-3 text-[var(--accent)]" />
+                    <span className="font-medium">Click to upload project cover</span>
+                    <span className="mt-2 text-xs text-zinc-500">PNG, JPG, WEBP (Maximum 5 MB)</span>
+                  </>
+                )}
+              </Button>
             )}
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <Field label="Image URL (or paste external URL)" name="imageUrl" value={form.imageUrl} onChange={updateField} placeholder="https://..." />
@@ -322,7 +357,7 @@ export default function ProjectForm({ projectId }) {
               <h2 className="text-lg font-semibold">Project Description *</h2>
               <p className="mt-1 text-xs text-zinc-500">Use the toolbar to format your project details.</p>
             </div>
-            <Input ref={editorImageInputRef} type="file" accept="image/*" className="hidden" onChange={handleEditorImageUpload} />
+            <input ref={editorImageInputRef} type="file" accept="image/*" className="hidden" onChange={handleEditorImageUpload} />
             <div className="flex flex-wrap gap-2 border-b border-zinc-800 pb-4">
               <ToolbarButton label="Bold" active={editor?.isActive("bold")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBold().run()}><Bold size={17} /></ToolbarButton>
               <ToolbarButton label="Italic" active={editor?.isActive("italic")} disabled={!editor} onClick={() => editor?.chain().focus().toggleItalic().run()}><Italic size={17} /></ToolbarButton>
