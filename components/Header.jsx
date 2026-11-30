@@ -108,7 +108,18 @@ const Header = () => {
     >
       <Glass
         className="sami-navbar-glass container mx-auto flex min-h-[64px] max-w-7xl items-center justify-between gap-4 rounded-full border px-4 sm:min-h-[70px] sm:px-6 xl:min-h-[76px]"
-        style={{ borderRadius: 999, "--lg-glass": "rgba(8,13,11,.42)", "--lg-glass-depth": 0.3, "--lg-glass-bend": 1.05, "--lg-glass-dispersion": 0.48, "--lg-glass-zoom": 1.08, "--lg-blur": "0px", "--lg-rim-shine": 0.82 }}
+        style={{
+          borderRadius: 999,
+          "--lg-glass": "rgba(8,13,11,.42)",
+          "--lg-glass-depth": 0.55,
+          "--lg-glass-bend": 1.7,
+          "--lg-glass-dispersion": 1.4,
+          "--lg-glass-zoom": 1.29 + 0.16 * lift,
+          "--lg-blur": "0px",
+          "--lg-filter": "saturate(1)",
+          "--lg-glass": "rgb(255 255 255 / 0.03)",
+          "--lg-rim-shine": held ? 1 : 0.8,
+        }}
       >
         <Link
           href="/"
