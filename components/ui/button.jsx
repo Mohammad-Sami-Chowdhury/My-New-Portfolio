@@ -24,17 +24,16 @@ const buttonVariants = cva(
 );
 
 const glassStyle = (variant) => ({
-  "--lg-glass-depth": 0.2,
-  "--lg-glass-bend": 0.62,
-  "--lg-glass-dispersion": 0.38,
-  "--lg-glass-zoom": 1.035,
+  "--lg-glass-depth": 0.3,
+  "--lg-glass-bend": 1.05,
+  "--lg-glass-dispersion": 0.48,
+  "--lg-glass-zoom": 1.08,
   "--lg-blur": "0px",
-  "--lg-filter": "saturate(1.08)",
   "--lg-glass":
     variant === "primary"
       ? "color-mix(in srgb, var(--accent) 82%, transparent)"
-      : "color-mix(in srgb, var(--surface) 62%, transparent)",
-  "--lg-rim-shine": 0.7,
+      : "color-mix(in srgb, var(--surface) 48%, transparent)",
+  "--lg-rim-shine": 0.78,
 });
 
 const Button = React.forwardRef(
@@ -44,31 +43,36 @@ const Button = React.forwardRef(
       buttonVariants({ variant, size }),
       className
     );
+    const liquidStyle = { ...glassStyle(variant), ...style };
 
-    return (
-      <Glass
-        className="sami-glass-button-shell"
-        style={{ ...glassStyle(variant), ...style }}
-      >
-        {asChild ? (
+    // A custom child (usually a Next Link) needs a Glass surface of its own.
+    // Native Glisse buttons already render their own glass and must not be wrapped.
+    if (asChild) {
+      return (
+        <Glass
+          className="sami-glass-button-shell"
+          style={liquidStyle}
+        >
           <Slot
             ref={ref}
             className={innerClassName}
             style={style}
             {...props}
           />
-        ) : (
-          <GlisseButton
-            ref={ref}
-            variant={variant === "primary" ? "filled" : "glass"}
-            tint={variant === "outline" ? "var(--accent)" : undefined}
-            size={size === "sm" ? "md" : "lg"}
-            className={innerClassName}
-            style={style}
-            {...props}
-          />
-        )}
-      </Glass>
+        </Glass>
+      );
+    }
+
+    return (
+      <GlisseButton
+        ref={ref}
+        variant={variant === "primary" ? "filled" : "glass"}
+        tint={variant === "outline" ? "var(--accent)" : undefined}
+        size={size === "sm" ? "md" : "lg"}
+        className={innerClassName}
+        style={liquidStyle}
+        {...props}
+      />
     );
   }
 );
