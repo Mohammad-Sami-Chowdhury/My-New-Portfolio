@@ -99,14 +99,14 @@ export default function AccentColorWidget() {
               aria-hidden="true"
               className="sami-accent-glass-surface"
               style={{
-                "--lg-glass-depth": 0.2,
-                "--lg-glass-bend": 0.62,
-                "--lg-glass-dispersion": 0.38,
-                "--lg-glass-zoom": 1.035,
+                "--lg-glass-depth": 0.28,
+                "--lg-glass-bend": 0.92,
+                "--lg-glass-dispersion": 0.46,
+                "--lg-glass-zoom": 1.06,
                 "--lg-blur": "0px",
                 "--lg-filter": "saturate(1.12)",
-                "--lg-glass": "color-mix(in srgb, var(--surface) 76%, transparent)",
-                "--lg-rim-shine": 0.78,
+                "--lg-glass": "color-mix(in srgb, var(--surface) 68%, transparent)",
+                "--lg-rim-shine": 0.82,
               }}
             />
             <div className="relative z-10">
