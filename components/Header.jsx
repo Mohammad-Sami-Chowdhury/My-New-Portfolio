@@ -114,11 +114,11 @@ const Header = () => {
           "--lg-glass-depth": 0.55,
           "--lg-glass-bend": 1.7,
           "--lg-glass-dispersion": 1.4,
-          "--lg-glass-zoom": 1.29 + 0.16 * lift,
+          "--lg-glass-zoom": 1.29,
           "--lg-blur": "0px",
           "--lg-filter": "saturate(1)",
           "--lg-glass": "rgb(255 255 255 / 0.03)",
-          "--lg-rim-shine": held ? 1 : 0.8,
+          "--lg-rim-shine": 0.8,
         }}
       >
         <Link
