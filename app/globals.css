@@ -390,24 +390,16 @@ img, video, canvas, svg { max-width: 100%; }
   }
 
   .review-marquee-track {
-    animation: none !important;
-    transform: none !important;
-    will-change: auto !important;
+    animation-play-state: running;
+    will-change: transform;
   }
 
   .review-marquee-mask {
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-    scrollbar-width: none;
-  }
-
-  .review-marquee-mask::-webkit-scrollbar {
-    display: none;
+    overflow: hidden;
   }
 
   .review-marquee-group {
-    min-width: 0;
+    min-width: 100vw;
   }
 }
 
@@ -480,6 +472,24 @@ img, video, canvas, svg { max-width: 100%; }
   .sami-mobile-glisse-button:disabled {
     cursor: not-allowed;
     opacity: .55;
+  }
+
+  .sami-download-cv.sami-mobile-glisse-button {
+    min-height: 48px;
+    padding: .75rem 1.5rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 72%, white 8%);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 18%, #101713);
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .sami-download-cv.sami-mobile-glisse-button svg {
+    flex: 0 0 auto;
+    color: #fff !important;
+    stroke: #fff !important;
   }
 
   .sami-mobile-glisse-input {
