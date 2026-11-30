@@ -47,7 +47,6 @@ const Button = React.forwardRef(
 
     return (
       <Glass
-        aria-hidden="true"
         className="sami-glass-button-shell"
         style={glassStyle(variant)}
       >
