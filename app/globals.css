@@ -313,3 +313,82 @@ img, video, canvas, svg { max-width: 100%; }
   -webkit-backdrop-filter: none !important;
   outline: none !important;
 }
+
+
+/* Refractive Glisse surfaces for shared controls. Keep the glass behind content. */
+.sami-glass-button-shell {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, white 18%);
+  border-radius: 999px;
+  isolation: isolate;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s ease, box-shadow .25s ease;
+  box-shadow: 0 5px 18px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.sami-glass-button-shell > button,
+.sami-glass-button-shell > a {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: inherit;
+  border: 0 !important;
+  border-radius: inherit;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.sami-glass-button-shell:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.sami-glass-button-shell:hover {
+  border-color: color-mix(in srgb, var(--accent) 58%, white 12%);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.sami-glass-button-shell:active {
+  transform: scale(.98);
+}
+.sami-glass-input-shell {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, white 16%);
+  border-radius: .75rem;
+  background: color-mix(in srgb, var(--surface) 42%, transparent);
+  box-shadow: 0 4px 16px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.12);
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.sami-glass-input-shell:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.sami-glass-input-shell > input {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 0 !important;
+  border-radius: inherit;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.sami-glass-input-shell > input:focus-visible {
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sami-glass-button-shell,
+  .sami-glass-input-shell {
+    transition: none !important;
+  }
+}
