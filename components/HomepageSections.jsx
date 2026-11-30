@@ -471,12 +471,12 @@ export default function HomepageSections() {
               }}
             />
           </div>
-          <div className="mx-auto hidden max-w-5xl gap-4 md:grid md:grid-cols-3">
+          <div className="mx-auto hidden max-w-5xl items-stretch gap-4 md:grid md:grid-cols-3">
             {strengths.map((strength, index) => {
               const Icon = strength.icon;
               return (
                 <ScrollReveal key={strength.title} delay={index * 0.1} className="h-full">
-                <Glass role="article" interactive className="sami-glass-card rounded-2xl p-6" style={{ borderRadius: 16 }}>
+                <Glass role="article" interactive className="sami-glass-card flex h-full min-h-[250px] flex-col rounded-2xl p-6" style={{ borderRadius: 16 }}>
                   <div className="mb-5 flex items-center justify-between">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
                       <Icon size={21} />
@@ -488,7 +488,7 @@ export default function HomepageSections() {
                   <h3 className="text-lg font-semibold text-white">
                     {strength.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-zinc-400">
+                  <p className="mt-3 flex-1 text-sm leading-7 text-zinc-400">
                     {strength.description}
                   </p>
                 </Glass>
