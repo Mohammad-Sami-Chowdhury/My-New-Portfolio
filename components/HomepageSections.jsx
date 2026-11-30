@@ -427,10 +427,20 @@ export default function HomepageSections() {
           </p>
         )}
         <div className="mt-9 flex justify-center">
-          <Glass interactive className="inline-flex rounded-full" style={{ borderRadius: 999 }}>
+          <Glass interactive className="sami-cta-glass inline-flex rounded-full" style={{
+            borderRadius: 999,
+            "--lg-glass": "rgba(8, 13, 11, 0.38)",
+            "--lg-glass-depth": 0.55,
+            "--lg-glass-bend": 1.7,
+            "--lg-glass-dispersion": 1.25,
+            "--lg-glass-zoom": 1.18,
+            "--lg-blur": "0px",
+            "--lg-filter": "saturate(1.2)",
+            "--lg-rim-shine": 0.85,
+          }}>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[#07110b]"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/60 bg-transparent px-6 py-3 text-sm font-semibold text-[var(--accent)] transition hover:border-[var(--accent)] hover:text-white"
             >
               Explore all projects <ArrowRight size={16} />
             </Link>
@@ -553,7 +563,7 @@ export default function HomepageSections() {
           <Glass interactive className="inline-flex rounded-full" style={{ borderRadius: 999 }}>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
             >
               Visit the blog <ArrowRight size={16} />
             </Link>
