@@ -49,6 +49,19 @@ const DesktopTabBar = dynamic(
   { ssr: false }
 );
 
+// Glisse's native iOS-style morphing menu is intentionally loaded only
+// when the mobile navigation is rendered.
+const MobileGlisseMenu = dynamic(
+  () => import("glisse").then((module) => module.Menu),
+  { ssr: false }
+);
+
+export function ResponsiveMenu(props) {
+  const isDesktop = useIsDesktop();
+  if (isDesktop) return null;
+  return <MobileGlisseMenu {...props} />;
+}
+
 function cleanMobileStyle(style) {
   if (!style || typeof style !== "object") return style;
   return Object.fromEntries(
