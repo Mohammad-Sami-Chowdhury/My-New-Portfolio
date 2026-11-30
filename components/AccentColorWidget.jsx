@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Check, Grip, Palette } from "lucide-react";
-import { Modal } from "glisse";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check, Grip, Palette, X } from "lucide-react";
 import { accentColors, useTheme } from "./ThemeProvider";
 import { Button } from "@/components/ui/button";
 
@@ -13,7 +13,6 @@ export default function AccentColorWidget() {
   const [position, setPosition] = useState({ right: 24, bottom: 150 });
   const [positionReady, setPositionReady] = useState(false);
   const dragRef = useRef(null);
-  const movedRef = useRef(false);
 
   useEffect(() => {
     try {
@@ -40,7 +39,6 @@ export default function AccentColorWidget() {
       if (!dragRef.current) return;
       const dx = event.clientX - dragRef.current.x;
       const dy = event.clientY - dragRef.current.y;
-      if (Math.abs(dx) + Math.abs(dy) > 4) movedRef.current = true;
       const right = Math.max(8, Math.min(window.innerWidth - 64, dragRef.current.right - dx));
       const bottom = Math.max(8, Math.min(window.innerHeight - 64, dragRef.current.bottom - dy));
       dragRef.current = { x: event.clientX, y: event.clientY, right, bottom };
@@ -57,9 +55,17 @@ export default function AccentColorWidget() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
   const startDrag = (event) => {
     event.preventDefault();
-    movedRef.current = false;
     dragRef.current = {
       x: event.clientX,
       y: event.clientY,
@@ -69,11 +75,77 @@ export default function AccentColorWidget() {
   };
 
   return (
-    <>
-      <div
-        className="fixed z-[100] flex items-center gap-2"
-        style={{ right: position.right, bottom: position.bottom, touchAction: "none" }}
-      >
+    <div
+      className="fixed z-[100] flex flex-col items-end gap-3"
+      style={{ right: position.right, bottom: position.bottom, touchAction: "none" }}
+    >
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            key="accent-color-panel"
+            initial={{ opacity: 0, y: 14, scale: 0.94, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: 10, scale: 0.96, filter: "blur(6px)" }}
+            transition={{ type: "spring", stiffness: 380, damping: 28, mass: 0.7 }}
+            className="w-60 origin-bottom-right rounded-[22px] border p-4 shadow-2xl"
+            style={{
+              background: "color-mix(in srgb, var(--surface) 76%, transparent)",
+              borderColor: "color-mix(in srgb, var(--border) 72%, transparent)",
+              color: "var(--foreground)",
+              backdropFilter: "blur(28px) saturate(190%)",
+              WebkitBackdropFilter: "blur(28px) saturate(190%)",
+              boxShadow: "0 18px 55px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.16)",
+            }}
+          >
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold">Accent color</p>
+                <p className="text-xs" style={{ color: "var(--muted)" }}>
+                  Personalize your experience
+                </p>
+              </div>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setOpen(false)}
+                aria-label="Close color picker"
+                className="!h-8 !min-h-0 !w-8 !p-0 rounded-full"
+              >
+                <X size={16} />
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-4 justify-items-center gap-x-3 gap-y-4 py-1">
+              {accentColors.map((color) => (
+                <button
+                  key={color.name}
+                  type="button"
+                  title={color.name}
+                  aria-label={color.name}
+                  aria-pressed={accent === color.value}
+                  onClick={() => setAccent(color.value)}
+                  className="flex h-10 w-10 items-center justify-center rounded-full transition duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+                  style={{
+                    backgroundColor: color.value,
+                    outline: accent === color.value ? "2px solid var(--foreground)" : "none",
+                    outlineOffset: "3px",
+                    boxShadow: "0 3px 12px rgba(0,0,0,.18), inset 0 1px 1px rgba(255,255,255,.35)",
+                  }}
+                >
+                  {accent === color.value && (
+                    <Check size={18} className="text-white drop-shadow" />
+                  )}
+                </button>
+              ))}
+            </div>
+            <p className="mt-4 text-[11px]" style={{ color: "var(--muted)" }}>
+              Use the grip to move this controller.
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="flex items-center gap-2">
         <Button
           type="button"
           onPointerDown={startDrag}
@@ -90,7 +162,7 @@ export default function AccentColorWidget() {
         </Button>
         <Button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={() => setOpen((value) => !value)}
           aria-label="Open accent color picker"
           title="Customize accent color"
           className="!min-h-0 !h-12 !w-12 !p-0 flex items-center justify-center rounded-full shadow-xl transition hover:scale-105"
@@ -99,43 +171,6 @@ export default function AccentColorWidget() {
           <Palette size={21} />
         </Button>
       </div>
-
-      <Modal
-        open={open}
-        onOpenChange={setOpen}
-        title="Accent color"
-        footer={
-          <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-            Close
-          </Button>
-        }
-      >
-        <div className="grid grid-cols-4 gap-4 py-2">
-          {accentColors.map((color) => (
-            <button
-              key={color.name}
-              type="button"
-              title={color.name}
-              aria-label={color.name}
-              aria-pressed={accent === color.value}
-              onClick={() => setAccent(color.value)}
-              className="flex h-10 w-10 items-center justify-center rounded-full transition hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
-              style={{
-                backgroundColor: color.value,
-                outline: accent === color.value ? "2px solid var(--foreground)" : "none",
-                outlineOffset: "3px",
-              }}
-            >
-              {accent === color.value && (
-                <Check size={18} className="text-white drop-shadow" />
-              )}
-            </button>
-          ))}
-        </div>
-        <p className="pt-2 text-xs" style={{ color: "var(--muted)" }}>
-          Personalize your experience with an accent color.
-        </p>
-      </Modal>
-    </>
+    </div>
   );
 }
