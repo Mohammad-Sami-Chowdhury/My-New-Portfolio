@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva } from "class-variance-authority";
-import { Button as GlisseButton } from "glisse";
+import { Button as GlisseButton, Glass } from "glisse";
 import { cn } from "@/app/lib/utils";
 
 const buttonVariants = cva(
@@ -23,27 +23,51 @@ const buttonVariants = cva(
   }
 );
 
+const glassStyle = (variant) => ({
+  "--lg-glass-depth": 0.2,
+  "--lg-glass-bend": 0.62,
+  "--lg-glass-dispersion": 0.38,
+  "--lg-glass-zoom": 1.035,
+  "--lg-blur": "0px",
+  "--lg-filter": "saturate(1.08)",
+  "--lg-glass":
+    variant === "primary"
+      ? "color-mix(in srgb, var(--accent) 82%, transparent)"
+      : "color-mix(in srgb, var(--surface) 62%, transparent)",
+  "--lg-rim-shine": 0.7,
+});
+
 const Button = React.forwardRef(
   ({ className, variant = "default", size = "default", asChild = false, ...props }, ref) => {
-    if (asChild) {
-      return (
-        <Slot
-          ref={ref}
-          className={cn(buttonVariants({ variant, size, className }))}
-          {...props}
-        />
-      );
-    }
+    const innerClassName = cn(
+      "sami-glisse-button",
+      buttonVariants({ variant, size }),
+      className
+    );
 
     return (
-      <GlisseButton
-        ref={ref}
-        variant={variant === "primary" ? "filled" : "glass"}
-        tint={variant === "outline" ? "var(--accent)" : undefined}
-        size={size === "sm" ? "md" : "lg"}
-        className={cn("sami-glisse-button", className)}
-        {...props}
-      />
+      <Glass
+        aria-hidden="true"
+        className="sami-glass-button-shell"
+        style={glassStyle(variant)}
+      >
+        {asChild ? (
+          <Slot
+            ref={ref}
+            className={innerClassName}
+            {...props}
+          />
+        ) : (
+          <GlisseButton
+            ref={ref}
+            variant={variant === "primary" ? "filled" : "glass"}
+            tint={variant === "outline" ? "var(--accent)" : undefined}
+            size={size === "sm" ? "md" : "lg"}
+            className={innerClassName}
+            {...props}
+          />
+        )}
+      </Glass>
     );
   }
 );
