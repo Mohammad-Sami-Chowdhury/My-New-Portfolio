@@ -179,13 +179,15 @@ export default function Services() {
                 for your next project.
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(0,225,135,0.2)]"
-            >
-              Let&apos;s Talk
-              <ArrowDownRight size={18} />
-            </Link>
+            <Glass interactive className="inline-flex shrink-0 rounded-full" style={{ borderRadius: 999 }}>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-3 rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(0,225,135,0.2)]"
+              >
+                Let&apos;s Talk
+                <ArrowDownRight size={18} />
+              </Link>
+            </Glass>
           </div>
         </motion.div>
       </div>
