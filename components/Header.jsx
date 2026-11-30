@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
+import { Button as GlisseButton, Glass } from "glisse";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 
@@ -104,16 +105,9 @@ const Header = () => {
       className="sticky top-0 z-50 px-3 pt-3 sm:px-6"
       style={{ color: "var(--foreground)" }}
     >
-      <div
-        className="container mx-auto flex min-h-[64px] max-w-7xl items-center justify-between gap-4 rounded-full border px-4 sm:min-h-[70px] sm:px-6 xl:min-h-[76px]"
-        style={{
-          borderColor: "color-mix(in srgb, var(--border) 78%, transparent)",
-          backgroundColor: "color-mix(in srgb, var(--page-bg) 50%, transparent)",
-          backdropFilter: "blur(24px) saturate(180%)",
-          WebkitBackdropFilter: "blur(24px) saturate(180%)",
-          boxShadow:
-            "0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
-        }}
+      <Glass
+        className="sami-navbar-glass container mx-auto flex min-h-[64px] max-w-7xl items-center justify-between gap-4 rounded-full border px-4 sm:min-h-[70px] sm:px-6 xl:min-h-[76px]"
+        style={{ borderRadius: 999, "--lg-glass": "rgba(8,13,11,.58)" }}
       >
         <Link
           href="/"
@@ -132,19 +126,21 @@ const Header = () => {
         <div className="hidden min-w-0 items-center gap-4 xl:flex">
           <Nav />
 
-          <Link
-            href="/ai"
-            className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-accent px-4 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-black"
+          <GlisseButton
+            size="lg"
+            icon={<Sparkles />}
+            className="shrink-0"
+            aria-label="Open SamiAI"
+            onClick={() => router.push("/ai")}
           >
-            <Sparkles size={16} />
             SamiAI
-          </Link>
+          </GlisseButton>
         </div>
 
         <div className="flex items-center xl:hidden">
           <MobileNav />
         </div>
-      </div>
+      </Glass>
     </header>
   );
 };

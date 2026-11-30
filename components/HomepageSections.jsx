@@ -7,6 +7,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import Image from "next/image";
+import { Glass } from "glisse";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -142,7 +143,7 @@ function ServiceCard({ service, index }) {
   const Icon = service.icon;
 
   return (
-    <article className="h-full rounded-2xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:bg-white/5 hover:shadow-[0_16px_40px_rgba(0,225,135,0.07)]">
+    <Glass role="article" interactive className="sami-glass-card h-full rounded-2xl p-6" style={{ borderRadius: 16 }}>
       <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent)] text-[var(--accent)]">
         <Icon size={22} />
       </div>
@@ -165,13 +166,13 @@ function ServiceCard({ service, index }) {
           </span>
         ))}
       </div>
-    </article>
+    </Glass>
   );
 }
 
 function ProjectCard({ project }) {
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/5">
+    <Glass role="article" interactive className="sami-glass-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl" style={{ borderRadius: 16 }}>
       <Link
         href={`/projects/${project.slug}`}
         className="relative block aspect-[16/10] overflow-hidden bg-white/5"
@@ -237,13 +238,13 @@ function ProjectCard({ project }) {
           ) : null}
         </div>
       </div>
-    </article>
+    </Glass>
   );
 }
 
 function BlogCard({ post }) {
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-accent/40">
+    <Glass role="article" interactive className="sami-glass-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl" style={{ borderRadius: 16 }}>
       <Link
         href={`/blog/${post.slug}`}
         className="relative block aspect-[16/9] overflow-hidden bg-white/5"
@@ -277,7 +278,7 @@ function BlogCard({ post }) {
           Read article <ArrowUpRight size={15} />
         </Link>
       </div>
-    </article>
+    </Glass>
   );
 }
 
@@ -450,7 +451,7 @@ export default function HomepageSections() {
               renderItem={(strength, index) => {
                 const Icon = strength.icon;
                 return (
-                  <article className="h-full rounded-2xl border border-white/10 bg-[#101612] p-6">
+                  <Glass role="article" interactive className="sami-glass-card h-full rounded-2xl p-6" style={{ borderRadius: 16 }}>
                     <div className="mb-5 flex items-center justify-between">
                       <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
                         <Icon size={21} />
@@ -465,7 +466,7 @@ export default function HomepageSections() {
                     <p className="mt-3 text-sm leading-7 text-zinc-400">
                       {strength.description}
                     </p>
-                  </article>
+                  </Glass>
                 );
               }}
             />
@@ -475,9 +476,7 @@ export default function HomepageSections() {
               const Icon = strength.icon;
               return (
                 <ScrollReveal key={strength.title} delay={index * 0.1} className="h-full">
-                <article
-                  className="rounded-2xl border border-white/10 bg-[#101612] p-6"
-                >
+                <Glass role="article" interactive className="sami-glass-card rounded-2xl p-6" style={{ borderRadius: 16 }}>
                   <div className="mb-5 flex items-center justify-between">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
                       <Icon size={21} />
@@ -492,7 +491,7 @@ export default function HomepageSections() {
                   <p className="mt-3 text-sm leading-7 text-zinc-400">
                     {strength.description}
                   </p>
-                </article>
+                </Glass>
                 </ScrollReveal>
               );
             })}

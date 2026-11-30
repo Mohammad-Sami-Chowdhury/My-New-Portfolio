@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Glass } from "glisse";
 import { motion } from "framer-motion";
 import {
   ArrowDownRight,
@@ -69,9 +70,10 @@ function ServiceCard({ service }) {
   const Icon = service.icon;
 
   return (
-    <motion.article
+    <motion.div
       variants={cardVariants}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/5 sm:p-8"
+      className="h-full">
+      <Glass role="article" interactive className="sami-glass-card group relative flex h-full flex-col overflow-hidden rounded-3xl p-6 sm:p-8" style={{ borderRadius: 24 }}
     >
       <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-accent/10 blur-3xl transition-opacity duration-500 group-hover:bg-accent/15" />
 
@@ -113,7 +115,8 @@ function ServiceCard({ service }) {
           <ArrowUpRight size={16} />
         </Link>
       </div>
-    </motion.article>
+    </Glass>
+    </motion.div>
   );
 }
 

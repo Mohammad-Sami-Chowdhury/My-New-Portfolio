@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Glass } from "glisse";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -29,12 +30,13 @@ function ProjectCard({ project, index, reduceMotion }) {
   const technologies = (project.techStack || []).slice(0, 4);
 
   return (
-    <motion.article
+    <motion.div
       initial={reduceMotion ? false : { opacity: 0, y: 22 }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, delay: Math.min(index % 3, 2) * 0.07 }}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-accent/20 bg-white/[0.025] transition-colors duration-300 hover:border-accent/50 hover:bg-accent/[0.025]"
+      className="h-full">
+      <Glass role="article" interactive className="sami-glass-card group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl" style={{ borderRadius: 16 }}
     >
       <Link
         href={`/projects/${project.slug}`}
@@ -142,7 +144,8 @@ function ProjectCard({ project, index, reduceMotion }) {
           </div>
         </div>
       </div>
-    </motion.article>
+    </Glass>
+    </motion.div>
   );
 }
 

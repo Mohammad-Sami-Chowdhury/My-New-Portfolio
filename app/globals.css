@@ -12,6 +12,11 @@
   --accent: #00E187;
   --accent-rgb: 0 225 135;
   --accent-hover: #00c978;
+  --lg-fill: var(--accent);
+  --lg-glass: rgba(255,255,255,.075);
+  --lg-foreground: var(--foreground);
+  --lg-on: var(--accent);
+  --lg-destructive: #fb7185;
 }
 * { box-sizing: border-box; }
 html, body { width: 100%; max-width: 100%; overflow-x: clip; }
@@ -92,10 +97,7 @@ img, video, canvas, svg { max-width: 100%; }
   min-height: 174px;
   flex: 0 0 auto;
   padding: 1.25rem;
-  border: 1px solid rgba(255,255,255,.09);
   border-radius: 1rem;
-  background: linear-gradient(145deg, rgba(30,35,32,.96), rgba(17,23,19,.96));
-  box-shadow: 0 12px 35px rgba(0,0,0,.16);
 }
 @keyframes review-marquee-left {
   from { transform: translate3d(0, 0, 0); }
@@ -193,4 +195,41 @@ img, video, canvas, svg { max-width: 100%; }
 .vcard-footer {
   background: color-mix(in srgb, var(--surface) 75%, transparent);
   border-color: var(--border);
+}
+
+
+
+/* Glisse: preserve the existing Sami palette and component geometry */
+.sami-navbar-glass {
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  box-shadow: 0 8px 32px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.12);
+}
+.sami-glisse-button {
+  border: 1px solid color-mix(in srgb, var(--accent) 68%, var(--border));
+  color: var(--foreground);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  padding-inline: 1.25rem;
+  min-height: 40px;
+}
+.sami-glisse-button[data-variant="filled"] { color: #06110b; }
+.sami-glisse-input {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+}
+.sami-glass-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, white 12%);
+  background: color-mix(in srgb, var(--surface) 52%, transparent);
+  box-shadow: 0 12px 34px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.08);
+  transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .sami-glass-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+    box-shadow: 0 18px 42px rgba(0,0,0,.22), 0 0 26px color-mix(in srgb, var(--accent) 7%, transparent);
+  }
 }
