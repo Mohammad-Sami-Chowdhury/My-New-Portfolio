@@ -37,8 +37,8 @@ export default function ProjectsClient() {
 
   async function toggleFeatured(project) {
     const featuredCount = projects.filter((item) => item.featured).length;
-    if (!project.featured && featuredCount >= 3) {
-      alert("You can select a maximum of 3 homepage projects. Turn off another project first.");
+    if (!project.featured && featuredCount >= 1) {
+      alert("You can select a maximum of 1 homepage projects. Turn off another project first.");
       return;
     }
 
@@ -117,8 +117,8 @@ export default function ProjectsClient() {
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm">
           <span className="text-zinc-300">Homepage projects</span>
-          <span className={projects.filter((item) => item.featured).length >= 3 ? "font-semibold text-amber-400" : "font-semibold text-[var(--accent)]"}>
-            {projects.filter((item) => item.featured).length}/3 selected
+          <span className={projects.filter((item) => item.featured).length >= 1 ? "font-semibold text-amber-400" : "font-semibold text-[var(--accent)]"}>
+            {projects.filter((item) => item.featured).length}/1 selected
           </span>
         </div>
 
@@ -153,7 +153,7 @@ export default function ProjectsClient() {
                         <Button
                           type="button"
                           onClick={() => toggleFeatured(project)}
-                          disabled={updatingFeatured === project._id || (!project.featured && projects.filter((item) => item.featured).length >= 3)}
+                          disabled={updatingFeatured === project._id || (!project.featured && projects.filter((item) => item.featured).length >= 1)}
                           title={project.featured ? "Remove from homepage" : "Show on homepage"}
                           className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs transition hover:border-amber-400/50 disabled:cursor-not-allowed disabled:opacity-40"
                         >
