@@ -32,22 +32,23 @@ export default function MobileNav() {
   const pathname = usePathname();
   const router = useRouter();
 
-  const items = links.map(({ name, path, icon: Icon }) => ({
-    icon: <Icon />,
-    label: (
-      <span className="flex w-full items-center justify-between gap-3">
-        <span>{name}</span>
-        {isActiveLink(pathname, path) && (
-          <span aria-label="Current page" className="font-semibold text-[var(--accent)]">
-            ✓
-          </span>
-        )}
-      </span>
-    ),
-    onSelect: () => {
-      if (pathname !== path) router.push(path);
-    },
-  }));
+  const items = links.map(({ name, path, icon: Icon }) => {
+    const active = isActiveLink(pathname, path);
+
+    return {
+      icon: <Icon />,
+      label: (
+        <span
+          className={`sami-mobile-menu-label flex w-full items-center justify-between gap-3 ${active ? "sami-mobile-menu-active" : ""}`}
+        >
+          <span>{name}</span>
+        </span>
+      ),
+      onSelect: () => {
+        if (pathname !== path) router.push(path);
+      },
+    };
+  });
 
   return (
     <div className="sami-mobile-menu relative flex items-center justify-center">

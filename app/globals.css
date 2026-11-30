@@ -438,6 +438,17 @@ img, video, canvas, svg { max-width: 100%; }
   .sami-mobile-menu .lg-menu-surface {
     will-change: transform, opacity;
   }
+
+  /* Neutral gray selection for the current route; no accent-color tick. */
+  .sami-mobile-menu .lg-menu-item:has(.sami-mobile-menu-active) {
+    background: rgba(255, 255, 255, .105) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .075);
+    border-radius: 12px;
+  }
+
+  .sami-mobile-menu .lg-menu-item:has(.sami-mobile-menu-active):hover {
+    background: rgba(255, 255, 255, .105) !important;
+  }
 }
 
 /* Responsive Glisse boundary: mobile/tablet use native, lightweight controls. */
