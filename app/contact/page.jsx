@@ -3,15 +3,7 @@
 import React, { useState } from "react";
 import { ResponsiveInput as Input, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 import emailjs from "emailjs-com";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Combobox } from "glisse";
 import { Textarea } from "@/components/ui/textarea";
 import {
   FaPhoneAlt,
@@ -205,28 +197,39 @@ export default function Contact() {
                   />
                 </div>
 
-                <Select
-                  value={formData.service}
+                <Combobox
+                  aria-label="Service"
+                  placeholder="What service are you interested in?"
+                  items={[
+                    "Front-end Development",
+                    "Back-end Development",
+                    "Full-stack Development",
+                    "App Development",
+                  ].map((value) => ({ value }))}
+                  value={formData.service || null}
                   onValueChange={(value) => {
-                    setFormData((current) => ({ ...current, service: value }));
+                    setFormData((current) => ({ ...current, service: value || "" }));
                     setStatus("idle");
                     setError("");
                   }}
-                  required
-                >
-                  <SelectTrigger className="h-12 min-w-0 rounded-xl border-white/10 bg-black/20 text-xs text-white/75 focus:ring-accent sm:text-sm">
-                    <SelectValue placeholder="What service are you interested in?" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectLabel>Choose a service</SelectLabel>
-                      <SelectItem value="Front-end Development">Front-end Development</SelectItem>
-                      <SelectItem value="Back-end Development">Back-end Development</SelectItem>
-                      <SelectItem value="Full-stack Development">Full-stack Development</SelectItem>
-                      <SelectItem value="App Development">App Development</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
+                  style={{ width: "100%" }}
+                />
+                <input type="hidden" name="service" value={formData.service} />
+                {!formData.service && (
+                  <input
+                    required
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    value=""
+                    onChange={() => {}}
+                    onInvalid={(event) => {
+                      event.preventDefault();
+                      setError("Please select a service.");
+                      setStatus("error");
+                    }}
+                    className="sr-only"
+                  />
+                )
 
                 <Textarea
                   name="message"
