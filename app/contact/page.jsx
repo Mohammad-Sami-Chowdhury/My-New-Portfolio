@@ -229,7 +229,7 @@ export default function Contact() {
                     }}
                     className="sr-only"
                   />
-                )
+                )}
 
                 <Textarea
                   name="message"
