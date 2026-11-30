@@ -27,7 +27,12 @@ const Input = React.forwardRef(({ className, type = "text", onChange, value, def
 
   const handleValueChange = (nextValue) => {
     if (!onChange) return;
-    const target = inputRef.current;
+    // Keep the familiar React onChange(event) API for existing form handlers.
+    const target = {
+      name: props.name,
+      value: nextValue,
+      type,
+    };
     onChange({
       target,
       currentTarget: target,
