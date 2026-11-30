@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import ReviewImageField from "../../../../components/review/ReviewImageField";
 import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
+import { SearchField } from "glisse";
 const emptyForm = {
   name: "",
   imageUrl: "",
@@ -344,18 +345,12 @@ export default function ReviewsClient() {
         )}
 
         <div className="mb-5 flex flex-col gap-3 sm:flex-row">
-          <div className="relative flex-1">
-            <Search
-              size={17}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
-            />
-            <Input
+            <SearchField
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by reviewer, review or status..."
-              className={`${inputClass} pl-11`}
+              className={`${inputClass}`}
             />
-          </div>
           <Button
             onClick={loadReviews}
             disabled={loading}

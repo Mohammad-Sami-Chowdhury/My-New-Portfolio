@@ -122,20 +122,14 @@ export default function ReviewImageField({
           className="hidden"
         />
       </div>
-      <div className="relative">
-        <Link2
-          size={16}
-          className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
-        />
         <Input
           type="url"
           value={value}
           onChange={(event) => onChange(event.target.value)}
           required
           placeholder="Or paste image URL (https://...)"
-          className={`w-full py-3 pl-10 pr-4 text-sm text-white placeholder:text-zinc-600 ${inputClass}`}
+          className={`w-full py-3 text-sm text-white placeholder:text-zinc-600 ${inputClass}`}
         />
-      </div>
       <p className="text-xs text-zinc-500">
         Upload JPG, PNG, WEBP or AVIF (maximum 5 MB), or use a direct image URL.
       </p>
