@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
-import { Button as GlisseButton, Glass } from "glisse";
+import { Glass } from "glisse";
+import { Button } from "@/components/ui/button";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 
@@ -126,7 +127,7 @@ const Header = () => {
         <div className="hidden min-w-0 items-center gap-4 xl:flex">
           <Nav />
 
-          <GlisseButton
+          <Button
             size="lg"
             icon={<Sparkles />}
             className="shrink-0"
@@ -134,7 +135,7 @@ const Header = () => {
             onClick={() => router.push("/ai")}
           >
             SamiAI
-          </GlisseButton>
+          </Button>
         </div>
 
         <div className="flex items-center xl:hidden">
