@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Grip, Palette, X } from "lucide-react";
 import { accentColors, useTheme } from "./ThemeProvider";
 import { Button } from "@/components/ui/button";
+import { Glass } from "glisse";
 
 const POSITION_KEY = "sami-accent-widget-position";
 
@@ -87,16 +88,28 @@ export default function AccentColorWidget() {
             animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
             exit={{ opacity: 0, y: 10, scale: 0.96, filter: "blur(6px)" }}
             transition={{ type: "spring", stiffness: 380, damping: 28, mass: 0.7 }}
-            className="w-60 origin-bottom-right rounded-[22px] border p-4 shadow-2xl"
+            className="sami-accent-glass-panel relative w-60 origin-bottom-right rounded-[22px] border p-4 shadow-2xl"
             style={{
-              background: "color-mix(in srgb, var(--surface) 76%, transparent)",
               borderColor: "color-mix(in srgb, var(--border) 72%, transparent)",
               color: "var(--foreground)",
-              backdropFilter: "blur(28px) saturate(190%)",
-              WebkitBackdropFilter: "blur(28px) saturate(190%)",
-              boxShadow: "0 18px 55px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.16)",
+              boxShadow: "0 18px 55px rgba(0,0,0,.28)",
             }}
           >
+            <Glass
+              aria-hidden="true"
+              className="sami-accent-glass-surface"
+              style={{
+                "--lg-glass-depth": 0.2,
+                "--lg-glass-bend": 0.62,
+                "--lg-glass-dispersion": 0.38,
+                "--lg-glass-zoom": 1.035,
+                "--lg-blur": "0px",
+                "--lg-filter": "saturate(1.12)",
+                "--lg-glass": "color-mix(in srgb, var(--surface) 76%, transparent)",
+                "--lg-rim-shine": 0.78,
+              }}
+            />
+            <div className="relative z-10">
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold">Accent color</p>
@@ -141,6 +154,7 @@ export default function AccentColorWidget() {
             <p className="mt-4 text-[11px]" style={{ color: "var(--muted)" }}>
               Use the grip to move this controller.
             </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
