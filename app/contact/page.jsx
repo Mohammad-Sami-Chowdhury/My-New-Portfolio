@@ -171,7 +171,7 @@ export default function Contact() {
                     onChange={handleChange}
                     autoComplete="given-name"
                     required
-                    className="h-12 rounded-xl border-white/10 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
+                    className="h-12 rounded-xl border-white/10 pl-5 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
                   />
                   <Input
                     name="lastname"
@@ -181,7 +181,7 @@ export default function Contact() {
                     onChange={handleChange}
                     autoComplete="family-name"
                     required
-                    className="h-12 rounded-xl border-white/10 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
+                    className="h-12 rounded-xl border-white/10 pl-5 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
                   />
                   <Input
                     name="email"
@@ -191,7 +191,7 @@ export default function Contact() {
                     onChange={handleChange}
                     autoComplete="email"
                     required
-                    className="h-12 rounded-xl border-white/10 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
+                    className="h-12 rounded-xl border-white/10 pl-5 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
                   />
                   <Input
                     name="phone"
@@ -201,7 +201,7 @@ export default function Contact() {
                     onChange={handleChange}
                     autoComplete="tel"
                     required
-                    className="h-12 rounded-xl border-white/10 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
+                    className="h-12 rounded-xl border-white/10 pl-5 bg-black/20 placeholder:text-white/35 focus-visible:ring-accent"
                   />
                 </div>
 
