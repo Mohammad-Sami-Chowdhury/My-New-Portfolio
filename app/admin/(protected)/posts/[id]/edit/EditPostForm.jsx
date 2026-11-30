@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Input } from "glisse";
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 import { useEffect, useRef, useState } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Loader2, Star } from "lucide-react";
 import ReviewImageField from "../../components/review/ReviewImageField";
-import { Button, Input } from "glisse";
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 
 const initialForm = { name: "", imageUrl: "", rating: 5, review: "" };
 

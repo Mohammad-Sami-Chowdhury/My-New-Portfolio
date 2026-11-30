@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import ReviewImageField from "../../../../components/review/ReviewImageField";
-import { Button, Input } from "glisse";
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 const emptyForm = {
   name: "",
   imageUrl: "",

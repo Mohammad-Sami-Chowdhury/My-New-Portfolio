@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Glass, SearchField, Button } from "glisse";
+import { ResponsiveGlass as Glass, ResponsiveSearchField as SearchField, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,

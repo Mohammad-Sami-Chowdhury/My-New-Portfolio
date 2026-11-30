@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { ImagePlus, Loader2, Link2, Upload, X } from "lucide-react";
 import { uploadToCloudinary } from "../../app/lib/uploadToCloudinary";
 import Image from "next/image";
-import { Button, Input } from "glisse";
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 
 export default function ReviewImageField({
   value,

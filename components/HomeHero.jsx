@@ -2,7 +2,7 @@
 
 import Photo from "@/components/Photo";
 import Social from "@/components/Social";
-import { Button } from "glisse";
+import { ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 import { motion, useReducedMotion } from "framer-motion";
 import { FiDownload } from "react-icons/fi";
 import { TypeAnimation } from "react-type-animation";

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Input, Button } from "glisse";
+import { ResponsiveInput as Input, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 import emailjs from "emailjs-com";
 import {
   Select,

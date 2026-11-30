@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Glass } from "glisse";
+import { ResponsiveGlass as Glass } from "@/components/ResponsiveGlisse";
 import { BadgeCheck, MessageSquareQuote, Star } from "lucide-react";
 
 function ReviewCard({ review }) {

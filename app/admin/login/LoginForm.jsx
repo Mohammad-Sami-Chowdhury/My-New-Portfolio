@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button, Input } from "glisse";
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 
 export default function LoginForm() {
   const router = useRouter();

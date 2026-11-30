@@ -2,14 +2,16 @@
 
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
+import { useIsDesktop } from "@/components/ResponsiveGlisse";
 
 export default function PageTransition({ children }) {
   const pathname = usePathname();
+  const isDesktop = useIsDesktop();
 
   return (
     <motion.div
       key={pathname}
-      data-glisse-backdrop=""
+      data-glisse-backdrop={isDesktop ? "" : undefined}
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,

@@ -14,7 +14,7 @@ import {
   FaBriefcase,
 } from "react-icons/fa";
 import Image from "next/image";
-import { Button } from "glisse";
+import { ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 
 const InfoCard = () => {
   const [activeTab, setActiveTab] = useState("contact");

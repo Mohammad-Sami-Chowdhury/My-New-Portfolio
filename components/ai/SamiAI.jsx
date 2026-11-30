@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 
 import { Bot, Send, Plus, Sparkles, User, Loader2 } from "lucide-react";
-import { Button, Input } from "glisse";
+import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
 
 const suggestions = [
   "Tell me about Sami",

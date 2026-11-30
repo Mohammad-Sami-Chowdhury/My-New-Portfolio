@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { TabBar } from "glisse";
+import { ResponsiveTabBar as TabBar } from "@/components/ResponsiveGlisse";
 
 export const links = [
   { name: "Home", path: "/" },

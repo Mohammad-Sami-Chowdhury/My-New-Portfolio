@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Glass } from "glisse";
+import { ResponsiveGlass as Glass } from "@/components/ResponsiveGlisse";
 import { Tabs, TabsContent, TabsTrigger, TabsList } from "@/components/ui/tabs";
 import {
   Tooltip,

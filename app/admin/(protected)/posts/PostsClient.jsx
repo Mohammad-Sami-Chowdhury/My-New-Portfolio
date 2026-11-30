@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Button, SearchField } from "glisse";
+import { ResponsiveButton as Button, ResponsiveSearchField as SearchField } from "@/components/ResponsiveGlisse";
 import { useRouter } from "next/navigation";
 
 import {

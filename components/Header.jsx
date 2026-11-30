@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
-import { Glass, Button } from "glisse";
+import { ResponsiveGlass as Glass, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 import Nav from "./Nav";
 import MobileNav from "./MobileNav";
 

@@ -7,7 +7,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import Image from "next/image";
-import { Glass } from "glisse";
+import { ResponsiveGlass as Glass } from "@/components/ResponsiveGlisse";
 import Link from "next/link";
 import {
   ArrowRight,

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Grip, Palette, X } from "lucide-react";
 import { accentColors, useTheme } from "./ThemeProvider";
-import { Glass, Button } from "glisse";
+import { ResponsiveGlass as Glass, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
 
 const POSITION_KEY = "sami-accent-widget-position";
 

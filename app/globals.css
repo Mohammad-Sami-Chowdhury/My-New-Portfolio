@@ -1,3 +1,4 @@
+@import "glisse/styles.css" screen and (min-width: 1280px);
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -425,5 +426,76 @@ img, video, canvas, svg { max-width: 100%; }
   .sami-glass-button-shell,
   .sami-accent-button-glass {
     background: rgba(255, 255, 255, .045) !important;
+  }
+}
+
+
+/* Responsive Glisse boundary: mobile/tablet use native, lightweight controls. */
+@media (max-width: 1279px) {
+  .sami-mobile-glisse-surface {
+    background-color: #151b17 !important;
+    border: 1px solid rgba(255, 255, 255, .09) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .sami-navbar-glass.sami-mobile-glisse-surface {
+    background-color: #0c120f !important;
+    border-color: rgba(255, 255, 255, .1) !important;
+  }
+
+  .sami-accent-button-glass.sami-mobile-glisse-surface {
+    background-color: color-mix(in srgb, var(--accent) 18%, #151b17) !important;
+  }
+
+  .sami-mobile-glisse-button {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    transition: none !important;
+    cursor: pointer;
+  }
+
+  .sami-mobile-glisse-button:not([class*="bg-"]) {
+    background: rgba(255, 255, 255, .045);
+  }
+
+  .sami-mobile-glisse-button:not([class*="text-"]) {
+    color: inherit;
+  }
+
+  .sami-mobile-glisse-button:not([class*="border-"]) {
+    border: 1px solid rgba(255, 255, 255, .12);
+  }
+
+  .sami-mobile-glisse-button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+  }
+
+  .sami-mobile-glisse-input {
+    display: block;
+    width: 100%;
+    color: var(--foreground);
+    background: #101713;
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    outline-color: var(--accent);
+  }
+
+  [data-glisse-backdrop] {
+    display: none !important;
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Glass } from "glisse";
+import { ResponsiveGlass as Glass } from "@/components/ResponsiveGlisse";
 import { motion } from "framer-motion";
 import {
   ArrowDownRight,
