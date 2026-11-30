@@ -180,12 +180,14 @@ export default function ReviewsSection() {
         )}
       </div>
       <div className="container mx-auto mt-9 flex justify-center">
-        <Link
-          href="/reviews"
-          className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-        >
-          Share Your Review
-        </Link>
+        <Glass interactive className="inline-flex rounded-full" style={{ borderRadius: 999 }}>
+          <Link
+            href="/reviews"
+            className="inline-flex items-center justify-center rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            Share Your Review
+          </Link>
+        </Glass>
       </div>
     </section>
   );
