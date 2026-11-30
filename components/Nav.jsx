@@ -23,7 +23,7 @@ export default function Nav() {
   const activePath = links.find(({ path }) => isActiveLink(pathname, path))?.path || "/";
 
   return (
-    <nav aria-label="Main navigation" className="min-w-0">
+    <nav aria-label="Main navigation" className="sami-nav-wrapper min-w-0">
       <TabBar
         aria-label="Main navigation"
         items={links.map(({ name, path }) => ({
