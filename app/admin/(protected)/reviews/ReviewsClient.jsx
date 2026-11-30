@@ -351,7 +351,7 @@ export default function ReviewsClient() {
               size={17}
               className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
             />
-            <input
+            <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by reviewer, review or status..."
