@@ -1,5 +1,8 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
 import { useEffect, useRef, useState } from "react";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -451,7 +454,7 @@ export default function EditPostForm({ postId }) {
                     onSubmit={handleSubmit}
                     className="space-y-6 rounded-xl border border-white/10 bg-[#171717] p-4 sm:p-6"
                 >
-                    <input
+                    <Input
                         ref={editorImageInputRef}
                         type="file"
                         accept="image/*"
@@ -465,7 +468,7 @@ export default function EditPostForm({ postId }) {
                             Post Title *
                         </label>
 
-                        <input
+                        <Input
                             name="title"
                             value={form.title}
                             onChange={handleChange}
@@ -482,7 +485,7 @@ export default function EditPostForm({ postId }) {
                             Slug *
                         </label>
 
-                        <input
+                        <Input
                             name="slug"
                             value={form.slug}
                             onChange={handleChange}
@@ -516,7 +519,7 @@ export default function EditPostForm({ postId }) {
                             Category *
                         </label>
 
-                        <input
+                        <Input
                             name="category"
                             value={form.category}
                             onChange={handleChange}
@@ -532,7 +535,7 @@ export default function EditPostForm({ postId }) {
                             Tags
                         </label>
 
-                        <input
+                        <Input
                             name="tags"
                             value={form.tags}
                             onChange={handleChange}
@@ -551,7 +554,7 @@ export default function EditPostForm({ postId }) {
                             Reading Time (Minutes) *
                         </label>
 
-                        <input
+                        <Input
                             type="number"
                             name="readingTime"
                             value={form.readingTime}
@@ -576,7 +579,7 @@ export default function EditPostForm({ postId }) {
                             Cover Image
                         </label>
 
-                        <input
+                        <Input
                             ref={fileInputRef}
                             type="file"
                             accept="image/*"
@@ -595,7 +598,7 @@ export default function EditPostForm({ postId }) {
                                     className="h-64 w-full object-cover"
                                 />
 
-                                <button
+                                <Button
                                     type="button"
                                     onClick={handleRemoveImage}
                                     disabled={uploadingImage}
@@ -603,10 +606,10 @@ export default function EditPostForm({ postId }) {
                                 >
                                     <X size={16} />
                                     Remove
-                                </button>
+                                </Button>
                             </div>
                         ) : (
-                            <button
+                            <Button
                                 type="button"
                                 onClick={() => fileInputRef.current?.click()}
                                 disabled={uploadingImage}
@@ -636,11 +639,11 @@ export default function EditPostForm({ postId }) {
                                         </span>
                                     </>
                                 )}
-                            </button>
+                            </Button>
                         )}
 
                         {form.coverImageUrl && (
-                            <button
+                            <Button
                                 type="button"
                                 onClick={() => fileInputRef.current?.click()}
                                 disabled={uploadingImage}
@@ -652,7 +655,7 @@ export default function EditPostForm({ postId }) {
                                     <Upload size={16} />
                                 )}
                                 {uploadingImage ? "Uploading..." : "Change Image"}
-                            </button>
+                            </Button>
                         )}
                     </div>
 
@@ -661,7 +664,7 @@ export default function EditPostForm({ postId }) {
                         <label className="mb-2 block text-sm font-medium">
                             Or paste an Image URL
                         </label>
-                        <input
+                        <Input
                             type="url"
                             name="coverImageUrl"
                             value={form.coverImageUrl}
@@ -680,7 +683,7 @@ export default function EditPostForm({ postId }) {
                             Cover Image Alt Text
                         </label>
 
-                        <input
+                        <Input
                             name="coverImageAlt"
                             value={form.coverImageAlt}
                             onChange={handleChange}
@@ -734,7 +737,7 @@ export default function EditPostForm({ postId }) {
 
                     {/* Featured */}
                     <label className="flex cursor-pointer items-center gap-3 text-sm">
-                        <input
+                        <Input
                             type="checkbox"
                             name="featured"
                             checked={form.featured}
@@ -745,7 +748,7 @@ export default function EditPostForm({ postId }) {
                     </label>
 
                     <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-4 text-sm">
-                        <input type="checkbox" name="sendNotification" checked={form.sendNotification} onChange={handleChange} className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+                        <Input type="checkbox" name="sendNotification" checked={form.sendNotification} onChange={handleChange} className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
                         <span>
                             <span className="block font-medium">Send push notification to subscribers</span>
                             <span className="mt-1 block text-xs leading-5 text-gray-400">Only sends when moving a draft to Published. Editing an already published post will not resend notifications.</span>
@@ -758,7 +761,7 @@ export default function EditPostForm({ postId }) {
                             SEO Title
                         </label>
 
-                        <input
+                        <Input
                             name="seoTitle"
                             value={form.seoTitle}
                             onChange={handleChange}
@@ -788,7 +791,7 @@ export default function EditPostForm({ postId }) {
                         <label className="mb-2 block text-sm font-medium">
                             SEO Keywords
                         </label>
-                        <input
+                        <Input
                             name="seoKeywords"
                             value={form.seoKeywords}
                             onChange={handleChange}
@@ -800,7 +803,7 @@ export default function EditPostForm({ postId }) {
 
                     {/* Submit */}
                     <div className="flex flex-col gap-3 border-t border-white/10 pt-6 sm:flex-row sm:flex-wrap">
-                        <button
+                        <Button
                             type="submit"
                             disabled={saving || uploadingImage || uploadingEditorImage || !editor}
                             className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-6"
@@ -816,7 +819,7 @@ export default function EditPostForm({ postId }) {
                                     Update Post
                                 </>
                             )}
-                        </button>
+                        </Button>
 
                         <Link
                             href="/admin/posts"
@@ -833,7 +836,7 @@ export default function EditPostForm({ postId }) {
 
 function ToolbarButton({ children, onClick, active = false, disabled = false, label }) {
     return (
-        <button
+        <Button
             type="button"
             title={label}
             aria-label={label}
@@ -847,6 +850,6 @@ function ToolbarButton({ children, onClick, active = false, disabled = false, la
             }`}
         >
             {children}
-        </button>
+        </Button>
     );
 }
