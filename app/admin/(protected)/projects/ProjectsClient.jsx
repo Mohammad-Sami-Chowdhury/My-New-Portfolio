@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import {
   Plus, Search, Edit3, Trash2, FolderKanban, Eye,
@@ -108,11 +110,11 @@ export default function ProjectsClient() {
         <div className="mb-6 flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search projects by title, slug or category..." className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[var(--accent)]" />
+            <Input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search projects by title, slug or category..." className="w-full py-3 pl-11 pr-4 text-sm" />
           </div>
-          <button onClick={fetchProjects} disabled={loading} className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50">
+          <Button onClick={fetchProjects} disabled={loading} className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50">
             <RefreshCw size={16} /> Refresh
-          </button>
+          </Button>
         </div>
 
         {error && <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">{error}</div>}
@@ -152,7 +154,7 @@ export default function ProjectsClient() {
                       <td className="px-5 py-4"><span className="rounded-lg bg-zinc-800 px-3 py-1.5 text-xs text-zinc-300">{project.category}</span></td>
                       <td className="px-5 py-4"><span className={`rounded-full px-3 py-1 text-xs font-medium ${project.status === "published" ? "bg-green-500/10 text-green-400" : "bg-yellow-500/10 text-yellow-400"}`}>{project.status}</span></td>
                       <td className="px-5 py-4">
-                        <button
+                        <Button
                           type="button"
                           onClick={() => toggleFeatured(project)}
                           disabled={updatingFeatured === project._id || (!project.featured && projects.filter((item) => item.featured).length >= 3)}
@@ -161,12 +163,12 @@ export default function ProjectsClient() {
                         >
                           {updatingFeatured === project._id ? <Loader2 size={14} className="animate-spin" /> : <Star size={14} className={project.featured ? "fill-amber-400 text-amber-400" : "text-zinc-500"} />}
                           {project.featured ? "Selected" : "Select"}
-                        </button>
+                        </Button>
                       </td>
                       <td className="px-5 py-4 text-xs text-zinc-400">{project.updatedAt ? new Date(project.updatedAt).toLocaleDateString() : "—"}</td>
                       <td className="px-5 py-4"><div className="flex justify-end gap-2">
-                        <button onClick={() => router.push(`/admin/projects/${project._id}/edit`)} title="Edit project" className="rounded-lg border border-zinc-700 p-2 text-[var(--accent)] transition hover:bg-[var(--accent-hover)]/10"><Edit3 size={16} /></button>
-                        <button onClick={() => handleDelete(project._id)} disabled={deleting === project._id} title="Delete project" className="rounded-lg border border-zinc-700 p-2 text-red-400 transition hover:bg-red-500/10 disabled:opacity-50">{deleting === project._id ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}</button>
+                        <Button onClick={() => router.push(`/admin/projects/${project._id}/edit`)} title="Edit project" className="rounded-lg border border-zinc-700 p-2 text-[var(--accent)] transition hover:bg-[var(--accent-hover)]/10"><Edit3 size={16} /></Button>
+                        <Button onClick={() => handleDelete(project._id)} disabled={deleting === project._id} title="Delete project" className="rounded-lg border border-zinc-700 p-2 text-red-400 transition hover:bg-red-500/10 disabled:opacity-50">{deleting === project._id ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}</Button>
                       </div></td>
                     </tr>
                   ))}
