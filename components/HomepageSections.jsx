@@ -427,12 +427,14 @@ export default function HomepageSections() {
           </p>
         )}
         <div className="mt-9 flex justify-center">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[#07110b]"
-          >
-            Explore all projects <ArrowRight size={16} />
-          </Link>
+          <Glass interactive className="inline-flex rounded-full" style={{ borderRadius: 999 }}>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[#07110b]"
+            >
+              Explore all projects <ArrowRight size={16} />
+            </Link>
+          </Glass>
         </div>
       </section>
 
@@ -548,12 +550,14 @@ export default function HomepageSections() {
           </p>
         )}
         <div className="mt-9 flex justify-center">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            Visit the blog <ArrowRight size={16} />
-          </Link>
+          <Glass interactive className="inline-flex rounded-full" style={{ borderRadius: 999 }}>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            >
+              Visit the blog <ArrowRight size={16} />
+            </Link>
+          </Glass>
         </div>
       </section>
     </>
