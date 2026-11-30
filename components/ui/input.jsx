@@ -54,7 +54,6 @@ const Input = React.forwardRef(({ className, type = "text", onChange, value, def
 
   return (
     <Glass
-      aria-hidden="true"
       className="sami-glass-input-shell"
       style={glassStyle}
     >
