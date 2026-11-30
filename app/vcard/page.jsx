@@ -14,6 +14,7 @@ import {
   FaBriefcase,
 } from "react-icons/fa";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
 
 const InfoCard = () => {
   const [activeTab, setActiveTab] = useState("contact");
@@ -107,13 +108,13 @@ END:VCARD`;
           <p className="text-[#e0ffe0] text-sm">MERN Stack Developer</p>
 
           {/* Save Contact Button */}
-          <button
+          <Button
             onClick={saveContact}
             className="mt-4 bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg flex items-center gap-2 mx-auto transition-all duration-300"
           >
             <FaDownload className="text-sm" />
             Save Contact
-          </button>
+          </Button>
         </div>
 
         {/* Navigation Tabs */}
@@ -123,7 +124,7 @@ END:VCARD`;
             { key: "social", icon: <FaGlobe />, label: "Social" },
             { key: "services", icon: <FaCode />, label: "Services" },
           ].map((tab) => (
-            <button
+            <Button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
               className={`flex-1 p-3 flex flex-col items-center gap-1 transition-all duration-300 ${activeTab === tab.key
@@ -133,7 +134,7 @@ END:VCARD`;
             >
               <div className="text-lg">{tab.icon}</div>
               <span className="text-xs">{tab.label}</span>
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -218,7 +219,7 @@ END:VCARD`;
                 <p className="text-center text-gray-300 text-sm mb-3">
                   Ready to start your project?
                 </p>
-                <button
+                <Button
                   onClick={() =>
                     handleContactClick(
                       "mailto:contact.mohammadsami@gmail.com?subject=Project Inquiry"
@@ -227,7 +228,7 @@ END:VCARD`;
                   className="vcard-cta-button w-full py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
                 >
                   Let's Work Together
-                </button>
+                </Button>
               </div>
             </div>
           )}
