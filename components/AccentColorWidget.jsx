@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Bot, Check, Grip, Palette, X } from "lucide-react";
 import { accentColors, useTheme } from "./ThemeProvider";
+import { Button } from "@/components/ui/button";
 const POSITION_KEY = "sami-accent-widget-position";
 export default function AccentColorWidget() {
   const { accent, setAccent } = useTheme();
@@ -50,16 +51,16 @@ export default function AccentColorWidget() {
       {open && <div className="w-60 rounded-2xl border p-4 shadow-2xl backdrop-blur-xl" style={{ background: "var(--surface)", borderColor: "var(--border)", color: "var(--foreground)" }}>
         <div className="mb-4 flex items-center justify-between">
           <div><p className="text-sm font-semibold">Accent color</p><p className="text-xs" style={{ color: "var(--muted)" }}>Personalize your experience</p></div>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Close color picker" className="rounded-lg p-1 hover:bg-white/10"><X size={16} /></button>
+          <Button type="button" onClick={() => setOpen(false)} aria-label="Close color picker" className="!min-h-0 !p-1 rounded-lg hover:bg-white/10"><X size={16} /></Button>
         </div>
         <div className="grid grid-cols-4 gap-4">
-          {accentColors.map((color) => <button key={color.name} type="button" title={color.name} aria-label={color.name} onClick={() => setAccent(color.value)} className="flex h-10 w-10 items-center justify-center rounded-full transition hover:scale-110" style={{ backgroundColor: color.value, outline: accent === color.value ? "2px solid var(--foreground)" : "none", outlineOffset: "3px" }}>{accent === color.value && <Check size={18} className="text-white drop-shadow" />}</button>)}
+          {accentColors.map((color) => <Button key={color.name} type="button" title={color.name} aria-label={color.name} onClick={() => setAccent(color.value)} className="!min-h-0 !h-10 !w-10 !p-0 flex items-center justify-center rounded-full transition hover:scale-110" style={{ backgroundColor: color.value, outline: accent === color.value ? "2px solid var(--foreground)" : "none", outlineOffset: "3px" }}>{accent === color.value && <Check size={18} className="text-white drop-shadow" />}</Button>)}
         </div>
         <p className="mt-4 text-[11px]" style={{ color: "var(--muted)" }}>Use the grip to move this controller.</p>
       </div>}
       <div className="flex items-center gap-2">
-        <button type="button" onPointerDown={startDrag} aria-label="Drag color controller" title="Drag to move" className="flex h-10 w-10 cursor-grab items-center justify-center rounded-full border shadow-lg active:cursor-grabbing" style={{ background: "var(--surface)", color: "var(--foreground)", borderColor: "var(--border)" }}><Grip size={17} /></button>
-        <button type="button" onClick={() => setOpen((value) => !value)} aria-label="Open accent color picker" title="Customize accent color" className="flex h-12 w-12 items-center justify-center rounded-full shadow-xl transition hover:scale-105" style={{ background: "var(--accent)", color: "#101014" }}><Palette size={21} /></button>
+        <Button type="button" onPointerDown={startDrag} aria-label="Drag color controller" title="Drag to move" className="!min-h-0 !h-10 !w-10 !p-0 flex cursor-grab items-center justify-center rounded-full border shadow-lg active:cursor-grabbing" style={{ background: "var(--surface)", color: "var(--foreground)", borderColor: "var(--border)" }}><Grip size={17} /></Button>
+        <Button type="button" onClick={() => setOpen((value) => !value)} aria-label="Open accent color picker" title="Customize accent color" className="!min-h-0 !h-12 !w-12 !p-0 flex items-center justify-center rounded-full shadow-xl transition hover:scale-105" style={{ background: "var(--accent)", color: "#101014" }}><Palette size={21} /></Button>
       </div>
     </div>
   );
