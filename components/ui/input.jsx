@@ -1,8 +1,19 @@
 import * as React from "react";
 import { cn } from "@/app/lib/utils";
-import { Input as GlisseInput } from "glisse";
+import { Input as GlisseInput, Glass } from "glisse";
 
 const NATIVE_TYPES = new Set(["file", "checkbox", "radio", "range", "color", "image", "submit", "reset", "button"]);
+
+const glassStyle = {
+  "--lg-glass-depth": 0.16,
+  "--lg-glass-bend": 0.48,
+  "--lg-glass-dispersion": 0.28,
+  "--lg-glass-zoom": 1.025,
+  "--lg-blur": "0px",
+  "--lg-filter": "saturate(1.06)",
+  "--lg-glass": "color-mix(in srgb, var(--surface) 62%, transparent)",
+  "--lg-rim-shine": 0.62,
+};
 
 const Input = React.forwardRef(({ className, type = "text", onChange, value, defaultValue, ...props }, forwardedRef) => {
   const inputRef = React.useRef(null);
@@ -42,15 +53,21 @@ const Input = React.forwardRef(({ className, type = "text", onChange, value, def
   };
 
   return (
-    <GlisseInput
-      ref={inputRef}
-      type={type}
-      value={value === undefined ? undefined : String(value)}
-      defaultValue={defaultValue === undefined ? undefined : String(defaultValue)}
-      onValueChange={handleValueChange}
-      className={cn("sami-glisse-input", className)}
-      {...props}
-    />
+    <Glass
+      aria-hidden="true"
+      className="sami-glass-input-shell"
+      style={glassStyle}
+    >
+      <GlisseInput
+        ref={inputRef}
+        type={type}
+        value={value === undefined ? undefined : String(value)}
+        defaultValue={defaultValue === undefined ? undefined : String(defaultValue)}
+        onValueChange={handleValueChange}
+        className={cn("sami-glisse-input", className)}
+        {...props}
+      />
+    </Glass>
   );
 });
 Input.displayName = "Input";
