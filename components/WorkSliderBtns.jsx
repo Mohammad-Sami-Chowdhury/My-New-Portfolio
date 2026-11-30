@@ -1,6 +1,6 @@
 "use client";
 import { useSwiper } from 'swiper/react';
-import { Button } from '@/components/ui/button';
+import { Button } from 'glisse';
 import {PiCaretLeftBold, PiCaretRightBold} from 'react-icons/pi';
 
   

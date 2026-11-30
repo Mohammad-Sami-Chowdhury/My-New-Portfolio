@@ -1,10 +1,8 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button, SearchField } from "glisse";
 import { useRouter } from "next/navigation";
 
 import {
@@ -181,21 +179,13 @@ export default function PostsClient() {
 
                 {/* Search */}
                 <div className="mb-6 flex flex-col gap-3 sm:flex-row">
-                    <div className="relative flex-1">
-                        <Search
-                            size={18}
-                            className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"
-                        />
-
-                        <Input
+                        <SearchField
                             type="text"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search posts by title, slug or category..."
                             className="w-full py-3 pl-11 pr-4 text-sm"
                         />
-                    </div>
-
                     <Button
                         onClick={fetchPosts}
                         disabled={loading}

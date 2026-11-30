@@ -3,12 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Glass } from "glisse";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Glass, SearchField, Button } from "glisse";
 import { motion } from "framer-motion";
 import {
-  Search,
   ArrowUpRight,
   Clock3,
   CalendarDays,
@@ -184,21 +181,14 @@ export default function BlogListing({ initialData }) {
               onSubmit={handleSearch}
               className="flex w-full gap-2 md:max-w-md"
             >
-              <div className="relative flex-1">
-                <Search
-                  size={19}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500"
-                />
-
-                <Input
+                <SearchField
                   type="search"
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search articles..."
                   className="w-full rounded-xl py-3.5 pl-12 pr-4 text-sm text-white placeholder:text-white/35"
+                  aria-label="Search articles"
                 />
-              </div>
-
               <Button
                 type="submit"
                 className="shrink-0 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)] sm:px-5"

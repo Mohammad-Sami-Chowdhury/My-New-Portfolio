@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Bell, BellRing, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "glisse";
 
 function waitForActiveWorker(registration) {
   const worker =

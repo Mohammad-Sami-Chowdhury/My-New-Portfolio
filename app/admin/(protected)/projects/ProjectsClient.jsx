@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button, SearchField } from "glisse";
 import Link from "next/link";
 import {
   Plus, Search, Edit3, Trash2, FolderKanban, Eye,
@@ -108,10 +107,7 @@ export default function ProjectsClient() {
         </div>
 
         <div className="mb-6 flex flex-col gap-3 sm:flex-row">
-          <div className="relative flex-1">
-            <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
-            <Input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search projects by title, slug or category..." className="w-full py-3 pl-11 pr-4 text-sm" />
-          </div>
+            <SearchField value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search projects by title, slug or category..." />
           <Button onClick={fetchProjects} disabled={loading} className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50">
             <RefreshCw size={16} /> Refresh
           </Button>

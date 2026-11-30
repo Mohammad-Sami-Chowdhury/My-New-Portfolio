@@ -1,7 +1,7 @@
 "use client";
 
 import { RefreshCw, WifiOff } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "glisse";
 
 export default function OfflinePage() {
   const handleRetry = () => {

@@ -4,8 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Loader2, Star } from "lucide-react";
 import ReviewImageField from "../../components/review/ReviewImageField";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button, Input } from "glisse";
 
 const initialForm = { name: "", imageUrl: "", rating: 5, review: "" };
 

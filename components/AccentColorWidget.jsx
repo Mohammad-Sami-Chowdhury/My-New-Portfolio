@@ -3,8 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Grip, Palette, X } from "lucide-react";
 import { accentColors, useTheme } from "./ThemeProvider";
-import { Button } from "@/components/ui/button";
-import { Glass } from "glisse";
+import { Glass, Button } from "glisse";
 
 const POSITION_KEY = "sami-accent-widget-position";
 

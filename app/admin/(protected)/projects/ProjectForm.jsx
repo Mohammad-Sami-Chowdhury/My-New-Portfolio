@@ -11,8 +11,7 @@ import Link from "next/link";
 import { ArrowLeft, Loader2, Save, X, Bold, Italic, Underline as UnderlineIcon, Heading1, Heading2, List, ListOrdered, Image as ImageIcon, Link as LinkIcon, Quote, Undo, Redo } from "lucide-react";
 import { uploadToCloudinary } from "../../../lib/uploadToCloudinary";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Button, Input } from "glisse";
 
 const initialState = {
   title: "",
