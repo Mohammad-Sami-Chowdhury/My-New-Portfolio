@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Glass } from "glisse";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
@@ -295,7 +297,7 @@ export default function ProjectsPage() {
 
             <label className="relative block w-full lg:max-w-sm">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/35" />
-              <input
+              <Input
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
@@ -304,14 +306,14 @@ export default function ProjectsPage() {
                 className="h-12 w-full rounded-xl border border-white/10 bg-white/[0.035] pl-11 pr-11 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-accent/50 focus:ring-2 focus:ring-accent/10"
               />
               {search && (
-                <button
+                <Button
                   type="button"
                   onClick={() => setSearch("")}
                   aria-label="Clear search"
                   className="absolute right-3 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-white/45 transition hover:bg-white/10 hover:text-white"
                 >
                   <X size={15} />
-                </button>
+                </Button>
               )}
             </label>
           </div>
@@ -320,7 +322,7 @@ export default function ProjectsPage() {
             {["All", ...categories].map((category) => {
               const active = activeCategory === category;
               return (
-                <button
+                <Button
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
@@ -332,7 +334,7 @@ export default function ProjectsPage() {
                   }`}
                 >
                   {category}
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -446,13 +448,13 @@ export default function ProjectsPage() {
               <p className="mt-3 text-sm leading-relaxed text-white/50">
                 {error}
               </p>
-              <button
+              <Button
                 type="button"
                 onClick={() => loadProjects()}
                 className="mt-5 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-[#06130d] transition hover:brightness-95"
               >
                 Try again
-              </button>
+              </Button>
             </div>
           ) : loading ? (
             <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -480,7 +482,7 @@ export default function ProjectsPage() {
               <p className="mt-2 text-sm text-white/45">
                 Try another keyword or choose a different category.
               </p>
-              <button
+              <Button
                 type="button"
                 onClick={() => {
                   setSearch("");
@@ -489,7 +491,7 @@ export default function ProjectsPage() {
                 className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline"
               >
                 Clear filters <ArrowRight size={15} />
-              </button>
+              </Button>
             </div>
           )}
         </section>
