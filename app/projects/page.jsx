@@ -496,12 +496,14 @@ export default function ProjectsPage() {
                 Have a project in mind? I’d be happy to hear about it.
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-[#06130d] transition hover:-translate-y-0.5 hover:brightness-95"
-            >
-              Let’s talk <ArrowUpRight size={17} />
-            </Link>
+            <Glass interactive className="inline-flex shrink-0 rounded-xl" style={{ borderRadius: 12 }}>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-[#06130d] transition hover:-translate-y-0.5 hover:brightness-95"
+              >
+                Let’s talk <ArrowUpRight size={17} />
+              </Link>
+            </Glass>
           </div>
         </section>
       </div>
