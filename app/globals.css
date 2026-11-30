@@ -355,3 +355,75 @@ img, video, canvas, svg { max-width: 100%; }
     background-color: transparent !important;
   }
 }
+
+/* Lightweight mobile presentation: keep the desktop Glisse treatment intact. */
+@media (max-width: 1279px) {
+  :where(nav, [role="menu"], [role="dialog"], .review-marquee-card, .theme-surface, .theme-surface-soft),
+  .sami-navbar-glass,
+  .sami-glass-card,
+  .sami-cta-glass,
+  .sami-glass-button-shell,
+  .sami-accent-glass-panel,
+  .sami-accent-glass-surface,
+  .sami-accent-button-glass {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+  }
+
+  .sami-navbar-glass,
+  .sami-glass-card,
+  .review-marquee-card,
+  .sami-cta-glass,
+  .sami-glass-button-shell,
+  .sami-accent-glass-panel,
+  .sami-accent-button-glass {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .14) !important;
+  }
+
+  .sami-glass-card,
+  .sami-cta-glass,
+  .sami-glass-button-shell,
+  .sami-accent-button-glass {
+    transition: none !important;
+  }
+
+  .review-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .review-marquee-mask {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    scrollbar-width: none;
+  }
+
+  .review-marquee-mask::-webkit-scrollbar {
+    display: none;
+  }
+
+  .review-marquee-group {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .sami-navbar-glass {
+    background: rgba(12, 18, 15, .96) !important;
+  }
+
+  .sami-glass-card,
+  .review-marquee-card,
+  .sami-accent-glass-panel {
+    background: #151b17 !important;
+  }
+
+  .sami-cta-glass,
+  .sami-glass-button-shell,
+  .sami-accent-button-glass {
+    background: rgba(255, 255, 255, .045) !important;
+  }
+}
