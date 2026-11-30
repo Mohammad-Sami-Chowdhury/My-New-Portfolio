@@ -323,7 +323,7 @@ export default function ProjectForm({ projectId }) {
               <h2 className="text-lg font-semibold">Project Description *</h2>
               <p className="mt-1 text-xs text-zinc-500">Use the toolbar to format your project details.</p>
             </div>
-            <input ref={editorImageInputRef} type="file" accept="image/*" className="hidden" onChange={handleEditorImageUpload} />
+            <Input ref={editorImageInputRef} type="file" accept="image/*" className="hidden" onChange={handleEditorImageUpload} />
             <div className="flex flex-wrap gap-2 border-b border-zinc-800 pb-4">
               <ToolbarButton label="Bold" active={editor?.isActive("bold")} disabled={!editor} onClick={() => editor?.chain().focus().toggleBold().run()}><Bold size={17} /></ToolbarButton>
               <ToolbarButton label="Italic" active={editor?.isActive("italic")} disabled={!editor} onClick={() => editor?.chain().focus().toggleItalic().run()}><Italic size={17} /></ToolbarButton>
@@ -419,7 +419,7 @@ function Field({ label, ...props }) {
   return (
     <div>
       <label htmlFor={props.name} className="mb-2 block text-sm font-medium text-zinc-300">{label}</label>
-      <input id={props.name} {...props} className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
+      <Input id={props.name} {...props} className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)]" />
     </div>
   );
 }
