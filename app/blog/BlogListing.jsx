@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Glass } from "glisse";
 import { motion } from "framer-motion";
 import {
   Search,
@@ -78,11 +79,12 @@ export default function BlogListing({ initialData }) {
   };
 
   const PostCard = ({ post, index }) => (
-    <motion.article
+    <motion.div
       initial={{ opacity: 0, y: 25 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="group overflow-hidden rounded-2xl border border-accent/15 bg-white/[0.025] shadow-[0_14px_45px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:bg-accent/[0.025]"
+      className="h-full">
+      <Glass role="article" interactive className="sami-glass-card group overflow-hidden rounded-2xl" style={{ borderRadius: 16 }}
     >
       <Link href={`/blog/${post.slug}`} className="block">
         <div className="relative aspect-[16/10] overflow-hidden bg-white/[0.035]">
@@ -138,7 +140,8 @@ export default function BlogListing({ initialData }) {
           </div>
         </div>
       </Link>
-    </motion.article>
+    </Glass>
+    </motion.div>
   );
 
   const hasFilters = Boolean(initialSearch || initialCategory);

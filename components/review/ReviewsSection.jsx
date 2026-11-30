@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Glass } from "glisse";
 import { BadgeCheck, MessageSquareQuote, Star } from "lucide-react";
 
 function ReviewCard({ review }) {
   return (
-    <article className="review-marquee-card">
+    <Glass role="article" className="review-marquee-card" style={{ borderRadius: 16 }}>
       <div className="flex items-center gap-3">
         <div className="relative h-12 w-12 shrink-0">
           <Image
@@ -52,7 +53,7 @@ function ReviewCard({ review }) {
       <p className="mt-3 whitespace-normal break-words text-sm leading-7 text-zinc-300">
         “{review.review}”
       </p>
-    </article>
+    </Glass>
   );
 }
 
@@ -83,7 +84,7 @@ function MarqueeRow({ reviews, reverse = false }) {
 
 function ReviewSkeletonCard() {
   return (
-    <article className="review-marquee-card animate-pulse" aria-hidden="true">
+    <Glass className="review-marquee-card animate-pulse" aria-hidden="true" style={{ borderRadius: 16 }}>
       <div className="flex items-center gap-3">
         <div className="h-12 w-12 shrink-0 rounded-full bg-white/10" />
         <div className="flex-1 space-y-2">
@@ -101,7 +102,7 @@ function ReviewSkeletonCard() {
         <div className="h-2.5 w-11/12 rounded bg-white/10" />
         <div className="h-2.5 w-2/3 rounded bg-white/10" />
       </div>
-    </article>
+    </Glass>
   );
 }
 
