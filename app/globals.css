@@ -302,3 +302,14 @@ img, video, canvas, svg { max-width: 100%; }
   stroke: #ffffff !important;
   opacity: 1 !important;
 }
+
+
+/* The shared glass-surface rule must not draw a square frame around the nav wrapper. */
+.sami-nav-wrapper {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  outline: none !important;
+}
