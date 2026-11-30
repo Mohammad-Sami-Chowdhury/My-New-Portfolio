@@ -38,7 +38,7 @@ const glassStyle = (variant) => ({
 });
 
 const Button = React.forwardRef(
-  ({ className, variant = "default", size = "default", asChild = false, ...props }, ref) => {
+  ({ className, variant = "default", size = "default", asChild = false, style, ...props }, ref) => {
     const innerClassName = cn(
       "sami-glisse-button",
       buttonVariants({ variant, size }),
@@ -48,12 +48,13 @@ const Button = React.forwardRef(
     return (
       <Glass
         className="sami-glass-button-shell"
-        style={glassStyle(variant)}
+        style={{ ...glassStyle(variant), ...style }}
       >
         {asChild ? (
           <Slot
             ref={ref}
             className={innerClassName}
+            style={style}
             {...props}
           />
         ) : (
@@ -63,6 +64,7 @@ const Button = React.forwardRef(
             tint={variant === "outline" ? "var(--accent)" : undefined}
             size={size === "sm" ? "md" : "lg"}
             className={innerClassName}
+            style={style}
             {...props}
           />
         )}
