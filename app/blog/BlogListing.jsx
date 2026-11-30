@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Combobox } from "glisse";
 import Link from "next/link";
 import Image from "next/image";
 import { ResponsiveGlass as Glass, ResponsiveSearchField as SearchField, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
@@ -65,8 +66,8 @@ export default function BlogListing({ initialData }) {
     router.push(buildBlogUrl(1, search.trim(), category));
   };
 
-  const handleCategoryChange = (event) => {
-    const nextCategory = event.target.value;
+  const handleCategoryChange = (value) => {
+    const nextCategory = value === "All Categories" ? "" : value || "";
     setCategory(nextCategory);
     router.push(buildBlogUrl(1, search.trim(), nextCategory));
   };
@@ -200,18 +201,14 @@ export default function BlogListing({ initialData }) {
             <div className="flex w-full items-center gap-3 md:w-auto">
               <Tag size={17} className="text-[var(--accent)]" />
 
-              <select
-                value={category}
-                onChange={handleCategoryChange}
-                className="min-w-0 w-full max-w-full rounded-xl border border-white/10 bg-[#080D0B]/70 px-3 py-3.5 text-sm text-gray-300 outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/10 sm:max-w-[220px] sm:px-4"
-              >
-                <option value="">All Categories</option>
-                {categories.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
+              <Combobox
+                aria-label="Category"
+                placeholder="All Categories"
+                items={["All Categories", ...categories].map((value) => ({ value }))}
+                value={category || "All Categories"}
+                onValueChange={handleCategoryChange}
+                style={{ width: "100%", maxWidth: 220 }}
+              />
             </div>
           </div>
 
