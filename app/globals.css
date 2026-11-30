@@ -422,6 +422,14 @@ img, video, canvas, svg { max-width: 100%; }
 }
 
 
+/* Keep Glisse's morphing menu, but reduce the costly moving refraction on touch screens. */
+@media (max-width: 1279px) {
+  .sami-mobile-menu .lg-menu-surface.lg-glass {
+    --lg-glass-bend: 0;
+    --lg-blur: 6px;
+  }
+}
+
 /* Responsive Glisse boundary: mobile/tablet use native, lightweight controls. */
 @media (max-width: 1279px) {
   .sami-mobile-glisse-surface {
