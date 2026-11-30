@@ -179,10 +179,20 @@ export default function Services() {
                 for your next project.
               </p>
             </div>
-            <Glass interactive className="inline-flex shrink-0 rounded-full" style={{ borderRadius: 999 }}>
+            <Glass interactive className="sami-cta-glass inline-flex shrink-0 rounded-full" style={{
+            borderRadius: 999,
+            "--lg-glass": "rgba(8, 13, 11, 0.38)",
+            "--lg-glass-depth": 0.55,
+            "--lg-glass-bend": 1.7,
+            "--lg-glass-dispersion": 1.25,
+            "--lg-glass-zoom": 1.18,
+            "--lg-blur": "0px",
+            "--lg-filter": "saturate(1.2)",
+            "--lg-rim-shine": 0.85,
+          }}>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(0,225,135,0.2)]"
+                className="inline-flex items-center gap-3 rounded-full border border-[var(--accent)]/60 bg-transparent px-6 py-3.5 text-sm font-semibold text-[var(--accent)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-white"
               >
                 Let&apos;s Talk
                 <ArrowDownRight size={18} />
