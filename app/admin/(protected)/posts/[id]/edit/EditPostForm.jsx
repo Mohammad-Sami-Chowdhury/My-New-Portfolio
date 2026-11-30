@@ -452,7 +452,7 @@ export default function EditPostForm({ postId }) {
                     onSubmit={handleSubmit}
                     className="space-y-6 rounded-xl border border-white/10 bg-[#171717] p-4 sm:p-6"
                 >
-                    <Input
+                    <input
                         ref={editorImageInputRef}
                         type="file"
                         accept="image/*"
@@ -577,7 +577,7 @@ export default function EditPostForm({ postId }) {
                             Cover Image
                         </label>
 
-                        <Input
+                        <input
                             ref={fileInputRef}
                             type="file"
                             accept="image/*"
