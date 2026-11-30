@@ -75,7 +75,7 @@ export default function HomeHero() {
               <Button
                 variant="outline"
                 size="lg"
-                className="uppercase flex items-center gap-2"
+                className="sami-download-cv uppercase flex items-center gap-2"
                 onClick={handleDownload}
               >
                 <span>Download CV</span>
