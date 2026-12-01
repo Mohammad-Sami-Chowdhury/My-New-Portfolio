@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Header from "@/components/Header";
 import PageTransition from "@/components/PageTransition";
@@ -8,10 +9,48 @@ import AccentColorWidget from "@/components/AccentColorWidget";
 import PushNotificationPrompt from "@/components/PushNotificationPrompt";
 import { useIsDesktop } from "@/components/ResponsiveGlisse";
 
+const SITE_NAME = "Mohammad Sami Chowdhury";
+
+const PAGE_TITLES = {
+  "/": "Home",
+  "/resume": "Resume",
+  "/projects": "Projects",
+  "/services": "Services",
+  "/snippets": "Code Snippets",
+  "/contact": "Contact",
+  "/vcard": "Digital Business Card",
+  "/admin": "Admin Dashboard",
+  "/admin/projects": "Manage Projects",
+  "/admin/blog": "Manage Blog",
+  "/admin/reviews": "Manage Reviews",
+};
+
 export default function SiteShell({ children }) {
   const pathname = usePathname();
   const isDesktop = useIsDesktop();
   const hideHeader = pathname === "/vcard" || pathname === "/vcard/";
+
+  // Keep titles for client-rendered routes without route-level metadata.
+  // Blog, SamiAI, and the hidden admin login provide their own metadata.
+  useEffect(() => {
+    if (
+      pathname === "/ai" ||
+      pathname === "/sami-control-room-7x9k" ||
+      pathname === "/blog" ||
+      pathname.startsWith("/blog/")
+    ) {
+      return;
+    }
+
+    const lastSegment = pathname.split("/").filter(Boolean).pop() || "Home";
+    const readableTitle =
+      PAGE_TITLES[pathname] ||
+      lastSegment.replace(/[-_]/g, " ").replace(/\b\w/g, (character) =>
+        character.toUpperCase()
+      );
+
+    document.title = `${readableTitle} | ${SITE_NAME}`;
+  }, [pathname]);
 
   return (
     <>
