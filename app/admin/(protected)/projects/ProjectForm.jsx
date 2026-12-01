@@ -61,6 +61,7 @@ export default function ProjectForm({ projectId }) {
   const [initialDescription, setInitialDescription] = useState("");
   const editorImageInputRef = useRef(null);
   const coverImageInputRef = useRef(null);
+  const pendingProjectAssetsRef = useRef([]);
   const [uploadingEditorImage, setUploadingEditorImage] = useState(false);
   const editor = useEditor({
     extensions: [
@@ -169,6 +170,35 @@ export default function ProjectForm({ projectId }) {
     }));
   }
 
+  async function cleanupProjectAsset(publicId) {
+    if (!publicId || !publicId.startsWith("portfolio-projects/")) return;
+    try {
+      await fetch("/api/admin/projects/uploads/cleanup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ publicId }),
+        keepalive: true,
+      });
+    } catch (cleanupError) {
+      console.error("Pending project image cleanup failed:", cleanupError);
+    }
+  }
+
+  async function cleanupPendingProjectAssets(keepUrls = []) {
+    const keep = new Set(keepUrls.filter(Boolean));
+    const pending = pendingProjectAssetsRef.current;
+    const retained = pending.filter((asset) => keep.has(asset.url));
+    const unused = pending.filter((asset) => !keep.has(asset.url));
+    pendingProjectAssetsRef.current = retained;
+    await Promise.all(unused.map((asset) => cleanupProjectAsset(asset.publicId)));
+  }
+
+  async function discardPendingProjectAssets() {
+    const pending = pendingProjectAssetsRef.current;
+    pendingProjectAssetsRef.current = [];
+    await Promise.all(pending.map((asset) => cleanupProjectAsset(asset.publicId)));
+  }
+
   async function handleEditorImageUpload(event) {
     const file = event.target.files?.[0];
     if (!file || !editor) return;
@@ -179,6 +209,7 @@ export default function ProjectForm({ projectId }) {
         file,
         "/api/admin/projects/uploads/signature",
       );
+      pendingProjectAssetsRef.current.push({ url: uploaded.url, publicId: uploaded.publicId });
       editor
         .chain()
         .focus()
@@ -267,6 +298,9 @@ export default function ProjectForm({ projectId }) {
       sendNotification: form.sendNotification,
     };
 
+    const pendingUrlsToKeep = [form.imageUrl.trim(), ...Array.from(editor.getJSON().content || []).flatMap((node) => node.type === "image" ? [node.attrs?.src] : [])];
+    await cleanupPendingProjectAssets(pendingUrlsToKeep);
+
     try {
       const response = await fetch(
         isEditing ? `/api/admin/projects/${projectId}` : "/api/admin/projects",
@@ -277,8 +311,11 @@ export default function ProjectForm({ projectId }) {
         },
       );
       const data = await response.json();
-      if (!response.ok)
+      if (!response.ok) {
+        await discardPendingProjectAssets();
         throw new Error(data.message || "Could not save project");
+      }
+      pendingProjectAssetsRef.current = [];
       router.push("/admin/projects");
       router.refresh();
     } catch (err) {
@@ -387,6 +424,7 @@ export default function ProjectForm({ projectId }) {
                     file,
                     "/api/admin/projects/uploads/signature",
                   );
+                  pendingProjectAssetsRef.current.push({ url: uploaded.url, publicId: uploaded.publicId });
                   setForm((previous) => ({
                     ...previous,
                     imageUrl: uploaded.url,
@@ -413,13 +451,18 @@ export default function ProjectForm({ projectId }) {
                 />
                 <Button
                   type="button"
-                  onClick={() =>
+                  onClick={async () => {
+                    const currentPublicId = pendingProjectAssetsRef.current.find((asset) => asset.url === form.imageUrl)?.publicId;
+                    if (currentPublicId) {
+                      pendingProjectAssetsRef.current = pendingProjectAssetsRef.current.filter((asset) => asset.publicId !== currentPublicId);
+                      await cleanupProjectAsset(currentPublicId);
+                    }
                     setForm((previous) => ({
                       ...previous,
                       imageUrl: "",
                       imagePublicId: "",
-                    }))
-                  }
+                    }));
+                  }}
                   className="absolute right-3 top-3 rounded-lg bg-black/80 p-2 text-white hover:bg-red-600"
                   aria-label="Remove image"
                 >
@@ -746,6 +789,7 @@ export default function ProjectForm({ projectId }) {
           <div className="flex flex-col-reverse gap-3 border-t border-zinc-800 pt-6 sm:flex-row sm:justify-end">
             <Link
               href="/admin/projects"
+              onClick={() => { void discardPendingProjectAssets(); }}
               className="rounded-xl border border-zinc-700 px-5 py-3 text-center text-sm font-semibold transition hover:bg-zinc-800"
             >
               Cancel
