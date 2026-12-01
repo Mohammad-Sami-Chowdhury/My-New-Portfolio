@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import ReviewImageField from "../../../../components/review/ReviewImageField";
 import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
-import { SearchField } from "glisse";
+import { Checkbox, SearchField } from "glisse";
 const emptyForm = {
   name: "",
   imageUrl: "",
@@ -300,7 +300,7 @@ export default function ReviewsClient() {
             </label>
             {!editingId && form.status === "approved" && (
               <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-[var(--accent)]/20 bg-[var(--accent)]/[0.04] p-4 text-sm text-zinc-200">
-                <Input
+                <Checkbox
                   type="checkbox"
                   checked={form.sendNotification}
                   onChange={(e) => setForm((current) => ({ ...current, sendNotification: e.target.checked }))}
@@ -425,7 +425,7 @@ export default function ReviewsClient() {
                     {item.status !== "approved" && (
                       <div className="inline-flex items-center gap-2 rounded-lg border border-green-500/20 px-2 py-1.5">
                         <label className="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-300" title="Send push notification when approving">
-                          <Input
+                          <Checkbox
                             type="checkbox"
                             checked={Boolean(notifyOnApprove[item._id])}
                             onChange={(e) => setNotifyOnApprove((current) => ({ ...current, [item._id]: e.target.checked }))}
