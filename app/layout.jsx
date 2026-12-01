@@ -1,3 +1,4 @@
+import "glisse/styles.css";
 import "./globals.css";
 import { JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -118,6 +119,7 @@ export default function RootLayout({ children }) {
       <body className={jetbrainsMono.variable}>
         <ThemeProvider>
           <SiteShell>{children}</SiteShell>
+          <SpeedInsights />
         </ThemeProvider>
       </body>
     </html>
