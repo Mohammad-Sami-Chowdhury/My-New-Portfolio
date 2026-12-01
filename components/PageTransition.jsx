@@ -9,16 +9,17 @@ export default function PageTransition({ children }) {
   const isDesktop = useIsDesktop();
 
   return (
-    <motion.div
-      key={pathname}
-      data-glisse-backdrop={isDesktop ? "" : undefined}
-      initial={{ opacity: 0 }}
-      animate={{
-        opacity: 1,
-        transition: { delay: 0, duration: 0.4, ease: "easeIn" },
-      }}
-    >
-      {children}
-    </motion.div>
+    <div data-glisse-backdrop={isDesktop ? "" : undefined}>
+      <motion.div
+        key={pathname}
+        initial={{ opacity: 0 }}
+        animate={{
+          opacity: 1,
+          transition: { delay: 0, duration: 0.4, ease: "easeIn" },
+        }}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
