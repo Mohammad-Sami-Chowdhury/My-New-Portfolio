@@ -199,6 +199,25 @@ export default function ProjectForm({ projectId }) {
     await Promise.all(pending.map((asset) => cleanupProjectAsset(asset.publicId)));
   }
 
+  useEffect(() => {
+    function cleanupOnPageExit() {
+      const pending = pendingProjectAssetsRef.current;
+      pendingProjectAssetsRef.current = [];
+      pending.forEach((asset) => {
+        if (!asset.publicId?.startsWith("portfolio-projects/")) return;
+        fetch("/api/admin/projects/uploads/cleanup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ publicId: asset.publicId }),
+          keepalive: true,
+        }).catch(() => {});
+      });
+    }
+
+    window.addEventListener("pagehide", cleanupOnPageExit);
+    return () => window.removeEventListener("pagehide", cleanupOnPageExit);
+  }, []);
+
   async function handleEditorImageUpload(event) {
     const file = event.target.files?.[0];
     if (!file || !editor) return;
