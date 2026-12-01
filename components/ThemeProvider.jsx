@@ -23,12 +23,15 @@ export function ThemeProvider({ children }) {
     setReady(true);
   }, []);
   useEffect(() => {
+    if (!ready) return;
+
     document.documentElement.style.setProperty("--accent", accent);
     document.documentElement.style.setProperty("--accent-rgb", hexToRgb(accent));
     document.documentElement.style.setProperty("--accent-hover", accent);
-    if (ready) {
-      try { localStorage.setItem("sami-theme-accent", accent); } catch (error) {}
-    }
+
+    try {
+      localStorage.setItem("sami-theme-accent", accent);
+    } catch (error) {}
   }, [accent, ready]);
   return <ThemeContext.Provider value={{ accent, setAccent, ready }}>{children}</ThemeContext.Provider>;
 }

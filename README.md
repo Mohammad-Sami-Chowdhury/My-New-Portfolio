@@ -114,7 +114,7 @@ My-New-Portfolio/
 ├── models/               # Database models
 ├── public/               # Static assets
 ├── package.json          # Dependencies and scripts
-└── next.config.js        # Next.js configuration
+└── next.config.mjs        # Next.js configuration
 ```
 
 Note: The structure above represents the main application organization; additional routes and utilities may exist.
@@ -158,7 +158,7 @@ MONGODB_URI=your_mongodb_connection_string
 
 # Admin Authentication
 ADMIN_EMAIL=your_admin_email
-ADMIN_PASSWORD_HASH=your_bcrypt_password_hash
+ADMIN_PASSWORD_HASH_BASE64=your_base64_encoded_bcrypt_hash
 AUTH_SECRET=your_auth_secret
 
 # Cloudinary

@@ -15,8 +15,12 @@ import {
   X,
 } from "lucide-react";
 import ReviewImageField from "../../../../components/review/ReviewImageField";
-import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
-import { Checkbox, SearchField } from "glisse";
+import {
+  ResponsiveButton as Button,
+  ResponsiveInput as Input,
+  ResponsiveCheckbox as Checkbox,
+  ResponsiveSearchField as SearchField,
+} from "@/components/ResponsiveGlisse";
 const emptyForm = {
   name: "",
   imageUrl: "",

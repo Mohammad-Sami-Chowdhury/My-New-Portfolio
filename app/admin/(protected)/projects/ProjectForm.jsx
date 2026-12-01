@@ -31,8 +31,8 @@ import Image from "next/image";
 import {
   ResponsiveButton as Button,
   ResponsiveInput as Input,
+  ResponsiveCheckbox as Checkbox,
 } from "@/components/ResponsiveGlisse";
-import { Checkbox } from "glisse";
 
 const initialState = {
   title: "",
@@ -221,12 +221,6 @@ export default function ProjectForm({ projectId }) {
       setSaving(false);
       return;
     }
-    if (form.excerpt.trim().length < 10) {
-      setError("Please write an excerpt with at least 10 characters.");
-      setSaving(false);
-      return;
-    }
-
     if (form.excerpt.trim().length < 10) {
       setError("Please write an excerpt with at least 10 characters.");
       setSaving(false);

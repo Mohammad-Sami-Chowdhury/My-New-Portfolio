@@ -131,9 +131,9 @@ export async function POST(request) {
 
     if (data.featured) {
       const featuredCount = await Project.countDocuments({ featured: true });
-      if (featuredCount >= 3) {
+      if (featuredCount >= 1) {
         return NextResponse.json(
-          { success: false, message: "You can feature a maximum of 3 projects on the homepage. Unfeature one first." },
+          { success: false, message: "Only 1 project can be featured on the homepage. Unfeature the current project first." },
           { status: 400 }
         );
       }

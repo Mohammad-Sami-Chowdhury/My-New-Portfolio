@@ -1,9 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { ResponsiveInput as Input, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
+import {
+  ResponsiveInput as Input,
+  ResponsiveButton as Button,
+  ResponsiveCombobox as Combobox,
+} from "@/components/ResponsiveGlisse";
 import emailjs from "emailjs-com";
-import { Combobox } from "glisse";
 import { Textarea } from "@/components/ui/textarea";
 import {
   FaPhoneAlt,

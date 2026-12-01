@@ -23,6 +23,33 @@
 html, body { width: 100%; max-width: 100%; overflow-x: clip; }
 body { min-width: 320px; }
 img, video, canvas, svg { max-width: 100%; }
+/* Keep the marked page backdrop behind the sticky glass navbar in the same grid layer. */
+.sami-site-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.sami-site-backdrop {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  padding-top: 76px;
+}
+.sami-site-shell > header {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  z-index: 50;
+}
+.sami-site-shell-no-header .sami-site-backdrop {
+  padding-top: 0;
+}
+@media (min-width: 640px) {
+  .sami-site-backdrop { padding-top: 82px; }
+}
+@media (min-width: 1280px) {
+  .sami-site-backdrop { padding-top: 88px; }
+}
+
 .container { width: 100%; padding-inline: 1rem; margin-inline: auto; }
 @media (min-width: 640px) { .container { max-width: 640px; padding-inline: 1.5rem; } }
 @media (min-width: 768px) { .container { max-width: 768px; } }

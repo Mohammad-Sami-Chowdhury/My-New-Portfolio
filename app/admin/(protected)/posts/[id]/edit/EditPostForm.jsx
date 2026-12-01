@@ -5,7 +5,7 @@ import {
   ResponsiveInput as Input,
 } from "@/components/ResponsiveGlisse";
 import { useEffect, useRef, useState } from "react";
-import { Checkbox } from "glisse";
+import { ResponsiveCheckbox as Checkbox } from "@/components/ResponsiveGlisse";
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import TiptapImage from "@tiptap/extension-image";

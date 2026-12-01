@@ -5,7 +5,7 @@ import {
   ResponsiveInput as Input,
 } from "@/components/ResponsiveGlisse";
 import { useRef, useState } from "react";
-import { Checkbox } from "glisse";
+import { ResponsiveCheckbox as Checkbox } from "@/components/ResponsiveGlisse";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import NextImage from "next/image";

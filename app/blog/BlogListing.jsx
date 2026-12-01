@@ -1,10 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Combobox } from "glisse";
 import Link from "next/link";
 import Image from "next/image";
-import { ResponsiveGlass as Glass, ResponsiveSearchField as SearchField, ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
+import {
+  ResponsiveGlass as Glass,
+  ResponsiveSearchField as SearchField,
+  ResponsiveButton as Button,
+  ResponsiveCombobox as Combobox,
+} from "@/components/ResponsiveGlisse";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,

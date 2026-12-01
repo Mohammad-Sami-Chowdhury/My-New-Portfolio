@@ -1,12 +1,8 @@
 import "./globals.css";
 import { JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import Header from "@/components/Header";
-import PageTransition from "@/components/PageTransition";
-import Footer from "../components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import AccentColorWidget from "@/components/AccentColorWidget";
-import PushNotificationPrompt from "@/components/PushNotificationPrompt";
+import SiteShell from "@/components/SiteShell";
 
 const SITE_URL = "https://mohammadsami.vercel.app";
 
@@ -121,11 +117,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className={jetbrainsMono.variable}>
         <ThemeProvider>
-          <Header />
-          <AccentColorWidget />
-          <PushNotificationPrompt />
-          <PageTransition>{children}</PageTransition>
-          <Footer />
+          <SiteShell>{children}</SiteShell>
         </ThemeProvider>
       </body>
     </html>

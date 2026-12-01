@@ -48,6 +48,14 @@ const DesktopTabBar = dynamic(
   () => import("glisse").then((module) => module.TabBar),
   { ssr: false }
 );
+const DesktopCheckbox = dynamic(
+  () => import("glisse").then((module) => module.Checkbox),
+  { ssr: false }
+);
+const DesktopCombobox = dynamic(
+  () => import("glisse").then((module) => module.Combobox),
+  { ssr: false }
+);
 
 // Glisse's native iOS-style morphing menu is intentionally loaded only
 // when the mobile navigation is rendered.
@@ -187,6 +195,76 @@ export function ResponsiveSearchField({ className = "", style, size, variant, ..
         style={cleanMobileStyle(style)}
       />
     </div>
+  );
+}
+
+export function ResponsiveCheckbox({ className = "", style, ...props }) {
+  const isDesktop = useIsDesktop();
+
+  if (isDesktop) {
+    return (
+      <DesktopCheckbox
+        {...props}
+        className={className}
+        style={style}
+      />
+    );
+  }
+
+  return (
+    <input
+      {...props}
+      type={props.type || "checkbox"}
+      className={className}
+      style={cleanMobileStyle(style)}
+    />
+  );
+}
+
+export function ResponsiveCombobox({
+  items = [],
+  value,
+  onValueChange,
+  placeholder,
+  className = "",
+  style,
+  ...props
+}) {
+  const isDesktop = useIsDesktop();
+
+  if (isDesktop) {
+    return (
+      <DesktopCombobox
+        {...props}
+        items={items}
+        value={value}
+        onValueChange={onValueChange}
+        placeholder={placeholder}
+        className={className}
+        style={style}
+      />
+    );
+  }
+
+  return (
+    <select
+      {...props}
+      value={value ?? ""}
+      onChange={(event) => onValueChange?.(event.target.value || null)}
+      className={`sami-mobile-glisse-input rounded-xl px-3 py-3 text-sm ${className}`.trim()}
+      style={cleanMobileStyle(style)}
+    >
+      {placeholder && !items.some((item) => item.value === "") && (
+        <option value="" disabled>
+          {placeholder}
+        </option>
+      )}
+      {items.map((item) => (
+        <option key={item.value} value={item.value}>
+          {item.label ?? item.value}
+        </option>
+      ))}
+    </select>
   );
 }
 

@@ -12,6 +12,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   Braces,
   CheckCircle2,
   Code2,
@@ -186,13 +187,19 @@ function ProjectCard({ project }) {
         className="relative block aspect-[16/10] overflow-hidden bg-white/5"
         aria-label={`View ${project.title}`}
       >
-        <Image
-          src={project.coverImage?.url || "/assets/work/orebi.png"}
-          alt={project.coverImage?.alt || project.title}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
-        />
+        {project.coverImage?.url ? (
+          <Image
+            src={project.coverImage.url}
+            alt={project.coverImage.alt || project.title}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover transition duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center bg-gradient-to-br from-emerald-400/10 to-transparent">
+            <Code2 size={42} className="text-accent/75" strokeWidth={1.2} />
+          </div>
+        )}
         <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-xs text-white backdrop-blur">
           {project.category || "Project"}
         </span>
@@ -263,13 +270,19 @@ function BlogCard({ post }) {
         className="relative block aspect-[16/9] overflow-hidden bg-white/5"
         aria-label={`Read ${post.title}`}
       >
-        <Image
-          src={post.coverImage?.url || "/assets/work/orebi.png"}
-          alt={post.coverImage?.alt || post.title}
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
-        />
+        {post.coverImage?.url ? (
+          <Image
+            src={post.coverImage.url}
+            alt={post.coverImage.alt || post.title}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover transition duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center bg-gradient-to-br from-emerald-400/10 to-transparent">
+            <BookOpen size={42} className="text-accent/75" strokeWidth={1.2} />
+          </div>
+        )}
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-3 text-xs text-zinc-500">

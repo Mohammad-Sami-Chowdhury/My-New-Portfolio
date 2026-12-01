@@ -294,7 +294,8 @@ export default async function BlogDetailsPage({ params }) {
             : undefined,
         author: {
             "@type": "Person",
-            name: "Author",
+            name: "Mohammad Sami Chowdhury",
+            url: SITE_URL,
         },
         mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
     };
