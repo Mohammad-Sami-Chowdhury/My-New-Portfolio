@@ -200,7 +200,7 @@ img, video, canvas, svg { max-width: 100%; }
 
 /* Shared liquid-glass surfaces: cards, navigation and menus */
 @layer components {
-  :where(nav, [role="menu"], [role="dialog"], .review-marquee-card, .theme-surface, .theme-surface-soft) {
+  :where([role="menu"], [role="dialog"], .review-marquee-card, .theme-surface, .theme-surface-soft) {
     background-color: color-mix(in srgb, var(--surface) 72%, transparent);
     border: 1px solid color-mix(in srgb, var(--border) 75%, white 12%);
     backdrop-filter: blur(24px) saturate(170%);
