@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ResponsiveGlass as Glass } from "@/components/ResponsiveGlisse";
+import { ResponsiveButton as Button } from "@/components/ResponsiveGlisse";
+import Link from "next/link";
 import { Tabs, TabsContent, TabsTrigger, TabsList } from "@/components/ui/tabs";
 import {
   Tooltip,
@@ -53,6 +54,15 @@ import {
   SiGraphql,
   SiTypescript,
 } from "react-icons/si";
+
+const handleDownload = () => {
+  const link = document.createElement("a");
+  link.href = "/resume.pdf";
+  link.download = "resume.pdf";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
 
 // Existing profile information is intentionally preserved.
 const about = {
@@ -321,35 +331,28 @@ const Resume = () => {
                 </span>
               </div>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
-              <Glass interactive className="sami-cta-glass inline-flex rounded-xl" style={{
-            borderRadius: 12,
-            "--lg-glass": "rgba(8, 13, 11, 0.38)",
-            "--lg-glass-depth": 0.55,
-            "--lg-glass-bend": 1.7,
-            "--lg-glass-dispersion": 1.25,
-            "--lg-glass-zoom": 1.18,
-            "--lg-blur": "0px",
-            "--lg-filter": "saturate(1.2)",
-            "--lg-rim-shine": 0.85,
-          }}>
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-accent/60 bg-transparent px-5 py-3 text-sm font-bold text-accent transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:text-white"
-                >
-                  <Download size={17} /> Download CV
-                </a>
-              </Glass>
-              <Glass interactive className="inline-flex rounded-xl" style={{ borderRadius: 12 }}>
-                <a
+            <div className="flex shrink-0 gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="sami-download-cv text-[10px] uppercase flex items-center gap-2"
+                onClick={handleDownload}
+              >
+                <span>Download CV</span>
+                <Download size={14} />
+              </Button>
+              <Button
+                interactive
+                className="inline-flex rounded-xl sami-glass-button-shell"
+                style={{ borderRadius: 12 }}
+              >
+                <Link
                   href="/contact"
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-transparent px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:text-accent"
                 >
                   Contact Me <ArrowUpRight size={17} />
-                </a>
-              </Glass>
+                </Link>
+              </Button>
             </div>
           </div>
           <div className="relative z-10 mt-8 grid grid-cols-2 gap-3 border-t border-white/[0.08] pt-6 sm:grid-cols-3">
