@@ -331,26 +331,28 @@ const Resume = () => {
                 </span>
               </div>
             </div>
-            <div className="flex shrink-0 gap-2">
+            <div className="flex w-full shrink-0 flex-nowrap items-center gap-2 sm:w-auto">
               <Button
                 variant="outline"
                 size="sm"
-                className="sami-download-cv text-[10px] uppercase flex items-center gap-2"
+                className="sami-download-cv flex flex-[0.9] items-center justify-center gap-1.5 whitespace-nowrap px-2.5 py-3 text-[10px] uppercase sm:flex-none sm:px-4 sm:text-xs lg:px-5 lg:py-5 lg:text-sm"
                 onClick={handleDownload}
               >
                 <span>Download CV</span>
-                <Download size={14} />
+                <Download size={14} className="shrink-0" />
               </Button>
+
               <Button
                 interactive
-                className="inline-flex rounded-xl sami-glass-button-shell"
+                className="inline-flex flex-[1.1] rounded-xl sami-glass-button-shell sm:flex-none"
                 style={{ borderRadius: 12 }}
               >
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 bg-transparent px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:text-accent"
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-white/20 bg-transparent px-2.5 py-2 text-[10px] font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:text-accent sm:min-h-12 sm:gap-2 sm:px-5 sm:py-3 sm:text-sm"
                 >
-                  Contact Me <ArrowUpRight size={17} />
+                  Contact Me{" "}
+                  <ArrowUpRight size={15} className="shrink-0 sm:size-[17px]" />
                 </Link>
               </Button>
             </div>
