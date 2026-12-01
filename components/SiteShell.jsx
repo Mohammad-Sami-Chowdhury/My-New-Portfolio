@@ -28,23 +28,24 @@ const PAGE_TITLES = {
 export default function SiteShell({ children }) {
   const pathname = usePathname();
   const isDesktop = useIsDesktop();
-  const hideHeader = pathname === "/vcard" || pathname === "/vcard/";
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+  const hideHeader = normalizedPath === "/vcard";
 
   // Keep titles for client-rendered routes without route-level metadata.
   // Blog, SamiAI, and the hidden admin login provide their own metadata.
   useEffect(() => {
     if (
-      pathname === "/ai" ||
-      pathname === "/sami-control-room-7x9k" ||
-      pathname === "/blog" ||
-      pathname.startsWith("/blog/")
+      normalizedPath === "/ai" ||
+      normalizedPath === "/sami-control-room-7x9k" ||
+      normalizedPath === "/blog" ||
+      normalizedPath.startsWith("/blog/")
     ) {
       return;
     }
 
-    const lastSegment = pathname.split("/").filter(Boolean).pop() || "Home";
+    const lastSegment = normalizedPath.split("/").filter(Boolean).pop() || "Home";
     const readableTitle =
-      PAGE_TITLES[pathname] ||
+      PAGE_TITLES[normalizedPath] ||
       lastSegment.replace(/[-_]/g, " ").replace(/\b\w/g, (character) =>
         character.toUpperCase()
       );
