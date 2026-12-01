@@ -3,7 +3,10 @@
 import { useState, useEffect } from "react";
 
 import { Bot, Send, Plus, Sparkles, User, Loader2 } from "lucide-react";
-import { ResponsiveButton as Button, ResponsiveInput as Input } from "@/components/ResponsiveGlisse";
+import {
+  ResponsiveButton as Button,
+  ResponsiveInput as Input,
+} from "@/components/ResponsiveGlisse";
 
 const suggestions = [
   "Tell me about Sami",
@@ -330,29 +333,29 @@ export default function SamiAI() {
           event.preventDefault();
           sendMessage();
         }}
-        className="sticky bottom-0 mt-6 bg-[#080D0B] pt-3 sm:mt-8 sm:pt-4"
+        className="sticky bottom-0 mt-6 w-full min-w-0 bg-[#080D0B] pt-3 sm:mt-8 sm:pt-4"
       >
-        <div className="flex min-w-0 items-center gap-2 rounded-2xl border border-white/10 p-2 focus-within:border-accent/60 sm:gap-3">
-          <Input
+        <div className="flex w-full min-w-0 items-center gap-2 rounded-2xl border border-white/10 p-2 sm:gap-3">
+          <input
             type="text"
             value={input}
             onChange={(event) => setInput(event.target.value)}
             placeholder="Ask SamiAI anything..."
             disabled={loading}
-            className="min-w-0 flex-1 border-0 bg-transparent px-3 py-2 text-sm outline-none"
+            className="block h-11 w-0 min-w-0 flex-1 border-0 bg-transparent px-3 py-2 text-sm text-white outline-none ring-0 placeholder:text-white/40 focus:border-0 focus:outline-none focus:ring-0"
           />
 
-          <Button
+          <button
             type="submit"
             disabled={!input.trim() || loading}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-black disabled:opacity-40 sm:h-11 sm:w-11"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent p-0 text-black transition-opacity disabled:opacity-40 sm:h-11 sm:w-11"
           >
             {loading ? (
               <Loader2 size={19} className="animate-spin" />
             ) : (
               <Send size={19} />
             )}
-          </Button>
+          </button>
         </div>
 
         <p className="mt-3 text-center text-xs text-white/30">
