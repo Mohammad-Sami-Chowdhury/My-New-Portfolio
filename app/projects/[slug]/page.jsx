@@ -11,10 +11,10 @@ import {
   CalendarDays,
   Code2,
   ExternalLink,
-  Github,
   Layers3,
   Loader2,
 } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 
 function formatDate(value) {
   if (!value) return null;
@@ -150,7 +150,7 @@ export default function ProjectDetailsPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.035] px-5 py-3 text-sm font-semibold text-white transition hover:border-accent/40 hover:text-accent"
                 >
-                  <Github size={16} /> Source code <ArrowUpRight size={15} />
+                  <SiGithub size={16} /> Source code <ArrowUpRight size={15} />
                 </a>
               )}
             </div>

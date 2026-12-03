@@ -20,7 +20,6 @@ import {
   Download,
   ExternalLink,
   GraduationCap,
-  Github,
   Globe2,
   Heart,
   Layers3,
@@ -51,6 +50,7 @@ import {
   SiSocketdotio,
   SiGraphql,
   SiTypescript,
+  SiGithub
 } from "react-icons/si";
 
 // Existing profile information is intentionally preserved.
@@ -576,7 +576,7 @@ const Resume = () => {
                       rel="noreferrer"
                       className="inline-flex w-fit items-center gap-2 rounded-lg border border-accent/25 bg-accent/[0.06] px-4 py-2 text-xs font-semibold text-accent transition-all hover:bg-accent hover:text-[#07110b]"
                     >
-                      <Github size={14} /> View GitHub{" "}
+                      <SiGithub size={14} /> View GitHub{" "}
                       <ExternalLink size={12} />
                     </a>
                   </div>
