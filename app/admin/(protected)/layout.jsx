@@ -4,8 +4,9 @@ import { verifyAdminToken } from "../../lib/auth";
 
 export const dynamic = "force-dynamic";
 
-export default function ProtectedAdminLayout({ children }) {
-  const token = cookies().get("admin_session")?.value;
+export default async function ProtectedAdminLayout({ children }) {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("admin_session")?.value;
 
   const admin = verifyAdminToken(token);
 
