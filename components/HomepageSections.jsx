@@ -15,7 +15,6 @@ import {
   CheckCircle2,
   Code2,
   Database,
-  Github,
   Globe2,
   Layers3,
   Rocket,
@@ -23,6 +22,7 @@ import {
   Sparkles,
   Workflow,
 } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 
 const services = [
   {
@@ -232,7 +232,7 @@ function ProjectCard({ project }) {
               aria-label={`Open ${project.title} GitHub repository`}
               className="text-zinc-400 transition hover:text-white"
             >
-              <Github size={17} />
+              <SiGithub size={17} />
             </a>
           ) : null}
         </div>

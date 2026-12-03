@@ -9,12 +9,12 @@ import {
   ArrowUpRight,
   Code2,
   ExternalLink,
-  Github,
   Layers3,
   Search,
   Sparkles,
   X,
 } from "lucide-react";
+import { SiGithub } from "react-icons/si";
 
 const plainText = (value = "") =>
   value
@@ -136,7 +136,7 @@ function ProjectCard({ project, index, reduceMotion }) {
                 aria-label={`Open ${project.title} GitHub repository`}
                 className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/60 transition hover:border-accent/40 hover:text-accent"
               >
-                <Github size={15} />
+                <SiGithub size={15} />
               </a>
             )}
           </div>
@@ -449,7 +449,7 @@ export default function ProjectsPage() {
                         aria-label={`Open ${featuredProject.title} GitHub repository`}
                         className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 text-white/65 transition hover:border-accent/40 hover:text-accent"
                       >
-                        <Github size={17} />
+                        <SiGithub size={17} />
                       </a>
                     )}
                   </div>
