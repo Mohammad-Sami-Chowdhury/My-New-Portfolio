@@ -17,10 +17,12 @@ export default function ProjectsClient() {
   const [error, setError] = useState("");
   const [updatingFeatured, setUpdatingFeatured] = useState("");
 
-  async function fetchProjects() {
+  async function fetchProjects({ showLoading = true } = {}) {
     try {
-      setLoading(true);
-      setError("");
+      if (showLoading) {
+        setLoading(true);
+        setError("");
+      }
       const response = await fetch("/api/admin/projects", { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || "Failed to load projects");
@@ -32,7 +34,7 @@ export default function ProjectsClient() {
     }
   }
 
-  useEffect(() => { fetchProjects(); }, []);
+  useEffect(() => { fetchProjects({ showLoading: false }); }, []);
 
   async function toggleFeatured(project) {
     const featuredCount = projects.filter((item) => item.featured).length;
