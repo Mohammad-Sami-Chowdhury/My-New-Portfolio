@@ -17,13 +17,19 @@ function isAdmin() {
   return Boolean(verifyAdminToken(token));
 }
 
-const optionalUrl = z
+const httpUrl = z
   .string()
   .trim()
   .url()
-  .or(z.literal(""))
-  .optional()
-  .default("");
+  .refine((value) => {
+    try {
+      return ["http:", "https:"].includes(new URL(value).protocol);
+    } catch {
+      return false;
+    }
+  }, "Only HTTP and HTTPS URLs are allowed.");
+
+const optionalUrl = httpUrl.or(z.literal("")).optional().default("");
 
 const projectSchema = z.object({
   title: z.string().trim().min(3).max(180),
@@ -38,7 +44,7 @@ const projectSchema = z.object({
 
   coverImage: z
     .object({
-      url: z.string().trim().url().or(z.literal("")).default(""),
+      url: httpUrl.or(z.literal("")).default(""),
       publicId: z.string().trim().default(""),
       alt: z.string().trim().max(180).default(""),
     })
