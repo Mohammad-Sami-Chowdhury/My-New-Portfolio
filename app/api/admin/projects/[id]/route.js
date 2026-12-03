@@ -22,7 +22,19 @@ function generateSlug(value) {
     .replace(/-+/g, "-");
 }
 
-const optionalUrl = z.string().trim().url().or(z.literal("")).optional();
+const httpUrl = z
+  .string()
+  .trim()
+  .url()
+  .refine((value) => {
+    try {
+      return ["http:", "https:"].includes(new URL(value).protocol);
+    } catch {
+      return false;
+    }
+  }, "Only HTTP and HTTPS URLs are allowed.");
+
+const optionalUrl = httpUrl.or(z.literal("")).optional();
 
 const updateSchema = z.object({
   title: z.string().trim().min(3).max(180).optional(),
@@ -35,7 +47,7 @@ const updateSchema = z.object({
   seoDescription: z.string().trim().max(320).optional(),
   seoKeywords: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
   coverImage: z.object({
-    url: z.string().trim().url().or(z.literal("")),
+    url: httpUrl.or(z.literal("")),
     publicId: z.string().trim(),
     alt: z.string().trim().max(180).optional().default(""),
   }).optional(),
