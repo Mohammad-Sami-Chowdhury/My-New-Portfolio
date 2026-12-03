@@ -8,6 +8,7 @@ import { verifyAdminToken } from "../../../../lib/auth";
 import cloudinary from "../../../../lib/cloudinary";
 import Project from "../../../../models/Project";
 import { sendPushNotification } from "../../../../lib/pushNotifications";
+import { sanitizeRichHtml } from "../../../../lib/sanitizeRichHtml";
 
 function isAdmin() {
   const token = cookies().get("admin_session")?.value;
@@ -89,6 +90,10 @@ export async function PUT(request, { params }) {
     if (!project) return NextResponse.json({ success: false, message: "Project not found" }, { status: 404 });
 
     const data = result.data;
+    if (typeof data.description === "string") {
+      data.description = sanitizeRichHtml(data.description);
+      if (data.description.length < 10) return NextResponse.json({ success: false, message: "Project description contains no supported content." }, { status: 400 });
+    }
     const shouldSendNotification = data.sendNotification === true;
     delete data.sendNotification;
     if (data.title && !data.slug) data.slug = generateSlug(data.title);

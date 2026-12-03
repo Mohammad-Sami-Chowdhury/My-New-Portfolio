@@ -18,6 +18,7 @@ function isAdmin() {
 }
 
 // Create post validation schema
+const httpImageUrl = z.string().url().refine((value) => { try { return ["http:", "https:"].includes(new URL(value).protocol); } catch { return false; } }, "Only HTTP and HTTPS image URLs are allowed.");
 const postSchema = z.object({
     title: z.string().trim().min(3).max(180),
     slug: z.string().trim().optional(),
@@ -25,7 +26,7 @@ const postSchema = z.object({
     content: z.record(z.unknown()),
 
     coverImage: z.object({
-        url: z.string().url(),
+        url: httpImageUrl,
         publicId: z.string().min(1),
         alt: z.string().optional().default(""),
     }).optional(),

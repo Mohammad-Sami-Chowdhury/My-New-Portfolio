@@ -50,7 +50,11 @@ export async function POST(request) {
       return Response.json({ error: "Groq API key is not configured." }, { status: 500 });
     }
 
-    const body = await request.json();
+    if (Number(request.headers.get("content-length") || 0) > 64 * 1024) return Response.json({ error: "Request body is too large." }, { status: 413 });
+    const rawBody = await request.text();
+    if (Buffer.byteLength(rawBody, "utf8") > 64 * 1024) return Response.json({ error: "Request body is too large." }, { status: 413 });
+    let body; try { body = JSON.parse(rawBody); } catch { return Response.json({ error: "Invalid JSON body." }, { status: 400 }); }
+    if (!body || typeof body !== "object" || Array.isArray(body)) return Response.json({ error: "Invalid request body." }, { status: 400 });
     const messages = body.messages;
 
     if (!Array.isArray(messages) || messages.length === 0 || messages.length > 50) {
@@ -96,6 +100,7 @@ export async function POST(request) {
           stream: true,
         }),
         cache: "no-store",
+        signal: AbortSignal.timeout(90000),
       }
     );
 

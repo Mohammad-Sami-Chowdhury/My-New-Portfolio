@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
 import { verifyAdminToken } from "../../../../lib/auth";
+import { rateLimit } from "../../../../lib/rateLimit";
+import { sanitizeRichHtml } from "../../../../lib/sanitizeRichHtml";
 
 function isAdmin() {
     const token = cookies().get("admin_session")?.value;
@@ -27,6 +29,9 @@ export async function POST(request) {
             );
         }
 
+        const rate = await rateLimit(request, { scope: "admin-ai-blog", limit: 3, windowMs: 10 * 60 * 1000 });
+        if (!rate.allowed) return NextResponse.json({ success: false, message: "AI blog generation limit reached. Please try again later." }, { status: 429, headers: { "Retry-After": String(rate.retryAfter) } });
+        if (Number(request.headers.get("content-length") || 0) > 4096) return NextResponse.json({ success: false, message: "Request body is too large." }, { status: 413 });
         const apiKey = process.env.GROQ_API_KEY;
 
         if (!apiKey) {
@@ -36,7 +41,10 @@ export async function POST(request) {
             );
         }
 
-        const body = await request.json();
+        const rawBody = await request.text();
+        if (Buffer.byteLength(rawBody, "utf8") > 4096) return NextResponse.json({ success: false, message: "Request body is too large." }, { status: 413 });
+        let body; try { body = JSON.parse(rawBody); } catch { return NextResponse.json({ success: false, message: "Invalid JSON body." }, { status: 400 }); }
+        if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ success: false, message: "Invalid request body." }, { status: 400 });
         const topic = typeof body.topic === "string" ? body.topic.trim() : "";
         const style = allowedStyles.includes(body.style) ? body.style : "professional";
         const language = body.language === "Bengali" ? "Bengali" : "English";
@@ -82,6 +90,7 @@ Requirements:
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${apiKey}`,
             },
+            signal: AbortSignal.timeout(60000),
             body: JSON.stringify({
                 model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
                 messages: [
@@ -146,7 +155,7 @@ Requirements:
 
         const generatedText = groqData.choices?.[0]?.message?.content;
 
-        if (!generatedText) {
+        if (!generatedText || generatedText.length > 40000) {
             return NextResponse.json(
                 { success: false, message: "Groq returned an empty response. Please try again." },
                 { status: 502 }
@@ -179,6 +188,8 @@ Requirements:
             );
         }
 
+        const safeContentHtml = sanitizeRichHtml(blog.contentHtml);
+        if (safeContentHtml.length < 80) return NextResponse.json({ success: false, message: "AI generated unsafe or incomplete HTML. Please generate again." }, { status: 502 });
         const cleanSlug = String(blog.slug || blog.title)
             .toLowerCase()
             .trim()
@@ -197,7 +208,7 @@ Requirements:
                 tags: Array.isArray(blog.tags)
                     ? blog.tags.filter((tag) => typeof tag === "string").slice(0, 7).map((tag) => tag.slice(0, 40))
                     : [],
-                contentHtml: blog.contentHtml,
+                contentHtml: safeContentHtml,
                 seoTitle: String(blog.seoTitle || "").slice(0, 70),
                 seoDescription: String(blog.seoDescription || "").slice(0, 160),
                 seoKeywords: Array.isArray(blog.seoKeywords)

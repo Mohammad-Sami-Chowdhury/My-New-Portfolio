@@ -6,6 +6,7 @@ import { connectDB } from "../../../lib/db";
 import { verifyAdminToken } from "../../../lib/auth";
 import Project from "../../../models/Project";
 import { sendPushNotification } from "../../../lib/pushNotifications";
+import { sanitizeRichHtml } from "../../../lib/sanitizeRichHtml";
 
 export const dynamic = "force-dynamic";
 
@@ -124,6 +125,8 @@ export async function POST(request) {
     await connectDB();
 
     const data = result.data;
+    data.description = sanitizeRichHtml(data.description);
+    if (data.description.length < 10) return NextResponse.json({ success: false, message: "Project description contains no supported content." }, { status: 400 });
     const shouldSendNotification = data.sendNotification === true;
     delete data.sendNotification;
     const slug = generateSlug(data.slug || data.title);
