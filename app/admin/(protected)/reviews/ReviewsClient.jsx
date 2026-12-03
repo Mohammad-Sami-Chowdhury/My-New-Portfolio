@@ -54,8 +54,31 @@ export default function ReviewsClient() {
   }, [router]);
 
   useEffect(() => {
-    loadReviews();
-  }, [loadReviews]);
+    let cancelled = false;
+
+    fetch("/api/admin/reviews", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) {
+          if (response.status === 401) router.replace("/admin/login");
+          throw new Error(data.message || "Could not load reviews");
+        }
+        return data.reviews || [];
+      })
+      .then((items) => {
+        if (!cancelled) setReviews(items);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err.message);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [router]);
 
   const counts = useMemo(
     () => ({
