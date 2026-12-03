@@ -26,10 +26,12 @@ export default function PostsClient() {
     const [error, setError] = useState("");
     const [updatingFeatured, setUpdatingFeatured] = useState("");
 
-    async function fetchPosts() {
+    async function fetchPosts({ showLoading = true } = {}) {
         try {
-            setLoading(true);
-            setError("");
+            if (showLoading) {
+                setLoading(true);
+                setError("");
+            }
 
             const response = await fetch("/api/admin/posts", {
                 cache: "no-store",
@@ -50,7 +52,7 @@ export default function PostsClient() {
     }
 
     useEffect(() => {
-        fetchPosts();
+        fetchPosts({ showLoading: false });
     }, []);
 
     async function toggleFeatured(post) {
