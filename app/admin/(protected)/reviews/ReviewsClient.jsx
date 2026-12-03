@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
@@ -37,9 +37,11 @@ export default function ReviewsClient() {
   const [showForm, setShowForm] = useState(false);
   const [notifyOnApprove, setNotifyOnApprove] = useState({});
 
-  async function loadReviews() {
-    setLoading(true);
-    setError("");
+  const loadReviews = useCallback(async ({ showLoading = true } = {}) => {
+    if (showLoading) {
+      setLoading(true);
+      setError("");
+    }
     try {
       const response = await fetch("/api/admin/reviews", { cache: "no-store" });
       const data = await response.json();
@@ -53,11 +55,11 @@ export default function ReviewsClient() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [router]);
 
   useEffect(() => {
-    loadReviews();
-  }, []);
+    loadReviews({ showLoading: false });
+  }, [loadReviews]);
 
   const counts = useMemo(
     () => ({
