@@ -15,9 +15,11 @@ export default function AccentColorWidget() {
     try {
       const saved = JSON.parse(localStorage.getItem(POSITION_KEY) || "null");
       if (saved && Number.isFinite(saved.right) && Number.isFinite(saved.bottom)) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore persisted position after hydration to avoid an SSR/client mismatch.
         setPosition({ right: Math.max(8, Math.min(saved.right, window.innerWidth - 64)), bottom: Math.max(8, Math.min(saved.bottom, window.innerHeight - 64)) });
       }
     } catch (error) {}
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Mark storage hydration complete after reading browser-only state.
     setPositionReady(true);
   }, []);
   useEffect(() => {
