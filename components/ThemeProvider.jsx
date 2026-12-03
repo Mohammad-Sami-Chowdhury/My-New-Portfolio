@@ -19,11 +19,9 @@ export function ThemeProvider({ children }) {
     try {
       const saved = localStorage.getItem("sami-theme-accent");
       if (accentColors.some((item) => item.value === saved)) {
-        // eslint-disable-next-line react-hooks/set-state-in-effect -- Read the saved theme after hydration to avoid SSR/client mismatch.
         setAccent(saved);
       }
     } catch (error) {}
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- Complete browser storage hydration.
     setReady(true);
   }, []);
   useEffect(() => {
