@@ -174,8 +174,6 @@ export default function ProjectsPage() {
   const reduceMotion = useReducedMotion();
 
   async function loadProjects(signal) {
-    setLoading(true);
-    setError("");
     try {
       const response = await fetch("/api/projects", {
         signal,
@@ -445,7 +443,11 @@ export default function ProjectsPage() {
               </p>
               <button
                 type="button"
-                onClick={() => loadProjects()}
+                onClick={() => {
+                  setLoading(true);
+                  setError("");
+                  loadProjects();
+                }}
                 className="mt-5 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-[#06130d] transition hover:brightness-95"
               >
                 Try again
