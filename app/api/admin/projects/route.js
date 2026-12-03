@@ -6,6 +6,7 @@ import { connectDB } from "../../../lib/db";
 import { verifyAdminToken } from "../../../lib/auth";
 import Project from "../../../models/Project";
 import { sendPushNotification } from "../../../lib/pushNotifications";
+import { sanitizeRichHtml } from "../../../lib/sanitizeRichHtml";
 
 export const dynamic = "force-dynamic";
 
@@ -17,13 +18,19 @@ function isAdmin() {
   return Boolean(verifyAdminToken(token));
 }
 
-const optionalUrl = z
+const httpUrl = z
   .string()
   .trim()
   .url()
-  .or(z.literal(""))
-  .optional()
-  .default("");
+  .refine((value) => {
+    try {
+      return ["http:", "https:"].includes(new URL(value).protocol);
+    } catch {
+      return false;
+    }
+  }, "Only HTTP and HTTPS URLs are allowed.");
+
+const optionalUrl = httpUrl.or(z.literal("")).optional().default("");
 
 const projectSchema = z.object({
   title: z.string().trim().min(3).max(180),
@@ -38,7 +45,7 @@ const projectSchema = z.object({
 
   coverImage: z
     .object({
-      url: z.string().trim().url().or(z.literal("")).default(""),
+      url: httpUrl.or(z.literal("")).default(""),
       publicId: z.string().trim().default(""),
       alt: z.string().trim().max(180).default(""),
     })
@@ -118,6 +125,8 @@ export async function POST(request) {
     await connectDB();
 
     const data = result.data;
+    data.description = sanitizeRichHtml(data.description);
+    if (data.description.length < 10) return NextResponse.json({ success: false, message: "Project description contains no supported content." }, { status: 400 });
     const shouldSendNotification = data.sendNotification === true;
     delete data.sendNotification;
     const slug = generateSlug(data.slug || data.title);

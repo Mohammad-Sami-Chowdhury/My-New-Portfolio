@@ -8,6 +8,7 @@ import { verifyAdminToken } from "../../../../lib/auth";
 import cloudinary from "../../../../lib/cloudinary";
 import Project from "../../../../models/Project";
 import { sendPushNotification } from "../../../../lib/pushNotifications";
+import { sanitizeRichHtml } from "../../../../lib/sanitizeRichHtml";
 
 function isAdmin() {
   const token = cookies().get("admin_session")?.value;
@@ -22,7 +23,19 @@ function generateSlug(value) {
     .replace(/-+/g, "-");
 }
 
-const optionalUrl = z.string().trim().url().or(z.literal("")).optional();
+const httpUrl = z
+  .string()
+  .trim()
+  .url()
+  .refine((value) => {
+    try {
+      return ["http:", "https:"].includes(new URL(value).protocol);
+    } catch {
+      return false;
+    }
+  }, "Only HTTP and HTTPS URLs are allowed.");
+
+const optionalUrl = httpUrl.or(z.literal("")).optional();
 
 const updateSchema = z.object({
   title: z.string().trim().min(3).max(180).optional(),
@@ -35,7 +48,7 @@ const updateSchema = z.object({
   seoDescription: z.string().trim().max(320).optional(),
   seoKeywords: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
   coverImage: z.object({
-    url: z.string().trim().url().or(z.literal("")),
+    url: httpUrl.or(z.literal("")),
     publicId: z.string().trim(),
     alt: z.string().trim().max(180).optional().default(""),
   }).optional(),
@@ -77,6 +90,10 @@ export async function PUT(request, { params }) {
     if (!project) return NextResponse.json({ success: false, message: "Project not found" }, { status: 404 });
 
     const data = result.data;
+    if (typeof data.description === "string") {
+      data.description = sanitizeRichHtml(data.description);
+      if (data.description.length < 10) return NextResponse.json({ success: false, message: "Project description contains no supported content." }, { status: 400 });
+    }
     const shouldSendNotification = data.sendNotification === true;
     delete data.sendNotification;
     if (data.title && !data.slug) data.slug = generateSlug(data.title);

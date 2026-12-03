@@ -29,6 +29,7 @@ function generateSlug(value) {
 }
 
 // Update Validation Schema
+const httpImageUrl = z.string().url().refine((value) => { try { return ["http:", "https:"].includes(new URL(value).protocol); } catch { return false; } }, "Only HTTP and HTTPS image URLs are allowed.");
 const updateSchema = z.object({
   title: z.string().trim().min(3).max(180).optional(),
   slug: z.string().trim().optional(),
@@ -36,7 +37,7 @@ const updateSchema = z.object({
   content: z.record(z.unknown()).optional(),
 
   coverImage: z.object({
-    url: z.string().default(""),
+    url: httpImageUrl.or(z.literal("")).default(""),
     publicId: z.string().default(""),
     alt: z.string().optional().default(""),
   }).optional(),

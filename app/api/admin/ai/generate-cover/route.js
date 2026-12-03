@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 
 import { verifyAdminToken } from "../../../../lib/auth";
+import { rateLimit } from "../../../../lib/rateLimit";
 
 function isAdmin() {
     const token = cookies().get("admin_session")?.value;
@@ -39,7 +40,7 @@ function detectImageMimeType(base64) {
         return "image/webp";
     }
 
-    return "image/png";
+    return null;
 }
 
 export async function POST(request) {
@@ -51,6 +52,9 @@ export async function POST(request) {
             );
         }
 
+        const rate = await rateLimit(request, { scope: "admin-ai-cover", limit: 2, windowMs: 15 * 60 * 1000 });
+        if (!rate.allowed) return NextResponse.json({ success: false, message: "Cover generation limit reached. Please try again later." }, { status: 429, headers: { "Retry-After": String(rate.retryAfter) } });
+        if (Number(request.headers.get("content-length") || 0) > 4096) return NextResponse.json({ success: false, message: "Request body is too large." }, { status: 413 });
         const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
         const apiToken = process.env.CLOUDFLARE_API_TOKEN;
 
@@ -64,10 +68,13 @@ export async function POST(request) {
             );
         }
 
-        const body = await request.json();
+        const rawBody = await request.text();
+        if (Buffer.byteLength(rawBody, "utf8") > 4096) return NextResponse.json({ success: false, message: "Request body is too large." }, { status: 413 });
+        let body; try { body = JSON.parse(rawBody); } catch { return NextResponse.json({ success: false, message: "Invalid JSON body." }, { status: 400 }); }
+        if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ success: false, message: "Invalid request body." }, { status: 400 });
         const topic = typeof body.topic === "string" ? body.topic.trim() : "";
-        const title = typeof body.title === "string" ? body.title.trim() : "";
-        const excerpt = typeof body.excerpt === "string" ? body.excerpt.trim() : "";
+        const title = typeof body.title === "string" ? body.title.trim().slice(0, 180) : "";
+        const excerpt = typeof body.excerpt === "string" ? body.excerpt.trim().slice(0, 300) : "";
 
         if (!topic || topic.length > 1200) {
             return NextResponse.json(
@@ -110,6 +117,7 @@ Creative direction:
                 },
                 body: formData,
                 cache: "no-store",
+                signal: AbortSignal.timeout(120000),
             }
         );
 
@@ -136,7 +144,7 @@ Creative direction:
 
         const imageBase64 = imageData.result?.image;
 
-        if (!imageBase64) {
+        if (typeof imageBase64 !== "string" || imageBase64.length > 12 * 1024 * 1024 || !/^[A-Za-z0-9+/]+={0,2}$/.test(imageBase64)) {
             return NextResponse.json(
                 {
                     success: false,
@@ -146,11 +154,9 @@ Creative direction:
             );
         }
 
-        return NextResponse.json({
-            success: true,
-            imageBase64,
-            mimeType: detectImageMimeType(imageBase64),
-        });
+        const mimeType = detectImageMimeType(imageBase64);
+        if (!mimeType) return NextResponse.json({ success: false, message: "Cloudflare returned an unsupported image format." }, { status: 502 });
+        return NextResponse.json({ success: true, imageBase64, mimeType });
     } catch (error) {
         console.error("AI cover generation error:", error);
 

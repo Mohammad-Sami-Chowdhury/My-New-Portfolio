@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { sanitizeRichHtml } from "../../lib/sanitizeRichHtml";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -177,7 +178,7 @@ export default function ProjectDetailsPage() {
             </div>
             <div
               className="tiptap project-content blog-content max-w-none break-words text-sm leading-7 text-white/70 sm:text-base sm:leading-8 [&_h1]:text-white [&_h2]:text-white [&_h3]:text-white [&_strong]:text-white [&_li::marker]:text-accent"
-              dangerouslySetInnerHTML={{ __html: project.description || "" }}
+              dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(project.description || "") }}
             />
           </section>
 

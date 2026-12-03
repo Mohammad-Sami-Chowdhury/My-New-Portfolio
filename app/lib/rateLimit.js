@@ -25,11 +25,11 @@ export async function rateLimit(request, { scope, limit = 10, windowMs = 60_000 
   }
   await globalThis[INDEX_KEY];
 
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  const ip = request.headers.get("x-real-ip") ||
-    request.headers.get("x-vercel-forwarded-for") ||
-    forwardedFor?.split(",")[0]?.trim() ||
-    "unknown";
+  // Trust only platform/proxy headers configured to be overwritten by the host.
+  // X-Forwarded-For can be spoofed by arbitrary clients.
+  const vercelIp = request.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
+  const proxyIp = request.headers.get("x-real-ip")?.trim();
+  const ip = (process.env.VERCEL && vercelIp) || (!process.env.VERCEL && proxyIp) || "unknown";
   const ipHash = createHmac("sha256", secret).update(ip).digest("hex");
   const key = `${scope}:${ipHash}`;
   const now = new Date();
