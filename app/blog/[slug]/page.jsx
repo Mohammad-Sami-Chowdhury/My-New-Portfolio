@@ -31,7 +31,8 @@ async function getPost(slug) {
 }
 
 export async function generateMetadata({ params }) {
-    const post = await getPost(params.slug);
+    const { slug } = await params;
+    const post = await getPost(slug);
 
     if (!post) {
         return {
@@ -273,7 +274,8 @@ function RenderContent({ node }) {
 }
 
 export default async function BlogDetailsPage({ params }) {
-    const post = await getPost(params.slug);
+    const { slug } = await params;
+    const post = await getPost(slug);
 
     if (!post) {
         notFound();

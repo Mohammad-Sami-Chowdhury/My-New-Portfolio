@@ -316,7 +316,8 @@ server.listen().then(({ url }) => {
 
 export default function CodeSnippets() {
   const [activeTab, setActiveTab] = useState("TypeScript");
-  const [typedIndex, setTypedIndex] = useState(0);
+  const [typingState, setTypingState] = useState({ tab: "TypeScript", index: 0 });
+  const typedIndex = typingState.tab === activeTab ? typingState.index : 0;
   const [windowWidth, setWindowWidth] = useState(1024);
 
   useEffect(() => {
@@ -327,12 +328,8 @@ export default function CodeSnippets() {
   }, []);
 
   useEffect(() => {
-    setTypedIndex(0);
-  }, [activeTab]);
-
-  useEffect(() => {
     if (typedIndex < codeSnippets[activeTab].length) {
-      const timeout = setTimeout(() => setTypedIndex(typedIndex + 1), 10);
+      const timeout = setTimeout(() => setTypingState({ tab: activeTab, index: typedIndex + 1 }), 10);
       return () => clearTimeout(timeout);
     } else {
       const timeout = setTimeout(() => {

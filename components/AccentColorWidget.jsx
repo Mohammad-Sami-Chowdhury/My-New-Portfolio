@@ -12,13 +12,24 @@ export default function AccentColorWidget() {
   const dragRef = useRef(null);
   const movedRef = useRef(false);
   useEffect(() => {
+    let frameId;
     try {
       const saved = JSON.parse(localStorage.getItem(POSITION_KEY) || "null");
-      if (saved && Number.isFinite(saved.right) && Number.isFinite(saved.bottom)) {
-        setPosition({ right: Math.max(8, Math.min(saved.right, window.innerWidth - 64)), bottom: Math.max(8, Math.min(saved.bottom, window.innerHeight - 64)) });
-      }
-    } catch (error) {}
-    setPositionReady(true);
+      frameId = window.requestAnimationFrame(() => {
+        if (saved && Number.isFinite(saved.right) && Number.isFinite(saved.bottom)) {
+          setPosition({
+            right: Math.max(8, Math.min(saved.right, window.innerWidth - 64)),
+            bottom: Math.max(8, Math.min(saved.bottom, window.innerHeight - 64)),
+          });
+        }
+        setPositionReady(true);
+      });
+    } catch (error) {
+      frameId = window.requestAnimationFrame(() => setPositionReady(true));
+    }
+    return () => {
+      if (frameId !== undefined) window.cancelAnimationFrame(frameId);
+    };
   }, []);
   useEffect(() => {
     if (!positionReady) return;

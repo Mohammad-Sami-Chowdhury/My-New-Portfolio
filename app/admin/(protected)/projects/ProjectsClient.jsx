@@ -19,8 +19,6 @@ export default function ProjectsClient() {
 
   async function fetchProjects() {
     try {
-      setLoading(true);
-      setError("");
       const response = await fetch("/api/admin/projects", { cache: "no-store" });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || "Failed to load projects");
@@ -32,7 +30,29 @@ export default function ProjectsClient() {
     }
   }
 
-  useEffect(() => { fetchProjects(); }, []);
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch("/api/admin/projects", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "Failed to load projects");
+        return data.projects || [];
+      })
+      .then((items) => {
+        if (!cancelled) setProjects(items);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err.message);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function toggleFeatured(project) {
     const featuredCount = projects.filter((item) => item.featured).length;
@@ -110,7 +130,7 @@ export default function ProjectsClient() {
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" />
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search projects by title, slug or category..." className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-3 pl-11 pr-4 text-sm outline-none transition focus:border-[var(--accent)]" />
           </div>
-          <button onClick={fetchProjects} disabled={loading} className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50">
+          <button onClick={() => { setLoading(true); setError(""); fetchProjects(); }} disabled={loading} className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50">
             <RefreshCw size={16} /> Refresh
           </button>
         </div>

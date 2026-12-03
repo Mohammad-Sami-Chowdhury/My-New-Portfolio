@@ -28,8 +28,6 @@ export default function PostsClient() {
 
     async function fetchPosts() {
         try {
-            setLoading(true);
-            setError("");
 
             const response = await fetch("/api/admin/posts", {
                 cache: "no-store",
@@ -50,7 +48,29 @@ export default function PostsClient() {
     }
 
     useEffect(() => {
-        fetchPosts();
+        let cancelled = false;
+
+        fetch("/api/admin/posts", { cache: "no-store" })
+            .then(async (response) => {
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.message || "Failed to load posts");
+                }
+                return data.posts || [];
+            })
+            .then((items) => {
+                if (!cancelled) setPosts(items);
+            })
+            .catch((err) => {
+                if (!cancelled) setError(err.message);
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
+
+        return () => {
+            cancelled = true;
+        };
     }, []);
 
     async function toggleFeatured(post) {
@@ -195,7 +215,11 @@ export default function PostsClient() {
                     </div>
 
                     <button
-                        onClick={fetchPosts}
+                        onClick={() => {
+                            setLoading(true);
+                            setError("");
+                            fetchPosts();
+                        }}
                         disabled={loading}
                         className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-5 py-3 text-sm hover:bg-zinc-800 disabled:opacity-50"
                     >

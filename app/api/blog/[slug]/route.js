@@ -9,7 +9,7 @@ export async function GET(request, { params }) {
   try {
     await connectDB();
 
-    const { slug } = params;
+    const { slug } = await params;
 
     const post = await Post.findOne({
       slug,

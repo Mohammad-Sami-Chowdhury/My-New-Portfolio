@@ -16,11 +16,21 @@ export function ThemeProvider({ children }) {
   const [accent, setAccent] = useState("#00E187");
   const [ready, setReady] = useState(false);
   useEffect(() => {
+    let frameId;
     try {
       const saved = localStorage.getItem("sami-theme-accent");
-      if (accentColors.some((item) => item.value === saved)) setAccent(saved);
-    } catch (error) {}
-    setReady(true);
+      frameId = window.requestAnimationFrame(() => {
+        if (accentColors.some((item) => item.value === saved)) {
+          setAccent(saved);
+        }
+        setReady(true);
+      });
+    } catch (error) {
+      frameId = window.requestAnimationFrame(() => setReady(true));
+    }
+    return () => {
+      if (frameId !== undefined) window.cancelAnimationFrame(frameId);
+    };
   }, []);
   useEffect(() => {
     document.documentElement.style.setProperty("--accent", accent);

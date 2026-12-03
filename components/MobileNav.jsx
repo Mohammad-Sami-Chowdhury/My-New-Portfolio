@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { CiMenuFries } from "react-icons/ci";
 import {
@@ -34,14 +34,12 @@ const isActiveLink = (pathname, path) => {
 
 const MobileNav = () => {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(false);
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
+  const [openState, setOpenState] = useState({ pathname, isOpen: false });
+  const isOpen = openState.pathname === pathname && openState.isOpen;
+  const handleOpenChange = (nextOpen) => setOpenState({ pathname, isOpen: nextOpen });
 
   return (
-    <Sheet open={isOpen} onOpenChange={setIsOpen}>
+    <Sheet open={isOpen} onOpenChange={handleOpenChange}>
       <SheetTrigger className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-[var(--border)] text-accent transition-colors hover:bg-white/5">
         <CiMenuFries className="text-[28px]" />
       </SheetTrigger>
@@ -50,7 +48,7 @@ const MobileNav = () => {
         <div>
           <Link
             href="/"
-            onClick={() => setIsOpen(false)}
+            onClick={() => handleOpenChange(false)}
             className="text-3xl font-semibold tracking-tight"
           >
             Sami Dev<span className="text-accent">.</span>
@@ -67,7 +65,7 @@ const MobileNav = () => {
               <Link
                 key={path}
                 href={path}
-                onClick={() => setIsOpen(false)}
+                onClick={() => handleOpenChange(false)}
                 aria-current={active ? "page" : undefined}
                 className={`group flex min-h-12 items-center gap-4 rounded-xl border px-4 py-3 font-medium transition-all duration-200 ${
                   active

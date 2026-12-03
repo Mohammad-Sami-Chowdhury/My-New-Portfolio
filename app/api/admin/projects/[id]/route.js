@@ -10,8 +10,9 @@ import Project from "../../../../models/Project";
 import { sendPushNotification } from "../../../../lib/pushNotifications";
 import { sanitizeRichHtml } from "../../../../lib/sanitizeRichHtml";
 
-function isAdmin() {
-  const token = cookies().get("admin_session")?.value;
+async function isAdmin() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("admin_session")?.value;
   if (!token) return false;
   return Boolean(verifyAdminToken(token));
 }
@@ -61,7 +62,7 @@ const updateSchema = z.object({
 
 export async function GET(request, { params }) {
   try {
-    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
     const { id } = await params;
     if (!mongoose.Types.ObjectId.isValid(id)) return NextResponse.json({ success: false, message: "Invalid project ID" }, { status: 400 });
     await connectDB();
@@ -76,7 +77,7 @@ export async function GET(request, { params }) {
 
 export async function PUT(request, { params }) {
   try {
-    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
     const { id } = await params;
     if (!mongoose.Types.ObjectId.isValid(id)) return NextResponse.json({ success: false, message: "Invalid project ID" }, { status: 400 });
 
@@ -160,7 +161,7 @@ export async function PUT(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
-    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
     const { id } = await params;
     if (!mongoose.Types.ObjectId.isValid(id)) return NextResponse.json({ success: false, message: "Invalid project ID" }, { status: 400 });
 

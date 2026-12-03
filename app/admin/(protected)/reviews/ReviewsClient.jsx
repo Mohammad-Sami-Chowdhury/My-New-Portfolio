@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import {
@@ -37,9 +37,7 @@ export default function ReviewsClient() {
   const [showForm, setShowForm] = useState(false);
   const [notifyOnApprove, setNotifyOnApprove] = useState({});
 
-  async function loadReviews() {
-    setLoading(true);
-    setError("");
+  const loadReviews = useCallback(async () => {
     try {
       const response = await fetch("/api/admin/reviews", { cache: "no-store" });
       const data = await response.json();
@@ -53,11 +51,34 @@ export default function ReviewsClient() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [router]);
 
   useEffect(() => {
-    loadReviews();
-  }, []);
+    let cancelled = false;
+
+    fetch("/api/admin/reviews", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) {
+          if (response.status === 401) router.replace("/admin/login");
+          throw new Error(data.message || "Could not load reviews");
+        }
+        return data.reviews || [];
+      })
+      .then((items) => {
+        if (!cancelled) setReviews(items);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err.message);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [router]);
 
   const counts = useMemo(
     () => ({
@@ -357,7 +378,11 @@ export default function ReviewsClient() {
             />
           </div>
           <button
-            onClick={loadReviews}
+            onClick={() => {
+              setLoading(true);
+              setError("");
+              loadReviews();
+            }}
             disabled={loading}
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-800 px-5 py-3 text-sm hover:bg-zinc-900 disabled:opacity-50"
           >

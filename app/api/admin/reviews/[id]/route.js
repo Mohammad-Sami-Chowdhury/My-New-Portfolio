@@ -8,8 +8,9 @@ import Review from "../../../../models/Review";
 import { deleteReviewImage } from "../../../../lib/reviewImage";
 import { sendPushNotification } from "../../../../lib/pushNotifications";
 
-function isAdmin() {
-  const token = cookies().get("admin_session")?.value;
+async function isAdmin() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("admin_session")?.value;
   return Boolean(token && verifyAdminToken(token));
 }
 
@@ -28,9 +29,9 @@ export async function PATCH(request, { params }) {
   let submittedImageUrl = "";
   let previousImageUrl = "";
   try {
-    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
-    const { id } = params;
+    const { id } = await params;
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return NextResponse.json({ success: false, message: "Invalid review ID" }, { status: 400 });
     }
@@ -82,9 +83,9 @@ export async function PATCH(request, { params }) {
 
 export async function DELETE(request, { params }) {
   try {
-    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
-    const { id } = params;
+    const { id } = await params;
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return NextResponse.json({ success: false, message: "Invalid review ID" }, { status: 400 });
     }

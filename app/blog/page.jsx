@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 const PAGE_SIZE = 9;
 
 export async function generateMetadata({ searchParams }) {
-  const params = searchParams || {};
+  const params = (await searchParams) || {};
   const page = Math.max(1, Number(params.page) || 1);
   const hasFilters = Boolean(params.search || params.category);
 
@@ -37,7 +37,7 @@ function serializePost(post) {
 }
 
 export default async function BlogPage({ searchParams }) {
-  const params = searchParams || {};
+  const params = (await searchParams) || {};
   const search = typeof params.search === "string" ? params.search.trim() : "";
   const category = typeof params.category === "string" ? params.category.trim() : "";
   const requestedPage = Math.max(1, Number(params.page) || 1);
