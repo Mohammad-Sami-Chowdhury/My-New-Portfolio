@@ -194,7 +194,32 @@ export default function ProjectsPage() {
 
   useEffect(() => {
     const controller = new AbortController();
-    loadProjects(controller.signal);
+
+    fetch("/api/projects", {
+      signal: controller.signal,
+      cache: "no-store",
+    })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.message || "Unable to load projects.");
+        }
+        return data;
+      })
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        setProjects(Array.isArray(data.projects) ? data.projects : []);
+        setCategories(Array.isArray(data.categories) ? data.categories : []);
+      })
+      .catch((err) => {
+        if (!controller.signal.aborted && err.name !== "AbortError") {
+          setError(err.message || "Something went wrong.");
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+
     return () => controller.abort();
   }, []);
 
