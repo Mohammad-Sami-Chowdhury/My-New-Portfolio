@@ -56,8 +56,8 @@ export default function ProjectsClient() {
 
   async function toggleFeatured(project) {
     const featuredCount = projects.filter((item) => item.featured).length;
-    if (!project.featured && featuredCount >= 3) {
-      alert("You can select a maximum of 3 homepage projects. Turn off another project first.");
+    if (!project.featured && featuredCount >= 1) {
+      alert("Only one project can be featured on the homepage. Turn off the currently selected project first.");
       return;
     }
 
@@ -138,9 +138,9 @@ export default function ProjectsClient() {
         {error && <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">{error}</div>}
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-3 text-sm">
-          <span className="text-zinc-300">Homepage projects</span>
-          <span className={projects.filter((item) => item.featured).length >= 3 ? "font-semibold text-amber-400" : "font-semibold text-[var(--accent)]"}>
-            {projects.filter((item) => item.featured).length}/3 selected
+          <span className="text-zinc-300">Featured homepage project</span>
+          <span className={projects.filter((item) => item.featured).length >= 1 ? "font-semibold text-amber-400" : "font-semibold text-[var(--accent)]"}>
+            {projects.filter((item) => item.featured).length}/1 selected
           </span>
         </div>
 
@@ -175,7 +175,7 @@ export default function ProjectsClient() {
                         <button
                           type="button"
                           onClick={() => toggleFeatured(project)}
-                          disabled={updatingFeatured === project._id || (!project.featured && projects.filter((item) => item.featured).length >= 3)}
+                          disabled={updatingFeatured === project._id || (!project.featured && projects.some((item) => item.featured))}
                           title={project.featured ? "Remove from homepage" : "Show on homepage"}
                           className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-3 py-2 text-xs transition hover:border-amber-400/50 disabled:cursor-not-allowed disabled:opacity-40"
                         >
