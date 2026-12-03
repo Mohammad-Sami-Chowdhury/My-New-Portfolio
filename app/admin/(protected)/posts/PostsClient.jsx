@@ -48,7 +48,29 @@ export default function PostsClient() {
     }
 
     useEffect(() => {
-        fetchPosts();
+        let cancelled = false;
+
+        fetch("/api/admin/posts", { cache: "no-store" })
+            .then(async (response) => {
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.message || "Failed to load posts");
+                }
+                return data.posts || [];
+            })
+            .then((items) => {
+                if (!cancelled) setPosts(items);
+            })
+            .catch((err) => {
+                if (!cancelled) setError(err.message);
+            })
+            .finally(() => {
+                if (!cancelled) setLoading(false);
+            });
+
+        return () => {
+            cancelled = true;
+        };
     }, []);
 
     async function toggleFeatured(post) {
