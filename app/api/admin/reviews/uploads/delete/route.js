@@ -5,7 +5,8 @@ import { deleteReviewImage } from "../../../../../lib/reviewImage";
 
 export async function POST(request) {
   try {
-    const token = cookies().get("admin_session")?.value;
+    const cookieStore = await cookies();
+        const token = cookieStore.get("admin_session")?.value;
     if (!token || !verifyAdminToken(token)) {
       return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
     }

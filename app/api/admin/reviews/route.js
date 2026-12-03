@@ -9,8 +9,9 @@ import { sendPushNotification } from "../../../lib/pushNotifications";
 
 export const dynamic = "force-dynamic";
 
-function isAdmin() {
-  const token = cookies().get("admin_session")?.value;
+async function isAdmin() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("admin_session")?.value;
   return Boolean(token && verifyAdminToken(token));
 }
 
@@ -25,7 +26,7 @@ const reviewSchema = z.object({
 
 export async function GET() {
   try {
-    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
     await connectDB();
     const reviews = await Review.find({}).sort({ createdAt: -1 }).lean();
     return NextResponse.json({ success: true, reviews });
@@ -38,7 +39,7 @@ export async function GET() {
 export async function POST(request) {
   let submittedImageUrl = "";
   try {
-    if (!isAdmin()) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
+    if (!(await isAdmin())) return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
 
     const body = await request.json();
     submittedImageUrl = typeof body?.imageUrl === "string" ? body.imageUrl : "";
