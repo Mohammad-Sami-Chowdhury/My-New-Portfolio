@@ -13,8 +13,9 @@ export const metadata = {
   },
 };
 
-export default function HiddenAdminLoginPage() {
-  const token = cookies().get("admin_session")?.value;
+export default async function HiddenAdminLoginPage() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("admin_session")?.value;
   const admin = verifyAdminToken(token);
 
   if (admin) {
