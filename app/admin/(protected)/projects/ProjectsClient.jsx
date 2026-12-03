@@ -30,7 +30,29 @@ export default function ProjectsClient() {
     }
   }
 
-  useEffect(() => { fetchProjects(); }, []);
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch("/api/admin/projects", { cache: "no-store" })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || "Failed to load projects");
+        return data.projects || [];
+      })
+      .then((items) => {
+        if (!cancelled) setProjects(items);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err.message);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function toggleFeatured(project) {
     const featuredCount = projects.filter((item) => item.featured).length;
