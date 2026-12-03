@@ -37,11 +37,7 @@ export default function ReviewsClient() {
   const [showForm, setShowForm] = useState(false);
   const [notifyOnApprove, setNotifyOnApprove] = useState({});
 
-  const loadReviews = useCallback(async ({ showLoading = true } = {}) => {
-    if (showLoading) {
-      setLoading(true);
-      setError("");
-    }
+  const loadReviews = useCallback(async () => {
     try {
       const response = await fetch("/api/admin/reviews", { cache: "no-store" });
       const data = await response.json();
@@ -58,7 +54,7 @@ export default function ReviewsClient() {
   }, [router]);
 
   useEffect(() => {
-    loadReviews({ showLoading: false });
+    loadReviews();
   }, [loadReviews]);
 
   const counts = useMemo(
@@ -359,7 +355,11 @@ export default function ReviewsClient() {
             />
           </div>
           <button
-            onClick={loadReviews}
+            onClick={() => {
+              setLoading(true);
+              setError("");
+              loadReviews();
+            }}
             disabled={loading}
             className="inline-flex items-center justify-center gap-2 rounded-xl border border-zinc-800 px-5 py-3 text-sm hover:bg-zinc-900 disabled:opacity-50"
           >
