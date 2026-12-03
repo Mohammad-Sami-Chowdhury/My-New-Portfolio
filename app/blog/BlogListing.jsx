@@ -48,17 +48,20 @@ export default function BlogListing({ initialData }) {
     category: initialCategory,
   } = initialData;
 
-  const [search, setSearch] = useState(initialSearch);
-  const [category, setCategory] = useState(initialCategory);
+  const [localFilters, setLocalFilters] = useState(null);
+  const filtersMatchProps =
+    localFilters?.initialSearch === initialSearch &&
+    localFilters?.initialCategory === initialCategory;
+  const search = filtersMatchProps ? localFilters.search : initialSearch;
+  const category = filtersMatchProps ? localFilters.category : initialCategory;
 
-  // Keep controlled inputs in sync with browser back/forward navigation.
-  useEffect(() => {
-    setSearch(initialSearch);
-  }, [initialSearch]);
+  const updateSearch = (value) => {
+    setLocalFilters({ initialSearch, initialCategory, search: value, category });
+  };
 
-  useEffect(() => {
-    setCategory(initialCategory);
-  }, [initialCategory]);
+  const updateCategory = (value) => {
+    setLocalFilters({ initialSearch, initialCategory, search, category: value });
+  };
 
   const handleSearch = (event) => {
     event.preventDefault();
@@ -67,13 +70,12 @@ export default function BlogListing({ initialData }) {
 
   const handleCategoryChange = (event) => {
     const nextCategory = event.target.value;
-    setCategory(nextCategory);
+    updateCategory(nextCategory);
     router.push(buildBlogUrl(1, search.trim(), nextCategory));
   };
 
   const clearFilters = () => {
-    setSearch("");
-    setCategory("");
+    setLocalFilters({ initialSearch, initialCategory, search: "", category: "" });
     router.push("/blog");
   };
 
@@ -188,7 +190,7 @@ export default function BlogListing({ initialData }) {
                 <input
                   type="search"
                   value={search}
-                  onChange={(event) => setSearch(event.target.value)}
+                  onChange={(event) => updateSearch(event.target.value)}
                   placeholder="Search articles..."
                   className="w-full rounded-xl border border-white/10 bg-[#080D0B]/70 py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-accent/50 focus:ring-2 focus:ring-accent/10"
                 />
