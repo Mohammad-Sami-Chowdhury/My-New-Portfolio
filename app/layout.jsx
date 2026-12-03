@@ -1,4 +1,5 @@
 import "./globals.css";
+import "glisse/styles.css";
 import { JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Header from "@/components/Header";

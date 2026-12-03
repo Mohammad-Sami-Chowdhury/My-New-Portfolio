@@ -320,18 +320,18 @@ const Resume = () => {
                 </span>
               </div>
             </div>
-            <div className="flex shrink-0 flex-wrap gap-3">
+            <div className="flex shrink-0 flex-nowrap items-center justify-center gap-3">
               <a
                 href="/resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-[#07110b] shadow-[0_8px_28px_rgba(0,225,135,0.18)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#25f3a0]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-[10px] sm:text-sm font-bold text-[#07110b] shadow-[0_8px_28px_rgba(0,225,135,0.18)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#25f3a0]"
               >
                 <Download size={17} /> Download CV
               </a>
               <a
                 href="/contact"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-accent/[0.08]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-[10px] sm:text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-accent/[0.08]"
               >
                 Contact Me <ArrowUpRight size={17} />
               </a>

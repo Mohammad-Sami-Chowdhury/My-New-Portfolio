@@ -14,6 +14,7 @@ export default withPWA({
   trailingSlash: true,
   images: {
     unoptimized: true,
+    qualities: [100, 75],
   },
   async headers() {
     return [
