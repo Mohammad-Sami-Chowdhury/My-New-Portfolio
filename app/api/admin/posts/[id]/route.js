@@ -43,7 +43,7 @@ const updateSchema = z.object({
     alt: z.string().optional().default(""),
   }).optional(),
 
-  category: z.string().trim().min(1).optional(),
+  category: z.preprocess((value) => value === undefined ? undefined : Array.isArray(value) ? value : typeof value === "string" ? value.split(",") : value, z.array(z.string().trim().min(1).max(80)).min(1).max(10)).optional(),
   tags: z.array(z.string().trim()).optional(),
 
   // Reading Time
