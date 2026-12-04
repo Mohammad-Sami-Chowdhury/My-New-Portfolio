@@ -646,6 +646,7 @@ export default function NewPostForm() {
                                     placeholder="Web Development, Technology"
                                     className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                                 />
+                                <p className="mt-2 text-xs text-gray-500">Separate categories with commas.</p>
                             </div>
 
                             <div>
