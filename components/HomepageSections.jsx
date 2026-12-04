@@ -259,7 +259,7 @@ function BlogCard({ post }) {
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center justify-between gap-3 text-xs text-zinc-500">
-          <span className="truncate text-[var(--accent)]">{post.category}</span>
+          <span className="truncate text-[var(--accent)]">{(Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ")}</span>
           {post.readingTime ? <span>{post.readingTime} min read</span> : null}
         </div>
         <Link href={`/blog/${post.slug}`} className="mt-3">
