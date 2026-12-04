@@ -86,7 +86,7 @@ export async function GET(request) {
         { $match: currentViewFilter },
         { $group: { _id: "$path", views: { $sum: 1 } } },
         { $sort: { views: -1 } },
-        { $limit: 6 },
+        { $limit: 10 },
       ]),
       PageView.aggregate([
         { $match: currentViewFilter },
