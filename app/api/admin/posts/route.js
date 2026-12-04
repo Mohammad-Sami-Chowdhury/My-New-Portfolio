@@ -28,7 +28,7 @@ const postSchema = z.object({
 
     coverImage: z.object({
         url: httpImageUrl,
-        publicId: z.string().min(1),
+        publicId: z.string().min(""),
         alt: z.string().optional().default(""),
     }).optional(),
 
