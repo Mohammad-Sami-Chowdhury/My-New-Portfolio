@@ -134,7 +134,7 @@ export default function PostsClient() {
 
         return (
             post.title?.toLowerCase().includes(query) ||
-            post.category?.toLowerCase().includes(query) ||
+            (Array.isArray(post.category) ? post.category.join(" ") : post.category || "").toLowerCase().includes(query) ||
             post.slug?.toLowerCase().includes(query)
         );
     });
@@ -314,7 +314,7 @@ export default function PostsClient() {
 
                                             <td className="px-5 py-4">
                                                 <span className="rounded-lg bg-zinc-800 px-3 py-1.5 text-xs text-zinc-300">
-                                                    {post.category}
+                                                    {(Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ")}
                                                 </span>
                                             </td>
 
