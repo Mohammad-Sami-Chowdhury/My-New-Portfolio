@@ -54,6 +54,7 @@ export default function NewPostForm() {
     const [aiStyle, setAiStyle] = useState("professional");
     const [aiLanguage, setAiLanguage] = useState("English");
     const [generating, setGenerating] = useState(false);
+    const [generatingCover, setGeneratingCover] = useState(false);
     const [uploadingCover, setUploadingCover] = useState(false);
     const [uploadingEditorImage, setUploadingEditorImage] = useState(false);
 
@@ -115,150 +116,72 @@ export default function NewPostForm() {
         },
     });
 
-    // Generate a complete blog draft with Groq AI
-    const handleAIGenerate = async (e) => {
-        if (!aiTopic.trim()) {
-            setError("Please enter a topic for your blog post.");
-            return;
-        }
-
-        setGenerating(true);
-        setError("");
-        setSuccess("");
-
+    // Generate blog content only. Cover generation is a separate action.
+    const handleAIGenerate = async () => {
+        if (!aiTopic.trim()) { setError("Please enter a topic for your blog post."); return; }
+        setGenerating(true); setError(""); setSuccess("");
         try {
             const response = await fetch("/api/admin/ai/generate-blog", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    topic: aiTopic.trim(),
-                    style: aiStyle,
-                    language: aiLanguage,
-                }),
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ topic: aiTopic.trim(), style: aiStyle, language: aiLanguage }),
             });
-
             const data = await response.json();
-
-            if (!response.ok || !data.success) {
-                throw new Error(data.message || "AI blog generation failed.");
-            }
-
+            if (!response.ok || !data.success) throw new Error(data.message || "AI blog generation failed.");
             const generated = data.blog;
-
             setForm((prev) => ({
                 ...prev,
                 title: generated.title || prev.title,
                 slug: generated.slug || slugify(generated.title || prev.title),
                 excerpt: generated.excerpt || prev.excerpt,
-                category: generated.category || prev.category,
-                tags: Array.isArray(generated.tags)
-                    ? generated.tags.join(", ")
-                    : prev.tags,
+                category: Array.isArray(generated.category) ? generated.category.join(", ") : generated.category || prev.category,
+                tags: Array.isArray(generated.tags) ? generated.tags.join(", ") : prev.tags,
                 readingTime: Number(generated.readingTime) || 1,
                 status: "draft",
                 seoTitle: generated.seoTitle || "",
                 seoDescription: generated.seoDescription || "",
                 seoKeywords: Array.isArray(generated.seoKeywords) ? generated.seoKeywords.join(", ") : "",
             }));
-
             setSlugEdited(false);
-
-            if (editor && generated.contentHtml) {
-                editor.commands.setContent(generated.contentHtml);
-            }
-
-            // Generate a topic-matched cover image, then upload it to Cloudinary.
-            try {
-                const imageResponse = await fetch("/api/admin/ai/generate-cover", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        topic: aiTopic.trim(),
-                        title: generated.title,
-                        excerpt: generated.excerpt,
-                    }),
-                });
-
-                const imageData = await imageResponse.json();
-
-                if (!imageResponse.ok || !imageData.success || !imageData.imageBase64) {
-                    throw new Error(imageData.message || "Cover image generation failed.");
-                }
-
-                const binary = atob(imageData.imageBase64);
-                const bytes = new Uint8Array(binary.length);
-
-                for (let i = 0; i < binary.length; i += 1) {
-                    bytes[i] = binary.charCodeAt(i);
-                }
-
-                // Cloudflare FLUX returns JPEG; convert it to a real PNG before upload.
-                const sourceBlob = new Blob([bytes], {
-                    type: imageData.mimeType || "image/jpeg",
-                });
-                const bitmap = await createImageBitmap(sourceBlob);
-                const canvas = document.createElement("canvas");
-
-                canvas.width = bitmap.width;
-                canvas.height = bitmap.height;
-
-                const context = canvas.getContext("2d");
-
-                if (!context) {
-                    bitmap.close();
-                    throw new Error("Could not prepare the PNG cover image.");
-                }
-
-                context.drawImage(bitmap, 0, 0);
-                bitmap.close();
-
-                const pngBlob = await new Promise((resolve, reject) => {
-                    canvas.toBlob((blob) => {
-                        if (blob) {
-                            resolve(blob);
-                        } else {
-                            reject(new Error("PNG conversion failed."));
-                        }
-                    }, "image/png");
-                });
-
-                const imageFile = new File(
-                    [pngBlob],
-                    `${slugify(generated.title || aiTopic)}-cover.png`,
-                    { type: "image/png" }
-                );
-
-                const uploadedImage = await uploadToCloudinary(imageFile);
-
-                const previousPublicId = coverImagePublicId;
-                if (previousPublicId && previousPublicId !== uploadedImage.publicId) {
-                    try {
-                        await deleteBlogCover(previousPublicId);
-                    } catch (cleanupError) {
-                        console.error("Previous AI cover cleanup failed:", cleanupError);
-                    }
-                }
-
-                setForm((prev) => ({
-                    ...prev,
-                    coverImageUrl: uploadedImage.url,
-                    coverImageAlt: `Cover image for ${generated.title || aiTopic}`,
-                }));
-                setCoverImagePublicId(uploadedImage.publicId);
-
-                setSuccess("AI blog and cover image generated! Review everything before saving.");
-            } catch (imageError) {
-                console.error("AI cover generation error:", imageError);
-                setSuccess("Blog content generated successfully, but the cover image could not be generated. You can upload one manually.");
-                setError(imageError.message || "Cover image generation failed.");
-            }
+            if (editor && generated.contentHtml) editor.commands.setContent(generated.contentHtml);
+            setSuccess("AI blog content generated. Review it, then generate a cover photo separately.");
         } catch (err) {
             setError(err.message || "Unable to generate the blog post.");
-        } finally {
-            setGenerating(false);
-        }
+        } finally { setGenerating(false); }
+    };
+
+    const handleAICoverGenerate = async () => {
+        const topic = aiTopic.trim() || form.title.trim();
+        if (!topic) { setError("Enter a blog topic or title before generating a cover photo."); return; }
+        setGeneratingCover(true); setError(""); setSuccess("");
+        try {
+            const response = await fetch("/api/admin/ai/generate-cover", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ topic, title: form.title.trim(), excerpt: form.excerpt.trim() }),
+            });
+            const data = await response.json();
+            if (!response.ok || !data.success || !data.imageBase64) throw new Error(data.message || "Cover image generation failed.");
+            const binary = atob(data.imageBase64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+            const bitmap = await createImageBitmap(new Blob([bytes], { type: data.mimeType || "image/jpeg" }));
+            const canvas = document.createElement("canvas");
+            canvas.width = bitmap.width; canvas.height = bitmap.height;
+            const context = canvas.getContext("2d");
+            if (!context) { bitmap.close(); throw new Error("Could not prepare the cover image."); }
+            context.drawImage(bitmap, 0, 0); bitmap.close();
+            const pngBlob = await new Promise((resolve, reject) => canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("PNG conversion failed.")), "image/png"));
+            const imageFile = new File([pngBlob], `${slugify(form.title || topic)}-cover.png`, { type: "image/png" });
+            const uploadedImage = await uploadToCloudinary(imageFile);
+            const previousPublicId = coverImagePublicId;
+            if (previousPublicId && previousPublicId !== uploadedImage.publicId) {
+                try { await deleteBlogCover(previousPublicId); } catch (cleanupError) { console.error("Previous AI cover cleanup failed:", cleanupError); }
+            }
+            setForm((prev) => ({ ...prev, coverImageUrl: uploadedImage.url, coverImageAlt: `Cover image for ${prev.title || topic}` }));
+            setCoverImagePublicId(uploadedImage.publicId);
+            setSuccess("AI cover photo generated and uploaded successfully.");
+        } catch (err) {
+            setError(err.message || "Cover image generation failed.");
+        } finally { setGeneratingCover(false); }
     };
 
     // Handle Form Input
@@ -453,7 +376,7 @@ export default function NewPostForm() {
                 title: form.title.trim(),
                 slug: form.slug.trim(),
                 excerpt: form.excerpt.trim(),
-                category: form.category.trim(),
+                category: form.category.split(",").map((category) => category.trim()).filter(Boolean),
 
                 tags: form.tags
                     .split(",")
@@ -572,7 +495,7 @@ export default function NewPostForm() {
                                     AI Blog <span className="text-[var(--accent)]">Generator</span>
                                 </h2>
                                 <p className="mt-1 text-sm text-gray-400">
-                                    Generate a complete blog draft and matching cover image with AI.
+                                    Generate blog content and cover artwork independently.
                                 </p>
                             </div>
                         </div>
@@ -627,26 +550,28 @@ export default function NewPostForm() {
                             <button
                                 type="button"
                                 onClick={handleAIGenerate}
-                                disabled={generating || !aiTopic.trim() || !editor}
+                                disabled={generating || generatingCover || !aiTopic.trim() || !editor}
                                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 font-semibold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                             >
                                 {generating ? (
                                     <>
                                         <Loader2 size={18} className="animate-spin" />
-                                        Generating Blog & Cover...
+                                        Generating Blog...
                                     </>
                                 ) : (
                                     <>
                                         <Sparkles size={18} />
-                                        Generate Blog & Cover with AI
+                                        Generate Blog with AI
                                     </>
                                 )}
                             </button>
+                            <button type="button" onClick={handleAICoverGenerate} disabled={generatingCover || generating || (!aiTopic.trim() && !form.title.trim())} className="flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--accent)]/50 px-5 py-3 font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)]/10 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto">
+                                {generatingCover ? <Loader2 size={18} className="animate-spin" /> : <ImageIcon size={18} />}
+                                {generatingCover ? "Generating Cover..." : "Generate Cover Photo"}
+                            </button>
                         </div>
 
-                        <p className="text-xs leading-relaxed text-gray-500">
-                            AI-generated content and cover image will replace the current draft details. Always review everything before saving.
-                        </p>
+                        <p className="text-xs leading-relaxed text-gray-500">Generate blog content and cover photo separately. Each action updates only its own content.</p>
                     </section>
 
                     {/* Basic Information */}
@@ -718,7 +643,7 @@ export default function NewPostForm() {
                                     value={form.category}
                                     onChange={handleChange}
                                     required
-                                    placeholder="Technology"
+                                    placeholder="Web Development, Technology"
                                     className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                                 />
                             </div>
