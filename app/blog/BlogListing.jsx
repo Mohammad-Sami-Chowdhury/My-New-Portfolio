@@ -118,7 +118,7 @@ export default function BlogListing({ initialData }) {
           )}
 
           <span className="absolute left-4 top-4 rounded-full border border-accent/35 bg-[#080D0B]/85 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-accent backdrop-blur">
-            {post.category}
+            {(Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ")}
           </span>
         </div>
 
