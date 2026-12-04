@@ -318,7 +318,7 @@ export default async function BlogDetailsPage({ params }) {
                 <header>
                     <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/[0.08] px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-accent">
                         <BookOpen size={15} />
-                        {post.category}
+                        {(Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ")}
                     </span>
 
                     <h1 className="mb-6 max-w-4xl break-words text-3xl font-bold leading-[1.12] tracking-tight sm:mb-7 sm:text-4xl lg:text-5xl">
