@@ -1,6 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { TabBar } from "glisse";
 
 export const links = [
@@ -17,22 +18,18 @@ export const isActiveLink = (pathname, path) => {
   return pathname === path || pathname.startsWith(`${path}/`);
 };
 
-const Nav = () => {
+export default function Nav() {
   const pathname = usePathname();
-  const router = useRouter();
 
-  const routeValue =
-    links.find(({ path }) => isActiveLink(pathname, path))?.path ?? "/";
-  const activeLink = routeValue;
-
-  const handleNavigation = (path) => {
-    if (path === pathname) return;
-    router.push(path);
-  };
+  const activeLink =
+    pathname === "/ai"
+      ? null
+      : (links.find(({ path }) => isActiveLink(pathname, path))?.path ?? null);
 
   const items = links.map(({ name, path }) => ({
     value: path,
     label: name,
+    href: path,
   }));
 
   return (
@@ -50,11 +47,9 @@ const Nav = () => {
       <TabBar
         items={items}
         value={activeLink}
-        onValueChange={handleNavigation}
+        link={Link}
         className="desktop-nav-tabbar"
       />
     </nav>
   );
-};
-
-export default Nav;
+}

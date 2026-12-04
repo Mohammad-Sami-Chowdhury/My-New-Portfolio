@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { Combobox } from "glisse";
 import {
   Search,
   ArrowUpRight,
@@ -56,11 +57,21 @@ export default function BlogListing({ initialData }) {
   const category = filtersMatchProps ? localFilters.category : initialCategory;
 
   const updateSearch = (value) => {
-    setLocalFilters({ initialSearch, initialCategory, search: value, category });
+    setLocalFilters({
+      initialSearch,
+      initialCategory,
+      search: value,
+      category,
+    });
   };
 
   const updateCategory = (value) => {
-    setLocalFilters({ initialSearch, initialCategory, search, category: value });
+    setLocalFilters({
+      initialSearch,
+      initialCategory,
+      search,
+      category: value,
+    });
   };
 
   const handleSearch = (event) => {
@@ -68,14 +79,18 @@ export default function BlogListing({ initialData }) {
     router.push(buildBlogUrl(1, search.trim(), category));
   };
 
-  const handleCategoryChange = (event) => {
-    const nextCategory = event.target.value;
+  const handleCategoryChange = (nextCategory) => {
     updateCategory(nextCategory);
-    router.push(buildBlogUrl(1, search.trim(), nextCategory));
+    router.push(buildBlogUrl(1, search.trim(), nextCategory || ""));
   };
 
   const clearFilters = () => {
-    setLocalFilters({ initialSearch, initialCategory, search: "", category: "" });
+    setLocalFilters({
+      initialSearch,
+      initialCategory,
+      search: "",
+      category: "",
+    });
     router.push("/blog");
   };
 
@@ -168,8 +183,8 @@ export default function BlogListing({ initialData }) {
             </h1>
 
             <p className="max-w-2xl text-sm leading-7 text-white/55 sm:text-base sm:leading-8">
-              Explore my latest articles, programming tutorials,
-              development experiences, and technology insights.
+              Explore my latest articles, programming tutorials, development
+              experiences, and technology insights.
             </p>
           </motion.div>
         </section>
@@ -203,25 +218,25 @@ export default function BlogListing({ initialData }) {
                 Search
               </button>
             </form>
-
             <div className="flex w-full items-center gap-3 md:w-auto">
-              <Tag size={17} className="text-[var(--accent)]" />
-
-              <select
-                value={category}
-                onChange={handleCategoryChange}
-                className="min-w-0 w-full max-w-full rounded-xl border border-white/10 bg-[#080D0B]/70 px-3 py-3.5 text-sm text-gray-300 outline-none focus:border-accent/50 focus:ring-2 focus:ring-accent/10 sm:max-w-[220px] sm:px-4"
-              >
-                <option value="">All Categories</option>
-                {categories.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
+              <Tag size={17} className="shrink-0 text-[var(--accent)]" />
+              <Combobox
+                aria-label="Blog category"
+                placeholder="All Categories"
+                items={[
+                  { value: "", label: "All Categories" },
+                  ...categories.map((item) => ({
+                    value: item,
+                    label: item,
+                  })),
+                ]}
+                value={category || ""}
+                onValueChange={handleCategoryChange}
+                size="lg"
+                className="w-full sm:w-[220px]"
+              />
             </div>
           </div>
-
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-500">
             <span>{pagination.totalPosts} articles available</span>
 
@@ -346,7 +361,7 @@ export default function BlogListing({ initialData }) {
                 href={buildBlogUrl(
                   pagination.currentPage - 1,
                   initialSearch,
-                  initialCategory
+                  initialCategory,
                 )}
                 className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm transition hover:border-[var(--accent)]"
               >
@@ -373,7 +388,7 @@ export default function BlogListing({ initialData }) {
                 href={buildBlogUrl(
                   pagination.currentPage + 1,
                   initialSearch,
-                  initialCategory
+                  initialCategory,
                 )}
                 className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm transition hover:border-[var(--accent)]"
               >
