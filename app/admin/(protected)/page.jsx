@@ -449,6 +449,86 @@ function TopPagesChart({ items, loading }) {
   );
 }
 
+function formatBlogTitle(title) {
+  if (!title) return "Untitled blog";
+  return title.length > 25 ? title.slice(0, 24) + "…" : title;
+}
+
+function TopBlogsChart({ items, loading }) {
+  const chartData = useMemo(
+    () => (items || []).filter((item) => Number(item.views) > 0),
+    [items],
+  );
+
+  if (loading && !items) {
+    return <ChartSkeleton height="h-[290px]" />;
+  }
+
+  if (!chartData.length) {
+    return (
+      <EmptyChartState>
+        Your most-viewed blogs will appear here.
+      </EmptyChartState>
+    );
+  }
+
+  const chartHeight = Math.max(230, chartData.length * 46);
+
+  return (
+    <div style={{ height: chartHeight }} className="w-full">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart
+          data={chartData}
+          layout="vertical"
+          margin={{ top: 4, right: 12, left: 4, bottom: 4 }}
+          barCategoryGap="28%"
+        >
+          <CartesianGrid
+            horizontal={false}
+            stroke="var(--border)"
+            strokeDasharray="4 6"
+          />
+
+          <XAxis
+            type="number"
+            allowDecimals={false}
+            tickFormatter={formatNumber}
+            tick={{ fill: "var(--muted)", fontSize: 11 }}
+            axisLine={false}
+            tickLine={false}
+          />
+
+          <YAxis
+            type="category"
+            dataKey="title"
+            width={170}
+            interval={0}
+            tickFormatter={formatBlogTitle}
+            tick={{ fill: "var(--muted)", fontSize: 11 }}
+            axisLine={false}
+            tickLine={false}
+          />
+
+          <Tooltip
+            content={<AnalyticsTooltip />}
+            cursor={{ fill: "var(--accent)", opacity: 0.06 }}
+          />
+
+          <Bar
+            dataKey="views"
+            name="views"
+            fill="var(--accent)"
+            radius={[0, 7, 7, 0]}
+            maxBarSize={24}
+            isAnimationActive
+            animationDuration={650}
+          />
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
 export default function AdminDashboard() {
   const router = useRouter();
 
@@ -779,6 +859,18 @@ export default function AdminDashboard() {
           </div>
 
           <TopPagesChart items={data?.topPages} loading={loading && !data} />
+        </section>
+
+        <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_12px_35px_rgba(0,0,0,0.12)] sm:p-6">
+          <div className="mb-3">
+            <h2 className="text-lg font-semibold">Most Viewed Blogs</h2>
+
+            <p className="mt-1 text-xs text-[var(--muted)]">
+              Your top blog posts for the selected date range.
+            </p>
+          </div>
+
+          <TopBlogsChart items={data?.topBlogs} loading={loading && !data} />
         </section>
 
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">

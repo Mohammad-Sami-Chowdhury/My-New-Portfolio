@@ -59,6 +59,7 @@ export async function GET(request) {
       previousPageViews,
       dailyGroups,
       topPageGroups,
+      blogPageGroups,
       sourceGroups,
     ] = await Promise.all([
       Project.countDocuments({}),
@@ -89,11 +90,47 @@ export async function GET(request) {
         { $limit: 10 },
       ]),
       PageView.aggregate([
+        {
+          $match: {
+            ...currentViewFilter,
+            path: { $regex: /^\/blog\/[^/]+\/?$/ },
+          },
+        },
+        { $group: { _id: "$path", views: { $sum: 1 } } },
+        { $sort: { views: -1 } },
+        { $limit: 10 },
+      ]),
+      PageView.aggregate([
         { $match: currentViewFilter },
         { $group: { _id: "$source", views: { $sum: 1 } } },
         { $sort: { views: -1 } },
       ]),
     ]);
+
+    const blogSlugs = blogPageGroups.map((item) =>
+      item._id.slice("/blog/".length).replace(/\/$/, "")
+    );
+    const blogPosts = blogSlugs.length
+      ? await Post.find({
+          slug: { $in: blogSlugs },
+          status: "published",
+        })
+          .select("slug title")
+          .lean()
+      : [];
+    const blogTitleBySlug = new Map(
+      blogPosts.map((post) => [post.slug, post.title])
+    );
+    const topBlogs = blogPageGroups
+      .map((item) => {
+        const slug = item._id.slice("/blog/".length).replace(/\/$/, "");
+        return {
+          slug,
+          title: blogTitleBySlug.get(slug),
+          views: item.views,
+        };
+      })
+      .filter((item) => item.title);
 
     const dailyMap = new Map(
       dailyGroups.map((item) => [item._id, item.views])
@@ -140,6 +177,7 @@ export async function GET(request) {
           path: item._id,
           views: item.views,
         })),
+        topBlogs,
         trafficSources: sourceGroups.map((item) => ({
           source: item._id || "direct",
           views: item.views,
