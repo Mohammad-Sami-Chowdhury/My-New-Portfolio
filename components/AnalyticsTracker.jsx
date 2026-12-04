@@ -23,8 +23,8 @@ export default function AnalyticsTracker() {
       return;
     }
 
-    const controller = new AbortController();
-
+    // Let the request finish when the user navigates to another route.
+    // Aborting it in the effect cleanup can drop page views during fast navigation.
     fetch("/api/analytics/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -33,10 +33,7 @@ export default function AnalyticsTracker() {
         referrer: initialReferrer.current,
       }),
       keepalive: true,
-      signal: controller.signal,
     }).catch(() => {});
-
-    return () => controller.abort();
   }, [pathname]);
 
   return null;
