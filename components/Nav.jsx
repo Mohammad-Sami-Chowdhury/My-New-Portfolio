@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { TabBar } from "glisse";
 
@@ -24,17 +23,10 @@ const Nav = () => {
 
   const routeValue =
     links.find(({ path }) => isActiveLink(pathname, path))?.path ?? "/";
-
-  const [activeLink, setActiveLink] = useState(routeValue);
-
-  useEffect(() => {
-    setActiveLink(routeValue);
-  }, [routeValue]);
+  const activeLink = routeValue;
 
   const handleNavigation = (path) => {
     if (path === pathname) return;
-
-    setActiveLink(path);
     router.push(path);
   };
 

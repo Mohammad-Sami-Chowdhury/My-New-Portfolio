@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Activity,
@@ -75,6 +75,7 @@ function MetricCard({ title, value, detail, icon: Icon, trend }) {
             {formatNumber(value)}
           </p>
         </div>
+
         <span
           className="rounded-xl p-3 text-[var(--accent)]"
           style={{
@@ -84,6 +85,7 @@ function MetricCard({ title, value, detail, icon: Icon, trend }) {
           <Icon size={21} />
         </span>
       </div>
+
       <div className="mt-4 flex min-h-5 items-center justify-between gap-2">
         <p className="text-xs text-[var(--muted)]">{detail}</p>
         {trend}
@@ -103,6 +105,7 @@ function AnalyticsTooltip({ active, payload, label }) {
   return (
     <div className="max-w-[260px] rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 shadow-xl">
       <p className="mb-1 truncate text-xs text-[var(--muted)]">{title}</p>
+
       <p className="text-sm font-semibold text-[var(--foreground)]">
         <span className="text-[var(--accent)]">
           {formatNumber(payload[0].value)}
@@ -133,7 +136,9 @@ function EmptyChartState({ children }) {
 }
 
 function TrafficChart({ data, loading }) {
-  if (loading && !data) return <ChartSkeleton />;
+  if (loading && !data) {
+    return <ChartSkeleton />;
+  }
 
   if (!data?.length) {
     return (
@@ -154,16 +159,28 @@ function TrafficChart({ data, loading }) {
           margin={{ top: 10, right: 10, left: -18, bottom: 0 }}
         >
           <defs>
-            <linearGradient id="daily-page-views-fill" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient
+              id="daily-page-views-fill"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="1"
+            >
               <stop offset="0%" stopColor="var(--accent)" stopOpacity={0.28} />
-              <stop offset="95%" stopColor="var(--accent)" stopOpacity={0.015} />
+              <stop
+                offset="95%"
+                stopColor="var(--accent)"
+                stopOpacity={0.015}
+              />
             </linearGradient>
           </defs>
+
           <CartesianGrid
             vertical={false}
             stroke="var(--border)"
             strokeDasharray="4 6"
           />
+
           <XAxis
             dataKey="date"
             tickFormatter={(value) => formatDate(value, dateFormat)}
@@ -173,6 +190,7 @@ function TrafficChart({ data, loading }) {
             minTickGap={28}
             tickMargin={10}
           />
+
           <YAxis
             allowDecimals={false}
             tickFormatter={formatNumber}
@@ -181,7 +199,12 @@ function TrafficChart({ data, loading }) {
             tickLine={false}
             width={48}
           />
-          <Tooltip content={<AnalyticsTooltip />} cursor={{ stroke: "var(--border)" }} />
+
+          <Tooltip
+            content={<AnalyticsTooltip />}
+            cursor={{ stroke: "var(--border)" }}
+          />
+
           <Area
             type="monotone"
             dataKey="views"
@@ -189,7 +212,11 @@ function TrafficChart({ data, loading }) {
             stroke="var(--accent)"
             strokeWidth={2.5}
             fill="url(#daily-page-views-fill)"
-            activeDot={{ r: 5, fill: "var(--accent)", strokeWidth: 0 }}
+            activeDot={{
+              r: 5,
+              fill: "var(--accent)",
+              strokeWidth: 0,
+            }}
             isAnimationActive
             animationDuration={650}
           />
@@ -202,6 +229,7 @@ function TrafficChart({ data, loading }) {
 function ProgressRow({ label, total, published, color }) {
   const safeTotal = Number(total) || 0;
   const safePublished = Number(published) || 0;
+
   const percentage =
     safeTotal > 0 ? Math.round((safePublished / safeTotal) * 100) : 0;
 
@@ -209,10 +237,12 @@ function ProgressRow({ label, total, published, color }) {
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-3 text-sm">
         <span className="text-[var(--foreground)]">{label}</span>
+
         <span className="text-[var(--muted)]">
           {formatNumber(safePublished)} / {formatNumber(safeTotal)} published
         </span>
       </div>
+
       <div
         className="h-2 overflow-hidden rounded-full bg-white/10"
         role="progressbar"
@@ -223,7 +253,10 @@ function ProgressRow({ label, total, published, color }) {
       >
         <div
           className="h-full rounded-full transition-[width] duration-500"
-          style={{ width: percentage + "%", background: color || "var(--accent)" }}
+          style={{
+            width: percentage + "%",
+            background: color || "var(--accent)",
+          }}
         />
       </div>
     </div>
@@ -240,15 +273,17 @@ function TrafficSourceChart({ items, loading }) {
           label: SOURCE_LABELS[item.source] || "Other",
           views: Number(item.views) || 0,
         })),
-    [items]
+    [items],
   );
 
   const totalViews = useMemo(
     () => chartItems.reduce((total, item) => total + item.views, 0),
-    [chartItems]
+    [chartItems],
   );
 
-  if (loading && !items) return <ChartSkeleton height="h-[290px]" />;
+  if (loading && !items) {
+    return <ChartSkeleton height="h-[290px]" />;
+  }
 
   if (!chartItems.length || totalViews === 0) {
     return (
@@ -282,11 +317,14 @@ function TrafficSourceChart({ items, loading }) {
                 />
               ))}
             </Pie>
+
             <Tooltip content={<AnalyticsTooltip />} />
           </PieChart>
         </ResponsiveContainer>
+
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           <span className="text-[11px] text-[var(--muted)]">Total views</span>
+
           <strong className="mt-1 text-2xl font-bold tracking-tight text-[var(--foreground)]">
             {formatNumber(totalViews)}
           </strong>
@@ -296,21 +334,30 @@ function TrafficSourceChart({ items, loading }) {
       <div className="space-y-3">
         {chartItems.map((item, index) => {
           const percentage = Math.round((item.views / totalViews) * 100);
+
           return (
-            <div key={item.source} className="flex items-center justify-between gap-3">
+            <div
+              key={item.source}
+              className="flex items-center justify-between gap-3"
+            >
               <div className="flex min-w-0 items-center gap-2.5">
                 <span
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
-                  style={{ background: CHART_COLORS[index % CHART_COLORS.length] }}
+                  style={{
+                    background: CHART_COLORS[index % CHART_COLORS.length],
+                  }}
                 />
+
                 <span className="truncate text-sm text-[var(--foreground)]">
                   {item.label}
                 </span>
               </div>
+
               <div className="shrink-0 text-right">
                 <p className="text-sm font-medium text-[var(--foreground)]">
                   {formatNumber(item.views)}
                 </p>
+
                 <p className="text-[11px] text-[var(--muted)]">{percentage}%</p>
               </div>
             </div>
@@ -323,16 +370,19 @@ function TrafficSourceChart({ items, loading }) {
 
 function formatPagePath(path) {
   if (!path || path === "/") return "/ (Home)";
+
   return path.length > 19 ? path.slice(0, 18) + "…" : path;
 }
 
 function TopPagesChart({ items, loading }) {
   const chartData = useMemo(
     () => (items || []).filter((item) => Number(item.views) > 0),
-    [items]
+    [items],
   );
 
-  if (loading && !items) return <ChartSkeleton height="h-[290px]" />;
+  if (loading && !items) {
+    return <ChartSkeleton height="h-[290px]" />;
+  }
 
   if (!chartData.length) {
     return (
@@ -358,6 +408,7 @@ function TopPagesChart({ items, loading }) {
             stroke="var(--border)"
             strokeDasharray="4 6"
           />
+
           <XAxis
             type="number"
             allowDecimals={false}
@@ -366,6 +417,7 @@ function TopPagesChart({ items, loading }) {
             axisLine={false}
             tickLine={false}
           />
+
           <YAxis
             type="category"
             dataKey="path"
@@ -376,7 +428,12 @@ function TopPagesChart({ items, loading }) {
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip content={<AnalyticsTooltip />} cursor={{ fill: "var(--accent)", opacity: 0.06 }} />
+
+          <Tooltip
+            content={<AnalyticsTooltip />}
+            cursor={{ fill: "var(--accent)", opacity: 0.06 }}
+          />
+
           <Bar
             dataKey="views"
             name="views"
@@ -394,48 +451,79 @@ function TopPagesChart({ items, loading }) {
 
 export default function AdminDashboard() {
   const router = useRouter();
+
   const [loggingOut, setLoggingOut] = useState(false);
   const [range, setRange] = useState(30);
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [refreshKey, setRefreshKey] = useState(0);
 
-  const loadAnalytics = useCallback(
-    async (signal) => {
-      setLoading(true);
-      setError("");
-      try {
-        const response = await fetch("/api/admin/analytics?range=" + range, {
-          cache: "no-store",
-          signal,
-        });
-        const result = await response.json();
-        if (!response.ok || !result.success) {
-          throw new Error(result.message || "Unable to load dashboard analytics.");
-        }
-        setData(result);
-      } catch (loadError) {
-        if (loadError.name !== "AbortError") {
-          setError(loadError.message || "Unable to load analytics.");
-        }
-      } finally {
-        if (!signal?.aborted) setLoading(false);
-      }
-    },
-    [range]
-  );
-
+  // Fetch analytics whenever the selected range or refresh key changes.
   useEffect(() => {
     const controller = new AbortController();
-    loadAnalytics(controller.signal);
+
+    fetch("/api/admin/analytics?range=" + range, {
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || "Unable to load dashboard analytics.",
+          );
+        }
+
+        return result;
+      })
+      .then((result) => {
+        if (controller.signal.aborted) return;
+
+        setData(result);
+        setError("");
+      })
+      .catch((loadError) => {
+        if (loadError.name !== "AbortError" && !controller.signal.aborted) {
+          setError(loadError.message || "Unable to load analytics.");
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      });
+
     return () => controller.abort();
-  }, [loadAnalytics]);
+  }, [range, refreshKey]);
+
+  const handleRefresh = () => {
+    setLoading(true);
+    setError("");
+    setRefreshKey((previous) => previous + 1);
+  };
+
+  const handleRangeChange = (nextRange) => {
+    if (nextRange === range) return;
+
+    setLoading(true);
+    setError("");
+    setRange(nextRange);
+  };
 
   const handleLogout = async () => {
     setLoggingOut(true);
+
     try {
-      const response = await fetch("/api/auth/logout", { method: "POST" });
-      if (!response.ok) throw new Error("Logout failed");
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+      });
+
+      if (!response.ok) {
+        throw new Error("Logout failed");
+      }
+
       router.replace("/admin/login");
       router.refresh();
     } catch (logoutError) {
@@ -446,6 +534,7 @@ export default function AdminDashboard() {
 
   const summary = data?.summary;
   const change = summary?.pageViewChange;
+
   const trend =
     change === null ? (
       <span className="text-xs text-[var(--accent)]">New activity</span>
@@ -456,7 +545,11 @@ export default function AdminDashboard() {
           (change >= 0 ? "text-[var(--accent)]" : "text-rose-400")
         }
       >
-        {change >= 0 ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
+        {change >= 0 ? (
+          <ArrowUpRight size={14} />
+        ) : (
+          <ArrowDownRight size={14} />
+        )}
         {Math.abs(change)}% vs previous period
       </span>
     );
@@ -477,17 +570,20 @@ export default function AdminDashboard() {
               <Activity size={14} className="text-[var(--accent)]" />
               Portfolio control center
             </div>
+
             <h1 className="text-2xl font-bold sm:text-3xl">
               Admin <span className="text-[var(--accent)]">Dashboard</span>
             </h1>
+
             <p className="mt-2 text-sm text-[var(--muted)]">
               A live overview of your portfolio content and website activity.
             </p>
           </div>
+
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => loadAnalytics()}
+              onClick={handleRefresh}
               disabled={loading}
               aria-label="Refresh analytics"
               className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border)] px-3 text-sm text-[var(--foreground)] transition hover:border-[var(--accent)] disabled:opacity-50"
@@ -495,6 +591,7 @@ export default function AdminDashboard() {
               <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
               <span className="hidden sm:inline">Refresh</span>
             </button>
+
             <button
               type="button"
               onClick={handleLogout}
@@ -513,9 +610,10 @@ export default function AdminDashboard() {
             className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-sm text-rose-300"
           >
             <span>{error}</span>
+
             <button
               type="button"
-              onClick={() => loadAnalytics()}
+              onClick={handleRefresh}
               className="font-semibold underline underline-offset-4"
             >
               Try again
@@ -531,6 +629,7 @@ export default function AdminDashboard() {
             icon={Eye}
             trend={trend}
           />
+
           <MetricCard
             title="Projects"
             value={summary?.totalProjects}
@@ -542,6 +641,7 @@ export default function AdminDashboard() {
             }
             icon={FolderKanban}
           />
+
           <MetricCard
             title="Blog Posts"
             value={summary?.totalPosts}
@@ -553,6 +653,7 @@ export default function AdminDashboard() {
             }
             icon={FileText}
           />
+
           <MetricCard
             title="Reviews"
             value={summary?.totalReviews}
@@ -573,22 +674,32 @@ export default function AdminDashboard() {
                 <TrendingUp size={18} className="text-[var(--accent)]" />
                 <h2 className="text-lg font-semibold">Website Traffic</h2>
               </div>
+
               <p className="mt-1 text-xs text-[var(--muted)]">
                 Page views recorded across your public portfolio pages.
               </p>
             </div>
-            <div className="flex rounded-xl border border-[var(--border)] bg-black/10 p-1" aria-label="Analytics date range">
+
+            <div
+              className="flex rounded-xl border border-[var(--border)] bg-black/10 p-1"
+              aria-label="Analytics date range"
+            >
               {RANGES.map((item) => (
                 <button
                   key={item.value}
                   type="button"
-                  onClick={() => setRange(item.value)}
+                  onClick={() => handleRangeChange(item.value)}
                   aria-pressed={range === item.value}
                   className="rounded-lg px-3 py-1.5 text-xs font-semibold transition"
                   style={
                     range === item.value
-                      ? { background: "var(--accent)", color: "#07110c" }
-                      : { color: "var(--muted)" }
+                      ? {
+                          background: "var(--accent)",
+                          color: "#07110c",
+                        }
+                      : {
+                          color: "var(--muted)",
+                        }
                   }
                 >
                   {item.label}
@@ -596,7 +707,9 @@ export default function AdminDashboard() {
               ))}
             </div>
           </div>
+
           <TrafficChart data={data?.dailyViews} loading={loading && !data} />
+
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
             <span>Compared with the previous {range}-day period</span>
             <span>{lastUpdated ? "Updated " + lastUpdated : " "}</span>
@@ -607,10 +720,12 @@ export default function AdminDashboard() {
           <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
             <div className="mb-6">
               <h2 className="text-lg font-semibold">Content Overview</h2>
+
               <p className="mt-1 text-xs text-[var(--muted)]">
                 Published content compared with total saved content.
               </p>
             </div>
+
             {loading && !summary ? (
               <div className="h-36 animate-pulse rounded-xl bg-white/[0.035]" />
             ) : (
@@ -620,12 +735,14 @@ export default function AdminDashboard() {
                   total={summary?.totalProjects}
                   published={summary?.publishedProjects}
                 />
+
                 <ProgressRow
                   label="Blog posts"
                   total={summary?.totalPosts}
                   published={summary?.publishedPosts}
                   color="color-mix(in srgb, var(--accent) 72%, white)"
                 />
+
                 <ProgressRow
                   label="Reviews approved"
                   total={summary?.totalReviews}
@@ -639,37 +756,63 @@ export default function AdminDashboard() {
           <article className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
             <div className="mb-3">
               <h2 className="text-lg font-semibold">Traffic Sources</h2>
+
               <p className="mt-1 text-xs text-[var(--muted)]">
                 Where visitors came from during this period.
               </p>
             </div>
-            <TrafficSourceChart items={data?.trafficSources} loading={loading && !data} />
+
+            <TrafficSourceChart
+              items={data?.trafficSources}
+              loading={loading && !data}
+            />
           </article>
         </section>
 
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_12px_35px_rgba(0,0,0,0.12)] sm:p-6">
           <div className="mb-3">
             <h2 className="text-lg font-semibold">Most Viewed Pages</h2>
+
             <p className="mt-1 text-xs text-[var(--muted)]">
               Your top public pages for the selected date range.
             </p>
           </div>
+
           <TopPagesChart items={data?.topPages} loading={loading && !data} />
         </section>
 
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
           <h2 className="text-lg font-semibold">Quick Actions</h2>
+
           <p className="mt-1 text-xs text-[var(--muted)]">
             Manage the content behind your portfolio.
           </p>
+
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { label: "Create blog post", href: "/admin/posts/new", icon: FileText },
-              { label: "Manage blog posts", href: "/admin/posts", icon: FileText },
-              { label: "Manage projects", href: "/admin/projects", icon: FolderKanban },
-              { label: "Manage reviews", href: "/admin/reviews", icon: MessageSquareQuote },
+              {
+                label: "Create blog post",
+                href: "/admin/posts/new",
+                icon: FileText,
+              },
+              {
+                label: "Manage blog posts",
+                href: "/admin/posts",
+                icon: FileText,
+              },
+              {
+                label: "Manage projects",
+                href: "/admin/projects",
+                icon: FolderKanban,
+              },
+              {
+                label: "Manage reviews",
+                href: "/admin/reviews",
+                icon: MessageSquareQuote,
+              },
             ].map((item) => {
               const Icon = item.icon;
+
               return (
                 <button
                   key={item.href}
@@ -686,7 +829,8 @@ export default function AdminDashboard() {
         </section>
 
         <p className="text-center text-[11px] text-[var(--muted)]">
-          Analytics are based on recorded page views and current MongoDB content. No unique-visitor estimate is shown.
+          Analytics are based on recorded page views and current MongoDB
+          content. No unique-visitor estimate is shown.
         </p>
       </div>
     </main>
