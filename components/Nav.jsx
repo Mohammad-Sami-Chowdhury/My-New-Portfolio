@@ -1,9 +1,8 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { SegmentedControl } from "glisse";
+import { TabBar } from "glisse";
 
 export const links = [
   { name: "Home", path: "/" },
@@ -56,13 +55,11 @@ const Nav = () => {
           "0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12)",
       }}
     >
-      <SegmentedControl
-        aria-label="Main navigation"
+      <TabBar
         items={items}
         value={activeLink}
         onValueChange={handleNavigation}
-        size="md"
-        className="desktop-nav-segmented"
+        className="desktop-nav-tabbar"
       />
     </nav>
   );
