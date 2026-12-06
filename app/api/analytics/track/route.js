@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "../../../lib/db";
-import { rateLimit } from "../../../lib/rateLimit";
 import PageView from "../../../models/PageView";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +38,7 @@ function getReferrerDetails(value) {
 
   try {
     const url = new URL(value);
-    const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    const host = url.hostname.toLowerCase().replace(/^www\\./, "");
 
     if (!host || SITE_HOSTS.has(host)) {
       return { source: "direct", referrerHost: "" };
@@ -61,22 +60,6 @@ function getReferrerDetails(value) {
 
 export async function POST(request) {
   try {
-    const limit = await rateLimit(request, {
-      scope: "public-page-view",
-      limit: 90,
-      windowMs: 60_000,
-    });
-
-    if (!limit.allowed) {
-      return NextResponse.json(
-        { success: false, message: "Too many requests" },
-        {
-          status: 429,
-          headers: { "Retry-After": String(limit.retryAfter) },
-        }
-      );
-    }
-
     const body = await request.json();
     if (typeof body?.path !== "string" || body.path.length > 200) {
       return NextResponse.json({ success: false }, { status: 400 });
