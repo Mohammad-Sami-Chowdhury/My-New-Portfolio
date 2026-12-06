@@ -16,6 +16,7 @@ const PostSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
+      maxlength: 180,
     },
 
     excerpt: {
@@ -33,6 +34,7 @@ const PostSchema = new mongoose.Schema(
       url: {
         type: String,
         default: "",
+        maxlength: 2000,
       },
       publicId: {
         type: String,
@@ -41,6 +43,7 @@ const PostSchema = new mongoose.Schema(
       alt: {
         type: String,
         default: "",
+        maxlength: 180,
       },
     },
 
@@ -48,6 +51,10 @@ const PostSchema = new mongoose.Schema(
       type: [String],
       required: true,
       default: [],
+      validate: {
+        validator: (value) => value.join(", ").length <= 500,
+        message: "Category must not exceed 500 characters.",
+      },
     },
 
     tags: {
@@ -74,16 +81,22 @@ const PostSchema = new mongoose.Schema(
     seoTitle: {
       type: String,
       default: "",
+      maxlength: 180,
     },
 
     seoDescription: {
       type: String,
       default: "",
+      maxlength: 300,
     },
 
     seoKeywords: {
       type: [String],
       default: [],
+      validate: {
+        validator: (value) => value.join(", ").length <= 1500,
+        message: "SEO keywords must not exceed 1500 characters.",
+      },
     },
 
     publishedAt: {

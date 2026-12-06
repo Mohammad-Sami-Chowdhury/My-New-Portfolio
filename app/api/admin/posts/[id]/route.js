@@ -33,17 +33,17 @@ function generateSlug(value) {
 const httpImageUrl = z.string().url().refine((value) => { try { return ["http:", "https:"].includes(new URL(value).protocol); } catch { return false; } }, "Only HTTP and HTTPS image URLs are allowed.");
 const updateSchema = z.object({
   title: z.string().trim().min(3).max(180).optional(),
-  slug: z.string().trim().optional(),
+  slug: z.string().trim().max(180).optional(),
   excerpt: z.string().trim().min(10).max(300).optional(),
   content: z.record(z.unknown()).optional(),
 
   coverImage: z.object({
-    url: httpImageUrl.or(z.literal("")).default(""),
+    url: httpImageUrl.max(2000).or(z.literal("")).default(""),
     publicId: z.string().default(""),
-    alt: z.string().optional().default(""),
+    alt: z.string().max(180).optional().default(""),
   }).optional(),
 
-  category: z.preprocess((value) => value === undefined ? undefined : Array.isArray(value) ? value : typeof value === "string" ? value.split(",") : value, z.array(z.string().trim().min(1).max(80)).min(1).max(10)).optional(),
+  category: z.preprocess((value) => value === undefined ? undefined : Array.isArray(value) ? value : typeof value === "string" ? value.split(",") : value, z.array(z.string().trim().min(1)).min(1).max(10).refine((items) => items.join(", ").length <= 500, "Category must not exceed 500 characters.")).optional(),
   tags: z.array(z.string().trim()).optional(),
 
   // Reading Time
@@ -57,9 +57,9 @@ const updateSchema = z.object({
   status: z.enum(["draft", "published"]).optional(),
   featured: z.boolean().optional(),
   sendNotification: z.boolean().optional().default(false),
-  seoTitle: z.string().max(70).optional(),
-  seoDescription: z.string().max(160).optional(),
-  seoKeywords: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
+  seoTitle: z.string().max(180).optional(),
+  seoDescription: z.string().max(300).optional(),
+  seoKeywords: z.array(z.string().trim().min(1)).max(20).refine((items) => items.join(", ").length <= 1500, "SEO keywords must not exceed 1500 characters.").optional(),
 });
 
 // ======================================

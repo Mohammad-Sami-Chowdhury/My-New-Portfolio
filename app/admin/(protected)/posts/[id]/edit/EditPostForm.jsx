@@ -525,7 +525,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="Web Development, Technology..."
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
-                        <CharacterCounter value={form.category} maxLength={809} />
+                        <CharacterCounter value={form.category} maxLength={500} />
                         <p className="mt-2 text-xs text-gray-500">Separate categories with commas.</p>
                     </div>
 
@@ -673,7 +673,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="https://example.com/image.jpg"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
-                        <CharacterCounter value={form.coverImageUrl} maxLength={2048} />
+                        <CharacterCounter value={form.coverImageUrl} maxLength={2000} />
                         <p className="mt-2 text-xs text-gray-500">
                             Upload an image above or paste a publicly accessible image URL.
                         </p>
@@ -771,7 +771,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="SEO title"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
-                        <CharacterCounter value={form.seoTitle} maxLength={70} />
+                        <CharacterCounter value={form.seoTitle} maxLength={180} />
                     </div>
 
                     {/* SEO Description */}
@@ -788,7 +788,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="SEO description"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
-                        <CharacterCounter value={form.seoDescription} maxLength={160} />
+                        <CharacterCounter value={form.seoDescription} maxLength={300} />
                     </div>
 
                     {/* SEO Keywords */}
@@ -803,7 +803,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="Next.js, web development, JavaScript"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
-                        <CharacterCounter value={form.seoKeywords} maxLength={1619} />
+                        <CharacterCounter value={form.seoKeywords} maxLength={1500} />
                         <p className="mt-1 text-xs text-gray-500">Separate keywords with commas.</p>
                     </div>
 

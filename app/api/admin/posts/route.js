@@ -22,17 +22,17 @@ async function isAdmin() {
 const httpImageUrl = z.string().url().refine((value) => { try { return ["http:", "https:"].includes(new URL(value).protocol); } catch { return false; } }, "Only HTTP and HTTPS image URLs are allowed.");
 const postSchema = z.object({
     title: z.string().trim().min(3).max(180),
-    slug: z.string().trim().optional(),
+    slug: z.string().trim().max(180).optional(),
     excerpt: z.string().trim().min(10).max(300),
     content: z.record(z.unknown()),
 
     coverImage: z.object({
-        url: httpImageUrl,
+        url: httpImageUrl.max(2000),
         publicId: z.string().default(""),
-        alt: z.string().optional().default(""),
+        alt: z.string().max(180).optional().default(""),
     }).optional(),
 
-    category: z.preprocess((value) => Array.isArray(value) ? value : typeof value === "string" ? value.split(",") : value, z.array(z.string().trim().min(1).max(80)).min(1).max(10)),
+    category: z.preprocess((value) => Array.isArray(value) ? value : typeof value === "string" ? value.split(",") : value, z.array(z.string().trim().min(1)).min(1).max(10).refine((items) => items.join(", ").length <= 500, "Category must not exceed 500 characters.")),
     tags: z.array(z.string().trim()).default([]),
     status: z.enum(["draft", "published"]).default("draft"),
     featured: z.boolean().default(false),
@@ -46,9 +46,9 @@ const postSchema = z.object({
         .max(120)
         .default(1),
 
-    seoTitle: z.string().max(70).optional().default(""),
-    seoDescription: z.string().max(160).optional().default(""),
-    seoKeywords: z.array(z.string().trim().min(1).max(80)).max(20).default([]),
+    seoTitle: z.string().max(180).optional().default(""),
+    seoDescription: z.string().max(300).optional().default(""),
+    seoKeywords: z.array(z.string().trim().min(1)).max(20).refine((items) => items.join(", ").length <= 1500, "SEO keywords must not exceed 1500 characters.").default([]),
 });
 
 // Generate URL-friendly slug
