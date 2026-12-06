@@ -470,10 +470,10 @@ export default function EditPostForm({ postId }) {
                             value={form.title}
                             onChange={handleChange}
                             required
-                            maxLength={180}
                             placeholder="Enter post title"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <CharacterCounter value={form.title} maxLength={180} />
                     </div>
 
                     {/* Slug */}
@@ -490,6 +490,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="post-url-slug"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <CharacterCounter value={form.slug} maxLength={180} />
                     </div>
 
                     {/* Excerpt */}
@@ -503,11 +504,11 @@ export default function EditPostForm({ postId }) {
                             value={form.excerpt}
                             onChange={handleChange}
                             required
-                            maxLength={300}
                             rows={3}
                             placeholder="Short description of your post"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <CharacterCounter value={form.excerpt} maxLength={300} />
                     </div>
 
                     {/* Category */}
@@ -524,6 +525,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="Web Development, Technology..."
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <CharacterCounter value={form.category} maxLength={809} />
                         <p className="mt-2 text-xs text-gray-500">Separate categories with commas.</p>
                     </div>
 
@@ -540,6 +542,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="Next.js, React, JavaScript"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <CharacterCounter value={form.tags} />
 
                         <p className="mt-2 text-xs text-gray-500">
                             Separate tags with commas.
@@ -670,6 +673,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="https://example.com/image.jpg"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <CharacterCounter value={form.coverImageUrl} maxLength={2048} />
                         <p className="mt-2 text-xs text-gray-500">
                             Upload an image above or paste a publicly accessible image URL.
                         </p>
@@ -688,6 +692,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="Describe the cover image"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <CharacterCounter value={form.coverImageAlt} maxLength={180} />
                     </div>
 
                     {/* Rich Text Editor */}
@@ -766,6 +771,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="SEO title"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <CharacterCounter value={form.seoTitle} maxLength={70} />
                     </div>
 
                     {/* SEO Description */}
@@ -782,6 +788,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="SEO description"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <CharacterCounter value={form.seoDescription} maxLength={160} />
                     </div>
 
                     {/* SEO Keywords */}
@@ -796,6 +803,7 @@ export default function EditPostForm({ postId }) {
                             placeholder="Next.js, web development, JavaScript"
                             className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                         />
+                        <CharacterCounter value={form.seoKeywords} maxLength={1619} />
                         <p className="mt-1 text-xs text-gray-500">Separate keywords with commas.</p>
                     </div>
 
@@ -830,6 +838,25 @@ export default function EditPostForm({ postId }) {
             </div>
         </main>
     );
+}
+
+function CharacterCounter({ value = "", maxLength }) {
+  const count = String(value ?? "").length;
+  const isOverLimit = typeof maxLength === "number" && count > maxLength;
+  const colorClass = isOverLimit
+    ? "text-red-400"
+    : typeof maxLength === "number"
+      ? "text-emerald-400"
+      : "text-gray-500";
+
+  return (
+    <p
+      aria-live="polite"
+      className={`mt-1 text-right text-xs font-medium ${colorClass}`}
+    >
+      {count}{typeof maxLength === "number" ? ` / ${maxLength}` : ""} characters
+    </p>
+  );
 }
 
 function ToolbarButton({ children, onClick, active = false, disabled = false, label }) {

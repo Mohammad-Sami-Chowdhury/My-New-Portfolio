@@ -572,11 +572,11 @@ export default function NewPostForm() {
                 <textarea
                   value={aiTopic}
                   onChange={(e) => setAiTopic(e.target.value)}
-                  maxLength={1200}
                   rows={3}
                   placeholder="e.g. How artificial intelligence is changing modern education..."
                   className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 text-white outline-none transition focus:border-[var(--accent)]"
                 />
+                  <CharacterCounter value={aiTopic} maxLength={1200} />
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
@@ -677,10 +677,10 @@ export default function NewPostForm() {
                 value={form.title}
                 onChange={handleChange}
                 required
-                maxLength={180}
                 placeholder="Enter your post title"
                 className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
               />
+              <CharacterCounter value={form.title} maxLength={180} />
             </div>
 
             <div>
@@ -694,6 +694,7 @@ export default function NewPostForm() {
                 placeholder="your-post-url"
                 className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
               />
+              <CharacterCounter value={form.slug} maxLength={180} />
 
               <p className="mt-2 text-xs text-gray-500">
                 URL: /blog/{form.slug || "your-post-slug"}
@@ -710,11 +711,11 @@ export default function NewPostForm() {
                 value={form.excerpt}
                 onChange={handleChange}
                 required
-                maxLength={300}
                 rows={3}
                 placeholder="Write a short description..."
                 className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
               />
+              <CharacterCounter value={form.excerpt} maxLength={300} />
             </div>
 
             <div className="grid gap-5 md:grid-cols-2">
@@ -731,6 +732,7 @@ export default function NewPostForm() {
                   placeholder="Web Development, Technology"
                   className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                 />
+                <CharacterCounter value={form.category} maxLength={809} />
                 <p className="mt-2 text-xs text-gray-500">
                   Separate categories with commas.
                 </p>
@@ -746,6 +748,7 @@ export default function NewPostForm() {
                   placeholder="React, Next.js, JavaScript"
                   className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
                 />
+                <CharacterCounter value={form.tags} />
 
                 <p className="mt-2 text-xs text-gray-500">
                   Separate tags with commas.
@@ -857,6 +860,7 @@ export default function NewPostForm() {
                 placeholder="https://example.com/image.jpg"
                 className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
               />
+              <CharacterCounter value={form.coverImageUrl} maxLength={2048} />
               <p className="mt-2 text-xs text-gray-500">
                 Upload an image above or paste a publicly accessible image URL.
               </p>
@@ -874,6 +878,7 @@ export default function NewPostForm() {
                 placeholder="Describe your cover image"
                 className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
               />
+              <CharacterCounter value={form.coverImageAlt} maxLength={180} />
             </div>
           </section>
 
@@ -1083,6 +1088,7 @@ export default function NewPostForm() {
                 placeholder="SEO optimized title"
                 className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
               />
+              <CharacterCounter value={form.seoTitle} maxLength={70} />
             </div>
 
             <div>
@@ -1098,6 +1104,7 @@ export default function NewPostForm() {
                 placeholder="SEO meta description"
                 className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
               />
+              <CharacterCounter value={form.seoDescription} maxLength={160} />
             </div>
 
             <div>
@@ -1111,6 +1118,7 @@ export default function NewPostForm() {
                 placeholder="Next.js, web development, JavaScript"
                 className="w-full rounded-lg border border-white/10 bg-[#0f0f0f] px-4 py-3 outline-none focus:border-[var(--accent)]"
               />
+              <CharacterCounter value={form.seoKeywords} maxLength={1619} />
               <p className="mt-1 text-xs text-gray-500">
                 Separate keywords with commas. AI will generate these when you
                 create a blog draft.
@@ -1154,6 +1162,25 @@ export default function NewPostForm() {
 }
 
 // Toolbar Button Component
+function CharacterCounter({ value = "", maxLength }) {
+  const count = String(value ?? "").length;
+  const isOverLimit = typeof maxLength === "number" && count > maxLength;
+  const colorClass = isOverLimit
+    ? "text-red-400"
+    : typeof maxLength === "number"
+      ? "text-emerald-400"
+      : "text-gray-500";
+
+  return (
+    <p
+      aria-live="polite"
+      className={`mt-1 text-right text-xs font-medium ${colorClass}`}
+    >
+      {count}{typeof maxLength === "number" ? ` / ${maxLength}` : ""} characters
+    </p>
+  );
+}
+
 function ToolbarButton({
   children,
   onClick,
