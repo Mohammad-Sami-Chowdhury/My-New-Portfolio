@@ -476,7 +476,7 @@ export default function HomepageSections() {
               return (
                 <ScrollReveal key={strength.title} delay={index * 0.1} className="h-full">
                 <article
-                  className="rounded-2xl border border-white/10 bg-[#101612] p-6"
+                  className="flex h-full min-h-[260px] flex-col rounded-2xl border border-white/10 bg-[#101612] p-6"
                 >
                   <div className="mb-5 flex items-center justify-between">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
@@ -489,7 +489,7 @@ export default function HomepageSections() {
                   <h3 className="text-lg font-semibold text-white">
                     {strength.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-7 text-zinc-400">
+                  <p className="mt-3 flex-1 text-sm leading-7 text-zinc-400">
                     {strength.description}
                   </p>
                 </article>
