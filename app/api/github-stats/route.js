@@ -9,7 +9,6 @@ async function githubGraphQL(query, variables = {}) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ query, variables }),
-    next: { revalidate: 3600 },
   });
 
   if (!response.ok) {
@@ -112,7 +111,7 @@ export async function GET() {
       { repositories, commits },
       {
         headers: {
-          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+          "Cache-Control": "no-store, no-cache, must-revalidate",
         },
       }
     );

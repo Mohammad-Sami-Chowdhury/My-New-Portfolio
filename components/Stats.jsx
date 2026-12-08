@@ -15,6 +15,7 @@ const Stats = () => {
     const fetchStats = async () => {
       try {
         const response = await fetch("/api/github-stats", {
+          cache: "no-store",
           signal: controller.signal,
         });
 
