@@ -239,12 +239,6 @@ END:VCARD`;
           )}
         </div>
 
-        {/* Footer */}
-        <div className="vcard-footer p-4 text-center border-t">
-          <p className="text-gray-400 text-xs">
-            © 2025 Mohammad Sami - Full Stack Developer
-          </p>
-        </div>
       </div>
     </div>
   );

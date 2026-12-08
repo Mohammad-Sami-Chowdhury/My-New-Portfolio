@@ -4,7 +4,7 @@ import { JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Header from "@/components/Header";
 import PageTransition from "@/components/PageTransition";
-import Footer from "../components/Footer";
+import ConditionalFooter from "@/components/ConditionalFooter";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import AccentColorWidget from "@/components/AccentColorWidget";
 import PushNotificationPrompt from "@/components/PushNotificationPrompt";
@@ -128,7 +128,7 @@ export default function RootLayout({ children }) {
           <PushNotificationPrompt />
           <AnalyticsTracker />
           <PageTransition>{children}</PageTransition>
-          <Footer />
+          <ConditionalFooter />
         </ThemeProvider>
       </body>
     </html>
