@@ -238,7 +238,11 @@ END:VCARD`;
             </div>
           )}
         </div>
-
+        <div className="vcard-footer p-4 text-center border-t">
+          <p className="text-gray-400 text-xs">
+            © {new Date().getFullYear()} Mohammad Sami. All rights reserved.
+          </p>
+        </div>
       </div>
     </div>
   );
