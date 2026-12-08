@@ -194,3 +194,8 @@ img, video, canvas, svg { max-width: 100%; }
   background: color-mix(in srgb, var(--surface) 75%, transparent);
   border-color: var(--border);
 }
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}

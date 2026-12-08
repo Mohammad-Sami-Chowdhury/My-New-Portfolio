@@ -92,7 +92,10 @@ END:VCARD`;
   };
 
   return (
-    <div id="vcard-page" className="vcard-page min-h-screen w-full overflow-x-clip px-3 py-6 sm:p-4">
+    <div
+      id="vcard-page"
+      className="vcard-page min-h-screen w-full overflow-x-clip px-3 py-6 sm:p-4"
+    >
       <div className="vcard-card mx-auto w-full max-w-md overflow-hidden rounded-2xl border shadow-2xl backdrop-blur-lg">
         {/* Profile Header */}
         <div className="vcard-profile-header relative p-5 text-center sm:p-6">
@@ -102,6 +105,8 @@ END:VCARD`;
             alt="Profile image"
             width={96}
             height={96}
+            draggable={false}
+            onDragStart={(e) => e.preventDefault()}
           />
           <h1 className="text-2xl font-bold text-white mb-1">Mohammad Sami</h1>
           <p className="text-[#e0ffe0] text-sm">MERN Stack Developer</p>
@@ -126,10 +131,11 @@ END:VCARD`;
             <button
               key={tab.key}
               onClick={() => setActiveTab(tab.key)}
-              className={`flex-1 p-3 flex flex-col items-center gap-1 transition-all duration-300 ${activeTab === tab.key
+              className={`flex-1 p-3 flex flex-col items-center gap-1 transition-all duration-300 ${
+                activeTab === tab.key
                   ? "vcard-tab-active"
                   : "vcard-tab-inactive"
-                }`}
+              }`}
             >
               <div className="text-lg">{tab.icon}</div>
               <span className="text-xs">{tab.label}</span>
@@ -221,7 +227,7 @@ END:VCARD`;
                 <button
                   onClick={() =>
                     handleContactClick(
-                      "mailto:contact.mohammadsami@gmail.com?subject=Project Inquiry"
+                      "mailto:contact.mohammadsami@gmail.com?subject=Project Inquiry",
                     )
                   }
                   className="vcard-cta-button w-full py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
