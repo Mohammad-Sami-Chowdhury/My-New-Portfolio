@@ -80,8 +80,11 @@ export default async function BlogPage({ searchParams }) {
     }
   }
 
-  const [totalPosts, categories] = await Promise.all([
+  const [totalPosts, totalArticles, categories] = await Promise.all([
+    // Regular article count controls pagination; featured article is shown separately.
     Post.countDocuments(postsFilter),
+    // Displayed total includes every matching published article, including featured.
+    Post.countDocuments(filter),
     Post.distinct("category", { status: "published" }),
   ]);
 
@@ -107,7 +110,7 @@ export default async function BlogPage({ searchParams }) {
         pagination: {
           currentPage,
           totalPages,
-          totalPosts,
+          totalPosts: totalArticles,
           limit: PAGE_SIZE,
         },
         search,
