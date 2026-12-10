@@ -38,7 +38,7 @@ function urlBase64ToUint8Array(base64String) {
 }
 
 const PROMPT_DISMISS_KEY = "sami-push-prompt-dismissed-at";
-const PROMPT_DISMISS_DURATION_MS = 24 * 60 * 60 * 1000;
+const PROMPT_DISMISS_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
 
 async function registerPushWorker() {
   const registration = await navigator.serviceWorker.register("/push/sw.js", {
@@ -46,6 +46,17 @@ async function registerPushWorker() {
   });
   await waitForActiveWorker(registration);
   return registration;
+}
+
+async function getPushConfig() {
+  const response = await fetch("/api/push/config", { cache: "no-store" });
+  const config = await response.json();
+
+  if (!response.ok || !config.publicKey) {
+    throw new Error(config.message || "Push notifications are not configured.");
+  }
+
+  return config;
 }
 
 async function saveSubscription(subscription) {
@@ -61,6 +72,19 @@ async function saveSubscription(subscription) {
   }
 }
 
+async function getOrCreateSubscription(registration, publicKey) {
+  let subscription = await registration.pushManager.getSubscription();
+
+  if (!subscription) {
+    subscription = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(publicKey),
+    });
+  }
+
+  return subscription;
+}
+
 export default function PushNotificationPrompt() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
@@ -70,71 +94,146 @@ export default function PushNotificationPrompt() {
 
   useEffect(() => {
     let active = true;
+    let preparing = false;
+    let permissionStatus = null;
 
     async function prepare() {
-      if (pathname.startsWith("/admin")) return;
-      // Do not show setup UI or attempt server sync while the device is offline.
-      if (!navigator.onLine) return;
-      const dismissedAt = Number(localStorage.getItem(PROMPT_DISMISS_KEY));
-      const timeSinceDismissal = Date.now() - dismissedAt;
-      if (dismissedAt && timeSinceDismissal >= 0 && timeSinceDismissal < PROMPT_DISMISS_DURATION_MS) {
-        return;
-      }
-      if (dismissedAt) localStorage.removeItem(PROMPT_DISMISS_KEY);
-
-      const canPush =
-        "serviceWorker" in navigator &&
-        "PushManager" in window &&
-        "Notification" in window;
-
-      if (!canPush) return;
-
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      const isStandalone =
-        window.matchMedia("(display-mode: standalone)").matches ||
-        navigator.standalone === true;
-
-      if (isIOS && !isStandalone) return;
+      if (preparing) return;
+      preparing = true;
 
       try {
-        const configResponse = await fetch("/api/push/config", { cache: "no-store" });
-        if (!configResponse.ok) return;
-        const config = await configResponse.json();
-        if (!config.publicKey || !active) return;
+        if (pathname.startsWith("/admin")) {
+          setVisible(false);
+          return;
+        }
+
+        const canPush =
+          "serviceWorker" in navigator &&
+          "PushManager" in window &&
+          "Notification" in window;
+
+        if (!canPush) {
+          setVisible(false);
+          return;
+        }
+
+        const permission = Notification.permission;
+
+        // Permission is the user's browser-level choice. Never show the
+        // opt-in prompt again after they have allowed or blocked it.
+        if (permission === "denied") {
+          setVisible(false);
+          return;
+        }
+
+        if (!navigator.onLine) return;
+
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        const isStandalone =
+          window.matchMedia("(display-mode: standalone)").matches ||
+          navigator.standalone === true;
+
+        if (isIOS && !isStandalone) {
+          setVisible(false);
+          return;
+        }
+
+        // Only users who have not decided on browser permission can see
+        // the opt-in UI. Dismissal is remembered for 30 days.
+        if (permission === "default") {
+          const dismissedAt = Number(localStorage.getItem(PROMPT_DISMISS_KEY));
+          const timeSinceDismissal = Date.now() - dismissedAt;
+
+          if (
+            dismissedAt &&
+            timeSinceDismissal >= 0 &&
+            timeSinceDismissal < PROMPT_DISMISS_DURATION_MS
+          ) {
+            setVisible(false);
+            return;
+          }
+
+          if (dismissedAt) localStorage.removeItem(PROMPT_DISMISS_KEY);
+        } else {
+          setVisible(false);
+        }
+
+        const config = await getPushConfig();
+        if (!active) return;
 
         setSupported(true);
+
         const registration = await registerPushWorker();
+        if (!active) return;
+
         const existing = await registration.pushManager.getSubscription();
 
         if (existing) {
           try {
             await saveSubscription(existing);
           } catch (error) {
-            // An existing browser subscription is already enabled. A temporary
-            // server/network failure must not make the user subscribe again.
+            // A server outage must not cause an already-subscribed visitor
+            // to see the opt-in prompt again.
             console.error("Refresh push subscription error:", error);
           }
+
+          if (active) setVisible(false);
           return;
         }
 
-        if (Notification.permission === "granted") {
-          setVisible(true);
-          setMessage("Notifications are allowed. Finish enabling portfolio updates.");
-        } else if (Notification.permission === "default") {
+        if (permission === "granted") {
+          // The visitor has already granted browser permission. Restore a
+          // missing subscription silently instead of displaying the prompt.
+          try {
+            const subscription = await getOrCreateSubscription(
+              registration,
+              config.publicKey
+            );
+            if (!active) return;
+            await saveSubscription(subscription);
+          } catch (error) {
+            console.error("Push subscription recovery error:", error);
+          }
+
+          if (active) setVisible(false);
+          return;
+        }
+
+        if (active && Notification.permission === "default") {
           setVisible(true);
         }
       } catch (error) {
         console.error("Push notification setup error:", error);
+      } finally {
+        preparing = false;
       }
     }
 
     prepare();
 
-    // If the page was opened offline, retry the subscription sync once online.
     window.addEventListener("online", prepare);
+    window.addEventListener("focus", prepare);
+    document.addEventListener("visibilitychange", prepare);
+
+    if ("permissions" in navigator && navigator.permissions?.query) {
+      navigator.permissions
+        .query({ name: "notifications" })
+        .then((status) => {
+          if (!active) return;
+          permissionStatus = status;
+          permissionStatus.addEventListener("change", prepare);
+        })
+        .catch(() => {
+          // The Permissions API is not supported consistently in every browser.
+        });
+    }
+
     return () => {
       active = false;
       window.removeEventListener("online", prepare);
+      window.removeEventListener("focus", prepare);
+      document.removeEventListener("visibilitychange", prepare);
+      permissionStatus?.removeEventListener("change", prepare);
     };
   }, [pathname]);
 
@@ -151,29 +250,22 @@ export default function PushNotificationPrompt() {
           : await Notification.requestPermission();
 
       if (permission !== "granted") {
-        setMessage("Notification permission was not granted. You can enable it later in browser settings.");
+        setVisible(false);
+        setMessage("");
         return;
       }
 
-      const configResponse = await fetch("/api/push/config", { cache: "no-store" });
-      const config = await configResponse.json();
-      if (!configResponse.ok || !config.publicKey) {
-        throw new Error(config.message || "Push notifications are not configured.");
-      }
-
+      const config = await getPushConfig();
       const registration = await registerPushWorker();
-      let subscription = await registration.pushManager.getSubscription();
-
-      if (!subscription) {
-        subscription = await registration.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(config.publicKey),
-        });
-      }
+      const subscription = await getOrCreateSubscription(
+        registration,
+        config.publicKey
+      );
 
       await saveSubscription(subscription);
       setVisible(false);
       setMessage("");
+      localStorage.removeItem(PROMPT_DISMISS_KEY);
     } catch (error) {
       setMessage(error.message || "Could not enable notifications.");
     } finally {
