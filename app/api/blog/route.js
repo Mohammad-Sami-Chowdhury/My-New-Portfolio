@@ -88,7 +88,7 @@ export async function GET(request) {
 
     const skip = (page - 1) * limit;
 
-    const [posts, totalPosts, categories] = await Promise.all([
+    const [posts, totalPosts, totalArticles, categories] = await Promise.all([
       Post.find(postsFilter)
         .select(
           "title slug excerpt coverImage category tags featured readingTime publishedAt createdAt"
@@ -98,7 +98,11 @@ export async function GET(request) {
         .limit(limit)
         .lean(),
 
+      // Count regular cards separately so pagination excludes the featured card.
       Post.countDocuments(postsFilter),
+
+      // The public article total includes the separately displayed featured article.
+      Post.countDocuments(filter),
 
       Post.distinct("category", { status: "published" }),
     ]);
@@ -111,7 +115,7 @@ export async function GET(request) {
       pagination: {
         currentPage: page,
         totalPages: Math.ceil(totalPosts / limit),
-        totalPosts,
+        totalPosts: totalArticles,
         limit,
       },
     });
