@@ -11,6 +11,7 @@ import PushNotificationPrompt from "@/components/PushNotificationPrompt";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 
 const SITE_URL = "https://mohammadsami.vercel.app";
+const OG_IMAGE = "/og-image.png";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -38,12 +39,27 @@ export const metadata = {
     description:
       "Explore projects, development experience, technical skills, and articles by Mohammad Sami Chowdhury.",
     locale: "en_US",
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Mohammad Sami Chowdhury — Web Developer",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mohammad Sami Chowdhury | MERN Stack Developer",
     description:
       "Portfolio, projects, skills, and articles by Mohammad Sami Chowdhury.",
+    images: [
+      {
+        url: OG_IMAGE,
+        alt: "Mohammad Sami Chowdhury — Web Developer",
+      },
+    ],
   },
   robots: {
     index: true,
