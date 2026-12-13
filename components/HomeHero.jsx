@@ -57,7 +57,7 @@ export default function HomeHero() {
     <section className="home-hero relative isolate min-h-[850px] overflow-hidden bg-[#101010] text-white lg:min-h-[864px]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 hidden lg:block"
         style={{
           background:
             "radial-gradient(ellipse 38% 52% at 57% 55%, rgba(163,217,119,.16), transparent 74%), radial-gradient(ellipse 75% 55% at 50% 100%, rgba(163,217,119,.055), transparent 72%)",
