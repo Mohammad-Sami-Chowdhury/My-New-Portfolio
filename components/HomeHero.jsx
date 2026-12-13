@@ -47,9 +47,9 @@ export default function HomeHero() {
             className="absolute inset-x-0 top-[78px] z-0 select-none text-center"
             aria-hidden="true"
           >
-            <span className="block whitespace-nowrap text-[clamp(4.2rem,13.2vw,12rem)] font-black uppercase leading-[0.82] tracking-[-0.085em] text-white/[0.105]">
-              MOHAMMAD SAMI
-            </span>
+            <h1 className="text-[18vw] font-black uppercase leading-[0.78] tracking-[-0.085em] text-white/[0.105] sm:whitespace-nowrap sm:text-[clamp(4.2rem,13.2vw,12rem)]">
+              <span className="block sm:inline">MOHAMMAD</span><span className="block sm:ml-[0.22em] sm:inline">SAMI</span>
+            </h1>
           </motion.div>
 
           <motion.div
@@ -92,9 +92,9 @@ export default function HomeHero() {
                 <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-accent sm:text-[11px]">
                   Web developer
                 </p>
-                <h1 className="text-xl font-medium leading-snug tracking-[-0.025em] text-white sm:text-2xl">
+                <h2 className="text-xl font-medium leading-snug tracking-[-0.025em] text-white sm:text-2xl">
                   I build thoughtful digital experiences with modern web technologies.
-                </h1>
+                </h2>
                 <p className="mt-3 max-w-[320px] text-xs leading-6 text-white/50 sm:text-sm">
                   Turning ideas into clean, useful and reliable experiences for the web.
                 </p>
