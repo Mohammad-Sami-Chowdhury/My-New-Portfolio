@@ -5,8 +5,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Header from "@/components/Header";
 import PageTransition from "@/components/PageTransition";
 import ConditionalFooter from "@/components/ConditionalFooter";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import AccentColorWidget from "@/components/AccentColorWidget";
 import PushNotificationPrompt from "@/components/PushNotificationPrompt";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 
@@ -39,38 +37,18 @@ export const metadata = {
     description:
       "Explore projects, development experience, technical skills, and articles by Mohammad Sami Chowdhury.",
     locale: "en_US",
-    images: [
-      {
-        url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: "Mohammad Sami Chowdhury — Web Developer",
-        type: "image/png",
-      },
-    ],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Mohammad Sami Chowdhury — Web Developer", type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mohammad Sami Chowdhury | MERN Stack Developer",
-    description:
-      "Portfolio, projects, skills, and articles by Mohammad Sami Chowdhury.",
-    images: [
-      {
-        url: OG_IMAGE,
-        alt: "Mohammad Sami Chowdhury — Web Developer",
-      },
-    ],
+    description: "Portfolio, projects, skills, and articles by Mohammad Sami Chowdhury.",
+    images: [{ url: OG_IMAGE, alt: "Mohammad Sami Chowdhury — Web Developer" }],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
 };
 
@@ -83,20 +61,15 @@ const structuredData = {
       name: "Mohammad Sami Chowdhury",
       url: SITE_URL,
       jobTitle: "MERN Stack Developer",
-      description:
-        "MERN Stack and full-stack web developer working with React, Next.js, Node.js, Express, and MongoDB.",
-      sameAs: [
-        "https://github.com/Mohammad-Sami-Chowdhury",
-        "https://www.linkedin.com/in/chowdhury-sami",
-      ],
+      description: "MERN Stack and full-stack web developer working with React, Next.js, Node.js, Express, and MongoDB.",
+      sameAs: ["https://github.com/Mohammad-Sami-Chowdhury", "https://www.linkedin.com/in/chowdhury-sami"],
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: "Mohammad Sami Chowdhury",
-      description:
-        "Personal portfolio, software projects, and development articles.",
+      description: "Personal portfolio, software projects, and development articles.",
       publisher: { "@id": `${SITE_URL}/#person` },
       inLanguage: "en",
     },
@@ -105,28 +78,8 @@ const structuredData = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function () {
-                try {
-                  var saved = localStorage.getItem("sami-theme-accent");
-                  var allowedColors = [
-                    "#A3D977", "#A855F7", "#3B82F6", "#F43F5E",
-                    "#F97316", "#06B6D4", "#EAB308", "#EC4899"
-                  ];
-                  if (allowedColors.includes(saved)) {
-                    document.documentElement.style.setProperty("--accent", saved);
-                    document.documentElement.style.setProperty("--accent-rgb", saved.slice(1).match(/.{2}/g).map(function (part) { return parseInt(part, 16); }).join(" "));
-                    document.documentElement.style.setProperty("--accent-hover", saved);
-                  }
-                } catch (error) {}
-              })();
-            `,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -138,14 +91,12 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#101010" />
       </head>
       <body className={jetbrainsMono.variable}>
-        <ThemeProvider>
-          <Header />
-          <AccentColorWidget />
-          <PushNotificationPrompt />
-          <AnalyticsTracker />
-          <PageTransition>{children}</PageTransition>
-          <ConditionalFooter />
-        </ThemeProvider>
+        <Header />
+        <PushNotificationPrompt />
+        <AnalyticsTracker />
+        <PageTransition>{children}</PageTransition>
+        <ConditionalFooter />
+        <SpeedInsights />
       </body>
     </html>
   );

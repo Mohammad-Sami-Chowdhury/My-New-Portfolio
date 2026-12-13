@@ -3,10 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowDownToLine, ArrowUpRight } from "lucide-react";
-import {
-  FaReact,
-} from "react-icons/fa";
+import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
+import { FaReact } from "react-icons/fa";
 import {
   SiNextdotjs,
   SiNodedotjs,
@@ -24,6 +22,34 @@ const technologies = [
   { name: "TypeScript", Icon: SiTypescript },
 ];
 
+function TechnologyBar({ mobile = false }) {
+  return (
+    <div
+      className={
+        mobile
+          ? "relative z-40 mx-5 mt-9 mb-7 flex items-center gap-6 overflow-x-auto rounded-2xl border border-white/[.16] bg-[#141414]/90 px-5 py-4 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          : "absolute bottom-[26px] left-1/2 z-40 flex w-[min(76%,1170px)] -translate-x-1/2 items-center justify-between gap-5 overflow-x-auto rounded-full border border-white/[.17] bg-[#141414]/80 px-7 py-4 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      }
+    >
+      {technologies.map(({ name, Icon }, index) => (
+        <div key={name} className="flex shrink-0 items-center gap-5">
+          <div className="flex items-center gap-3 whitespace-nowrap">
+            <Icon
+              aria-hidden="true"
+              className={name === "Next.js" ? "text-white" : "text-[#A3D977]"}
+              size={name === "Tailwind CSS" ? 29 : 24}
+            />
+            <span className="text-xs font-medium text-white/90 sm:text-sm">{name}</span>
+          </div>
+          {index < technologies.length - 1 && (
+            <span className="h-8 w-px shrink-0 bg-white/25" />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function HomeHero() {
   const reduceMotion = useReducedMotion();
 
@@ -39,106 +65,132 @@ export default function HomeHero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[.12]"
+        className="pointer-events-none absolute inset-0 opacity-[.10]"
         style={{
           backgroundImage: "url('data:image/svg+xml,%3Csvg viewBox=%270 0 180 180%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27 opacity=%27.16%27/%3E%3C/svg%3E')",
         }}
       />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-[190px] z-0 overflow-hidden text-center"
-      >
-        <motion.span
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      {/* Mobile/tablet: intentional vertical composition, never absolutely stack the copy over the portrait. */}
+      <div className="relative z-20 mx-auto flex min-h-[850px] max-w-[720px] flex-col pb-2 pt-[104px] lg:hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[145px] z-0 overflow-hidden text-center">
+          <span className="block whitespace-nowrap text-[15vw] font-black uppercase leading-none tracking-[-.085em] text-[#d7d9d2]/[.22]">
+            MOHAMMAD SAMI
+          </span>
+        </div>
+
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="block whitespace-nowrap text-[16.1vw] font-black uppercase leading-[.78] tracking-[-.085em] text-[#d7d9d2]/[.25] sm:text-[15.5vw] lg:text-[clamp(8rem,14.3vw,14rem)]"
+          transition={{ duration: reduceMotion ? 0 : .75, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 mx-auto mt-2 h-[370px] w-full max-w-[520px] sm:h-[440px]"
         >
-          MOHAMMAD SAMI
-        </motion.span>
-      </div>
+          <Image
+            src="/photo.png"
+            alt="Mohammad Sami"
+            fill
+            priority
+            sizes="(max-width: 640px) 100vw, 520px"
+            className="object-contain object-bottom"
+          />
+        </motion.div>
 
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: reduceMotion ? 0 : .9, delay: .08, ease: [0.22, 1, 0.36, 1] }}
-        className="pointer-events-none absolute bottom-[92px] left-1/2 z-10 h-[70%] w-[min(94%,760px)] -translate-x-1/2 sm:bottom-[84px] sm:h-[78%] sm:w-[min(78%,820px)] lg:bottom-[70px] lg:h-[84%] lg:w-[47%]"
-      >
-        <Image
-          src="/photo.png"
-          alt="Mohammad Sami"
-          fill
-          priority
-          sizes="(max-width: 640px) 94vw, (max-width: 1024px) 78vw, 47vw"
-          className="object-contain object-bottom"
-        />
-      </motion.div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[-110px] top-[470px] z-[1] hidden h-[520px] w-[520px] rounded-full border border-[#A3D977]/20 lg:block"
-      />
-
-      <div className="relative z-20 mx-auto min-h-[850px] max-w-[1536px] lg:min-h-[864px]">
-        <div className="absolute left-[5.5%] top-[420px] z-30 w-[min(390px,34%)] sm:top-[445px] lg:top-[420px]">
-          <span className="mb-4 block h-[3px] w-[68px] bg-accent" />
-          <h1 className="text-[clamp(2.35rem,4.1vw,3.55rem)] font-bold leading-[1.06] tracking-[-.055em] text-white">
-            Web <span className="text-accent">developer.</span>
+        <div className="relative z-20 mx-6 mt-3 sm:mx-9">
+          <span className="mb-4 block h-[3px] w-12 bg-[#A3D977]" />
+          <h1 className="text-[clamp(2.35rem,9vw,3.6rem)] font-bold leading-[1.02] tracking-[-.055em] text-white">
+            Web <span className="text-[#A3D977]">developer.</span>
           </h1>
-          <p className="mt-5 max-w-[390px] text-[clamp(.95rem,1.5vw,1.2rem)] leading-[1.55] text-white/55">
+          <p className="mt-4 max-w-[470px] text-[15px] leading-[1.65] text-white/60 sm:text-base">
             I build thoughtful digital experiences through modern web technologies.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               href="/projects"
-              className="inline-flex min-h-[50px] items-center gap-3 rounded-full bg-accent px-6 text-sm font-semibold text-[#101010] shadow-[0_8px_34px_rgba(163,217,119,.16)] transition duration-200 hover:-translate-y-0.5 hover:brightness-105"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#A3D977] px-5 text-sm font-semibold text-[#101010] shadow-[0_8px_28px_rgba(163,217,119,.15)] transition hover:brightness-105"
             >
-              Explore my work <ArrowUpRight size={18} />
+              Explore my work <ArrowUpRight size={17} />
             </Link>
             <a
               href="/resume.pdf"
               download="Mohammad-Sami-CV.pdf"
-              className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-white/35 px-5 text-sm font-medium text-white/85 transition hover:border-accent hover:text-accent"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/35 px-5 text-sm font-medium text-white/90 transition hover:border-[#A3D977] hover:text-[#A3D977]"
             >
               Download CV <ArrowDownToLine size={16} />
             </a>
           </div>
         </div>
 
-        <div className="absolute right-[5.3%] top-[590px] z-30 hidden lg:block">
-          <Link
-            href="/projects"
-            className="inline-flex min-h-[61px] min-w-[218px] items-center justify-center gap-3 rounded-[18px] bg-accent px-7 text-sm font-semibold text-[#101010] shadow-[0_10px_42px_rgba(163,217,119,.23)] transition duration-200 hover:-translate-y-1 hover:brightness-105"
+        <TechnologyBar mobile />
+      </div>
+
+      {/* Desktop: preserve the wide editorial reference composition. */}
+      <div className="hidden lg:block">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[190px] z-0 overflow-hidden text-center">
+          <motion.span
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduceMotion ? 0 : .8, ease: [0.22, 1, 0.36, 1] }}
+            className="block whitespace-nowrap text-[clamp(8rem,14.3vw,14rem)] font-black uppercase leading-[.78] tracking-[-.085em] text-[#d7d9d2]/[.25]"
           >
-            Explore my work <ArrowUpRight size={20} />
-          </Link>
+            MOHAMMAD SAMI
+          </motion.span>
         </div>
 
-        <div className="absolute bottom-[34px] left-1/2 z-40 flex w-[min(76%,1170px)] -translate-x-1/2 items-center justify-between overflow-x-auto rounded-full border border-white/[.17] bg-[#141414]/75 px-5 py-3 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:bottom-[40px] sm:px-7 sm:py-4">
-          {technologies.map(({ name, Icon }, index) => (
-            <div key={name} className="flex shrink-0 items-center gap-4 sm:gap-6">
-              <div className="flex items-center gap-3 whitespace-nowrap">
-                <Icon
-                  aria-hidden="true"
-                  className={name === "Next.js" ? "text-white" : "text-accent"}
-                  size={name === "Tailwind CSS" ? 30 : 25}
-                />
-                <span className="text-xs font-medium text-white/90 sm:text-sm">{name}</span>
-              </div>
-              {index < technologies.length - 1 && (
-                <span className="h-8 w-px bg-white/25" />
-              )}
-            </div>
-          ))}
-        </div>
-
-        <a
-          href="#work"
-          className="absolute bottom-4 left-1/2 z-30 hidden -translate-x-1/2 items-center gap-2 text-[10px] uppercase tracking-[.2em] text-white/35 transition hover:text-accent 2xl:flex"
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: reduceMotion ? 0 : .9, delay: .08, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute bottom-[70px] left-1/2 z-10 h-[84%] w-[47%] -translate-x-1/2"
         >
-          Scroll to explore <ArrowDown size={13} />
-        </a>
+          <Image
+            src="/photo.png"
+            alt="Mohammad Sami"
+            fill
+            priority
+            sizes="47vw"
+            className="object-contain object-bottom"
+          />
+        </motion.div>
+
+        <div aria-hidden="true" className="pointer-events-none absolute right-[-110px] top-[470px] z-[1] h-[520px] w-[520px] rounded-full border border-[#A3D977]/20" />
+
+        <div className="relative z-20 mx-auto min-h-[864px] max-w-[1536px]">
+          <div className="absolute left-[5.5%] top-[420px] z-30 w-[min(390px,34%)]">
+            <span className="mb-4 block h-[3px] w-[68px] bg-[#A3D977]" />
+            <h1 className="text-[clamp(2.35rem,4.1vw,3.55rem)] font-bold leading-[1.06] tracking-[-.055em] text-white">
+              Web <span className="text-[#A3D977]">developer.</span>
+            </h1>
+            <p className="mt-5 max-w-[390px] text-[clamp(.95rem,1.5vw,1.2rem)] leading-[1.55] text-white/55">
+              I build thoughtful digital experiences through modern web technologies.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-4 pb-8">
+              <Link
+                href="/projects"
+                className="inline-flex min-h-[50px] items-center gap-3 rounded-full bg-[#A3D977] px-6 text-sm font-semibold text-[#101010] shadow-[0_8px_34px_rgba(163,217,119,.16)] transition duration-200 hover:-translate-y-0.5 hover:brightness-105"
+              >
+                Explore my work <ArrowUpRight size={18} />
+              </Link>
+              <a
+                href="/resume.pdf"
+                download="Mohammad-Sami-CV.pdf"
+                className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-white/35 px-5 text-sm font-medium text-white/85 transition hover:border-[#A3D977] hover:text-[#A3D977]"
+              >
+                Download CV <ArrowDownToLine size={16} />
+              </a>
+            </div>
+          </div>
+
+          <div className="absolute right-[5.3%] top-[590px] z-30">
+            <Link
+              href="/projects"
+              className="inline-flex min-h-[61px] min-w-[218px] items-center justify-center gap-3 rounded-[18px] bg-[#A3D977] px-7 text-sm font-semibold text-[#101010] shadow-[0_10px_42px_rgba(163,217,119,.23)] transition duration-200 hover:-translate-y-1 hover:brightness-105"
+            >
+              Explore my work <ArrowUpRight size={20} />
+            </Link>
+          </div>
+
+          <TechnologyBar />
+        </div>
       </div>
     </section>
   );
