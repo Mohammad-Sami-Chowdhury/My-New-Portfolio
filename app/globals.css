@@ -4,15 +4,15 @@
 
 :root {
   color-scheme: dark;
-  --page-bg: #080D0B;
-  --surface: #171D19;
-  --surface-soft: #111713;
-  --foreground: #f1f5f2;
-  --muted: #929b94;
-  --border: #29332c;
-  --accent: #00E187;
-  --accent-rgb: 0 225 135;
-  --accent-hover: #16ef9b;
+  --page-bg: #101010;
+  --surface: #191919;
+  --surface-soft: #151515;
+  --foreground: #E8E8E8;
+  --muted: #A3A3A3;
+  --border: #303030;
+  --accent: #A3D977;
+  --accent-rgb: 163 217 119;
+  --accent-hover: #B4E58F;
 }
 
 * { box-sizing: border-box; }

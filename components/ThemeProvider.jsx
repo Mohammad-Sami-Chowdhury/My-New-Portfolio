@@ -7,13 +7,13 @@ function hexToRgb(hex) {
   return [0, 2, 4].map((index) => parseInt(value.slice(index, index + 2), 16)).join(" ");
 }
 export const accentColors = [
-  { name: "Emerald", value: "#00E187" }, { name: "Purple", value: "#A855F7" },
+  { name: "Sage", value: "#A3D977" }, { name: "Purple", value: "#A855F7" },
   { name: "Blue", value: "#3B82F6" }, { name: "Rose", value: "#F43F5E" },
   { name: "Orange", value: "#F97316" }, { name: "Cyan", value: "#06B6D4" },
   { name: "Yellow", value: "#EAB308" }, { name: "Pink", value: "#EC4899" },
 ];
 export function ThemeProvider({ children }) {
-  const [accent, setAccent] = useState("#00E187");
+  const [accent, setAccent] = useState("#A3D977");
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let frameId;

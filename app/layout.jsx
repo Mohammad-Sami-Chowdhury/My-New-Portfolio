@@ -114,7 +114,7 @@ export default function RootLayout({ children }) {
                 try {
                   var saved = localStorage.getItem("sami-theme-accent");
                   var allowedColors = [
-                    "#00E187", "#A855F7", "#3B82F6", "#F43F5E",
+                    "#A3D977", "#A855F7", "#3B82F6", "#F43F5E",
                     "#F97316", "#06B6D4", "#EAB308", "#EC4899"
                   ];
                   if (allowedColors.includes(saved)) {
@@ -135,7 +135,7 @@ export default function RootLayout({ children }) {
         />
         <link rel="icon" href="/favicon.ico" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#080D0B" />
+        <meta name="theme-color" content="#101010" />
       </head>
       <body className={jetbrainsMono.variable}>
         <ThemeProvider>

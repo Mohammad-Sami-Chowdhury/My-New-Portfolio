@@ -50,10 +50,10 @@ function SectionIntro({ index, eyebrow, title, description, href, linkLabel }) {
 
 function ProjectFeature({ project, index }) {
   return (
-    <article className={"group grid overflow-hidden border border-white/[0.09] bg-[#0d120f] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
+    <article className={"group grid overflow-hidden border border-white/[0.09] bg-[#191919] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
       <Link href={"/projects/" + project.slug} className={"relative block min-h-[230px] overflow-hidden bg-white/[0.035] " + (index !== 0 ? "md:order-2" : "")} aria-label={"View " + project.title}>
         {project.coverImage?.url ? <Image src={project.coverImage.url} alt={project.coverImage.alt || project.title} fill sizes="(max-width: 768px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" /> : <div className="flex h-full min-h-[230px] items-center justify-center text-white/20"><Code2 size={42} strokeWidth={1} /></div>}
-        <span className="absolute bottom-4 left-4 bg-[#080D0B]/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/70 backdrop-blur">{project.category || "Selected work"}</span>
+        <span className="absolute bottom-4 left-4 bg-[#101010]/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/70 backdrop-blur">{project.category || "Selected work"}</span>
       </Link>
       <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
         <div className="mb-5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.18em] text-white/30"><span>Selected project</span><span>0{index + 1}</span></div>
@@ -113,7 +113,7 @@ export default function HomepageSections() {
         </div>
       </section>
 
-      <section className="border-y border-white/[0.07] bg-[#0b100d] py-20 sm:py-28">
+      <section className="border-y border-white/[0.07] bg-[#101010] py-20 sm:py-28">
         <div className="container mx-auto">
           <SectionIntro index="02" eyebrow="Tools & technologies" title="A toolkit I keep growing." description="The technologies I use most often, grouped by the role they play in a project." />
           <div className="grid grid-cols-2 gap-x-5 sm:grid-cols-3 lg:grid-cols-4">
@@ -127,7 +127,7 @@ export default function HomepageSections() {
         {projectsLoading ? <div className="space-y-5">{[0, 1].map((item) => <div key={item} className="h-[300px] animate-pulse border border-white/[0.07] bg-white/[0.025]" />)}</div> : projects.length ? <div className="space-y-5">{projects.map((project, index) => <ProjectFeature key={project._id || project.slug} project={project} index={index} />)}</div> : <p className="border-y border-white/[0.08] py-10 text-sm text-white/40">Selected projects will appear here soon.</p>}
       </section>
 
-      <section className="border-y border-white/[0.07] bg-[#0b100d] py-20 sm:py-28">
+      <section className="border-y border-white/[0.07] bg-[#101010] py-20 sm:py-28">
         <div className="container mx-auto">
           <SectionIntro index="04" eyebrow="How I approach the work" title="Good work starts with good decisions." description="Tools matter, but the way a problem is understood and approached matters just as much." />
           <div className="grid gap-8 md:grid-cols-3 md:gap-7">
@@ -153,7 +153,7 @@ export function HomepageCTA() {
           <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl">Good ideas deserve thoughtful execution.</h2>
           <p className="mt-4 text-sm leading-7 text-white/45">I'm always interested in meaningful projects and conversations about web technology.</p>
         </div>
-        <Link href="/contact" className="inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-[#07110b] transition hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]">Start a conversation <ArrowRight size={16} /></Link>
+        <Link href="/contact" className="inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-[#101010] transition hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]">Start a conversation <ArrowRight size={16} /></Link>
       </div>
     </section>
   );
