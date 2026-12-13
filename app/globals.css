@@ -75,3 +75,29 @@ img { -webkit-user-drag: none; user-select: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }
+
+
+@keyframes review-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes review-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.review-marquee-track {
+  width: max-content;
+  will-change: transform;
+  animation-duration: 54s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.review-marquee-track.review-marquee-left { animation-name: review-marquee-left; }
+.review-marquee-track.review-marquee-right { animation-name: review-marquee-right; }
+.review-marquee:hover .review-marquee-track { animation-play-state: paused; }
+@media (max-width: 640px) {
+  .review-marquee-track { animation-duration: 68s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-marquee-track { animation: none !important; transform: none !important; }
+}

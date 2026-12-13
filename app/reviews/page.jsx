@@ -1,105 +1,85 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Loader2, Star } from "lucide-react";
-import ReviewImageField from "../../components/review/ReviewImageField";
+import { ArrowLeft, ArrowUpRight, MessageSquareText, Star } from "lucide-react";
 
-const initialForm = { name: "", imageUrl: "", rating: 5, review: "" };
-
-export default function ReviewsPage() {
-  const [form, setForm] = useState(initialForm);
-  const [submitting, setSubmitting] = useState(false);
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-
-  function updateField(event) {
-    const { name, value } = event.target;
-    setForm((current) => ({ ...current, [name]: value }));
-  }
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    setSubmitting(true);
-    setError("");
-    setMessage("");
-
-    try {
-      const response = await fetch("/api/reviews", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, rating: Number(form.rating) }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.message || "Could not submit your review.");
-
-      setMessage(data.message);
-      setForm(initialForm);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  const inputClass = "w-full rounded-xl border border-white/10 bg-[#111713] px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-[var(--accent)]";
+function ReviewEntry({ review }) {
+  const date = review.createdAt ? new Date(review.createdAt) : null;
+  const dateLabel = date && !Number.isNaN(date.getTime())
+    ? new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(date)
+    : null;
 
   return (
-    <main className="min-h-screen px-4 py-12 text-white sm:px-6 sm:py-16">
-      <div className="mx-auto max-w-2xl">
-        <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm text-zinc-400 transition hover:text-[var(--accent)]">
-          <ArrowLeft size={16} /> Back to Home
-        </Link>
-
-        <div className="mb-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">Your feedback matters</p>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Leave a <span className="text-[var(--accent)]">Review</span></h1>
-          <p className="mt-3 text-sm leading-7 text-zinc-400 sm:text-base">
-            Share your experience. Your review will appear on the portfolio after admin approval.
-          </p>
+    <article className="border-t border-white/[0.12] py-6 sm:py-7">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <Image src={review.imageUrl} alt={review.name} width={48} height={48} className="h-12 w-12 shrink-0 rounded-full object-cover" loading="lazy" referrerPolicy="no-referrer" />
+          <div className="min-w-0">
+            <h2 className="truncate text-sm font-semibold text-white">{review.name}</h2>
+            {dateLabel && <p className="mt-1 text-xs text-white/40">{dateLabel}</p>}
+          </div>
         </div>
+        <div className="flex shrink-0 items-center gap-1 pt-1" aria-label={`${review.rating} out of 5 stars`}>
+          {Array.from({ length: 5 }, (_, index) => <Star key={index} size={12} className={index < review.rating ? "fill-amber-400 text-amber-400" : "text-white/15"} />)}
+        </div>
+      </div>
+      <p className="mt-5 whitespace-pre-line text-[15px] leading-7 text-white/70">“{review.review}”</p>
+    </article>
+  );
+}
 
-        <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-white/10 bg-[#111713] p-5 shadow-2xl shadow-black/20 sm:p-8">
-          <div>
-            <label htmlFor="review-name" className="mb-2 block text-sm font-medium text-zinc-300">Your name</label>
-            <input id="review-name" name="name" value={form.name} onChange={updateField} required minLength={2} maxLength={60} placeholder="Enter your full name" className={inputClass} />
-          </div>
+export default function ReviewsArchivePage() {
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-          <ReviewImageField value={form.imageUrl} onChange={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))} uploadEndpoint="/api/reviews/uploads/signature" />
+  const loadReviews = useCallback(async (signal) => {
+    setError("");
+    try {
+      const response = await fetch("/api/reviews", { cache: "no-store", signal });
+      if (!response.ok) throw new Error("Reviews are unavailable right now.");
+      const data = await response.json();
+      if (!signal?.aborted) setReviews(Array.isArray(data.reviews) ? data.reviews : []);
+    } catch (err) {
+      if (err.name !== "AbortError") setError(err.message || "Could not load reviews.");
+    } finally {
+      if (!signal?.aborted) setLoading(false);
+    }
+  }, []);
 
-          <div>
-            <span className="mb-3 block text-sm font-medium text-zinc-300">Your rating</span>
-            <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Star rating">
-              {[1, 2, 3, 4, 5].map((rating) => (
-                <button
-                  key={rating}
-                  type="button"
-                  onClick={() => setForm((current) => ({ ...current, rating }))}
-                  aria-label={`${rating} star${rating > 1 ? "s" : ""}`}
-                  aria-pressed={Number(form.rating) === rating}
-                  className={`rounded-lg p-2 transition ${Number(form.rating) >= rating ? "text-amber-400" : "text-zinc-600"} hover:scale-110`}
-                >
-                  <Star size={30} className={Number(form.rating) >= rating ? "fill-current" : ""} />
-                </button>
-              ))}
-              <span className="ml-2 text-sm text-zinc-400">{form.rating} / 5</span>
+  useEffect(() => {
+    const controller = new AbortController();
+    loadReviews(controller.signal);
+    return () => controller.abort();
+  }, [loadReviews]);
+
+  return (
+    <main className="min-h-screen px-4 pb-20 pt-10 text-white sm:px-6 sm:pt-16">
+      <div className="mx-auto max-w-5xl">
+        <Link href="/" className="inline-flex items-center gap-2 text-sm text-white/45 transition hover:text-[var(--accent)]"><ArrowLeft size={16} /> Back to portfolio</Link>
+        <header className="mt-14 border-b border-white/[0.12] pb-8 sm:mt-20 sm:pb-10">
+          <p className="mb-4 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--accent)]"><MessageSquareText size={14} /> Kind words</p>
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <h1 className="text-4xl font-semibold tracking-[-0.055em] text-white sm:text-6xl">What people say<span className="text-[var(--accent)]">.</span></h1>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-white/50 sm:text-base">A collection of feedback from people I’ve had the chance to work and collaborate with.</p>
             </div>
+            <Link href="/reviews/submit" className="inline-flex w-fit shrink-0 items-center gap-2 border-b border-[var(--accent)] pb-2 text-sm font-medium text-white transition hover:text-[var(--accent)]">Leave a review <ArrowUpRight size={16} /></Link>
           </div>
-
-          <div>
-            <label htmlFor="review-text" className="mb-2 block text-sm font-medium text-zinc-300">Your review</label>
-            <textarea id="review-text" name="review" value={form.review} onChange={updateField} required minLength={10} maxLength={1200} rows={6} placeholder="Tell us about your experience..." className={`${inputClass} resize-y`} />
-            <p className="mt-2 text-right text-xs text-zinc-500">{form.review.length}/1200</p>
-          </div>
-
-          {error && <p role="alert" className="rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}
-          {message && <div role="status" className="flex gap-3 rounded-xl border border-green-500/20 bg-green-500/10 p-4 text-sm leading-6 text-green-300"><CheckCircle2 className="mt-0.5 shrink-0" size={18} /><span>{message}</span></div>}
-
-          <button type="submit" disabled={submitting} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3.5 text-sm font-bold text-black transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-60">
-            {submitting ? <><Loader2 size={18} className="animate-spin" /> Submitting...</> : "Submit Review"}
-          </button>
-          <p className="text-center text-xs leading-5 text-zinc-500">Reviews are checked by the site admin before they become public.</p>
-        </form>
+          <p className="mt-8 text-xs tabular-nums text-white/35">{loading ? "Loading feedback" : `${reviews.length} ${reviews.length === 1 ? "review" : "reviews"}`}</p>
+        </header>
+        {loading ? (
+          <div className="grid gap-x-12 md:grid-cols-2">{[0, 1, 2, 3, 4, 5].map((item) => <div key={item} className="border-t border-white/10 py-7"><div className="h-12 w-12 animate-pulse rounded-full bg-white/[0.06]" /><div className="mt-5 h-4 w-3/4 animate-pulse bg-white/[0.06]" /><div className="mt-3 h-4 w-full animate-pulse bg-white/[0.04]" /><div className="mt-2 h-4 w-5/6 animate-pulse bg-white/[0.04]" /></div>)}</div>
+        ) : error ? (
+          <div className="py-16"><p className="text-sm text-white/60">{error}</p><button type="button" onClick={() => { setLoading(true); loadReviews(); }} className="mt-4 border-b border-[var(--accent)] pb-1 text-sm text-[var(--accent)]">Try again</button></div>
+        ) : reviews.length === 0 ? (
+          <div className="py-20"><p className="text-lg text-white/75">No public reviews yet.</p><p className="mt-2 text-sm text-white/40">When a review is approved, it’ll appear here.</p></div>
+        ) : (
+          <div className="grid gap-x-12 md:grid-cols-2">{reviews.map((review, index) => <ReviewEntry key={review._id || review.id || index} review={review} />)}</div>
+        )}
+        <footer className="mt-10 border-t border-white/[0.12] pt-6 text-xs text-white/35">Reviews are published after they’ve been checked.</footer>
       </div>
     </main>
   );
