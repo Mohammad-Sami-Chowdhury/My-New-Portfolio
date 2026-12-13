@@ -92,6 +92,10 @@ export default function HomeHero() {
             priority
             sizes="(max-width: 640px) 100vw, 520px"
             className="object-contain object-bottom"
+            style={{
+              WebkitMaskImage: "linear-gradient(to bottom, #000 64%, rgba(0,0,0,.9) 76%, rgba(0,0,0,.48) 89%, transparent 100%)",
+              maskImage: "linear-gradient(to bottom, #000 64%, rgba(0,0,0,.9) 76%, rgba(0,0,0,.48) 89%, transparent 100%)",
+            }}
           />
         </motion.div>
 
