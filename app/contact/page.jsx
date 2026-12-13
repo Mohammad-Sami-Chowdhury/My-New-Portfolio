@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import emailjs from "emailjs-com";
@@ -102,8 +102,6 @@ export default function Contact() {
 
   return (
     <main className="min-h-screen overflow-x-clip px-3 pb-16 pt-16 text-white sm:px-6 sm:pb-20 sm:pt-20 lg:px-8">
-      <div className="hidden" />
-
       <div className="relative z-10 mx-auto max-w-7xl">
         <motion.header
           initial={{ opacity: 0, y: 18 }}

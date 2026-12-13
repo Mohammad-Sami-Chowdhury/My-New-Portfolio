@@ -86,8 +86,6 @@ function ServiceCard({ service }) {
 export default function Services() {
   return (
     <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
-      <div className="hidden" />
-
       <div className="container relative mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -128,7 +126,6 @@ export default function Services() {
           transition={{ duration: 0.5 }}
           className="relative mt-12 overflow-hidden border-y border-white/[0.10] py-8 sm:mt-16 sm:py-10"
         >
-          <div className="hidden" />
           <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="max-w-2xl">
               <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-[var(--accent)]">
