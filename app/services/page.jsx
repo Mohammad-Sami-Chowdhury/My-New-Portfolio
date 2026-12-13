@@ -67,67 +67,33 @@ const cardVariants = {
 
 function ServiceCard({ service }) {
   const Icon = service.icon;
-
   return (
-    <motion.article
-      variants={cardVariants}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/5 sm:p-8"
-    >
-      <div className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full bg-accent/10 blur-3xl transition-opacity duration-500 group-hover:bg-accent/15" />
-
-      <div className="relative flex items-start justify-between">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-[var(--accent)] transition-all duration-500 group-hover:scale-105 group-hover:border-accent/40 group-hover:bg-accent/15">
-          <Icon size={25} strokeWidth={1.7} />
-        </div>
-        <span className="font-mono text-sm tracking-[0.2em] text-white/30 transition-colors duration-300 group-hover:text-[var(--accent)]">
-          {service.num}
-        </span>
+    <motion.article variants={cardVariants} className="group grid gap-5 border-t border-white/[0.10] py-7 transition-colors duration-300 hover:border-accent/45 sm:grid-cols-[72px_minmax(0,1fr)_auto] sm:items-start sm:gap-7 sm:py-9">
+      <div className="flex items-center justify-between sm:block">
+        <span className="font-mono text-sm tracking-[0.18em] text-accent">{service.num}</span>
+        <span className="flex h-10 w-10 items-center justify-center border border-white/10 text-white/65 transition-colors group-hover:border-accent/35 group-hover:text-accent sm:mt-5"><Icon size={21} strokeWidth={1.5} /></span>
       </div>
-
-      <div className="relative mt-8">
-        <h2 className="text-2xl font-semibold leading-tight text-white transition-colors duration-300 group-hover:text-[var(--accent)] sm:text-[27px]">
-          {service.title}
-        </h2>
-        <p className="mt-4 max-w-xl text-sm leading-7 text-white/55 sm:text-[15px]">
-          {service.description}
-        </p>
+      <div className="min-w-0">
+        <h2 className="text-2xl font-semibold tracking-tight text-white transition-colors group-hover:text-accent sm:text-3xl">{service.title}</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-white/55 sm:text-[15px]">{service.description}</p>
+        <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2">{service.tags.map((tag) => <span key={tag} className="text-xs text-white/40 before:mr-2 before:text-accent before:content-['/']">{tag}</span>)}</div>
       </div>
-
-      <div className="relative mt-7 flex flex-wrap gap-2">
-        {service.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/60 transition-colors duration-300 group-hover:border-white/15 group-hover:text-white/75"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      <div className="relative mt-8 border-t border-white/10 pt-5">
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-2 text-sm font-medium text-white/70 transition-all duration-300 hover:gap-3 hover:text-[var(--accent)]"
-        >
-          Discuss a project
-          <ArrowUpRight size={16} />
-        </Link>
-      </div>
+      <Link href="/contact" aria-label={`Discuss ${service.title}`} className="inline-flex w-fit items-center gap-2 text-sm font-medium text-white/55 transition-colors hover:text-accent sm:mt-2">Discuss <ArrowUpRight size={16} /></Link>
     </motion.article>
   );
 }
 
 export default function Services() {
   return (
-    <section className="relative overflow-hidden py-14 sm:py-20 lg:py-24">
-      <div className="pointer-events-none absolute left-1/2 top-20 h-72 w-72 -translate-x-1/2 rounded-full bg-accent/5 blur-[110px]" />
+    <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
+      <div className="hidden" />
 
       <div className="container relative mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
-          className="mx-auto mb-12 max-w-3xl text-center sm:mb-16"
+          className="mb-12 max-w-3xl text-left sm:mb-16"
         >
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-4 py-2 text-xs font-medium tracking-[0.16em] text-[var(--accent)]">
             <Sparkles size={14} />
@@ -135,7 +101,7 @@ export default function Services() {
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
             Services that bring
-            <span className="mt-2 block text-[var(--accent)]">your ideas to life.</span>
+            <span className="mt-2 block text-accent">your ideas to life.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/55 sm:text-base">
             From building responsive interfaces to developing complete web
@@ -148,7 +114,7 @@ export default function Services() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.12 }}
-          className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2"
+          className="border-b border-white/[0.10]"
         >
           {services.map((service) => (
             <ServiceCard key={service.num} service={service} />
@@ -160,9 +126,9 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5 }}
-          className="relative mt-8 overflow-hidden rounded-3xl border border-accent/20 bg-accent/5 p-7 sm:mt-12 sm:p-10"
+          className="relative mt-12 overflow-hidden border-y border-white/[0.10] py-8 sm:mt-16 sm:py-10"
         >
-          <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
+          <div className="hidden" />
           <div className="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="max-w-2xl">
               <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-[var(--accent)]">
@@ -178,7 +144,7 @@ export default function Services() {
             </div>
             <Link
               href="/contact"
-              className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(0,225,135,0.2)]"
+              className="inline-flex shrink-0 items-center gap-3 border border-accent/50 px-6 py-3.5 text-sm font-semibold text-accent transition-colors hover:bg-accent hover:text-[#101010]"
             >
               Let&apos;s Talk
               <ArrowDownRight size={18} />

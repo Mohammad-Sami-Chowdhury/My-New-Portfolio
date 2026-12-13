@@ -96,63 +96,26 @@ export default function BlogListing({ initialData }) {
 
   const PostCard = ({ post, index }) => (
     <motion.article
-      initial={{ opacity: 0, y: 25 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="group overflow-hidden rounded-2xl border border-accent/15 bg-white/[0.025] shadow-[0_14px_45px_rgba(0,0,0,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/45 hover:bg-accent/[0.025]"
+      transition={{ duration: 0.35, delay: Math.min(index, 5) * 0.045 }}
+      className="group border-b border-white/[0.09] py-6 first:pt-0 last:border-b-0"
     >
-      <Link href={`/blog/${post.slug}`} className="block">
-        <div className="relative aspect-[16/10] overflow-hidden bg-white/[0.035]">
+      <Link href={`/blog/${post.slug}`} className="grid gap-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center sm:gap-7">
+        <div className="relative aspect-[16/10] overflow-hidden bg-[#191919]">
           {post.coverImage?.url ? (
-            <Image
-              src={post.coverImage.url}
-              alt={post.coverImage.alt || post.title}
-              fill
-              sizes="(max-width: 768px) 100vw, 400px"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center">
-              <BookOpen size={45} className="text-[var(--accent)]" />
-            </div>
-          )}
-
-          <span className="absolute left-4 top-4 rounded-full border border-accent/35 bg-[#080D0B]/85 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-accent backdrop-blur">
-            {(Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ")}
-          </span>
+            <Image src={post.coverImage.url} alt={post.coverImage.alt || post.title} fill sizes="(max-width: 640px) 100vw, 180px" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+          ) : <div className="flex h-full items-center justify-center text-accent/60"><BookOpen size={32} strokeWidth={1.2} /></div>}
         </div>
-
-        <div className="p-5 sm:p-6">
-          <div className="mb-3 flex flex-wrap items-center gap-4 text-xs text-gray-400">
-            <span className="flex items-center gap-1.5">
-              <CalendarDays size={14} />
-              {formatDate(post.publishedAt || post.createdAt)}
-            </span>
-
-            <span className="flex items-center gap-1.5">
-              <Clock3 size={14} />
-              {post.readingTime || 1} min read
-            </span>
+        <div className="min-w-0">
+          <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] uppercase tracking-[0.12em] text-white/40">
+            <span className="text-accent">{(Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ")}</span>
+            <span>{formatDate(post.publishedAt || post.createdAt)}</span>
+            <span>{post.readingTime || 1} min read</span>
           </div>
-
-          <h3 className="mb-3 line-clamp-2 text-xl font-semibold text-white transition-colors group-hover:text-[var(--accent)]">
-            {post.title}
-          </h3>
-
-          <p className="mb-5 line-clamp-3 text-sm leading-7 text-gray-400">
-            {post.excerpt}
-          </p>
-
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-[var(--accent)]">
-              Read Article
-            </span>
-
-            <ArrowUpRight
-              size={19}
-              className="text-[var(--accent)] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
-          </div>
+          <h3 className="max-w-2xl text-xl font-semibold leading-snug tracking-tight text-white transition-colors group-hover:text-accent sm:text-2xl">{post.title}</h3>
+          <p className="mt-3 line-clamp-2 max-w-2xl text-sm leading-7 text-white/50">{post.excerpt}</p>
+          <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-accent">Read article <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
         </div>
       </Link>
     </motion.article>
@@ -161,10 +124,10 @@ export default function BlogListing({ initialData }) {
   const hasFilters = Boolean(initialSearch || initialCategory);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080D0B] px-4 pb-20 pt-24 text-white sm:px-6 sm:pt-28 lg:px-8">
+    <main className="min-h-screen overflow-hidden px-4 pb-20 pt-20 text-white sm:px-6 sm:pt-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Hero Section */}
-        <section className="relative mb-14 overflow-hidden rounded-3xl border border-accent/15 bg-gradient-to-br from-accent/[0.09] via-white/[0.025] to-transparent px-6 py-10 text-left sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+        <section className="relative mb-12 border-b border-white/[0.10] px-1 pb-10 pt-4 text-left sm:mb-14 sm:pb-14">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -172,13 +135,13 @@ export default function BlogListing({ initialData }) {
           >
             <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/[0.08] px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
               <BookOpen size={16} />
-              My Blog & Articles
+              THE JOURNAL
             </span>
 
             <h1 className="mb-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
-              Thoughts, Ideas &
+              Notes on
               <span className="block text-[var(--accent)]">
-                Knowledge Sharing.
+                building for the web.
               </span>
             </h1>
 
@@ -190,7 +153,7 @@ export default function BlogListing({ initialData }) {
         </section>
 
         {/* Search & Category Filter */}
-        <section className="mb-10 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 sm:p-5">
+        <section className="mb-12 border-y border-white/[0.09] py-5">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <form
               onSubmit={handleSearch}
@@ -207,13 +170,13 @@ export default function BlogListing({ initialData }) {
                   value={search}
                   onChange={(event) => updateSearch(event.target.value)}
                   placeholder="Search articles..."
-                  className="w-full rounded-xl border border-white/10 bg-[#080D0B]/70 py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-accent/50 focus:ring-2 focus:ring-accent/10"
+                  className="w-full border-b border-white/15 bg-transparent py-3.5 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-accent"
                 />
               </div>
 
               <button
                 type="submit"
-                className="shrink-0 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)] sm:px-5"
+                className="shrink-0 border border-accent/50 px-5 py-3 text-sm font-semibold text-accent transition hover:bg-accent hover:text-[#101010]"
               >
                 Search
               </button>
@@ -255,13 +218,13 @@ export default function BlogListing({ initialData }) {
         {featuredPost && pagination.currentPage === 1 && !hasFilters && (
           <section className="mb-14">
             <div className="mb-6 flex items-center gap-3">
-              <span className="h-6 w-1 rounded-full bg-[var(--accent)]" />
+              <span className="font-mono text-xs text-accent">01 /</span>
               <h2 className="text-xl font-bold">Featured Article</h2>
             </div>
 
             <Link
               href={`/blog/${featuredPost.slug}`}
-              className="group grid overflow-hidden rounded-3xl border border-accent/20 bg-white/[0.025] shadow-[0_20px_70px_rgba(0,0,0,0.16)] transition duration-300 hover:border-accent/45 hover:bg-accent/[0.02] md:grid-cols-2"
+              className="group grid overflow-hidden border-y border-white/[0.10] transition-colors duration-300 hover:border-accent/40 md:grid-cols-[1.1fr_0.9fr]"
             >
               <div className="relative min-h-[260px] overflow-hidden bg-white/[0.035]">
                 {featuredPost.coverImage?.url ? (
@@ -323,13 +286,13 @@ export default function BlogListing({ initialData }) {
           </div>
 
           {posts.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="divide-y divide-white/[0.09]">
               {posts.map((post, index) => (
                 <PostCard key={post._id} post={post} index={index} />
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl border border-accent/15 bg-white/[0.025] px-6 py-20 text-center">
+            <div className="border-y border-white/[0.10] px-6 py-20 text-center">
               <BookOpen
                 size={45}
                 className="mx-auto mb-5 text-[var(--accent)]"

@@ -302,20 +302,20 @@ export default async function BlogDetailsPage({ params }) {
     };
 
     return (
-        <main className="min-h-screen w-full overflow-x-clip bg-[#080D0B] px-4 pb-20 pt-24 text-white sm:px-6 sm:pt-28">
-            <article className="mx-auto max-w-4xl">
+        <main className="min-h-screen w-full overflow-x-clip px-4 pb-20 pt-20 text-white sm:px-6 sm:pt-24">
+            <article className="mx-auto max-w-5xl">
 
                 {/* Back Button */}
                 <Link
                     href="/blog"
-                    className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.025] px-4 py-2.5 text-sm text-white/60 transition hover:border-accent/35 hover:text-accent"
+                    className="mb-10 inline-flex items-center gap-2 text-sm text-white/50 transition hover:text-accent"
                 >
                     <ArrowLeft size={17} />
                     Back to Blog
                 </Link>
 
                 {/* Article Header */}
-                <header>
+                <header className="mx-auto max-w-3xl">
                     <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/[0.08] px-4 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-accent">
                         <BookOpen size={15} />
                         {(Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ")}
@@ -329,7 +329,7 @@ export default async function BlogDetailsPage({ params }) {
                         {post.excerpt}
                     </p>
 
-                    <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-4 text-xs text-white/50 sm:px-5 sm:text-sm">
+                    <div className="mb-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-y border-white/[0.09] py-4 text-xs text-white/50 sm:text-sm">
                         <span className="flex items-center gap-2">
                             <CalendarDays size={16} className="text-[var(--accent)]" />
                             {formatDate(post.publishedAt)}
@@ -344,7 +344,7 @@ export default async function BlogDetailsPage({ params }) {
 
                 {/* Cover Image */}
                 {post.coverImage?.url && (
-                    <div className="mb-10 w-full overflow-hidden rounded-3xl border border-accent/15 bg-white/[0.025] p-1.5 sm:mb-12">
+                    <div className="mb-12 w-full overflow-hidden bg-[#191919] sm:mb-14">
                         <Image
                             src={post.coverImage.url}
                             alt={post.coverImage.alt || post.title}
@@ -364,7 +364,7 @@ export default async function BlogDetailsPage({ params }) {
 
                 {/* Tags */}
                 {post.tags?.length > 0 && (
-                    <div className="mt-14 border-t border-accent/15 pt-8">
+                    <div className="mx-auto mt-14 max-w-[720px] border-t border-white/[0.10] pt-8">
                         <div className="mb-4 flex items-center gap-2 text-sm font-semibold text-white">
                             <Tag size={17} className="text-[var(--accent)]" />
                             Tags
@@ -374,7 +374,7 @@ export default async function BlogDetailsPage({ params }) {
                             {post.tags.map((tag, index) => (
                                 <span
                                     key={`${tag}-${index}`}
-                                    className="rounded-full border border-accent/15 bg-accent/[0.045] px-4 py-2 text-sm text-white/55 transition hover:border-accent/40 hover:text-accent"
+                                    className="border border-white/10 px-3 py-1.5 text-xs text-white/55 transition hover:border-accent/40 hover:text-accent"
                                 >
                                     #{tag}
                                 </span>
@@ -384,10 +384,10 @@ export default async function BlogDetailsPage({ params }) {
                 )}
 
                 {/* Back to Blog */}
-                <div className="mt-14 border-t border-accent/15 pt-8">
+                <div className="mx-auto mt-14 max-w-[720px] border-t border-white/[0.10] pt-8">
                     <Link
                         href="/blog"
-                        className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-black transition hover:bg-[var(--accent-hover)]"
+                        className="inline-flex items-center gap-2 border border-accent/50 px-5 py-3 text-sm font-semibold text-accent transition hover:bg-accent hover:text-[#101010]"
                     >
                         <ArrowLeft size={17} />
                         Explore More Articles

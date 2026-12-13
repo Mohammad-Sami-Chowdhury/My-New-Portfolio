@@ -190,9 +190,9 @@ const tabs = [
 
 function SectionHeading({ eyebrow, title, description }) {
   return (
-    <div className="mb-8 space-y-3 text-center xl:text-left">
+    <div className="mb-8 space-y-3 text-left">
       <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-accent">
-        <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_#00E187]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />
         {eyebrow}
       </span>
       <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -207,7 +207,7 @@ function SectionHeading({ eyebrow, title, description }) {
 
 function TimelineCards({ items, type }) {
   return (
-    <div className="relative grid gap-4 lg:grid-cols-2">
+    <div className="relative divide-y divide-white/[0.09]">
       {items.map((item, index) => (
         <motion.article
           key={index}
@@ -215,7 +215,7 @@ function TimelineCards({ items, type }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, delay: index * 0.08 }}
-          className="group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-br from-[#1d2420] to-[#111714] p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-[0_18px_45px_rgba(0,0,0,0.22)] sm:p-6"
+          className="group relative overflow-hidden border-b border-white/[0.06] bg-transparent py-6 text-left transition-colors duration-300 hover:border-accent/30 sm:py-7"
         >
           <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-accent/[0.06] blur-3xl transition-opacity group-hover:bg-accent/[0.12]" />
           <div className="relative flex items-center justify-between gap-3">
@@ -240,7 +240,7 @@ function TimelineCards({ items, type }) {
               {item.result}
             </div>
           )}
-          <div className="absolute bottom-0 left-6 right-6 h-px origin-left scale-x-0 bg-gradient-to-r from-accent/70 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
+          <div className="absolute bottom-0 left-6 right-6 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100" />
         </motion.article>
       ))}
     </div>
@@ -286,7 +286,7 @@ const Resume = () => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mb-8 overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#17221b] via-[#101713] to-[#0b100d] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.22)] sm:mb-10 sm:p-9 lg:p-10"
+          className="relative mb-10 overflow-hidden border-b border-white/10 bg-transparent px-1 pb-9 pt-3 sm:mb-12 sm:pb-12"
         >
           <div className="absolute -right-12 -top-24 h-72 w-72 rounded-full border border-accent/[0.08]" />
           <div className="absolute -right-2 -top-14 h-52 w-52 rounded-full border border-accent/[0.08]" />
@@ -315,7 +315,7 @@ const Resume = () => {
                 </span>
                 <span className="h-1 w-1 rounded-full bg-white/25" />
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_#00E187]" />{" "}
+                  <span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />{" "}
                   Available for freelance
                 </span>
               </div>
@@ -325,7 +325,7 @@ const Resume = () => {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-[10px] sm:text-sm font-bold text-[#07110b] shadow-[0_8px_28px_rgba(0,225,135,0.18)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#25f3a0]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-[10px] sm:text-sm font-bold text-[#101010] shadow-none transition-all duration-300 hover:-translate-y-1 hover:bg-[var(--accent-hover)]"
               >
                 <Download size={17} /> Download CV
               </a>
@@ -369,7 +369,7 @@ const Resume = () => {
           className="grid items-start gap-6 xl:grid-cols-[250px_minmax(0,1fr)] xl:gap-8"
         >
           <aside className="xl:sticky xl:top-28">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#111713]/90 p-3 shadow-[0_16px_45px_rgba(0,0,0,0.16)] backdrop-blur-xl">
+            <div className="border-y border-white/[0.08] bg-transparent p-3">
               <div className="hidden px-3 pb-3 pt-2 xl:block">
                 <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/35">
                   Explore profile
@@ -423,7 +423,7 @@ const Resume = () => {
           </aside>
 
           <div className="min-w-0">
-            <div className="rounded-[24px] border border-white/[0.08] bg-gradient-to-br from-[#151b17] to-[#0e1310] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.18)] sm:p-7 lg:p-8">
+            <div className="min-w-0 border-t border-white/[0.08] bg-transparent p-4 sm:p-7 lg:p-8">
               <TabsContent
                 value="experience"
                 className="mt-0 min-h-0 focus-visible:outline-none"
@@ -537,7 +537,7 @@ const Resume = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: index * 0.045 }}
-                        className="group flex min-w-0 items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4 transition-all duration-300 hover:border-accent/25 hover:bg-accent/[0.045]"
+                        className="group flex min-w-0 items-center gap-3 border-b border-white/[0.08] py-4 transition-colors duration-300 hover:border-accent/25"
                       >
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-accent/[0.07] text-accent transition-transform duration-300 group-hover:scale-105">
                           <Icon size={17} />
@@ -555,11 +555,11 @@ const Resume = () => {
                   })}
                 </div>
 
-                <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b100d] p-4 sm:p-6">
+                <section className="overflow-hidden border-y border-white/[0.08] bg-transparent py-6 sm:py-8">
                   <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
                       <span className="mb-2 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-accent">
-                        <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_#00E187]" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />
                         Open Source Journey
                       </span>
                       <h3 className="text-2xl font-bold text-white sm:text-3xl">
@@ -574,7 +574,7 @@ const Resume = () => {
                       href="https://github.com/Mohammad-Sami-Chowdhury"
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex w-fit items-center gap-2 rounded-lg border border-accent/25 bg-accent/[0.06] px-4 py-2 text-xs font-semibold text-accent transition-all hover:bg-accent hover:text-[#07110b]"
+                      className="inline-flex w-fit items-center gap-2 rounded-lg border border-accent/25 bg-accent/[0.06] px-4 py-2 text-xs font-semibold text-accent transition-all hover:bg-accent hover:text-[#101010]"
                     >
                       <SiGithub size={14} /> View GitHub{" "}
                       <ExternalLink size={12} />

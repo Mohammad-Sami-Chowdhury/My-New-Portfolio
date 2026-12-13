@@ -34,7 +34,7 @@ function ProjectCard({ project, index, reduceMotion }) {
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, delay: Math.min(index % 3, 2) * 0.07 }}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-accent/20 bg-white/[0.025] transition-colors duration-300 hover:border-accent/50 hover:bg-accent/[0.025]"
+      className="group flex h-full min-w-0 flex-col overflow-hidden border-b border-white/[0.10] bg-transparent transition-colors duration-300 hover:border-accent/50"
     >
       <Link
         href={`/projects/${project.slug}`}
@@ -50,11 +50,11 @@ function ProjectCard({ project, index, reduceMotion }) {
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045]"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-gradient-to-br from-emerald-400/10 via-white/[0.02] to-transparent">
+          <div className="flex h-full items-center justify-center bg-[#191919]">
             <Code2 className="h-12 w-12 text-accent/70" strokeWidth={1.2} />
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080D0B]/55 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-[#101010]/30" />
         <div className="absolute left-4 top-4 flex flex-wrap gap-2">
           {project.featured && (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/45 bg-accent/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-accent backdrop-blur">
@@ -67,7 +67,7 @@ function ProjectCard({ project, index, reduceMotion }) {
         </span>
       </Link>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      <div className="flex flex-1 flex-col px-1 py-5 sm:py-6">
         <div className="mb-3 flex items-center justify-between gap-3">
           <span className="truncate text-xs font-semibold uppercase tracking-[0.16em] text-accent">
             {project.category || "Project"}
@@ -255,9 +255,9 @@ export default function ProjectsPage() {
     : filteredProjects;
 
   return (
-    <main className="min-h-screen overflow-x-clip pb-20 pt-20 text-white sm:pt-24">
+    <main className="min-h-screen overflow-x-clip pb-20 pt-16 text-white sm:pt-20">
       <div className="container mx-auto">
-        <section className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-white/[0.045] via-white/[0.02] to-transparent px-5 py-9 sm:px-9 sm:py-12 lg:px-12 lg:py-14">
+        <section className="relative overflow-hidden border-b border-white/[0.10] bg-transparent px-1 pb-10 pt-3 sm:pb-14">
           <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-accent/[0.08] blur-3xl" />
           <div className="pointer-events-none absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-emerald-500/[0.05] blur-3xl" />
           <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -347,7 +347,7 @@ export default function ProjectsPage() {
                   aria-pressed={active}
                   className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
                     active
-                      ? "border-accent bg-accent text-[#06130d] shadow-[0_0_22px_rgba(0,225,135,.12)]"
+                      ? "border-accent bg-accent text-[#101010] shadow-[0_0_22px_rgba(0,225,135,.12)]"
                       : "border-white/10 bg-white/[0.025] text-white/55 hover:border-white/25 hover:text-white"
                   }`}
                 >
@@ -384,7 +384,7 @@ export default function ProjectsPage() {
                       <Code2 size={58} className="text-accent" strokeWidth={1.2} />
                     </div>
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#080D0B]/35 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-[#101010]/30" />
                 </Link>
 
                 <div className="flex flex-col justify-center p-6 sm:p-9 lg:p-10">
@@ -479,13 +479,13 @@ export default function ProjectsPage() {
               </button>
             </div>
           ) : loading ? (
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-8 grid gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: 6 }).map((_, index) => (
                 <ProjectSkeleton key={index} />
               ))}
             </div>
           ) : visibleProjects.length > 0 ? (
-            <div className="mt-8 grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="mt-8 grid items-stretch gap-x-7 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
               {visibleProjects.map((project, index) => (
                 <ProjectCard
                   key={project._id || project.slug}
@@ -518,7 +518,7 @@ export default function ProjectsPage() {
           )}
         </section>
 
-        <section className="mt-14 overflow-hidden rounded-2xl border border-accent/15 bg-gradient-to-r from-accent/[0.08] via-white/[0.025] to-transparent px-6 py-8 sm:mt-20 sm:px-10 sm:py-10">
+        <section className="mt-16 overflow-hidden border-y border-white/[0.10] px-1 py-8 sm:mt-20 sm:py-10">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
