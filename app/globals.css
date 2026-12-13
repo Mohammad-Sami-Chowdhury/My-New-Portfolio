@@ -1,27 +1,30 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 :root {
   color-scheme: dark;
   --page-bg: #080D0B;
-  --surface: #25252d;
-  --surface-soft: #202027;
-  --foreground: #f8fafc;
-  --muted: #a1a1aa;
-  --border: #34343d;
+  --surface: #171D19;
+  --surface-soft: #111713;
+  --foreground: #f1f5f2;
+  --muted: #929b94;
+  --border: #29332c;
   --accent: #00E187;
   --accent-rgb: 0 225 135;
-  --accent-hover: #00c978;
+  --accent-hover: #16ef9b;
 }
+
 * { box-sizing: border-box; }
-html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+html, body { width: 100%; max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
 body { min-width: 320px; }
 img, video, canvas, svg { max-width: 100%; }
 .container { width: 100%; padding-inline: 1rem; margin-inline: auto; }
 @media (min-width: 640px) { .container { max-width: 640px; padding-inline: 1.5rem; } }
 @media (min-width: 768px) { .container { max-width: 768px; } }
 @media (min-width: 1024px) { .container { max-width: 1024px; } }
-@media (min-width: 1280px) { .container { max-width: 1280px; padding-inline: 1.5rem; } }
+@media (min-width: 1280px) { .container { max-width: 1200px; padding-inline: 1.5rem; } }
+
 @layer base {
   html { background: var(--page-bg); color-scheme: dark; }
   body { @apply font-primary leading-loose; background: var(--page-bg); color: var(--foreground); }
@@ -31,6 +34,7 @@ img, video, canvas, svg { max-width: 100%; }
   .text-outline { -webkit-text-stroke: 1px var(--foreground); }
   .text-outline-hover { -webkit-text-stroke: 1px var(--accent); }
 }
+
 .bg-primary { background-color: var(--page-bg) !important; }
 .text-accent { color: var(--accent) !important; }
 .border-accent { border-color: var(--accent) !important; }
@@ -42,7 +46,15 @@ img, video, canvas, svg { max-width: 100%; }
 .blog-content pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
 .blog-content table { display: block; width: 100%; overflow-x: auto; }
 .blog-content iframe, .blog-content video { max-width: 100%; }
-@media (max-width: 640px) { .h1 { font-size: clamp(2.25rem, 10vw, 3rem); } .h2 { font-size: clamp(1.75rem, 8vw, 2.25rem); } .h3 { font-size: 1.25rem; } .tiptap h1 { font-size: 1.75rem; } .tiptap h2 { font-size: 1.4rem; } }
+
+@media (max-width: 640px) {
+  .h1 { font-size: clamp(2.25rem, 10vw, 3rem); }
+  .h2 { font-size: clamp(1.75rem, 8vw, 2.25rem); }
+  .h3 { font-size: 1.25rem; }
+  .tiptap h1 { font-size: 1.75rem; }
+  .tiptap h2 { font-size: 1.4rem; }
+}
+
 .tiptap { outline: none; }
 .tiptap h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.2; margin: 1.5rem 0 1rem; }
 .tiptap h2 { font-size: 1.75rem; font-weight: 600; line-height: 1.3; margin: 1.25rem 0 .75rem; }
@@ -57,145 +69,9 @@ img, video, canvas, svg { max-width: 100%; }
 .theme-border { border-color: var(--border); }
 .theme-muted { color: var(--muted); }
 
+img { -webkit-user-drag: none; user-select: none; }
 
-/* Testimonials: continuous, seamless two-way marquee */
-.review-marquee-mask {
-  width: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-}
-.review-marquee-track {
-  display: flex;
-  width: max-content;
-  flex-wrap: nowrap;
-  transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  will-change: transform;
-  animation: review-marquee-left 58s linear infinite;
-}
-.review-marquee-track.review-marquee-reverse {
-  animation-name: review-marquee-right;
-  animation-duration: 64s;
-}
-.review-marquee-group {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: stretch;
-  gap: 1rem;
-  width: max-content;
-  min-width: 100vw;
-  padding-right: 1rem;
-}
-.review-marquee-card {
-  width: min(340px, calc(100vw - 3rem));
-  min-height: 174px;
-  flex: 0 0 auto;
-  padding: 1.25rem;
-  border: 1px solid rgba(255,255,255,.09);
-  border-radius: 1rem;
-  background: linear-gradient(145deg, rgba(30,35,32,.96), rgba(17,23,19,.96));
-  box-shadow: 0 12px 35px rgba(0,0,0,.16);
-}
-@keyframes review-marquee-left {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-@keyframes review-marquee-right {
-  from { transform: translate3d(-50%, 0, 0); }
-  to { transform: translate3d(0, 0, 0); }
-}
-@media (hover: hover) and (pointer: fine) {
-  .review-marquee-mask:hover .review-marquee-track {
-    animation-play-state: paused;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .review-marquee-track { animation: none; transform: none; }
-}
-
-
-/* Mobile-only homepage auto carousels */
-.homepage-mobile-swiper {
-  padding-bottom: 2.5rem !important;
-}
-.homepage-mobile-swiper .swiper-pagination {
-  bottom: 0 !important;
-}
-.homepage-mobile-swiper .swiper-pagination-bullet {
-  width: 6px;
-  height: 6px;
-  background: rgba(255,255,255,.35);
-  opacity: 1;
-  transition: width .25s ease, background-color .25s ease;
-}
-.homepage-mobile-swiper .swiper-pagination-bullet-active {
-  width: 18px;
-  border-radius: 999px;
-  background: var(--accent);
-}
-
-
-/* Subtle testimonial card hover polish */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .review-marquee-card {
-    transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease;
-  }
-  .review-marquee-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(0,225,135,.35);
-    box-shadow: 0 18px 42px rgba(0,0,0,.24), 0 0 24px rgba(0,225,135,.05);
-  }
-}
-
-
-/* vCard follows the global accent theme */
-.vcard-page {
-  background: linear-gradient(135deg, var(--page-bg), color-mix(in srgb, var(--page-bg) 82%, var(--accent) 18%), #000);
-}
-.vcard-card {
-  border-color: color-mix(in srgb, var(--border) 75%, var(--accent) 25%);
-  background: color-mix(in srgb, var(--surface) 78%, transparent);
-}
-.vcard-profile-header {
-  background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 30%, transparent), color-mix(in srgb, var(--accent) 9%, transparent));
-}
-.vcard-tabs { background: color-mix(in srgb, var(--surface) 88%, transparent); }
-.vcard-tab-active {
-  background: color-mix(in srgb, var(--accent) 18%, transparent);
-  color: var(--accent);
-  border-bottom: 2px solid var(--accent);
-}
-.vcard-tab-inactive { color: var(--muted); }
-.vcard-tab-inactive:hover { color: var(--foreground); background: color-mix(in srgb, var(--surface) 75%, white 8%); }
-.vcard-accent-text { color: var(--accent) !important; }
-.vcard-accent-icon {
-  background: color-mix(in srgb, var(--accent) 17%, transparent);
-  color: var(--accent);
-}
-.vcard-service-item {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--surface) 78%, transparent), color-mix(in srgb, var(--surface-soft) 88%, transparent));
-  border-color: var(--border);
-}
-.vcard-service-item:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
-.vcard-accent-dot { background: var(--accent); }
-.vcard-cta {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 17%, transparent), color-mix(in srgb, var(--accent) 9%, transparent));
-  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
-}
-.vcard-cta-button {
-  color: #101014;
-  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 75%, black));
-}
-.vcard-cta-button:hover {
-  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 80%, black), color-mix(in srgb, var(--accent) 65%, black));
-}
-.vcard-footer {
-  background: color-mix(in srgb, var(--surface) 75%, transparent);
-  border-color: var(--border);
-}
-
-img {
-  -webkit-user-drag: none;
-  user-select: none;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
 }

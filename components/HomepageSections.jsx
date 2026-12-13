@@ -1,282 +1,84 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ScrollReveal from "@/components/ScrollReveal";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Braces,
-  CheckCircle2,
-  Code2,
-  Database,
-  Globe2,
-  Layers3,
-  Rocket,
-  Server,
-  Sparkles,
-  Workflow,
-} from "lucide-react";
-import { SiGithub } from "react-icons/si";
+import { ArrowRight, ArrowUpRight, Braces, Code2, Database, Layers3, Workflow } from "lucide-react";
+import { SiJavascript, SiReact, SiNextdotjs, SiTailwindcss, SiNodedotjs, SiExpress, SiMongodb, SiGit, SiGithub, SiCloudinary, SiPostman } from "react-icons/si";
 
 const services = [
-  {
-    icon: Code2,
-    title: "Frontend Development",
-    description:
-      "Responsive, accessible interfaces with thoughtful interactions and a consistent experience across screen sizes.",
-    tags: ["React", "Next.js", "Tailwind CSS"],
-  },
-  {
-    icon: Server,
-    title: "Backend Development",
-    description:
-      "Reliable server-side features, authentication, API integrations, and application logic built around real needs.",
-    tags: ["Node.js", "Express.js", "REST APIs"],
-  },
-  {
-    icon: Database,
-    title: "Database & Integration",
-    description:
-      "Structured data models and dependable integrations that help the different parts of an application work together.",
-    tags: ["MongoDB", "Mongoose", "Cloudinary"],
-  },
+  { title: "Frontend development", description: "Interfaces that feel clear and considered, work across screen sizes, and make the important things easy to use.", tools: "React · Next.js · Tailwind CSS" },
+  { title: "Backend development", description: "Application logic, authentication and APIs designed to connect the experience on screen with the systems behind it.", tools: "Node.js · Express.js · REST APIs" },
+  { title: "Data & integrations", description: "Practical data models and third-party integrations that help an application work as one dependable product.", tools: "MongoDB · Mongoose · Cloudinary" },
 ];
 
 const technologies = [
-  { name: "JavaScript", group: "Language" },
-  { name: "React", group: "Frontend" },
-  { name: "Next.js", group: "Frontend" },
-  { name: "Tailwind CSS", group: "Styling" },
-  { name: "Node.js", group: "Backend" },
-  { name: "Express.js", group: "Backend" },
-  { name: "MongoDB", group: "Database" },
-  { name: "Mongoose", group: "Database" },
-  { name: "Git & GitHub", group: "Workflow" },
-  { name: "Cloudinary", group: "Media" },
-  { name: "REST APIs", group: "Integration" },
-  { name: "Framer Motion", group: "Animation" },
+  { name: "JavaScript", group: "Language", icon: SiJavascript },
+  { name: "React", group: "Frontend", icon: SiReact },
+  { name: "Next.js", group: "Frontend", icon: SiNextdotjs },
+  { name: "Tailwind CSS", group: "Styling", icon: SiTailwindcss },
+  { name: "Node.js", group: "Backend", icon: SiNodedotjs },
+  { name: "Express.js", group: "Backend", icon: SiExpress },
+  { name: "MongoDB", group: "Database", icon: SiMongodb },
+  { name: "Mongoose", group: "Database", icon: Database },
+  { name: "Git", group: "Workflow", icon: SiGit },
+  { name: "GitHub", group: "Workflow", icon: SiGithub },
+  { name: "Cloudinary", group: "Media", icon: SiCloudinary },
+  { name: "Postman", group: "API testing", icon: SiPostman },
 ];
 
-const strengths = [
-  {
-    icon: Workflow,
-    title: "Thoughtful problem-solving",
-    description:
-      "I focus on understanding the goal first, then choosing a practical approach instead of adding complexity for its own sake.",
-  },
-  {
-    icon: Layers3,
-    title: "Full-stack perspective",
-    description:
-      "I consider the complete experience—from the interface people use to the APIs and data that power it.",
-  },
-  {
-    icon: Rocket,
-    title: "Built to keep improving",
-    description:
-      "I value readable code, responsive layouts, useful feedback, and continuous refinement after the first release.",
-  },
+const principles = [
+  { number: "01", title: "Understand before building", description: "Start with the problem, the people using the product, and the outcome that actually matters.", icon: Workflow },
+  { number: "02", title: "Think beyond the interface", description: "Consider the complete system: user experience, application logic, data, and how each part fits together.", icon: Layers3 },
+  { number: "03", title: "Keep making it better", description: "Prefer readable code, useful feedback, and steady refinement over unnecessary complexity.", icon: Code2 },
 ];
 
-function SectionHeading({ eyebrow, title, accent, description }) {
+function SectionIntro({ index, eyebrow, title, description, href, linkLabel }) {
   return (
-    <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
-      <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-        <Sparkles size={13} />
-        {eyebrow}
-      </span>
-      <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl xl:text-5xl">
-        {title} <span className="text-[var(--accent)]">{accent}</span>
-      </h2>
-      {description ? (
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-zinc-400 sm:text-base">
-          {description}
+    <div className="mb-10 flex flex-col gap-5 border-b border-white/[0.08] pb-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+      <div className="max-w-2xl">
+        <p className="mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
+          <span className="font-mono text-white/25">{index}</span><span className="h-px w-7 bg-accent/60" />{eyebrow}
         </p>
-      ) : null}
-    </div>
-  );
-}
-
-function MobileAutoCarousel({ items, renderItem, delay = 4500 }) {
-  return (
-    <div className="md:hidden">
-      <Swiper
-        modules={[Autoplay, Pagination]}
-        loop={items.length > 1}
-        autoplay={
-          items.length > 1
-            ? {
-                delay,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-              }
-            : false
-        }
-        speed={650}
-        spaceBetween={14}
-        slidesPerView={1}
-        pagination={{ clickable: true }}
-        watchOverflow
-        className="homepage-mobile-swiper !overflow-visible"
-      >
-        {items.map((item, index) => (
-          <SwiperSlide
-            key={item._id || item.slug || item.title || index}
-            className="!h-auto"
-          >
-            {renderItem(item, index)}
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
-  );
-}
-
-function ServiceCard({ service, index }) {
-  const Icon = service.icon;
-
-  return (
-    <article className="h-full rounded-2xl border border-white/10 bg-white/5 p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:bg-white/5 hover:shadow-[0_16px_40px_rgba(0,225,135,0.07)]">
-      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--accent)] text-[var(--accent)]">
-        <Icon size={22} />
+        <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[2.8rem]">{title}</h2>
+        {description && <p className="mt-4 max-w-xl text-sm leading-7 text-white/45 sm:text-base">{description}</p>}
       </div>
-      <span className="text-xs font-semibold tracking-widest text-zinc-600">
-        0{index + 1}
-      </span>
-      <h3 className="mt-2 text-xl font-semibold text-white">
-        {service.title}
-      </h3>
-      <p className="mt-3 text-sm leading-7 text-zinc-400">
-        {service.description}
-      </p>
-      <div className="mt-5 flex flex-wrap gap-2">
-        {service.tags.map((tag) => (
-          <span
-            key={tag}
-            className="rounded-full bg-white/5 px-3 py-1 text-xs text-zinc-300"
-          >
-            {tag}
-          </span>
-        ))}
+      {href && <Link href={href} className="inline-flex w-fit shrink-0 items-center gap-2 text-sm font-semibold text-white/65 transition hover:text-accent">{linkLabel}<ArrowUpRight size={16} /></Link>}
+    </div>
+  );
+}
+
+function ProjectFeature({ project, index }) {
+  return (
+    <article className={"group grid overflow-hidden border border-white/[0.09] bg-[#0d120f] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
+      <Link href={"/projects/" + project.slug} className={"relative block min-h-[230px] overflow-hidden bg-white/[0.035] " + (index !== 0 ? "md:order-2" : "")} aria-label={"View " + project.title}>
+        {project.coverImage?.url ? <Image src={project.coverImage.url} alt={project.coverImage.alt || project.title} fill sizes="(max-width: 768px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" /> : <div className="flex h-full min-h-[230px] items-center justify-center text-white/20"><Code2 size={42} strokeWidth={1} /></div>}
+        <span className="absolute bottom-4 left-4 bg-[#080D0B]/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/70 backdrop-blur">{project.category || "Selected work"}</span>
+      </Link>
+      <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+        <div className="mb-5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.18em] text-white/30"><span>Selected project</span><span>0{index + 1}</span></div>
+        <Link href={"/projects/" + project.slug} className="w-fit"><h3 className="text-2xl font-semibold tracking-tight text-white transition-colors group-hover:text-accent sm:text-3xl">{project.title}</h3></Link>
+        <p className="mt-4 line-clamp-3 text-sm leading-7 text-white/50">{project.excerpt || "Explore the project, its approach, and the technologies behind it."}</p>
+        <div className="mt-6 flex flex-wrap gap-2">{(project.techStack || []).slice(0, 4).map((tech) => <span key={tech} className="border border-white/10 px-2.5 py-1 text-[10px] text-white/55">{tech}</span>)}</div>
+        <Link href={"/projects/" + project.slug} className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-semibold text-accent">View project <ArrowUpRight size={16} /></Link>
       </div>
     </article>
   );
 }
 
-function ProjectCard({ project }) {
+function ArticleRow({ post, index }) {
+  const category = (Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ");
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/5">
-      <Link
-        href={`/projects/${project.slug}`}
-        className="relative block aspect-[16/10] overflow-hidden bg-white/5"
-        aria-label={`View ${project.title}`}
-      >
-        <Image
-          src={project.coverImage?.url || "/assets/work/orebi.png"}
-          alt={project.coverImage?.alt || project.title}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
-        />
-        <span className="absolute right-3 top-3 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-xs text-white backdrop-blur">
-          {project.category || "Project"}
-        </span>
+    <article className="group grid gap-4 border-b border-white/[0.08] py-6 sm:grid-cols-[110px_1fr_auto] sm:items-center sm:gap-7">
+      <Link href={"/blog/" + post.slug} className="relative block aspect-[16/10] overflow-hidden bg-white/[0.04] sm:aspect-square">
+        {post.coverImage?.url ? <Image src={post.coverImage.url} alt={post.coverImage.alt || post.title} fill sizes="(max-width: 640px) 100vw, 110px" className="object-cover transition duration-500 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center text-white/20"><Braces size={24} /></div>}
       </Link>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <Link href={`/projects/${project.slug}`} className="group/title">
-          <h3 className="line-clamp-1 text-lg font-semibold text-white transition group-hover/title:text-[var(--accent)]">
-            {project.title}
-          </h3>
-        </Link>
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-zinc-400">
-          {project.excerpt || "Explore the details of this project."}
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {(project.techStack || []).slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-300"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-        <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
-          <Link
-            href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)]"
-          >
-            View project <ArrowUpRight size={15} />
-          </Link>
-          {project.liveUrl ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open live ${project.title}`}
-              className="text-zinc-400 transition hover:text-white"
-            >
-              <Globe2 size={17} />
-            </a>
-          ) : project.githubUrl ? (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${project.title} GitHub repository`}
-              className="text-zinc-400 transition hover:text-white"
-            >
-              <SiGithub size={17} />
-            </a>
-          ) : null}
-        </div>
+      <div className="min-w-0">
+        <div className="mb-2 flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.16em] text-white/35"><span className="text-accent">{category || "Article"}</span>{post.readingTime ? <span>{post.readingTime} min read</span> : null}</div>
+        <Link href={"/blog/" + post.slug}><h3 className="text-lg font-semibold leading-snug text-white transition-colors group-hover:text-accent sm:text-xl">{post.title}</h3></Link>
+        <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/40">{post.excerpt}</p>
       </div>
-    </article>
-  );
-}
-
-function BlogCard({ post }) {
-  return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1 hover:border-accent/40">
-      <Link
-        href={`/blog/${post.slug}`}
-        className="relative block aspect-[16/9] overflow-hidden bg-white/5"
-        aria-label={`Read ${post.title}`}
-      >
-        <Image
-          src={post.coverImage?.url || "/assets/work/orebi.png"}
-          alt={post.coverImage?.alt || post.title}
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition duration-500 group-hover:scale-105"
-        />
-      </Link>
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center justify-between gap-3 text-xs text-zinc-500">
-          <span className="truncate text-[var(--accent)]">{(Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ")}</span>
-          {post.readingTime ? <span>{post.readingTime} min read</span> : null}
-        </div>
-        <Link href={`/blog/${post.slug}`} className="mt-3">
-          <h3 className="line-clamp-2 text-lg font-semibold leading-snug text-white transition group-hover:text-[var(--accent)]">
-            {post.title}
-          </h3>
-        </Link>
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-6 text-zinc-400">
-          {post.excerpt}
-        </p>
-        <Link
-          href={`/blog/${post.slug}`}
-          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent)]"
-        >
-          Read article <ArrowUpRight size={15} />
-        </Link>
-      </div>
+      <span className="hidden font-mono text-xs text-white/20 sm:block">0{index + 1}</span>
     </article>
   );
 }
@@ -288,274 +90,55 @@ export default function HomepageSections() {
   const [postsLoading, setPostsLoading] = useState(true);
 
   useEffect(() => {
-    let active = true;
-
-    fetch("/api/projects?homepage=true", { cache: "no-store" })
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok)
-          throw new Error(data.message || "Unable to load projects");
-        return data;
-      })
-      .then((data) => {
-        if (!active) return;
-        setProjects((data.projects || []).slice(0, 3));
-      })
-      .catch((error) => console.error("Homepage projects:", error))
-      .finally(() => {
-        if (active) setProjectsLoading(false);
-      });
-
-    fetch("/api/blog?homepage=true", { cache: "no-store" })
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok)
-          throw new Error(data.message || "Unable to load articles");
-        return data;
-      })
-      .then((data) => {
-        if (!active) return;
-        setPosts((data.featuredPosts || []).slice(0, 3));
-      })
-      .catch((error) => console.error("Homepage blog posts:", error))
-      .finally(() => {
-        if (active) setPostsLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
+    const controller = new AbortController();
+    fetch("/api/projects?homepage=true", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => { const data = await response.json(); if (!response.ok) throw new Error(data.message || "Unable to load projects"); return data; })
+      .then((data) => setProjects((data.projects || []).slice(0, 3)))
+      .catch((error) => { if (error.name !== "AbortError") console.error("Homepage projects:", error); })
+      .finally(() => { if (!controller.signal.aborted) setProjectsLoading(false); });
+    fetch("/api/blog?homepage=true", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => { const data = await response.json(); if (!response.ok) throw new Error(data.message || "Unable to load articles"); return data; })
+      .then((data) => setPosts((data.featuredPosts || []).slice(0, 3)))
+      .catch((error) => { if (error.name !== "AbortError") console.error("Homepage articles:", error); })
+      .finally(() => { if (!controller.signal.aborted) setPostsLoading(false); });
+    return () => controller.abort();
   }, []);
 
   return (
     <>
-      <section className="container mx-auto w-full py-16 sm:py-20">
-        <SectionHeading
-          eyebrow="What I do"
-          title="Turning ideas into"
-          accent="digital products"
-          description="I help bring web application ideas to life with clean interfaces, dependable functionality, and connected systems."
-        />
-        <div className="md:hidden">
-          <MobileAutoCarousel
-            items={services}
-            delay={4500}
-            renderItem={(service, index) => (
-              <ServiceCard service={service} index={index} />
-            )}
-          />
-        </div>
-        <div className="hidden gap-4 md:grid md:grid-cols-3">
-          {services.map((service, index) => (
-            <ScrollReveal key={service.title} delay={index * 0.1} className="h-full">
-              <ServiceCard service={service} index={index} />
-            </ScrollReveal>
-          ))}
+      <section className="container mx-auto w-full py-20 sm:py-28">
+        <SectionIntro index="01" eyebrow="What I can help build" title="From the first interface to the system behind it." description="I work across the parts of a web product that need to come together to make the experience feel complete." href="/services" linkLabel="Explore services" />
+        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+          {services.map((service, index) => <article key={service.title} className="grid gap-4 py-7 sm:grid-cols-[70px_1fr_1fr] sm:items-start sm:gap-7 sm:py-9"><span className="font-mono text-xs text-accent/70">0{index + 1}</span><h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{service.title}</h3><div><p className="text-sm leading-7 text-white/50">{service.description}</p><p className="mt-4 text-[10px] font-medium uppercase tracking-[0.13em] text-white/30">{service.tools}</p></div></article>)}
         </div>
       </section>
 
-      <section className="w-full border-y border-white/10 bg-white/5 py-16 sm:py-20">
+      <section className="border-y border-white/[0.07] bg-[#0b100d] py-20 sm:py-28">
         <div className="container mx-auto">
-          <SectionHeading
-            eyebrow="Tools I work with"
-            title="My technology"
-            accent="stack"
-            description="A selection of tools and technologies I use to build and improve digital experiences."
-          />
-          <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {technologies.map((technology, index) => (
-              <ScrollReveal key={technology.name} delay={(index % 4) * 0.07}>
-              <div
-                className="group flex min-h-[76px] items-center gap-3 rounded-xl border border-white/10 bg-[#101612] px-4 py-3 transition hover:border-[var(--accent)]"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--accent)]">
-                  <Braces size={17} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block truncate text-sm font-semibold text-white">
-                    {technology.name}
-                  </span>
-                  <span className="text-[11px] text-zinc-500">
-                    {technology.group}
-                  </span>
-                </span>
-              </div>
-              </ScrollReveal>
-            ))}
+          <SectionIntro index="02" eyebrow="Tools & technologies" title="A toolkit I keep growing." description="The technologies I use most often, grouped by the role they play in a project." />
+          <div className="grid grid-cols-2 gap-x-5 sm:grid-cols-3 lg:grid-cols-4">
+            {technologies.map((technology) => { const Icon = technology.icon; return <div key={technology.name} className="flex min-w-0 items-center gap-3 border-b border-white/[0.07] py-5"><Icon className="h-5 w-5 shrink-0 text-white/55" /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white/85">{technology.name}</p><p className="mt-1 text-[10px] text-white/30">{technology.group}</p></div></div>; })}
           </div>
-          <p className="mt-6 text-center text-xs text-zinc-500">
-            Always learning and exploring better ways to build.
-          </p>
         </div>
       </section>
 
-      <section className="container mx-auto w-full py-16 sm:py-20">
-        <SectionHeading
-          eyebrow="Selected work"
-          title="A few things"
-          accent="I've built"
-          description="A quick look at selected projects. Visit the projects page to explore the full collection."
-        />
-        {projectsLoading ? (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {[0, 1, 2].map((item) => (
-              <div
-                key={item}
-                className="h-[390px] animate-pulse rounded-2xl border border-white/10 bg-white/5"
-              />
-            ))}
-          </div>
-        ) : projects.length ? (
-          <>
-            <MobileAutoCarousel
-              items={projects}
-              delay={4500}
-              renderItem={(project) => <ProjectCard project={project} />}
-            />
-            <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
-              {projects.map((project, index) => (
-                <ScrollReveal key={project._id || project.slug} delay={index * 0.1} className="h-full">
-                  <ProjectCard project={project} />
-                </ScrollReveal>
-              ))}
-            </div>
-          </>
-        ) : (
-          <p className="rounded-2xl border border-white/10 bg-white/5 px-5 py-10 text-center text-sm text-zinc-400">
-            Featured projects will appear here soon.
-          </p>
-        )}
-        <div className="mt-9 flex justify-center">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--accent)] transition hover:bg-[var(--accent)] hover:text-[#07110b]"
-          >
-            Explore all projects <ArrowRight size={16} />
-          </Link>
-        </div>
+      <section id="work" className="container mx-auto w-full py-20 sm:py-28">
+        <SectionIntro index="03" eyebrow="Selected work" title="A closer look at what I've made." description="A few projects from the portfolio. Each one has its own set of decisions, challenges and lessons." href="/projects" linkLabel="All projects" />
+        {projectsLoading ? <div className="space-y-5">{[0, 1].map((item) => <div key={item} className="h-[300px] animate-pulse border border-white/[0.07] bg-white/[0.025]" />)}</div> : projects.length ? <div className="space-y-5">{projects.map((project, index) => <ProjectFeature key={project._id || project.slug} project={project} index={index} />)}</div> : <p className="border-y border-white/[0.08] py-10 text-sm text-white/40">Selected projects will appear here soon.</p>}
       </section>
 
-      <section className="w-full border-y border-white/10 bg-white/5 py-16 sm:py-20">
+      <section className="border-y border-white/[0.07] bg-[#0b100d] py-20 sm:py-28">
         <div className="container mx-auto">
-          <SectionHeading
-            eyebrow="The way I work"
-            title="More than just"
-            accent="writing code"
-            description="A good result comes from understanding the problem, making clear decisions, and caring about the details."
-          />
-          <div className="mx-auto max-w-5xl md:hidden">
-            <MobileAutoCarousel
-              items={strengths}
-              delay={4000}
-              renderItem={(strength, index) => {
-                const Icon = strength.icon;
-                return (
-                  <article className="h-full rounded-2xl border border-white/10 bg-[#101612] p-6">
-                    <div className="mb-5 flex items-center justify-between">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
-                        <Icon size={21} />
-                      </span>
-                      <span className="text-sm font-semibold tracking-widest text-zinc-600">
-                        0{index + 1}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-semibold text-white">
-                      {strength.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-7 text-zinc-400">
-                      {strength.description}
-                    </p>
-                  </article>
-                );
-              }}
-            />
-          </div>
-          <div className="mx-auto hidden max-w-5xl gap-4 md:grid md:grid-cols-3">
-            {strengths.map((strength, index) => {
-              const Icon = strength.icon;
-              return (
-                <ScrollReveal key={strength.title} delay={index * 0.1} className="h-full">
-                <article
-                  className="flex h-full min-h-[260px] flex-col rounded-2xl border border-white/10 bg-[#101612] p-6"
-                >
-                  <div className="mb-5 flex items-center justify-between">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl text-[var(--accent)]">
-                      <Icon size={21} />
-                    </span>
-                    <span className="text-sm font-semibold tracking-widest text-zinc-600">
-                      0{index + 1}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">
-                    {strength.title}
-                  </h3>
-                  <p className="mt-3 flex-1 text-sm leading-7 text-zinc-400">
-                    {strength.description}
-                  </p>
-                </article>
-                </ScrollReveal>
-              );
-            })}
-          </div>
-          <div className="mx-auto mt-7 flex max-w-5xl flex-wrap justify-center gap-x-6 gap-y-3 text-xs text-zinc-400">
-            {[
-              "Responsive-first",
-              "Maintainable code",
-              "Continuous learning",
-            ].map((item) => (
-              <span key={item} className="inline-flex items-center gap-2">
-                <CheckCircle2 size={14} className="text-[var(--accent)]" />
-                {item}
-              </span>
-            ))}
+          <SectionIntro index="04" eyebrow="How I approach the work" title="Good work starts with good decisions." description="Tools matter, but the way a problem is understood and approached matters just as much." />
+          <div className="grid gap-8 md:grid-cols-3 md:gap-7">
+            {principles.map((item) => { const Icon = item.icon; return <article key={item.number} className="border-t border-accent/35 pt-5"><div className="mb-8 flex items-center justify-between"><span className="font-mono text-xs text-accent">{item.number}</span><Icon size={19} className="text-white/35" strokeWidth={1.5} /></div><h3 className="max-w-xs text-xl font-semibold leading-snug text-white">{item.title}</h3><p className="mt-3 max-w-sm text-sm leading-7 text-white/45">{item.description}</p></article>; })}
           </div>
         </div>
       </section>
 
-      <section className="container mx-auto w-full py-16 sm:py-20">
-        <SectionHeading
-          eyebrow="From the blog"
-          title="Notes, ideas &"
-          accent="insights"
-          description="Some recent articles and thoughts on technology, learning, and building for the web."
-        />
-        {postsLoading ? (
-          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {[0, 1, 2].map((item) => (
-              <div
-                key={item}
-                className="h-[350px] animate-pulse rounded-2xl border border-white/10 bg-white/5"
-              />
-            ))}
-          </div>
-        ) : posts.length ? (
-          <>
-            <MobileAutoCarousel
-              items={posts}
-              delay={5000}
-              renderItem={(post) => <BlogCard post={post} />}
-            />
-            <div className="hidden gap-5 md:grid md:grid-cols-2 xl:grid-cols-3">
-              {posts.map((post, index) => (
-                <ScrollReveal key={post._id || post.slug} delay={index * 0.1} className="h-full">
-                  <BlogCard post={post} />
-                </ScrollReveal>
-              ))}
-            </div>
-          </>
-        ) : (
-          <p className="rounded-2xl border border-white/10 bg-white/5 px-5 py-10 text-center text-sm text-zinc-400">
-            New articles will appear here when they are published.
-          </p>
-        )}
-        <div className="mt-9 flex justify-center">
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            Visit the blog <ArrowRight size={16} />
-          </Link>
-        </div>
+      <section className="container mx-auto w-full py-20 sm:py-28">
+        <SectionIntro index="05" eyebrow="Writing & notes" title="Ideas worth exploring." description="Notes on web technology, development, and things I'm learning along the way." href="/blog" linkLabel="All articles" />
+        {postsLoading ? <div className="space-y-4">{[0, 1, 2].map((item) => <div key={item} className="h-24 animate-pulse border-b border-white/[0.07] bg-white/[0.02]" />)}</div> : posts.length ? <div>{posts.map((post, index) => <ArticleRow key={post._id || post.slug} post={post} index={index} />)}</div> : <p className="border-y border-white/[0.08] py-10 text-sm text-white/40">New articles will appear here when they are published.</p>}
       </section>
     </>
   );
@@ -563,30 +146,15 @@ export default function HomepageSections() {
 
 export function HomepageCTA() {
   return (
-    <ScrollReveal y={18}>
-    <section className="container mx-auto w-full pb-16 sm:pb-20">
-      <div className="relative overflow-hidden rounded-3xl border border-[var(--accent)] bg-[radial-gradient(ellipse_at_top_right,rgba(0,225,135,0.13),transparent_55%),linear-gradient(135deg,#111a14,#0c100e)] px-6 py-10 text-center sm:px-10 sm:py-14">
-        <div className="relative mx-auto max-w-2xl">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-            <Sparkles size={13} /> Have a project in mind?
-          </span>
-          <h2 className="text-3xl font-bold leading-tight text-white sm:text-4xl">
-            Let&apos;s build something
-            <span className="text-[var(--accent)]"> meaningful.</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-zinc-400 sm:text-base">
-            Have an idea, a question, or a project you would like to discuss?
-            I&apos;d be glad to hear about it.
-          </p>
-          <Link
-            href="/contact"
-            className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[#06110b] transition hover:-translate-y-0.5 hover:shadow-[0_10px_35px_rgba(0,225,135,0.2)]"
-          >
-            Get in touch <ArrowUpRight size={17} />
-          </Link>
+    <section className="container mx-auto w-full pb-20 sm:pb-28">
+      <div className="grid gap-8 border-y border-accent/30 py-10 sm:grid-cols-[1fr_auto] sm:items-center sm:py-14">
+        <div className="max-w-2xl">
+          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Have something in mind?</p>
+          <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl">Good ideas deserve thoughtful execution.</h2>
+          <p className="mt-4 text-sm leading-7 text-white/45">I'm always interested in meaningful projects and conversations about web technology.</p>
         </div>
+        <Link href="/contact" className="inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-[#07110b] transition hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]">Start a conversation <ArrowRight size={16} /></Link>
       </div>
     </section>
-    </ScrollReveal>
   );
 }
