@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import MobileNav from "./MobileNav";
 
 const SITE_NAME = "Mohammad Sami Chowdhury";
@@ -106,8 +106,13 @@ const Header = () => {
           ))}
         </nav>
 
-        <Link href="/contact" className="hidden min-h-[46px] items-center gap-2 rounded-full border border-accent/75 px-5 text-sm font-medium text-white transition hover:bg-accent hover:text-[#101010] lg:inline-flex">
-          Get in Touch <ArrowUpRight size={16} className="text-accent group-hover:text-[#101010]" />
+        <Link
+          href="/ai"
+          aria-label="Open SamiAI"
+          className="hidden min-h-[46px] items-center gap-2 rounded-full border border-accent/75 bg-accent/10 px-5 text-sm font-semibold text-white transition duration-200 hover:bg-accent hover:text-[#101010] hover:shadow-[0_0_22px_rgba(120,220,140,0.18)] lg:inline-flex"
+        >
+          <Sparkles size={16} className="text-accent transition-colors group-hover:text-[#101010]" />
+          SamiAI
         </Link>
 
         <div className="flex items-center lg:hidden">
