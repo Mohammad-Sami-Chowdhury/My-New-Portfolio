@@ -32,27 +32,40 @@ const technologyColors = {
 };
 
 function TechnologyBar({ mobile = false }) {
+  if (mobile) {
+    return (
+      <div className="hero-tech-marquee relative z-40 mx-5 mt-9 mb-7 overflow-hidden rounded-2xl border border-white/[.16] bg-[#141414]/90 py-4 backdrop-blur-xl">
+        <div className="hero-tech-track flex w-max items-center">
+          {[0, 1].map((copy) => (
+            <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center gap-6 pr-6">
+              {technologies.map(({ name, Icon }) => (
+                <div key={name} className="flex shrink-0 items-center gap-3 whitespace-nowrap">
+                  <Icon aria-hidden="true" className={technologyColors[name]} size={name === "Tailwind CSS" ? 29 : 24} />
+                  <span className="text-xs font-medium text-white/90">{name}</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <style jsx>{`
+          .hero-tech-track { animation: hero-tech-scroll 26s linear infinite; will-change: transform; }
+          .hero-tech-marquee:hover .hero-tech-track, .hero-tech-marquee:active .hero-tech-track { animation-play-state: paused; }
+          @keyframes hero-tech-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+          @media (prefers-reduced-motion: reduce) { .hero-tech-track { animation: none; } }
+        `}</style>
+      </div>
+    );
+  }
+
   return (
-    <div
-      className={
-        mobile
-          ? "relative z-40 mx-5 mt-9 mb-7 flex items-center gap-6 overflow-x-auto rounded-2xl border border-white/[.16] bg-[#141414]/90 px-5 py-4 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          : "absolute bottom-[26px] left-1/2 z-40 flex w-[min(76%,1170px)] -translate-x-1/2 items-center justify-between gap-5 overflow-x-auto rounded-full border border-white/[.17] bg-[#141414]/80 px-7 py-4 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      }
-    >
+    <div className="absolute bottom-[26px] left-1/2 z-40 flex w-[min(76%,1170px)] -translate-x-1/2 items-center justify-between gap-5 overflow-x-auto rounded-full border border-white/[.17] bg-[#141414]/80 px-7 py-4 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {technologies.map(({ name, Icon }, index) => (
         <div key={name} className="flex shrink-0 items-center gap-5">
           <div className="flex items-center gap-3 whitespace-nowrap">
-            <Icon
-              aria-hidden="true"
-              className={technologyColors[name]}
-              size={name === "Tailwind CSS" ? 29 : 24}
-            />
+            <Icon aria-hidden="true" className={technologyColors[name]} size={name === "Tailwind CSS" ? 29 : 24} />
             <span className="text-xs font-medium text-white/90 sm:text-sm">{name}</span>
           </div>
-          {index < technologies.length - 1 && (
-            <span className="h-8 w-px shrink-0 bg-white/25" />
-          )}
+          {index < technologies.length - 1 && <span className="h-8 w-px shrink-0 bg-white/25" />}
         </div>
       ))}
     </div>
