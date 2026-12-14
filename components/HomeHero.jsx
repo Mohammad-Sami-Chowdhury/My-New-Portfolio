@@ -82,7 +82,7 @@ export default function HomeHero() {
         className="pointer-events-none absolute inset-0 hidden lg:block"
         style={{
           background:
-            "radial-gradient(ellipse 38% 52% at 57% 55%, rgba(163,217,119,.16), transparent 74%), radial-gradient(ellipse 75% 55% at 50% 100%, rgba(163,217,119,.055), transparent 72%)",
+            "radial-gradient(ellipse 48% 64% at 50% 52%, rgba(163,217,119,.23), transparent 72%), radial-gradient(ellipse 78% 58% at 50% 100%, rgba(163,217,119,.07), transparent 72%)",
         }}
       />
       <div
@@ -166,14 +166,14 @@ export default function HomeHero() {
           initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: reduceMotion ? 0 : .9, delay: .08, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute bottom-[70px] left-[56%] z-10 h-[92%] w-[55%] -translate-x-1/2"
+          className="pointer-events-none absolute bottom-[42px] left-1/2 z-10 h-[104%] w-[72%] -translate-x-1/2"
         >
           <Image
             src="/photo.png"
             alt="Mohammad Sami"
             fill
             priority
-            sizes="55vw"
+            sizes="72vw"
             className="object-contain object-bottom"
           />
         </motion.div>
