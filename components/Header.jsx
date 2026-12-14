@@ -85,12 +85,10 @@ const Header = () => {
 
   return (
     <header
-      className={isHome
-        ? "absolute inset-x-0 top-0 z-50 px-[5.5%] pt-6 sm:pt-7"
-        : "sticky top-0 z-50 px-[5.5%] pt-6 sm:pt-7"}
+      className="sticky inset-x-0 top-0 z-50 px-[5.5%] pt-2 sm:pt-3"
       style={{ color: "var(--foreground)" }}
     >
-      <div className="mx-auto flex min-h-[64px] max-w-[1536px] items-center justify-between gap-4 sm:min-h-[76px]">
+      <div className="mx-auto flex min-h-[48px] max-w-[1536px] items-center justify-between gap-4 sm:min-h-[56px]">
         <Link href="/" onClick={handleLogoTap} className="group flex shrink-0 items-center gap-2" aria-label="Sami Dev home">
           <span className="whitespace-nowrap text-2xl font-semibold tracking-tight text-white sm:text-3xl">
             Sami Dev<span className="text-accent transition-opacity group-hover:opacity-70">.</span>
