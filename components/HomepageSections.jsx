@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Braces, Code2, Database, Layers3, Workflow } from "lucide-react";
-import { SiJavascript, SiReact, SiNextdotjs, SiTailwindcss, SiNodedotjs, SiExpress, SiMongodb, SiGit, SiGithub, SiCloudinary, SiPostman } from "react-icons/si";
+import { SiJavascript, SiReact, SiNextdotjs, SiTailwindcss, SiNodedotjs, SiExpress, SiMongodb, SiGit, SiGithub, SiCloudinary, SiPostman, SiTypescript, SiFramer, SiVercel } from "react-icons/si";
 
 const services = [
   { title: "Frontend development", description: "Interfaces that feel clear and considered, work across screen sizes, and make the important things easy to use.", tools: "React · Next.js · Tailwind CSS" },
@@ -14,9 +14,11 @@ const services = [
 
 const technologies = [
   { name: "JavaScript", group: "Language", icon: SiJavascript },
+  { name: "TypeScript", group: "Language", icon: SiTypescript },
   { name: "React", group: "Frontend", icon: SiReact },
   { name: "Next.js", group: "Frontend", icon: SiNextdotjs },
   { name: "Tailwind CSS", group: "Styling", icon: SiTailwindcss },
+  { name: "Framer Motion", group: "Animation", icon: SiFramer },
   { name: "Node.js", group: "Backend", icon: SiNodedotjs },
   { name: "Express.js", group: "Backend", icon: SiExpress },
   { name: "MongoDB", group: "Database", icon: SiMongodb },
@@ -25,7 +27,26 @@ const technologies = [
   { name: "GitHub", group: "Workflow", icon: SiGithub },
   { name: "Cloudinary", group: "Media", icon: SiCloudinary },
   { name: "Postman", group: "API testing", icon: SiPostman },
+  { name: "Vercel", group: "Deployment", icon: SiVercel },
 ];
+
+const technologyColors = {
+  JavaScript: "text-[#F7DF1E]",
+  TypeScript: "text-[#3178C6]",
+  React: "text-[#61DAFB]",
+  "Next.js": "text-white",
+  "Tailwind CSS": "text-[#06B6D4]",
+  "Framer Motion": "text-[#BB4B96]",
+  "Node.js": "text-[#5FA04E]",
+  "Express.js": "text-white",
+  MongoDB: "text-[#47A248]",
+  Mongoose: "text-[#880000]",
+  Git: "text-[#F05032]",
+  GitHub: "text-white",
+  Cloudinary: "text-[#3448C5]",
+  Postman: "text-[#FF6C37]",
+  Vercel: "text-white",
+};
 
 const principles = [
   { number: "01", title: "Understand before building", description: "Start with the problem, the people using the product, and the outcome that actually matters.", icon: Workflow },
@@ -117,7 +138,7 @@ export default function HomepageSections() {
         <div className="container mx-auto">
           <SectionIntro index="02" eyebrow="Tools & technologies" title="A toolkit I keep growing." description="The technologies I use most often, grouped by the role they play in a project." />
           <div className="grid grid-cols-2 gap-x-5 sm:grid-cols-3 lg:grid-cols-4">
-            {technologies.map((technology) => { const Icon = technology.icon; return <div key={technology.name} className="flex min-w-0 items-center gap-3 border-b border-white/[0.07] py-5"><Icon className="h-5 w-5 shrink-0 text-white/55" /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white/85">{technology.name}</p><p className="mt-1 text-[10px] text-white/30">{technology.group}</p></div></div>; })}
+            {technologies.map((technology) => { const Icon = technology.icon; return <div key={technology.name} className="flex min-w-0 items-center gap-3 border-b border-white/[0.07] py-5"><Icon aria-hidden="true" className={"h-5 w-5 shrink-0 " + technologyColors[technology.name]} /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white/85">{technology.name}</p><p className="mt-1 text-[10px] text-white/30">{technology.group}</p></div></div>; })}
           </div>
         </div>
       </section>
