@@ -141,14 +141,14 @@ const skillGroups = [
     description: "Building responsive and interactive user interfaces.",
     icon: Code2,
     skills: [
-      { icon: <FaHtml5 />, name: "HTML5" },
-      { icon: <FaCss3 />, name: "CSS3" },
-      { icon: <SiJavascript />, name: "JavaScript" },
-      { icon: <SiTypescript />, name: "TypeScript" },
-      { icon: <FaReact />, name: "React.js" },
-      { icon: <SiNextdotjs />, name: "Next.js" },
-      { icon: <SiTailwindcss />, name: "Tailwind CSS" },
-      { icon: <FaBootstrap />, name: "Bootstrap" },
+      { icon: <FaHtml5 />, name: "HTML5", color: "#E34F26" },
+      { icon: <FaCss3 />, name: "CSS3", color: "#1572B6" },
+      { icon: <SiJavascript />, name: "JavaScript", color: "#F7DF1E" },
+      { icon: <SiTypescript />, name: "TypeScript", color: "#3178C6" },
+      { icon: <FaReact />, name: "React.js", color: "#61DAFB" },
+      { icon: <SiNextdotjs />, name: "Next.js", color: "#FFFFFF" },
+      { icon: <SiTailwindcss />, name: "Tailwind CSS", color: "#06B6D4" },
+      { icon: <FaBootstrap />, name: "Bootstrap", color: "#7952B3" },
     ],
   },
   {
@@ -156,12 +156,12 @@ const skillGroups = [
     description: "Developing server-side applications and data systems.",
     icon: Terminal,
     skills: [
-      { icon: <FaNode />, name: "Node.js" },
-      { icon: <SiExpress />, name: "Express.js" },
-      { icon: <SiMongodb />, name: "MongoDB" },
-      { icon: <SiSocketdotio />, name: "Socket.io" },
-      { icon: <SiGraphql />, name: "GraphQL" },
-      { icon: <SiFirebase />, name: "Firebase" },
+      { icon: <FaNode />, name: "Node.js", color: "#5FA04E" },
+      { icon: <SiExpress />, name: "Express.js", color: "#FFFFFF" },
+      { icon: <SiMongodb />, name: "MongoDB", color: "#47A248" },
+      { icon: <SiSocketdotio />, name: "Socket.io", color: "#FFFFFF" },
+      { icon: <SiGraphql />, name: "GraphQL", color: "#E10098" },
+      { icon: <SiFirebase />, name: "Firebase", color: "#FFCA28" },
     ],
   },
   {
@@ -169,9 +169,9 @@ const skillGroups = [
     description: "Supporting collaboration, prototyping and delivery.",
     icon: Layers3,
     skills: [
-      { icon: <FaGit />, name: "Git" },
-      { icon: <FaFigma />, name: "Figma" },
-      { icon: <SiPostman />, name: "Postman" },
+      { icon: <FaGit />, name: "Git", color: "#F05032" },
+      { icon: <FaFigma />, name: "Figma", color: "#F24E1E" },
+      { icon: <SiPostman />, name: "Postman", color: "#FF6C37" },
     ],
   },
 ];
@@ -217,7 +217,7 @@ function TimelineCards({ items, type }) {
           transition={{ duration: 0.45, delay: index * 0.08 }}
           className="group relative overflow-hidden border-b border-white/[0.06] bg-transparent py-6 text-left transition-colors duration-300 hover:border-accent/30 sm:py-7"
         >
-          <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-accent/[0.06] blur-3xl transition-opacity group-hover:bg-accent/[0.12]" />
+          <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-accent/[0.035]" />
           <div className="relative flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-3 py-1.5 text-[11px] font-semibold text-accent">
               <CalendarDays size={13} />
@@ -290,7 +290,7 @@ const Resume = () => {
         >
           <div className="absolute -right-12 -top-24 h-72 w-72 rounded-full border border-accent/[0.08]" />
           <div className="absolute -right-2 -top-14 h-52 w-52 rounded-full border border-accent/[0.08]" />
-          <div className="absolute bottom-0 right-0 h-48 w-48 bg-accent/[0.07] blur-[90px]" />
+          <div className="absolute bottom-0 right-0 h-32 w-32 rounded-full bg-accent/[0.035]" />
           <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-accent">
@@ -498,7 +498,7 @@ const Resume = () => {
                             <TooltipProvider delayDuration={150}>
                               <Tooltip>
                                 <TooltipTrigger className="group flex min-h-[92px] w-full flex-col items-center justify-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.025] p-3 transition-all duration-300 hover:-translate-y-1 hover:border-accent/30 hover:bg-accent/[0.06] hover:shadow-[0_12px_28px_rgba(0,0,0,0.18)]">
-                                  <span className="text-3xl text-white/65 transition-colors duration-300 group-hover:text-accent">
+                                  <span className="text-3xl transition-transform duration-300 group-hover:scale-110" style={{ color: skill.color }}>
                                     {skill.icon}
                                   </span>
                                   <span className="text-[11px] font-medium text-white/65 transition-colors group-hover:text-white">
