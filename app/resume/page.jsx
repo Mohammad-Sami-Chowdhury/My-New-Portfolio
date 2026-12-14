@@ -207,7 +207,7 @@ function SectionHeading({ eyebrow, title, description }) {
 
 function TimelineCards({ items, type }) {
   return (
-    <div className="relative divide-y divide-white/[0.09]">
+    <div className="relative divide-y divide-white/[0.09] before:absolute before:bottom-6 before:left-[5px] before:top-6 before:w-px before:bg-accent/15">
       {items.map((item, index) => (
         <motion.article
           key={index}
@@ -215,9 +215,9 @@ function TimelineCards({ items, type }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, delay: index * 0.08 }}
-          className="group relative overflow-hidden border-b border-white/[0.06] bg-transparent py-6 text-left transition-colors duration-300 hover:border-accent/30 sm:py-7"
+          className="group relative overflow-hidden border-b border-white/[0.06] bg-transparent py-6 pl-6 text-left transition-colors duration-300 hover:border-accent/30 sm:py-7"
         >
-          <div className="absolute right-0 top-0 h-24 w-24 rounded-full bg-accent/[0.035]" />
+          <span aria-hidden="true" className="absolute left-0 top-8 h-2.5 w-2.5 rounded-full border border-accent/40 bg-[#101010]" />
           <div className="relative flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-3 py-1.5 text-[11px] font-semibold text-accent">
               <CalendarDays size={13} />
