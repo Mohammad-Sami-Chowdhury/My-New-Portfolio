@@ -145,8 +145,8 @@ export default function HomeHero() {
       />
 
       {/* Mobile/tablet */}
-      <div className="relative z-20 mx-auto flex min-h-[850px] max-w-[720px] flex-col pb-2 pt-[88px] lg:hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[129px] z-0 overflow-hidden text-center">
+      <div className="relative z-20 mx-auto flex min-h-[850px] max-w-[720px] flex-col pb-2 pt-6 lg:hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[92px] z-0 overflow-hidden text-center">
           <span className="block whitespace-nowrap text-[15vw] font-black uppercase leading-none tracking-[-.085em] text-[#d7d9d2]/[.22]">
             MOHAMMAD SAMI
           </span>
