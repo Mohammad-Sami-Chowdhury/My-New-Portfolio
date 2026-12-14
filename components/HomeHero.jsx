@@ -22,6 +22,15 @@ const technologies = [
   { name: "TypeScript", Icon: SiTypescript },
 ];
 
+const technologyColors = {
+  React: "text-[#61DAFB]",
+  "Next.js": "text-white",
+  "Node.js": "text-[#5FA04E]",
+  MongoDB: "text-[#47A248]",
+  "Tailwind CSS": "text-[#06B6D4]",
+  TypeScript: "text-[#3178C6]",
+};
+
 function TechnologyBar({ mobile = false }) {
   return (
     <div
@@ -36,7 +45,7 @@ function TechnologyBar({ mobile = false }) {
           <div className="flex items-center gap-3 whitespace-nowrap">
             <Icon
               aria-hidden="true"
-              className={name === "Next.js" ? "text-white" : "text-[#A3D977]"}
+              className={technologyColors[name]}
               size={name === "Tailwind CSS" ? 29 : 24}
             />
             <span className="text-xs font-medium text-white/90 sm:text-sm">{name}</span>
