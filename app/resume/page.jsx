@@ -290,7 +290,6 @@ const Resume = () => {
         >
           <div className="absolute -right-12 -top-24 h-72 w-72 rounded-full border border-accent/[0.08]" />
           <div className="absolute -right-2 -top-14 h-52 w-52 rounded-full border border-accent/[0.08]" />
-          <div className="absolute bottom-0 right-0 h-32 w-32 rounded-full bg-accent/[0.035]" />
           <div className="relative z-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
               <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.08] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-accent">
