@@ -77,14 +77,13 @@ export default function HomeHero() {
 
   return (
     <section className="home-hero relative isolate min-h-[850px] overflow-hidden bg-[#101010] text-white lg:min-h-[864px]">
+      {/* Double Outline Circle */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden lg:block"
-        style={{
-          background:
-            "radial-gradient(ellipse 48% 64% at 50% 52%, rgba(163,217,119,.23), transparent 72%), radial-gradient(ellipse 78% 58% at 50% 100%, rgba(163,217,119,.07), transparent 72%)",
-        }}
-      />
+        className="pointer-events-none absolute right-[-110px] top-[470px] z-[1] hidden h-[520px] w-[520px] rounded-full border border-[#A3D977]/30 lg:block"
+      >
+        <div className="absolute inset-[70px] rounded-full border border-[#A3D977]/20" />
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[.10]"
@@ -161,12 +160,20 @@ export default function HomeHero() {
             MOHAMMAD SAMI
           </motion.span>
         </div>
-
+        {/* Glow behind portrait */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-[18%] z-[1] hidden h-[750px] w-[750px] -translate-x-1/2 rounded-full blur-[140px] lg:block"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(163,217,119,0.55) 0%, rgba(163,217,119,0.30) 35%, rgba(163,217,119,0.12) 60%, transparent 75%)",
+          }}
+        />
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: reduceMotion ? 0 : .9, delay: .08, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute bottom-[42px] left-1/2 z-10 h-[104%] w-[72%] -translate-x-1/2"
+          className="pointer-events-none absolute bottom-0 z-10 h-[90%] w-full -translate-x-1/2"
         >
           <Image
             src="/photo.png"
