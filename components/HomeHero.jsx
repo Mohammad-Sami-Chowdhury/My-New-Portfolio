@@ -58,7 +58,7 @@ function SocialLinks({ mobile = false }) {
       aria-label="Social links"
       className={
         mobile
-          ? "mt-6 flex items-center gap-3"
+          ? "mt-6 flex w-full items-center justify-center gap-3"
           : "absolute right-[3.5%] top-[54%] z-30 hidden -translate-y-1/2 flex-col gap-2 rounded-full border border-[#A3D977]/25 bg-[#141414]/75 p-2 shadow-[0_0_28px_rgba(163,217,119,.08)] backdrop-blur-xl lg:flex"
       }
     >
