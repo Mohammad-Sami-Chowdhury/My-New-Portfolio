@@ -279,7 +279,7 @@ const Resume = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.45 }}
-      className="relative min-h-screen overflow-hidden pb-16 pt-8 sm:pt-12"
+      className="relative min-h-screen overflow-hidden pb-16 pt-4 sm:pt-12"
     >
       <div className="container relative mx-auto">
         <motion.section
