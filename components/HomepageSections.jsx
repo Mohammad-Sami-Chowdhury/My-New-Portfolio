@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Braces, Code2, Database, Layers3, Workflow } from "lucide-react";
-import { SiJavascript, SiReact, SiNextdotjs, SiTailwindcss, SiNodedotjs, SiExpress, SiMongodb, SiGit, SiGithub, SiCloudinary, SiPostman, SiTypescript, SiFramer, SiVercel } from "react-icons/si";
+import { SiJavascript, SiReact, SiNextdotjs, SiTailwindcss, SiNodedotjs, SiExpress, SiMongodb, SiGit, SiGithub, SiCloudinary, SiPostman, SiTypescript, SiFramer, SiVercel, SiRender } from "react-icons/si";
 
 const services = [
   { title: "Frontend development", description: "Interfaces that feel clear and considered, work across screen sizes, and make the important things easy to use.", tools: "React · Next.js · Tailwind CSS" },
@@ -28,6 +28,7 @@ const technologies = [
   { name: "Cloudinary", group: "Media", icon: SiCloudinary },
   { name: "Postman", group: "API testing", icon: SiPostman },
   { name: "Vercel", group: "Deployment", icon: SiVercel },
+  { name: "Render", group: "Deployment", icon: SiRender },
 ];
 
 const technologyColors = {
@@ -46,6 +47,7 @@ const technologyColors = {
   Cloudinary: "text-[#3448C5]",
   Postman: "text-[#FF6C37]",
   Vercel: "text-white",
+  Render: "text-[#46E3B7]",
 };
 
 const principles = [
