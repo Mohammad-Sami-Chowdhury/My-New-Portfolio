@@ -74,15 +74,14 @@ function TechnologyBar({ mobile = false }) {
 
 export default function HomeHero() {
   const reduceMotion = useReducedMotion();
-
   return (
     <section className="home-hero relative isolate min-h-[850px] overflow-hidden bg-[#101010] text-white lg:min-h-[864px]">
       {/* Double Outline Circle */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-110px] top-[470px] z-[1] hidden h-[520px] w-[520px] rounded-full border border-[#A3D977]/30 lg:block"
+        className="pointer-events-none absolute right-[-250px] top-[470px] z-[1] hidden h-[1000px] w-[1000px] rounded-full border border-[#A3D977]/30 lg:block"
       >
-        <div className="absolute inset-[70px] rounded-full border border-[#A3D977]/20" />
+        <div className="absolute inset-[120px] rounded-full border border-[#A3D977]/20" />
       </div>
       <div
         aria-hidden="true"
@@ -91,7 +90,6 @@ export default function HomeHero() {
           backgroundImage: "url('data:image/svg+xml,%3Csvg viewBox=%270 0 180 180%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27 opacity=%27.16%27/%3E%3C/svg%3E')",
         }}
       />
-
       {/* Mobile/tablet: intentional vertical composition, never absolutely stack the copy over the portrait. */}
       <div className="relative z-20 mx-auto flex min-h-[850px] max-w-[720px] flex-col pb-2 pt-[104px] lg:hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[145px] z-0 overflow-hidden text-center">
@@ -99,7 +97,6 @@ export default function HomeHero() {
             MOHAMMAD SAMI
           </span>
         </div>
-
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -119,7 +116,6 @@ export default function HomeHero() {
             }}
           />
         </motion.div>
-
         <div className="relative z-20 mx-6 mt-3 sm:mx-9">
           <span className="mb-4 block h-[3px] w-12 bg-[#A3D977]" />
           <h1 className="text-[clamp(2.35rem,9vw,3.6rem)] font-bold leading-[1.02] tracking-[-.055em] text-white">
@@ -144,10 +140,8 @@ export default function HomeHero() {
             </a>
           </div>
         </div>
-
         <TechnologyBar mobile />
       </div>
-
       {/* Desktop: preserve the wide editorial reference composition. */}
       <div className="hidden lg:block">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[190px] z-0 overflow-hidden text-center">
@@ -169,6 +163,27 @@ export default function HomeHero() {
               "radial-gradient(circle, rgba(163,217,119,0.55) 0%, rgba(163,217,119,0.30) 35%, rgba(163,217,119,0.12) 60%, transparent 75%)",
           }}
         />
+        {/* Floating Contact Button */}
+        <motion.div
+          className="absolute right-[20%] top-[65%] z-30 hidden lg:block"
+          animate={reduceMotion ? {} : { y: [0, -10, 0] }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <Link
+            href="/contact"
+            className="group flex items-center gap-3 rounded-xl border border-[#A3D977] bg-[#A3D977] px-7 py-4 text-[#101010] shadow-[0_0_20px_rgba(163,217,119,0.35),0_0_45px_rgba(163,217,119,0.20)] transition-all duration-300 hover:bg-[#101010] hover:text-[#A3D977] hover:shadow-[0_0_20px_rgba(163,217,119,0.65),0_0_55px_rgba(163,217,119,0.45),0_0_90px_rgba(163,217,119,0.25)]"
+          >
+            <span className="text-sm font-semibold">Let's Talk</span>
+            <ArrowUpRight
+              size={19}
+              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+            />
+          </Link>
+        </motion.div>
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -184,9 +199,6 @@ export default function HomeHero() {
             className="object-contain object-bottom"
           />
         </motion.div>
-
-        <div aria-hidden="true" className="pointer-events-none absolute right-[-110px] top-[470px] z-[1] h-[520px] w-[520px] rounded-full border border-[#A3D977]/20" />
-
         <div className="relative z-20 mx-auto min-h-[864px] max-w-[1536px]">
           <div className="absolute left-[5.5%] top-[420px] z-30 w-[min(460px,43%)]">
             <span className="mb-4 block h-[3px] w-[68px] bg-[#A3D977]" />
@@ -212,7 +224,6 @@ export default function HomeHero() {
               </a>
             </div>
           </div>
-
           <TechnologyBar />
         </div>
       </div>
