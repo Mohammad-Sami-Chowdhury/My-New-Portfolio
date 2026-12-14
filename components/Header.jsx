@@ -85,7 +85,7 @@ const Header = () => {
 
   return (
     <header
-      className="sticky inset-x-0 top-0 z-50 px-[5.5%] pt-2 sm:pt-3"
+      className="sticky inset-x-0 top-0 z-50 bg-black/25 px-[5.5%] pt-2 backdrop-blur-[8px] sm:pt-3 lg:bg-transparent lg:backdrop-blur-0"
       style={{ color: "var(--foreground)" }}
     >
       <div className="mx-auto flex min-h-[48px] max-w-[1536px] items-center justify-between gap-4 sm:min-h-[56px]">
