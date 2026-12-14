@@ -27,7 +27,7 @@ export default function Stats() {
   const metrics = [
     { value: githubStats?.repositories, label: "GitHub repositories", note: "Public and private", dynamic: true },
     { value: githubStats?.commits, label: "Commit contributions", note: "Recorded by GitHub", dynamic: true },
-    { value: 12, label: "Technologies", note: "In my current toolkit" },
+    { value: 16, label: "Technologies", note: "In my current toolkit" },
     { value: "MERN", label: "Development stack", note: "MongoDB · Express · React · Node", text: true },
   ];
 
