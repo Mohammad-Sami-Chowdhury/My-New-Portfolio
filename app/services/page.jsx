@@ -85,7 +85,7 @@ function ServiceCard({ service }) {
 
 export default function Services() {
   return (
-    <section className="relative overflow-hidden py-12 sm:py-16 lg:py-20">
+    <section className="relative overflow-hidden py-5 sm:py-16 lg:py-20">
       <div className="container relative mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
