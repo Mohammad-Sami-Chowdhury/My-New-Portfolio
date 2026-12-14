@@ -91,8 +91,8 @@ export default function HomeHero() {
         }}
       />
       {/* Mobile/tablet: intentional vertical composition, never absolutely stack the copy over the portrait. */}
-      <div className="relative z-20 mx-auto flex min-h-[850px] max-w-[720px] flex-col pb-2 pt-[104px] lg:hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[145px] z-0 overflow-hidden text-center">
+      <div className="relative z-20 mx-auto flex min-h-[850px] max-w-[720px] flex-col pb-2 pt-[88px] lg:hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[129px] z-0 overflow-hidden text-center">
           <span className="block whitespace-nowrap text-[15vw] font-black uppercase leading-none tracking-[-.085em] text-[#d7d9d2]/[.22]">
             MOHAMMAD SAMI
           </span>
@@ -101,7 +101,7 @@ export default function HomeHero() {
           initial={reduceMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : .75, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 mx-auto mt-2 h-[370px] w-full max-w-[520px] sm:h-[440px]"
+          className="relative z-10 mx-auto mt-0 h-[370px] w-full max-w-[520px] sm:h-[440px]"
         >
           <Image
             src="/photo.png"
