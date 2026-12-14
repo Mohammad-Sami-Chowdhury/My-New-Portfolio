@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function AIPage() {
   return (
-    <main className="container mx-auto max-w-5xl px-4 py-10">
+    <main className="container mx-auto max-w-5xl px-4 py-5 sm:py-10">
       <SamiAI />
     </main>
   );
