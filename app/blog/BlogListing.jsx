@@ -124,7 +124,7 @@ export default function BlogListing({ initialData }) {
   const hasFilters = Boolean(initialSearch || initialCategory);
 
   return (
-    <main className="min-h-screen overflow-hidden px-4 pb-20 pt-20 text-white sm:px-6 sm:pt-24 lg:px-8">
+    <main className="min-h-screen overflow-hidden px-4 pb-20 pt-5 text-white sm:px-6 sm:pt-24 lg:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Hero Section */}
         <section className="relative mb-12 border-b border-white/[0.10] px-1 pb-10 pt-4 text-left sm:mb-14 sm:pb-14">
