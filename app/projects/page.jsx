@@ -255,7 +255,7 @@ export default function ProjectsPage() {
     : filteredProjects;
 
   return (
-    <main className="min-h-screen overflow-x-clip pb-20 pt-16 text-white sm:pt-20">
+    <main className="min-h-screen overflow-x-clip pb-20 pt-5 text-white sm:pt-20">
       <div className="container mx-auto">
         <section className="relative overflow-hidden border-b border-white/[0.10] bg-transparent px-1 pb-10 pt-3 sm:pb-14">
           <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
