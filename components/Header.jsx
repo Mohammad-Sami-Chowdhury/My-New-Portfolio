@@ -30,7 +30,7 @@ const HOME_LINKS = [
   { name: "Services", path: "/services" },
   { name: "Projects", path: "/projects" },
   { name: "Blog", path: "/blog" },
-  { name: "Resume", path: "/resume" },
+  { name: "About", path: "/resume" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -100,7 +100,7 @@ const Header = () => {
         <nav aria-label="Main navigation" className="hidden items-center gap-9 lg:flex">
           {HOME_LINKS.map(({ name, path }) => (
             <Link key={path} href={path} className="group relative py-2 text-[15px] font-medium text-white/75 transition hover:text-white">
-              {path === pathname && <span className="absolute -left-5 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent" />}
+              {(path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(`${path}/`)) && <span className="absolute -left-5 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-accent" />}
               {name}
             </Link>
           ))}
