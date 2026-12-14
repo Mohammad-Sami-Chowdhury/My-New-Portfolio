@@ -259,7 +259,6 @@ export default function ProjectsPage() {
       <div className="container mx-auto">
         <section className="relative overflow-hidden border-b border-white/[0.10] bg-transparent px-1 pb-10 pt-3 sm:pb-14">
           <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-accent/[0.08] blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-emerald-500/[0.05] blur-3xl" />
           <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="max-w-3xl">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/[0.07] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
