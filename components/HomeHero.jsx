@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
-import { FaReact } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaTwitter, FaReact } from "react-icons/fa";
 import {
   SiNextdotjs,
   SiNodedotjs,
@@ -12,6 +12,27 @@ import {
   SiTailwindcss,
   SiTypescript,
 } from "react-icons/si";
+
+const socialLinks = [
+  {
+    label: "GitHub",
+    href: "https://github.com/Mohammad-Sami-Chowdhury",
+    Icon: FaGithub,
+    className: "text-white",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/chowdhury-sami/",
+    Icon: FaLinkedinIn,
+    className: "text-[#0A66C2]",
+  },
+  {
+    label: "X",
+    href: "https://x.com/Chowdhury_Sami_/",
+    Icon: FaTwitter,
+    className: "text-white",
+  },
+];
 
 const technologies = [
   { name: "React", Icon: FaReact },
@@ -30,6 +51,37 @@ const technologyColors = {
   "Tailwind CSS": "text-[#06B6D4]",
   TypeScript: "text-[#3178C6]",
 };
+
+function SocialLinks({ mobile = false }) {
+  return (
+    <div
+      aria-label="Social links"
+      className={
+        mobile
+          ? "mt-6 flex items-center gap-3"
+          : "absolute right-[3.5%] top-[54%] z-30 hidden -translate-y-1/2 flex-col gap-2 rounded-full border border-[#A3D977]/25 bg-[#141414]/75 p-2 shadow-[0_0_28px_rgba(163,217,119,.08)] backdrop-blur-xl lg:flex"
+      }
+    >
+      {socialLinks.map(({ label, href, Icon, className }) => (
+        <a
+          key={label}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          title={label}
+          className={
+            mobile
+              ? "flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[.045] transition hover:-translate-y-0.5 hover:border-[#A3D977]/50"
+              : "flex h-10 w-10 items-center justify-center rounded-full text-xl transition hover:bg-white/[.08] hover:scale-105"
+          }
+        >
+          <Icon className={className} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  );
+}
 
 function TechnologyBar({ mobile = false }) {
   if (mobile) {
@@ -74,6 +126,7 @@ function TechnologyBar({ mobile = false }) {
 
 export default function HomeHero() {
   const reduceMotion = useReducedMotion();
+
   return (
     <section className="home-hero relative isolate min-h-[850px] overflow-hidden bg-[#101010] text-white lg:min-h-[864px]">
       {/* Double Outline Circle */}
@@ -90,7 +143,8 @@ export default function HomeHero() {
           backgroundImage: "url('data:image/svg+xml,%3Csvg viewBox=%270 0 180 180%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27 opacity=%27.16%27/%3E%3C/svg%3E')",
         }}
       />
-      {/* Mobile/tablet: intentional vertical composition, never absolutely stack the copy over the portrait. */}
+
+      {/* Mobile/tablet */}
       <div className="relative z-20 mx-auto flex min-h-[850px] max-w-[720px] flex-col pb-2 pt-[88px] lg:hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[129px] z-0 overflow-hidden text-center">
           <span className="block whitespace-nowrap text-[15vw] font-black uppercase leading-none tracking-[-.085em] text-[#d7d9d2]/[.22]">
@@ -103,13 +157,20 @@ export default function HomeHero() {
           transition={{ duration: reduceMotion ? 0 : .75, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 mx-auto mt-0 h-[370px] w-full max-w-[520px] sm:h-[440px]"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-[18%] z-0 h-[270px] w-[270px] -translate-x-1/2 rounded-full blur-[70px] sm:h-[340px] sm:w-[340px] sm:blur-[85px]"
+            style={{
+              background: "radial-gradient(circle, rgba(163,217,119,.48) 0%, rgba(163,217,119,.24) 42%, rgba(163,217,119,.08) 68%, transparent 78%)",
+            }}
+          />
           <Image
             src="/photo.png"
             alt="Mohammad Sami"
             fill
             priority
             sizes="(max-width: 640px) 100vw, 520px"
-            className="object-contain object-bottom"
+            className="z-10 object-contain object-bottom"
             style={{
               WebkitMaskImage: "linear-gradient(to bottom, #000 64%, rgba(0,0,0,.9) 76%, rgba(0,0,0,.48) 89%, transparent 100%)",
               maskImage: "linear-gradient(to bottom, #000 64%, rgba(0,0,0,.9) 76%, rgba(0,0,0,.48) 89%, transparent 100%)",
@@ -124,25 +185,27 @@ export default function HomeHero() {
           <p className="mt-4 max-w-[470px] text-[15px] leading-[1.65] text-white/60 sm:text-base">
             I build thoughtful digital experiences through modern web technologies.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-7 grid grid-cols-2 items-center gap-2 sm:gap-3">
             <Link
               href="/projects"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-[#A3D977] px-5 text-sm font-semibold text-[#101010] shadow-[0_8px_28px_rgba(163,217,119,.15)] transition hover:brightness-105"
+              className="inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-[#A3D977] px-3 text-[12px] font-semibold text-[#101010] shadow-[0_8px_28px_rgba(163,217,119,.15)] transition hover:brightness-105 sm:gap-2 sm:px-5 sm:text-sm"
             >
-              Explore my work <ArrowUpRight size={17} />
+              Explore my work <ArrowUpRight size={16} />
             </Link>
             <a
               href="/resume.pdf"
               download="Mohammad-Sami-CV.pdf"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/35 px-5 text-sm font-medium text-white/90 transition hover:border-[#A3D977] hover:text-[#A3D977]"
+              className="inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-white/35 px-3 text-[12px] font-medium text-white/90 transition hover:border-[#A3D977] hover:text-[#A3D977] sm:gap-2 sm:px-5 sm:text-sm"
             >
-              Download CV <ArrowDownToLine size={16} />
+              Download CV <ArrowDownToLine size={15} />
             </a>
           </div>
+          <SocialLinks mobile />
         </div>
         <TechnologyBar mobile />
       </div>
-      {/* Desktop: preserve the wide editorial reference composition. */}
+
+      {/* Desktop */}
       <div className="hidden lg:block">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[190px] z-0 overflow-hidden text-center">
           <motion.span
@@ -159,31 +222,10 @@ export default function HomeHero() {
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-[18%] z-[1] hidden h-[750px] w-[750px] -translate-x-1/2 rounded-full blur-[140px] lg:block"
           style={{
-            background:
-              "radial-gradient(circle, rgba(163,217,119,0.55) 0%, rgba(163,217,119,0.30) 35%, rgba(163,217,119,0.12) 60%, transparent 75%)",
+            background: "radial-gradient(circle, rgba(163,217,119,0.55) 0%, rgba(163,217,119,0.30) 35%, rgba(163,217,119,0.12) 60%, transparent 75%)",
           }}
         />
-        {/* Floating Contact Button */}
-        <motion.div
-          className="absolute right-[20%] top-[65%] z-30 hidden lg:block"
-          animate={reduceMotion ? {} : { y: [0, -10, 0] }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <Link
-            href="/contact"
-            className="group flex items-center gap-3 rounded-xl border border-[#A3D977] bg-[#A3D977] px-7 py-4 text-[#101010] shadow-[0_0_20px_rgba(163,217,119,0.35),0_0_45px_rgba(163,217,119,0.20)] transition-all duration-300 hover:bg-[#101010] hover:text-[#A3D977] hover:shadow-[0_0_20px_rgba(163,217,119,0.65),0_0_55px_rgba(163,217,119,0.45),0_0_90px_rgba(163,217,119,0.25)]"
-          >
-            <span className="text-sm font-semibold">Let's Talk</span>
-            <ArrowUpRight
-              size={19}
-              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-            />
-          </Link>
-        </motion.div>
+        <SocialLinks />
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
