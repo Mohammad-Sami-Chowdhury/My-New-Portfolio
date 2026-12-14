@@ -166,14 +166,14 @@ export default function HomeHero() {
           initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: reduceMotion ? 0 : .9, delay: .08, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none absolute bottom-[70px] left-1/2 z-10 h-[84%] w-[47%] -translate-x-1/2"
+          className="pointer-events-none absolute bottom-[70px] left-[56%] z-10 h-[92%] w-[55%] -translate-x-1/2"
         >
           <Image
             src="/photo.png"
             alt="Mohammad Sami"
             fill
             priority
-            sizes="47vw"
+            sizes="55vw"
             className="object-contain object-bottom"
           />
         </motion.div>
@@ -181,12 +181,12 @@ export default function HomeHero() {
         <div aria-hidden="true" className="pointer-events-none absolute right-[-110px] top-[470px] z-[1] h-[520px] w-[520px] rounded-full border border-[#A3D977]/20" />
 
         <div className="relative z-20 mx-auto min-h-[864px] max-w-[1536px]">
-          <div className="absolute left-[5.5%] top-[420px] z-30 w-[min(390px,34%)]">
+          <div className="absolute left-[5.5%] top-[420px] z-30 w-[min(460px,43%)]">
             <span className="mb-4 block h-[3px] w-[68px] bg-[#A3D977]" />
-            <h1 className="text-[clamp(2.35rem,4.1vw,3.55rem)] font-bold leading-[1.06] tracking-[-.055em] text-white">
+            <h1 className="whitespace-nowrap text-[clamp(2.35rem,4.1vw,3.2rem)] font-bold leading-[1.06] tracking-[-.055em] text-white">
               Web <span className="text-[#A3D977]">developer.</span>
             </h1>
-            <p className="mt-5 max-w-[390px] text-[clamp(.95rem,1.5vw,1.2rem)] leading-[1.55] text-white/55">
+            <p className="mt-5 max-w-[430px] text-[clamp(.95rem,1.5vw,1.2rem)] leading-[1.55] text-white/55">
               I build thoughtful digital experiences through modern web technologies.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4 pb-8">
@@ -204,15 +204,6 @@ export default function HomeHero() {
                 Download CV <ArrowDownToLine size={16} />
               </a>
             </div>
-          </div>
-
-          <div className="absolute right-[5.3%] top-[590px] z-30">
-            <Link
-              href="/projects"
-              className="inline-flex min-h-[61px] min-w-[218px] items-center justify-center gap-3 rounded-[18px] bg-[#A3D977] px-7 text-sm font-semibold text-[#101010] shadow-[0_10px_42px_rgba(163,217,119,.23)] transition duration-200 hover:-translate-y-1 hover:brightness-105"
-            >
-              Explore my work <ArrowUpRight size={20} />
-            </Link>
           </div>
 
           <TechnologyBar />
