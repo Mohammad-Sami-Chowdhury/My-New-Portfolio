@@ -76,7 +76,7 @@ function SectionIntro({ index, eyebrow, title, description, href, linkLabel }) {
 function ProjectFeature({ project, index }) {
   const reduceMotion = useReducedMotion();
   return (
-    <motion.article initial={reduceMotion ? false : { opacity: 0, y: 30, clipPath: "inset(0 0 7% 0)" }} whileInView={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }} className={"group grid overflow-hidden border border-white/[0.09] bg-[#191919] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
+    <motion.article initial={reduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }} className={"group grid overflow-hidden border border-white/[0.09] bg-[#191919] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
       <Link href={"/projects/" + project.slug} className={"relative block min-h-[230px] overflow-hidden bg-white/[0.035] " + (index !== 0 ? "md:order-2" : "")} aria-label={"View " + project.title}>
         {project.coverImage?.url ? <Image src={project.coverImage.url} alt={project.coverImage.alt || project.title} fill sizes="(max-width: 768px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" /> : <div className="flex h-full min-h-[230px] items-center justify-center text-white/20"><Code2 size={42} strokeWidth={1} /></div>}
         <span className="absolute bottom-4 left-4 bg-[#101010]/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/70 backdrop-blur">{project.category || "Selected work"}</span>
@@ -137,7 +137,7 @@ export default function HomepageSections() {
       <section className="container mx-auto w-full py-20 sm:py-28">
         <SectionIntro index="01" eyebrow="What I can help build" title="From the first interface to the system behind it." description="I work across the parts of a web product that need to come together to make the experience feel complete." href="/services" linkLabel="Explore services" />
         <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          {services.map((service, index) => <motion.article key={service.title} initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.65, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }} className="grid gap-4 py-7 sm:grid-cols-[70px_1fr_1fr] sm:items-start sm:gap-7 sm:py-9"><span className="font-mono text-xs text-accent/70">0{index + 1}</span><h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{service.title}</h3><div><p className="text-sm leading-7 text-white/50">{service.description}</p><p className="mt-4 text-[10px] font-medium uppercase tracking-[0.13em] text-white/30">{service.tools}</p></div></motion.article>)}
+          {services.map((service, index) => <motion.article key={service.title} initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : index * 0.1, ease: [0.22, 1, 0.36, 1] }} className="grid gap-4 py-7 sm:grid-cols-[70px_1fr_1fr] sm:items-start sm:gap-7 sm:py-9"><span className="font-mono text-xs text-accent/70">0{index + 1}</span><h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{service.title}</h3><div><p className="text-sm leading-7 text-white/50">{service.description}</p><p className="mt-4 text-[10px] font-medium uppercase tracking-[0.13em] text-white/30">{service.tools}</p></div></motion.article>)}
         </div>
       </section>
 
@@ -145,7 +145,7 @@ export default function HomepageSections() {
         <div className="container mx-auto">
           <SectionIntro index="02" eyebrow="Tools & technologies" title="A toolkit I keep growing." description="The technologies I use most often, grouped by the role they play in a project." />
           <div className="grid grid-cols-2 gap-x-5 sm:grid-cols-3 lg:grid-cols-4">
-            {technologies.map((technology, index) => { const Icon = technology.icon; return <motion.div key={technology.name} initial={reduceMotion ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.35 }} transition={{ duration: 0.5, delay: (index % 4) * 0.06 }} whileHover={{ x: 4 }} className="flex min-w-0 items-center gap-3 border-b border-white/[0.07] py-5"><Icon aria-hidden="true" className={"h-5 w-5 shrink-0 " + technologyColors[technology.name]} /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white/85">{technology.name}</p><p className="mt-1 text-[10px] text-white/30">{technology.group}</p></div></motion.div>; })}
+            {technologies.map((technology, index) => { const Icon = technology.icon; return <motion.div key={technology.name} initial={reduceMotion ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.35 }} transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : (index % 4) * 0.06 }} whileHover={reduceMotion ? undefined : { x: 4 }} className="flex min-w-0 items-center gap-3 border-b border-white/[0.07] py-5"><Icon aria-hidden="true" className={"h-5 w-5 shrink-0 " + technologyColors[technology.name]} /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white/85">{technology.name}</p><p className="mt-1 text-[10px] text-white/30">{technology.group}</p></div></motion.div>; })}
           </div>
         </div>
       </section>
@@ -159,7 +159,7 @@ export default function HomepageSections() {
         <div className="container mx-auto">
           <SectionIntro index="04" eyebrow="How I approach the work" title="Good work starts with good decisions." description="Tools matter, but the way a problem is understood and approached matters just as much." />
           <div className="grid gap-8 md:grid-cols-3 md:gap-7">
-            {principles.map((item, index) => { const Icon = item.icon; return <motion.article key={item.number} initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }} className="border-t border-accent/35 pt-5"><div className="mb-8 flex items-center justify-between"><span className="font-mono text-xs text-accent">{item.number}</span><Icon size={19} className="text-white/35" strokeWidth={1.5} /></div><h3 className="max-w-xs text-xl font-semibold leading-snug text-white">{item.title}</h3><p className="mt-3 max-w-sm text-sm leading-7 text-white/45">{item.description}</p></motion.article>; })}
+            {principles.map((item, index) => { const Icon = item.icon; return <motion.article key={item.number} initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : index * 0.1, ease: [0.22, 1, 0.36, 1] }} className="border-t border-accent/35 pt-5"><div className="mb-8 flex items-center justify-between"><span className="font-mono text-xs text-accent">{item.number}</span><Icon size={19} className="text-white/35" strokeWidth={1.5} /></div><h3 className="max-w-xs text-xl font-semibold leading-snug text-white">{item.title}</h3><p className="mt-3 max-w-sm text-sm leading-7 text-white/45">{item.description}</p></motion.article>; })}
           </div>
         </div>
       </section>
@@ -181,7 +181,7 @@ export function HomepageCTA() {
           <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl">Good ideas deserve thoughtful execution.</h2>
           <p className="mt-4 text-sm leading-7 text-white/45">I'm always interested in meaningful projects and conversations about web technology.</p>
         </div>
-        <Link href="/contact" className="inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-[#101010] transition hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]">Start a conversation <ArrowRight size={16} /></Link>
+        <Link href="/contact" className="inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-[#101010] transition hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] motion-reduce:transform-none motion-reduce:transition-none">Start a conversation <ArrowRight size={16} /></Link>
       </div>
     </section>
   );
