@@ -195,7 +195,7 @@ export function HomepageCTA() {
   const reduceMotion = useReducedMotion();
   return (
     <section className="container mx-auto w-full pb-20 sm:pb-28">
-      <motion.div initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 0 100%)" }} whileInView={{ opacity: 1, clipPath: "inset(0 0 0 0%)" }} viewport={{ once: true, amount: .35 }} transition={{ duration: reduceMotion ? 0 : 1.1, ease: [0.76, 0, 0.24, 1] }} className="relative grid gap-8 overflow-hidden border-y border-accent/30 py-10 sm:grid-cols-[1fr_auto] sm:items-center sm:py-14">
+      <motion.div initial={reduceMotion ? false : { opacity: 0, x: 28 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .35 }} transition={{ duration: reduceMotion ? 0 : 1.1, ease: [0.76, 0, 0.24, 1] }} className="relative grid gap-8 overflow-hidden border-y border-accent/30 py-10 sm:grid-cols-[1fr_auto] sm:items-center sm:py-14">
         <div className="max-w-2xl">
           <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Have something in mind?</p>
           <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl">Good ideas deserve thoughtful execution.</h2>
