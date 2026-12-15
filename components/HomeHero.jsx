@@ -168,7 +168,7 @@ export default function HomeHero() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[18%] z-0 h-[270px] w-[270px] -translate-x-1/2 rounded-full blur-[70px] sm:h-[340px] sm:w-[340px] sm:blur-[85px]"
+            className="pointer-events-none absolute left-1/2 top-[18%] z-0 h-[250px] w-[250px] -translate-x-1/2 rounded-full blur-[48px] sm:h-[320px] sm:w-[320px] sm:blur-[64px]"
             style={{
               background: "radial-gradient(circle, rgba(163,217,119,.48) 0%, rgba(163,217,119,.24) 42%, rgba(163,217,119,.08) 68%, transparent 78%)",
             }}
@@ -220,7 +220,7 @@ export default function HomeHero() {
           <motion.span
             initial={reduceMotion ? false : { opacity: 0, y: 28, clipPath: "inset(0 0 100% 0)" }}
             animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
-            transition={{ duration: reduceMotion ? 0 : 1.2, delay: .12, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: reduceMotion ? 0 : 1.2, delay: reduceMotion ? 0 : .12, ease: [0.76, 0, 0.24, 1] }}
             className="block whitespace-nowrap text-[clamp(8rem,14.3vw,14rem)] font-black uppercase leading-[.78] tracking-[-.085em] text-[#d7d9d2]/[.25]"
           >
             MOHAMMAD SAMI
@@ -238,7 +238,7 @@ export default function HomeHero() {
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 34, scale: .975, clipPath: "inset(12% 0 0 0)" }}
           animate={{ opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0 0 0)" }}
-          transition={{ duration: reduceMotion ? 0 : 1.3, delay: .28, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: reduceMotion ? 0 : 1.3, delay: reduceMotion ? 0 : .28, ease: [0.22, 1, 0.36, 1] }}
           style={{ x: reduceMotion ? 0 : pointerX, y: reduceMotion ? 0 : pointerY }}
           className="pointer-events-none absolute bottom-0 z-10 h-[90%] w-full -translate-x-1/2"
         >
