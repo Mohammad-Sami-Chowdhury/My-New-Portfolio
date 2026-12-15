@@ -163,10 +163,24 @@ export default function HomepageSections() {
       <section className="border-y border-white/[0.07] bg-[#101010] py-20 sm:py-28">
         <div className="container mx-auto">
           <SectionIntro index="02" eyebrow="Tools & technologies" title="A toolkit I keep growing." description="The technologies I use most often, grouped by the role they play in a project." />
-          <div className="-mx-4 md:hidden">
-            <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {technologies.map((technology, index) => { const Icon = technology.icon; return <motion.div key={technology.name} initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .94 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: reduceMotion ? 0 : .55, delay: reduceMotion ? 0 : (index % 3) * .06, ease: [0.2, .8, .2, 1] }} className="flex min-h-[118px] w-[142px] shrink-0 snap-start flex-col items-start justify-between rounded-xl border border-white/[0.09] bg-white/[0.025] p-4"><Icon aria-hidden="true" className={"h-7 w-7 " + technologyColors[technology.name]} /><div><p className="text-sm font-semibold text-white/85">{technology.name}</p><p className="mt-1 text-[10px] text-white/35">{technology.group}</p></div></motion.div>; })}
-            </div>
+          <div className="review-marquee group -mx-4 space-y-5 overflow-hidden py-2 md:hidden" aria-label="Technologies and tools">
+            {[technologies.slice(0, 8), technologies.slice(8)].map((row, rowIndex) => (
+              <div key={rowIndex} className={"review-marquee-track flex items-center gap-8 " + (rowIndex === 0 ? "review-marquee-left" : "review-marquee-right")}>
+                {[0, 1].map((copy) => (
+                  <div key={copy} aria-hidden={copy === 1 ? "true" : undefined} className="flex shrink-0 items-center gap-8 pr-8">
+                    {row.map((technology) => {
+                      const Icon = technology.icon;
+                      return (
+                        <div key={technology.name} className="flex min-w-[112px] items-center gap-3">
+                          <Icon aria-hidden="true" className={"h-6 w-6 shrink-0 " + technologyColors[technology.name]} />
+                          <span className="whitespace-nowrap text-sm font-medium tracking-[-0.01em] text-white/75">{technology.name}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+            ))}
           </div>
           <div className="hidden grid-cols-2 gap-x-5 sm:grid-cols-3 md:grid lg:grid-cols-4">
             {technologies.map((technology, index) => { const Icon = technology.icon; return <motion.div key={technology.name} initial={reduceMotion ? false : { opacity: 0, scale: .72, rotateX: -55, y: 18 }} whileInView={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }} viewport={{ once: true, amount: 0.35 }} transition={{ duration: reduceMotion ? 0 : .72, delay: reduceMotion ? 0 : (index % 4) * .075, type: "spring", stiffness: 115, damping: 16 }} whileHover={reduceMotion ? undefined : { x: 7, scale: 1.025, transition: { type: "spring", stiffness: 320, damping: 18 } }} className="flex min-w-0 items-center gap-3 border-b border-white/[0.07] py-5 [transform-style:preserve-3d] lg:justify-center lg:gap-4"><Icon aria-hidden="true" className={"h-5 w-5 shrink-0 " + technologyColors[technology.name]} /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white/85">{technology.name}</p><p className="mt-1 text-[10px] text-white/30">{technology.group}</p></div></motion.div>; })}
