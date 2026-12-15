@@ -57,15 +57,34 @@ const principles = [
   { number: "03", title: "Keep making it better", description: "Prefer readable code, useful feedback, and steady refinement over unnecessary complexity.", icon: Code2 },
 ];
 
+function KineticSectionTitle({ title, reduceMotion }) {
+  return (
+    <h2 aria-label={title} className="flex flex-wrap gap-x-[.24em] text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[2.8rem]">
+      {title.split(" ").map((word, wordIndex) => (
+        <span key={word + wordIndex} className="inline-flex overflow-hidden pb-[.08em]">
+          {Array.from(word).map((character, index) => (
+            <motion.span key={wordIndex + "-" + index} aria-hidden="true"
+              initial={reduceMotion ? false : { y: "110%", rotate: 7, opacity: 0 }}
+              whileInView={{ y: "0%", rotate: 0, opacity: 1 }}
+              viewport={{ once: true, amount: .8 }}
+              transition={{ duration: reduceMotion ? 0 : .62, delay: reduceMotion ? 0 : wordIndex * .055 + index * .012, ease: [0.2, .8, .2, 1] }}
+              className="inline-block origin-bottom">{character}</motion.span>
+          ))}
+        </span>
+      ))}
+    </h2>
+  );
+}
+
 function SectionIntro({ index, eyebrow, title, description, href, linkLabel }) {
   const reduceMotion = useReducedMotion();
   return (
-    <motion.div initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.35 }} transition={{ duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }} className="mb-10 flex flex-col gap-5 border-b border-white/[0.08] pb-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+    <motion.div initial={reduceMotion ? false : { opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : .7 }} className="mb-10 flex flex-col gap-5 border-b border-white/[0.08] pb-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
         <p className="mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
           <span className="font-mono text-white/25">{index}</span><span className="h-px w-7 bg-accent/60" />{eyebrow}
         </p>
-        <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[2.8rem]">{title}</h2>
+        <KineticSectionTitle title={title} reduceMotion={reduceMotion} />
         {description && <p className="mt-4 max-w-xl text-sm leading-7 text-white/45 sm:text-base">{description}</p>}
       </div>
       {href && <Link href={href} className="inline-flex w-fit shrink-0 items-center gap-2 text-sm font-semibold text-white/65 transition hover:text-accent">{linkLabel}<ArrowUpRight size={16} /></Link>}
@@ -76,9 +95,9 @@ function SectionIntro({ index, eyebrow, title, description, href, linkLabel }) {
 function ProjectFeature({ project, index }) {
   const reduceMotion = useReducedMotion();
   return (
-    <motion.article initial={reduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }} className={"group grid overflow-hidden border border-white/[0.09] bg-[#191919] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
+    <motion.article initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 100% 0)" }} whileInView={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : 1.05, ease: [0.76, 0, 0.24, 1] }} className={"group grid overflow-hidden border border-white/[0.09] bg-[#191919] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
       <Link href={"/projects/" + project.slug} className={"relative block min-h-[230px] overflow-hidden bg-white/[0.035] " + (index !== 0 ? "md:order-2" : "")} aria-label={"View " + project.title}>
-        {project.coverImage?.url ? <Image src={project.coverImage.url} alt={project.coverImage.alt || project.title} fill sizes="(max-width: 768px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" /> : <div className="flex h-full min-h-[230px] items-center justify-center text-white/20"><Code2 size={42} strokeWidth={1} /></div>}
+        {project.coverImage?.url ? <Image src={project.coverImage.url} alt={project.coverImage.alt || project.title} fill sizes="(max-width: 768px) 100vw, 60vw" className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.09] group-hover:rotate-[.6deg]" /> : <div className="flex h-full min-h-[230px] items-center justify-center text-white/20"><Code2 size={42} strokeWidth={1} /></div>}
         <span className="absolute bottom-4 left-4 bg-[#101010]/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/70 backdrop-blur">{project.category || "Selected work"}</span>
       </Link>
       <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
@@ -96,9 +115,9 @@ function ArticleRow({ post, index }) {
   const category = (Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ");
   const reduceMotion = useReducedMotion();
   return (
-    <motion.article initial={reduceMotion ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }} className="group grid gap-4 border-b border-white/[0.08] py-6 sm:grid-cols-[110px_1fr_auto] sm:items-center sm:gap-7">
+    <motion.article initial={reduceMotion ? false : { opacity: 0, x: 34, filter: "blur(8px)" }} whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : .9, ease: [0.16, 1, 0.3, 1] }} className="group grid gap-4 border-b border-white/[0.08] py-6 sm:grid-cols-[110px_1fr_auto] sm:items-center sm:gap-7">
       <Link href={"/blog/" + post.slug} className="relative block aspect-[16/10] overflow-hidden bg-white/[0.04] sm:aspect-square">
-        {post.coverImage?.url ? <Image src={post.coverImage.url} alt={post.coverImage.alt || post.title} fill sizes="(max-width: 640px) 100vw, 110px" className="object-cover transition duration-500 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center text-white/20"><Braces size={24} /></div>}
+        {post.coverImage?.url ? <Image src={post.coverImage.url} alt={post.coverImage.alt || post.title} fill sizes="(max-width: 640px) 100vw, 110px" className="object-cover transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-110 group-hover:-rotate-2" /> : <div className="flex h-full items-center justify-center text-white/20"><Braces size={24} /></div>}
       </Link>
       <div className="min-w-0">
         <div className="mb-2 flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.16em] text-white/35"><span className="text-accent">{category || "Article"}</span>{post.readingTime ? <span>{post.readingTime} min read</span> : null}</div>
@@ -137,7 +156,7 @@ export default function HomepageSections() {
       <section className="container mx-auto w-full py-20 sm:py-28">
         <SectionIntro index="01" eyebrow="What I can help build" title="From the first interface to the system behind it." description="I work across the parts of a web product that need to come together to make the experience feel complete." href="/services" linkLabel="Explore services" />
         <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          {services.map((service, index) => <motion.article key={service.title} initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : index * 0.1, ease: [0.22, 1, 0.36, 1] }} className="grid gap-4 py-7 sm:grid-cols-[70px_1fr_1fr] sm:items-start sm:gap-7 sm:py-9"><span className="font-mono text-xs text-accent/70">0{index + 1}</span><h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{service.title}</h3><div><p className="text-sm leading-7 text-white/50">{service.description}</p><p className="mt-4 text-[10px] font-medium uppercase tracking-[0.13em] text-white/30">{service.tools}</p></div></motion.article>)}
+          {services.map((service, index) => <motion.article key={service.title} initial={reduceMotion ? false : { opacity: 0, x: -34, clipPath: "inset(0 100% 0 0)" }} whileInView={{ opacity: 1, x: 0, clipPath: "inset(0 0% 0 0)" }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : .95, delay: reduceMotion ? 0 : index * .14, ease: [0.76, 0, 0.24, 1] }} className="grid gap-4 py-7 sm:grid-cols-[70px_1fr_1fr] sm:items-start sm:gap-7 sm:py-9"><span className="font-mono text-xs text-accent/70">0{index + 1}</span><h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{service.title}</h3><div><p className="text-sm leading-7 text-white/50">{service.description}</p><p className="mt-4 text-[10px] font-medium uppercase tracking-[0.13em] text-white/30">{service.tools}</p></div></motion.article>)}
         </div>
       </section>
 
@@ -145,7 +164,7 @@ export default function HomepageSections() {
         <div className="container mx-auto">
           <SectionIntro index="02" eyebrow="Tools & technologies" title="A toolkit I keep growing." description="The technologies I use most often, grouped by the role they play in a project." />
           <div className="grid grid-cols-2 gap-x-5 sm:grid-cols-3 lg:grid-cols-4">
-            {technologies.map((technology, index) => { const Icon = technology.icon; return <motion.div key={technology.name} initial={reduceMotion ? false : { opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.35 }} transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : (index % 4) * 0.06 }} whileHover={reduceMotion ? undefined : { x: 4 }} className="flex min-w-0 items-center gap-3 border-b border-white/[0.07] py-5"><Icon aria-hidden="true" className={"h-5 w-5 shrink-0 " + technologyColors[technology.name]} /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white/85">{technology.name}</p><p className="mt-1 text-[10px] text-white/30">{technology.group}</p></div></motion.div>; })}
+            {technologies.map((technology, index) => { const Icon = technology.icon; return <motion.div key={technology.name} initial={reduceMotion ? false : { opacity: 0, scale: .72, rotateX: -55, y: 18 }} whileInView={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }} viewport={{ once: true, amount: 0.35 }} transition={{ duration: reduceMotion ? 0 : .72, delay: reduceMotion ? 0 : (index % 4) * .075, type: "spring", stiffness: 115, damping: 16 }} whileHover={reduceMotion ? undefined : { x: 7, scale: 1.025, transition: { type: "spring", stiffness: 320, damping: 18 } }} className="flex min-w-0 items-center gap-3 border-b border-white/[0.07] py-5 [transform-style:preserve-3d]"><Icon aria-hidden="true" className={"h-5 w-5 shrink-0 " + technologyColors[technology.name]} /><div className="min-w-0"><p className="truncate text-sm font-semibold text-white/85">{technology.name}</p><p className="mt-1 text-[10px] text-white/30">{technology.group}</p></div></motion.div>; })}
           </div>
         </div>
       </section>
@@ -159,7 +178,7 @@ export default function HomepageSections() {
         <div className="container mx-auto">
           <SectionIntro index="04" eyebrow="How I approach the work" title="Good work starts with good decisions." description="Tools matter, but the way a problem is understood and approached matters just as much." />
           <div className="grid gap-8 md:grid-cols-3 md:gap-7">
-            {principles.map((item, index) => { const Icon = item.icon; return <motion.article key={item.number} initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : index * 0.1, ease: [0.22, 1, 0.36, 1] }} className="border-t border-accent/35 pt-5"><div className="mb-8 flex items-center justify-between"><span className="font-mono text-xs text-accent">{item.number}</span><Icon size={19} className="text-white/35" strokeWidth={1.5} /></div><h3 className="max-w-xs text-xl font-semibold leading-snug text-white">{item.title}</h3><p className="mt-3 max-w-sm text-sm leading-7 text-white/45">{item.description}</p></motion.article>; })}
+            {principles.map((item, index) => { const Icon = item.icon; return <motion.article key={item.number} initial={reduceMotion ? false : { opacity: 0, y: 30, rotateX: -12, transformPerspective: 900 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: reduceMotion ? 0 : .85, delay: reduceMotion ? 0 : index * .13, ease: [0.16, 1, 0.3, 1] }} whileHover={reduceMotion ? undefined : { y: -7, transition: { type: "spring", stiffness: 260, damping: 20 } }} className="border-t border-accent/35 pt-5"><div className="mb-8 flex items-center justify-between"><span className="font-mono text-xs text-accent">{item.number}</span><motion.span aria-hidden="true" animate={reduceMotion ? undefined : { rotate: [0, -9, 9, 0], scale: [1, 1.12, 1] }} transition={{ duration: 5.5, delay: index * .45, repeat: Infinity, repeatDelay: 2, ease: "easeInOut" }}><Icon size={19} className="text-white/35" strokeWidth={1.5} /></motion.span></div><h3 className="max-w-xs text-xl font-semibold leading-snug text-white">{item.title}</h3><p className="mt-3 max-w-sm text-sm leading-7 text-white/45">{item.description}</p></motion.article>; })}
           </div>
         </div>
       </section>
@@ -175,7 +194,7 @@ export default function HomepageSections() {
 export function HomepageCTA() {
   return (
     <section className="container mx-auto w-full pb-20 sm:pb-28">
-      <div className="grid gap-8 border-y border-accent/30 py-10 sm:grid-cols-[1fr_auto] sm:items-center sm:py-14">
+      <motion.div initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 0 100%)" }} whileInView={{ opacity: 1, clipPath: "inset(0 0 0 0%)" }} viewport={{ once: true, amount: .35 }} transition={{ duration: reduceMotion ? 0 : 1.1, ease: [0.76, 0, 0.24, 1] }} className="relative grid gap-8 overflow-hidden border-y border-accent/30 py-10 sm:grid-cols-[1fr_auto] sm:items-center sm:py-14">
         <div className="max-w-2xl">
           <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Have something in mind?</p>
           <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl">Good ideas deserve thoughtful execution.</h2>
