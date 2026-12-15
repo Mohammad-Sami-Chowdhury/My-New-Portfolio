@@ -157,10 +157,10 @@ export default function HomeHero() {
   const titleY = useTransform(scrollYProgress, [0, 1], [0, -68]);
   const titleOpacity = useTransform(scrollYProgress, [0, .78, 1], [1, .9, 0]);
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, 92]);
-  const portraitOffsetY = useTransform([pointerY, portraitY], ([pointer, scroll]) => pointer + scroll);
   const orbitRotation = useTransform(scrollYProgress, [0, 1], [0, 42]);
   const pointerX = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 });
   const pointerY = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 });
+  const portraitOffsetY = useTransform([pointerY, portraitY], ([pointer, scroll]) => pointer + scroll);
   const handleHeroPointer = (event) => {
     if (reduceMotion || event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
