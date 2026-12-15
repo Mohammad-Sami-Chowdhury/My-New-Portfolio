@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useMotionValue, useSpring, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaTwitter, FaReact } from "react-icons/fa";
 import {
@@ -124,11 +125,57 @@ function TechnologyBar({ mobile = false }) {
   );
 }
 
+function KineticHeading({ mobile = false, reduceMotion = false }) {
+  const words = ["Web", "developer."];
+  return (
+    <h1 className={mobile ? "flex flex-wrap gap-x-[.22em] text-[clamp(2.35rem,9vw,3.6rem)] font-bold leading-[1.02] tracking-[-.055em] text-white" : "flex flex-wrap gap-x-[.22em] whitespace-nowrap text-[clamp(2.35rem,4.1vw,3.2rem)] font-bold leading-[1.06] tracking-[-.055em] text-white"} aria-label="Web developer.">
+      {words.map((word, wordIndex) => (
+        <span key={word} className="inline-flex overflow-hidden pb-[.08em]">
+          {Array.from(word).map((character, index) => (
+            <motion.span
+              key={word + index}
+              aria-hidden="true"
+              initial={reduceMotion ? false : { y: "115%", rotateX: -75, opacity: 0 }}
+              animate={{ y: "0%", rotateX: 0, opacity: 1 }}
+              transition={{ duration: reduceMotion ? 0 : .82, delay: reduceMotion ? 0 : .28 + wordIndex * .18 + index * .035, ease: [0.16, 1, 0.3, 1] }}
+              className={wordIndex === 1 ? "inline-block origin-bottom text-[#A3D977]" : "inline-block origin-bottom"}
+              style={{ transformPerspective: 700 }}
+            >
+              {character === " " ? "\u00a0" : character}
+            </motion.span>
+          ))}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
 export default function HomeHero() {
   const reduceMotion = useReducedMotion();
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, -68]);
+  const titleOpacity = useTransform(scrollYProgress, [0, .78, 1], [1, .9, 0]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 92]);
+  const orbitRotation = useTransform(scrollYProgress, [0, 1], [0, 42]);
+  const pointerX = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 });
+  const pointerY = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 });
+  const portraitOffsetY = useTransform([pointerY, portraitY], ([pointer, scroll]) => pointer + scroll);
+  const handleHeroPointer = (event) => {
+    if (reduceMotion || event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - bounds.left - bounds.width / 2) / bounds.width) * -12);
+    pointerY.set(((event.clientY - bounds.top - bounds.height / 2) / bounds.height) * -8);
+  };
+  const resetHeroPointer = () => { pointerX.set(0); pointerY.set(0); };
 
   return (
-    <section className="home-hero relative isolate min-h-[850px] overflow-hidden bg-[#101010] text-white lg:min-h-[864px]">
+    <section ref={heroRef} onPointerMove={handleHeroPointer} onPointerLeave={resetHeroPointer} className="home-hero relative isolate min-h-[850px] overflow-hidden bg-[#101010] text-white lg:min-h-[864px]">
+      <motion.div aria-hidden="true" style={reduceMotion ? undefined : { rotate: orbitRotation }} className="pointer-events-none absolute right-[-12rem] top-[18%] z-[2] hidden h-[min(76vw,900px)] w-[min(76vw,900px)] rounded-full border border-[#A3D977]/[.12] lg:block">
+        <div className="absolute inset-[13%] rounded-full border border-dashed border-[#A3D977]/[.16]" />
+        <span className="absolute left-[17%] top-[19%] h-2 w-2 rounded-full bg-[#A3D977] shadow-[0_0_22px_#A3D977]" />
+        <span className="absolute bottom-[18%] right-[24%] h-1.5 w-1.5 rounded-full bg-white/70" />
+      </motion.div>
       {/* Double Outline Circle */}
       <div
         aria-hidden="true"
@@ -159,7 +206,7 @@ export default function HomeHero() {
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[18%] z-0 h-[270px] w-[270px] -translate-x-1/2 rounded-full blur-[70px] sm:h-[340px] sm:w-[340px] sm:blur-[85px]"
+            className="pointer-events-none absolute left-1/2 top-[18%] z-0 h-[250px] w-[250px] -translate-x-1/2 rounded-full blur-[48px] sm:h-[320px] sm:w-[320px] sm:blur-[64px]"
             style={{
               background: "radial-gradient(circle, rgba(163,217,119,.48) 0%, rgba(163,217,119,.24) 42%, rgba(163,217,119,.08) 68%, transparent 78%)",
             }}
@@ -209,9 +256,9 @@ export default function HomeHero() {
       <div className="hidden lg:block">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[190px] z-0 overflow-hidden text-center">
           <motion.span
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : .8, ease: [0.22, 1, 0.36, 1] }}
+            initial={reduceMotion ? false : { opacity: 0, y: 28, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+            transition={{ duration: reduceMotion ? 0 : 1.2, delay: reduceMotion ? 0 : .12, ease: [0.76, 0, 0.24, 1] }}
             className="block whitespace-nowrap text-[clamp(8rem,14.3vw,14rem)] font-black uppercase leading-[.78] tracking-[-.085em] text-[#d7d9d2]/[.25]"
           >
             MOHAMMAD SAMI
@@ -227,9 +274,10 @@ export default function HomeHero() {
         />
         <SocialLinks />
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .985 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: reduceMotion ? 0 : .9, delay: .08, ease: [0.22, 1, 0.36, 1] }}
+          initial={reduceMotion ? false : { opacity: 0, y: 34, scale: .975, clipPath: "inset(12% 0 0 0)" }}
+          animate={{ opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0 0 0)" }}
+          transition={{ duration: reduceMotion ? 0 : 1.3, delay: reduceMotion ? 0 : .28, ease: [0.22, 1, 0.36, 1] }}
+          style={reduceMotion ? undefined : { x: pointerX, y: portraitOffsetY }}
           className="pointer-events-none absolute bottom-0 z-10 h-[90%] w-full -translate-x-1/2"
         >
           <Image
