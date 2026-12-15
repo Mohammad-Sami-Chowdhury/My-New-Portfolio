@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Braces, Code2, Database, Layers3, Workflow } from "lucide-react";
@@ -57,8 +58,9 @@ const principles = [
 ];
 
 function SectionIntro({ index, eyebrow, title, description, href, linkLabel }) {
+  const reduceMotion = useReducedMotion();
   return (
-    <div className="mb-10 flex flex-col gap-5 border-b border-white/[0.08] pb-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+    <motion.div initial={reduceMotion ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.35 }} transition={{ duration: reduceMotion ? 0 : 0.75, ease: [0.22, 1, 0.36, 1] }} className="mb-10 flex flex-col gap-5 border-b border-white/[0.08] pb-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
         <p className="mb-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">
           <span className="font-mono text-white/25">{index}</span><span className="h-px w-7 bg-accent/60" />{eyebrow}
@@ -67,13 +69,14 @@ function SectionIntro({ index, eyebrow, title, description, href, linkLabel }) {
         {description && <p className="mt-4 max-w-xl text-sm leading-7 text-white/45 sm:text-base">{description}</p>}
       </div>
       {href && <Link href={href} className="inline-flex w-fit shrink-0 items-center gap-2 text-sm font-semibold text-white/65 transition hover:text-accent">{linkLabel}<ArrowUpRight size={16} /></Link>}
-    </div>
+    </motion.div>
   );
 }
 
 function ProjectFeature({ project, index }) {
+  const reduceMotion = useReducedMotion();
   return (
-    <article className={"group grid overflow-hidden border border-white/[0.09] bg-[#191919] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
+    <motion.article initial={reduceMotion ? false : { opacity: 0, y: 30, clipPath: "inset(0 0 7% 0)" }} whileInView={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }} className={"group grid overflow-hidden border border-white/[0.09] bg-[#191919] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
       <Link href={"/projects/" + project.slug} className={"relative block min-h-[230px] overflow-hidden bg-white/[0.035] " + (index !== 0 ? "md:order-2" : "")} aria-label={"View " + project.title}>
         {project.coverImage?.url ? <Image src={project.coverImage.url} alt={project.coverImage.alt || project.title} fill sizes="(max-width: 768px) 100vw, 60vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" /> : <div className="flex h-full min-h-[230px] items-center justify-center text-white/20"><Code2 size={42} strokeWidth={1} /></div>}
         <span className="absolute bottom-4 left-4 bg-[#101010]/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/70 backdrop-blur">{project.category || "Selected work"}</span>
@@ -85,14 +88,15 @@ function ProjectFeature({ project, index }) {
         <div className="mt-6 flex flex-wrap gap-2">{(project.techStack || []).slice(0, 4).map((tech) => <span key={tech} className="border border-white/10 px-2.5 py-1 text-[10px] text-white/55">{tech}</span>)}</div>
         <Link href={"/projects/" + project.slug} className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-semibold text-accent">View project <ArrowUpRight size={16} /></Link>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
 function ArticleRow({ post, index }) {
   const category = (Array.isArray(post.category) ? post.category : [post.category]).filter(Boolean).join(", ");
+  const reduceMotion = useReducedMotion();
   return (
-    <article className="group grid gap-4 border-b border-white/[0.08] py-6 sm:grid-cols-[110px_1fr_auto] sm:items-center sm:gap-7">
+    <motion.article initial={reduceMotion ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }} className="group grid gap-4 border-b border-white/[0.08] py-6 sm:grid-cols-[110px_1fr_auto] sm:items-center sm:gap-7">
       <Link href={"/blog/" + post.slug} className="relative block aspect-[16/10] overflow-hidden bg-white/[0.04] sm:aspect-square">
         {post.coverImage?.url ? <Image src={post.coverImage.url} alt={post.coverImage.alt || post.title} fill sizes="(max-width: 640px) 100vw, 110px" className="object-cover transition duration-500 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center text-white/20"><Braces size={24} /></div>}
       </Link>
@@ -102,7 +106,7 @@ function ArticleRow({ post, index }) {
         <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/40">{post.excerpt}</p>
       </div>
       <span className="hidden font-mono text-xs text-white/20 sm:block">0{index + 1}</span>
-    </article>
+    </motion.article>
   );
 }
 
