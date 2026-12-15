@@ -157,6 +157,7 @@ export default function HomeHero() {
   const titleY = useTransform(scrollYProgress, [0, 1], [0, -68]);
   const titleOpacity = useTransform(scrollYProgress, [0, .78, 1], [1, .9, 0]);
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, 92]);
+  const portraitOffsetY = useTransform([pointerY, portraitY], ([pointer, scroll]) => pointer + scroll);
   const orbitRotation = useTransform(scrollYProgress, [0, 1], [0, 42]);
   const pointerX = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 });
   const pointerY = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 });
@@ -276,7 +277,7 @@ export default function HomeHero() {
           initial={reduceMotion ? false : { opacity: 0, y: 34, scale: .975, clipPath: "inset(12% 0 0 0)" }}
           animate={{ opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0 0 0)" }}
           transition={{ duration: reduceMotion ? 0 : 1.3, delay: reduceMotion ? 0 : .28, ease: [0.22, 1, 0.36, 1] }}
-          style={reduceMotion ? undefined : { x: pointerX, y: pointerY, translateY: portraitY }}
+          style={reduceMotion ? undefined : { x: pointerX, y: portraitOffsetY }}
           className="pointer-events-none absolute bottom-0 z-10 h-[90%] w-full -translate-x-1/2"
         >
           <Image
