@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowDownToLine, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaTwitter, FaReact } from "react-icons/fa";
 import {
@@ -126,9 +126,18 @@ function TechnologyBar({ mobile = false }) {
 
 export default function HomeHero() {
   const reduceMotion = useReducedMotion();
+  const pointerX = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 });
+  const pointerY = useSpring(useMotionValue(0), { stiffness: 70, damping: 22 });
+  const handleHeroPointer = (event) => {
+    if (reduceMotion || event.pointerType !== "mouse") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set((event.clientX - bounds.left - bounds.width / 2) / bounds.width);
+    pointerY.set((event.clientY - bounds.top - bounds.height / 2) / bounds.height);
+  };
+  const resetHeroPointer = () => { pointerX.set(0); pointerY.set(0); };
 
   return (
-    <section className="home-hero relative isolate min-h-[850px] overflow-hidden bg-[#101010] text-white lg:min-h-[864px]">
+    <section onPointerMove={handleHeroPointer} onPointerLeave={resetHeroPointer} className="home-hero relative isolate min-h-[850px] overflow-hidden bg-[#101010] text-white lg:min-h-[864px]">
       {/* Double Outline Circle */}
       <div
         aria-hidden="true"
@@ -209,9 +218,9 @@ export default function HomeHero() {
       <div className="hidden lg:block">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[190px] z-0 overflow-hidden text-center">
           <motion.span
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduceMotion ? 0 : .8, ease: [0.22, 1, 0.36, 1] }}
+            initial={reduceMotion ? false : { opacity: 0, y: 28, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, y: 0, clipPath: "inset(0 0 0% 0)" }}
+            transition={{ duration: reduceMotion ? 0 : 1.2, delay: .12, ease: [0.76, 0, 0.24, 1] }}
             className="block whitespace-nowrap text-[clamp(8rem,14.3vw,14rem)] font-black uppercase leading-[.78] tracking-[-.085em] text-[#d7d9d2]/[.25]"
           >
             MOHAMMAD SAMI
@@ -227,9 +236,10 @@ export default function HomeHero() {
         />
         <SocialLinks />
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 18, scale: .985 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: reduceMotion ? 0 : .9, delay: .08, ease: [0.22, 1, 0.36, 1] }}
+          initial={reduceMotion ? false : { opacity: 0, y: 34, scale: .975, clipPath: "inset(12% 0 0 0)" }}
+          animate={{ opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0 0 0)" }}
+          transition={{ duration: reduceMotion ? 0 : 1.3, delay: .28, ease: [0.22, 1, 0.36, 1] }}
+          style={{ x: reduceMotion ? 0 : pointerX.get() * -10, y: reduceMotion ? 0 : pointerY.get() * -7 }}
           className="pointer-events-none absolute bottom-0 z-10 h-[90%] w-full -translate-x-1/2"
         >
           <Image
