@@ -192,6 +192,7 @@ export default function HomepageSections() {
 }
 
 export function HomepageCTA() {
+  const reduceMotion = useReducedMotion();
   return (
     <section className="container mx-auto w-full pb-20 sm:pb-28">
       <motion.div initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 0 100%)" }} whileInView={{ opacity: 1, clipPath: "inset(0 0 0 0%)" }} viewport={{ once: true, amount: .35 }} transition={{ duration: reduceMotion ? 0 : 1.1, ease: [0.76, 0, 0.24, 1] }} className="relative grid gap-8 overflow-hidden border-y border-accent/30 py-10 sm:grid-cols-[1fr_auto] sm:items-center sm:py-14">
