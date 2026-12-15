@@ -125,7 +125,7 @@ function TechnologyBar({ mobile = false }) {
   );
 }
 
-function KineticHeading({ mobile = false }) {
+function KineticHeading({ mobile = false, reduceMotion = false }) {
   const words = ["Web", "developer."];
   return (
     <h1 className={mobile ? "flex flex-wrap gap-x-[.22em] text-[clamp(2.35rem,9vw,3.6rem)] font-bold leading-[1.02] tracking-[-.055em] text-white" : "flex flex-wrap gap-x-[.22em] whitespace-nowrap text-[clamp(2.35rem,4.1vw,3.2rem)] font-bold leading-[1.06] tracking-[-.055em] text-white"} aria-label="Web developer.">
@@ -135,9 +135,9 @@ function KineticHeading({ mobile = false }) {
             <motion.span
               key={word + index}
               aria-hidden="true"
-              initial={{ y: "115%", rotateX: -75, opacity: 0 }}
+              initial={reduceMotion ? false : { y: "115%", rotateX: -75, opacity: 0 }}
               animate={{ y: "0%", rotateX: 0, opacity: 1 }}
-              transition={{ duration: .82, delay: .28 + wordIndex * .18 + index * .035, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: reduceMotion ? 0 : .82, delay: reduceMotion ? 0 : .28 + wordIndex * .18 + index * .035, ease: [0.16, 1, 0.3, 1] }}
               className={wordIndex === 1 ? "inline-block origin-bottom text-[#A3D977]" : "inline-block origin-bottom"}
               style={{ transformPerspective: 700 }}
             >
