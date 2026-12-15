@@ -202,7 +202,7 @@ export function HomepageCTA() {
           <p className="mt-4 text-sm leading-7 text-white/45">I'm always interested in meaningful projects and conversations about web technology.</p>
         </div>
         <Link href="/contact" className="inline-flex min-h-12 w-fit items-center gap-2 rounded-full bg-accent px-6 text-sm font-semibold text-[#101010] transition hover:-translate-y-0.5 hover:bg-[var(--accent-hover)] motion-reduce:transform-none motion-reduce:transition-none">Start a conversation <ArrowRight size={16} /></Link>
-      </div>
+      </motion.div>
     </section>
   );
 }
