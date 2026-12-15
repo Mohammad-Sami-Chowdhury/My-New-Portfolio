@@ -95,7 +95,7 @@ function SectionIntro({ index, eyebrow, title, description, href, linkLabel }) {
 function ProjectFeature({ project, index }) {
   const reduceMotion = useReducedMotion();
   return (
-    <motion.article initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 100% 0)" }} whileInView={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : 1.05, ease: [0.76, 0, 0.24, 1] }} className={"group grid overflow-hidden border border-white/[0.09] bg-[#191919] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
+    <motion.article initial={reduceMotion ? false : { y: 26 }} whileInView={{ y: 0 }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: reduceMotion ? 0 : 1.05, ease: [0.76, 0, 0.24, 1] }} className={"group grid overflow-hidden border border-white/[0.09] bg-[#191919] " + (index === 0 ? "md:grid-cols-[1.2fr_0.8fr]" : "md:grid-cols-[0.9fr_1.1fr]")}>
       <Link href={"/projects/" + project.slug} className={"relative block min-h-[230px] overflow-hidden bg-white/[0.035] " + (index !== 0 ? "md:order-2" : "")} aria-label={"View " + project.title}>
         {project.coverImage?.url ? <Image src={project.coverImage.url} alt={project.coverImage.alt || project.title} fill sizes="(max-width: 768px) 100vw, 60vw" className="object-cover transition-transform duration-[1100ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.09] group-hover:rotate-[.6deg]" /> : <div className="flex h-full min-h-[230px] items-center justify-center text-white/20"><Code2 size={42} strokeWidth={1} /></div>}
         <span className="absolute bottom-4 left-4 bg-[#101010]/80 px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-white/70 backdrop-blur">{project.category || "Selected work"}</span>
@@ -156,7 +156,7 @@ export default function HomepageSections() {
       <section className="container mx-auto w-full py-20 sm:py-28">
         <SectionIntro index="01" eyebrow="What I can help build" title="From the first interface to the system behind it." description="I work across the parts of a web product that need to come together to make the experience feel complete." href="/services" linkLabel="Explore services" />
         <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          {services.map((service, index) => <motion.article key={service.title} initial={reduceMotion ? false : { opacity: 0, x: -34, clipPath: "inset(0 100% 0 0)" }} whileInView={{ opacity: 1, x: 0, clipPath: "inset(0 0% 0 0)" }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : .95, delay: reduceMotion ? 0 : index * .14, ease: [0.76, 0, 0.24, 1] }} className="grid gap-4 py-7 sm:grid-cols-[70px_1fr_1fr] sm:items-start sm:gap-7 sm:py-9"><span className="font-mono text-xs text-accent/70">0{index + 1}</span><h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{service.title}</h3><div><p className="text-sm leading-7 text-white/50">{service.description}</p><p className="mt-4 text-[10px] font-medium uppercase tracking-[0.13em] text-white/30">{service.tools}</p></div></motion.article>)}
+          {services.map((service, index) => <motion.article key={service.title} initial={reduceMotion ? false : { x: -34 }} whileInView={{ x: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: reduceMotion ? 0 : .95, delay: reduceMotion ? 0 : index * .14, ease: [0.76, 0, 0.24, 1] }} className="grid gap-4 py-7 sm:grid-cols-[70px_1fr_1fr] sm:items-start sm:gap-7 sm:py-9"><span className="font-mono text-xs text-accent/70">0{index + 1}</span><h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{service.title}</h3><div><p className="text-sm leading-7 text-white/50">{service.description}</p><p className="mt-4 text-[10px] font-medium uppercase tracking-[0.13em] text-white/30">{service.tools}</p></div></motion.article>)}
         </div>
       </section>
 
@@ -195,7 +195,7 @@ export function HomepageCTA() {
   const reduceMotion = useReducedMotion();
   return (
     <section className="container mx-auto w-full pb-20 sm:pb-28">
-      <motion.div initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(0 0 0 100%)" }} whileInView={{ opacity: 1, clipPath: "inset(0 0 0 0%)" }} viewport={{ once: true, amount: .35 }} transition={{ duration: reduceMotion ? 0 : 1.1, ease: [0.76, 0, 0.24, 1] }} className="relative grid gap-8 overflow-hidden border-y border-accent/30 py-10 sm:grid-cols-[1fr_auto] sm:items-center sm:py-14">
+      <motion.div initial={reduceMotion ? false : { opacity: 0, x: 28 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .35 }} transition={{ duration: reduceMotion ? 0 : 1.1, ease: [0.76, 0, 0.24, 1] }} className="relative grid gap-8 overflow-hidden border-y border-accent/30 py-10 sm:grid-cols-[1fr_auto] sm:items-center sm:py-14">
         <div className="max-w-2xl">
           <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent">Have something in mind?</p>
           <h2 className="text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl">Good ideas deserve thoughtful execution.</h2>
