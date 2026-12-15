@@ -131,8 +131,8 @@ export default function HomeHero() {
   const handleHeroPointer = (event) => {
     if (reduceMotion || event.pointerType !== "mouse") return;
     const bounds = event.currentTarget.getBoundingClientRect();
-    pointerX.set((event.clientX - bounds.left - bounds.width / 2) / bounds.width);
-    pointerY.set((event.clientY - bounds.top - bounds.height / 2) / bounds.height);
+    pointerX.set(((event.clientX - bounds.left - bounds.width / 2) / bounds.width) * -12);
+    pointerY.set(((event.clientY - bounds.top - bounds.height / 2) / bounds.height) * -8);
   };
   const resetHeroPointer = () => { pointerX.set(0); pointerY.set(0); };
 
@@ -239,7 +239,7 @@ export default function HomeHero() {
           initial={reduceMotion ? false : { opacity: 0, y: 34, scale: .975, clipPath: "inset(12% 0 0 0)" }}
           animate={{ opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0 0 0)" }}
           transition={{ duration: reduceMotion ? 0 : 1.3, delay: .28, ease: [0.22, 1, 0.36, 1] }}
-          style={{ x: reduceMotion ? 0 : pointerX.get() * -10, y: reduceMotion ? 0 : pointerY.get() * -7 }}
+          style={{ x: reduceMotion ? 0 : pointerX, y: reduceMotion ? 0 : pointerY }}
           className="pointer-events-none absolute bottom-0 z-10 h-[90%] w-full -translate-x-1/2"
         >
           <Image
