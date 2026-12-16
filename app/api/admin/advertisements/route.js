@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { z } from "zod";
 import { connectDB } from "../../../lib/db";
 import { verifyAdminToken } from "../../../lib/auth";
-import Advertisement from "../../../../models/Advertisement";
+import Advertisement from "../../../models/Advertisement";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
