@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { verifyAdminToken } from "../../lib/auth";
+import AdminNavigation from "@/components/AdminNavigation";
 
 export const dynamic = "force-dynamic";
 
@@ -14,5 +15,10 @@ export default async function ProtectedAdminLayout({ children }) {
     redirect("/sami-control-room-7x9k");
   }
 
-  return children;
+  return (
+    <>
+      <AdminNavigation />
+      {children}
+    </>
+  );
 }
