@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { connectDB } from "../../../../lib/db";
-import { verifyAdminToken } from "../../../../lib/auth";
+import { connectDB } from "../../../lib/db";
+import { verifyAdminToken } from "../../../lib/auth";
 import Advertisement from "../../../../models/Advertisement";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +22,7 @@ const imageUrlSchema = z
       const url = new URL(value);
       return (
         url.protocol === "https:" &&
-        url.hostname.endsWith("cloudinary.com")
+        (url.hostname === "res.cloudinary.com" || url.hostname.endsWith(".cloudinary.com"))
       );
     } catch {
       return false;
