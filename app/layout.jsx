@@ -7,6 +7,7 @@ import PageTransition from "@/components/PageTransition";
 import ConditionalFooter from "@/components/ConditionalFooter";
 import PushNotificationPrompt from "@/components/PushNotificationPrompt";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import AdvertisementPopup from "@/components/AdvertisementPopup";
 
 const SITE_URL = "https://mohammadsami.vercel.app";
 const OG_IMAGE = "/og-image.png";
@@ -94,6 +95,7 @@ export default function RootLayout({ children }) {
         <Header />
         <PushNotificationPrompt />
         <AnalyticsTracker />
+        <AdvertisementPopup />
         <PageTransition>{children}</PageTransition>
         <ConditionalFooter />
         <SpeedInsights />
