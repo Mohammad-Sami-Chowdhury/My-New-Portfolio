@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { verifyAdminToken } from "../../../../../lib/auth";
-import cloudinary from "../../../../../lib/cloudinary";
+import { verifyAdminToken } from "../../../../lib/auth";
+import cloudinary from "../../../../lib/cloudinary";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
