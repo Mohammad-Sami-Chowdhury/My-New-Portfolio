@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import mongoose from "mongoose";
 import { z } from "zod";
-import { connectDB } from "../../../../../lib/db";
-import { verifyAdminToken } from "../../../../../lib/auth";
-import cloudinary from "../../../../../lib/cloudinary";
+import { connectDB } from "../../../../lib/db";
+import { verifyAdminToken } from "../../../../lib/auth";
+import cloudinary from "../../../../lib/cloudinary";
 import Advertisement from "../../../../../models/Advertisement";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +18,7 @@ async function isAdmin() {
 const imageUrlSchema = z.string().url().max(2000).refine((value) => {
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && url.hostname.endsWith("cloudinary.com");
+    return url.protocol === "https:" && (url.hostname === "res.cloudinary.com" || url.hostname.endsWith(".cloudinary.com"));
   } catch {
     return false;
   }
