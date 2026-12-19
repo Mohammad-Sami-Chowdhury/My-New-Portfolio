@@ -8,6 +8,7 @@ import ConditionalFooter from "@/components/ConditionalFooter";
 import PushNotificationPrompt from "@/components/PushNotificationPrompt";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import AdvertisementPopup from "@/components/AdvertisementPopup";
+import MotionExperience from "@/components/MotionExperience";
 
 const SITE_URL = "https://mohammadsami.vercel.app";
 const OG_IMAGE = "/og-image.png";
@@ -92,6 +93,7 @@ export default function RootLayout({ children }) {
         <meta name="theme-color" content="#101010" />
       </head>
       <body className={jetbrainsMono.variable}>
+        <MotionExperience />
         <Header />
         <PushNotificationPrompt />
         <AnalyticsTracker />
