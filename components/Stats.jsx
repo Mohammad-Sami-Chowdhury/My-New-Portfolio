@@ -32,7 +32,7 @@ export default function Stats() {
   ];
 
   return (
-    <section aria-label="Development snapshot" className="container mx-auto pb-8 sm:pb-12">
+    <section aria-label="Development snapshot" className="container mx-auto">
       <div className="grid grid-cols-2 border-y border-white/[0.08] sm:grid-cols-4">
         {metrics.map((metric, index) => (
           <motion.div

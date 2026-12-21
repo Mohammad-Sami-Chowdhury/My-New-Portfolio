@@ -58,17 +58,43 @@ const principles = [
 ];
 
 function KineticSectionTitle({ title, reduceMotion }) {
+  const words = title.split(" ");
+
   return (
-    <h2 aria-label={title} className="flex flex-wrap gap-x-[.24em] text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[2.8rem]">
-      {title.split(" ").map((word, wordIndex) => (
-        <span key={word + wordIndex} className="inline-flex overflow-hidden pb-[.08em]">
+    <h2
+      aria-label={title}
+      className="flex flex-wrap gap-x-[.24em] text-3xl font-semibold leading-tight tracking-[-0.04em] text-white sm:text-4xl lg:text-[2.8rem]"
+    >
+      {words.map((word, wordIndex) => (
+        <span
+          key={`${word}-${wordIndex}`}
+          className="inline-flex flex-nowrap"
+        >
           {Array.from(word).map((character, index) => (
-            <motion.span key={wordIndex + "-" + index} aria-hidden="true"
-              initial={reduceMotion ? false : { y: "110%", rotate: 7, opacity: 0 }}
-              whileInView={{ y: "0%", rotate: 0, opacity: 1 }}
-              viewport={{ once: true, amount: .8 }}
-              transition={{ duration: reduceMotion ? 0 : .62, delay: reduceMotion ? 0 : wordIndex * .055 + index * .012, ease: [0.2, .8, .2, 1] }}
-              className="inline-block origin-bottom">{character}</motion.span>
+            <motion.span
+              key={`${wordIndex}-${index}`}
+              aria-hidden="true"
+              initial={false}
+              whileInView={
+                reduceMotion
+                  ? {}
+                  : {
+                      y: ["35%", "0%"],
+                      opacity: [0.4, 1],
+                    }
+              }
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.5,
+                delay: reduceMotion
+                  ? 0
+                  : wordIndex * 0.055 + index * 0.012,
+                ease: [0.2, 0.8, 0.2, 1],
+              }}
+              className="inline-block"
+            >
+              {character}
+            </motion.span>
           ))}
         </span>
       ))}
