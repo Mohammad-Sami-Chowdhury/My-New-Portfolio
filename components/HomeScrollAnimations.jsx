@@ -11,75 +11,99 @@ export default function HomeScrollAnimations() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const context = gsap.context(() => {
-      const media = gsap.matchMedia();
+    let context;
+    let refreshFrame = 0;
+    let previousCardCount = root.querySelectorAll("[data-gsap-project-card]").length;
 
-      media.add("(min-width: 1024px)", () => {
-        const section = root.querySelector("[data-gsap-horizontal-section]");
-        const track = section?.querySelector("[data-gsap-horizontal-track]");
-        const cards = track?.querySelectorAll("[data-gsap-project-card]");
+    const buildAnimations = () => {
+      context?.revert();
 
-        if (!section || !track || !cards || cards.length < 2) return;
+      context = gsap.context(() => {
+        const media = gsap.matchMedia();
 
-        const getDistance = () => Math.max(0, track.scrollWidth - section.clientWidth);
+        media.add("(min-width: 1024px)", () => {
+          const section = root.querySelector("[data-gsap-horizontal-section]");
+          const track = section?.querySelector("[data-gsap-horizontal-track]");
+          const cards = track?.querySelectorAll("[data-gsap-project-card]");
 
-        gsap.to(track, {
-          x: () => -getDistance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top+=88",
-            end: () => `+=${Math.max(getDistance(), window.innerHeight * 1.15)}`,
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-      });
+          if (!section || !track || !cards || cards.length < 2) return;
 
-      media.add("(min-width: 768px)", () => {
-        gsap.utils.toArray("[data-gsap-scrub]", root).forEach((element) => {
-          gsap.fromTo(
-            element,
-            { y: 24 },
-            {
-              y: -24,
-              ease: "none",
-              scrollTrigger: {
-                trigger: element,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.8,
-                invalidateOnRefresh: true,
-              },
+          const getDistance = () => Math.max(0, track.scrollWidth - section.clientWidth);
+
+          gsap.to(track, {
+            x: () => -getDistance(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top+=88",
+              end: () => `+=${Math.max(getDistance(), window.innerHeight * 1.15)}`,
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
             },
-          );
+          });
         });
 
-        gsap.utils.toArray("[data-gsap-line]", root).forEach((line) => {
-          gsap.fromTo(
-            line,
-            { scaleX: 0.15 },
-            {
-              scaleX: 1,
-              ease: "none",
-              transformOrigin: "left center",
-              scrollTrigger: {
-                trigger: line,
-                start: "top 88%",
-                end: "top 48%",
-                scrub: true,
+        media.add("(min-width: 768px)", () => {
+          gsap.utils.toArray("[data-gsap-scrub]", root).forEach((element) => {
+            gsap.fromTo(
+              element,
+              { y: 24 },
+              {
+                y: -24,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: element,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.8,
+                  invalidateOnRefresh: true,
+                },
               },
-            },
-          );
+            );
+          });
+
+          gsap.utils.toArray("[data-gsap-line]", root).forEach((line) => {
+            gsap.fromTo(
+              line,
+              { scaleX: 0.15 },
+              {
+                scaleX: 1,
+                ease: "none",
+                transformOrigin: "left center",
+                scrollTrigger: {
+                  trigger: line,
+                  start: "top 88%",
+                  end: "top 48%",
+                  scrub: true,
+                },
+              },
+            );
+          });
         });
-      });
+      }, root);
 
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-    }, root);
+      if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
+      refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
 
-    return () => context.revert();
+    buildAnimations();
+
+    const observer = new MutationObserver(() => {
+      const nextCardCount = root.querySelectorAll("[data-gsap-project-card]").length;
+      if (nextCardCount === previousCardCount) return;
+      previousCardCount = nextCardCount;
+      buildAnimations();
+    });
+
+    observer.observe(root, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
+      context?.revert();
+    };
   }, []);
 
   return null;
