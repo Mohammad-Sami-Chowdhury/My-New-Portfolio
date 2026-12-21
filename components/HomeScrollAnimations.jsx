@@ -12,14 +12,16 @@ export default function HomeScrollAnimations() {
     gsap.registerPlugin(ScrollTrigger);
 
     let context;
+    let media;
     let refreshFrame = 0;
     let previousCardCount = root.querySelectorAll("[data-gsap-project-card]").length;
 
     const buildAnimations = () => {
+      media?.revert();
       context?.revert();
 
       context = gsap.context(() => {
-        const media = gsap.matchMedia();
+        media = gsap.matchMedia();
 
         media.add("(min-width: 1024px)", () => {
           const section = root.querySelector("[data-gsap-horizontal-section]");
@@ -102,6 +104,7 @@ export default function HomeScrollAnimations() {
     return () => {
       observer.disconnect();
       if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
+      media?.revert();
       context?.revert();
     };
   }, []);
