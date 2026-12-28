@@ -101,7 +101,7 @@ const Header = () => {
 
   return (
     <header
-      className="sticky top-0 z-50 px-3 pt-3 sm:px-6"
+      className={`sticky top-0 z-50 px-3 pt-3 sm:px-6 ${pathname === "/" ? "apple-site-header" : ""}`}
       style={{ color: "var(--foreground)" }}
     >
       <div
