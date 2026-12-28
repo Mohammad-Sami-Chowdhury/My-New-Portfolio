@@ -573,3 +573,18 @@ main > section:not(.apple-hero) article:hover {
 @media (prefers-reduced-motion: reduce) {
   .apple-button-primary,.apple-text-link,main > section article { transition: none !important; }
 }
+
+
+.apple-site-header { padding-top: 1rem !important; }
+.apple-site-header > div {
+  min-height: 62px !important;
+  border-radius: 4px !important;
+  border-color: rgba(255,255,255,.1) !important;
+  background: rgba(10,14,11,.78) !important;
+  box-shadow: 0 12px 35px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+.apple-site-header > div > a span { font-size: 1.25rem !important; letter-spacing: -.06em !important; }
+@media (max-width: 640px) {
+  .apple-site-header { padding-inline: .75rem !important; }
+  .apple-site-header > div { min-height: 56px !important; }
+}
