@@ -329,7 +329,7 @@ export default function HomepageSections() {
 
   return (
     <>
-      <section className="container mx-auto w-full py-16 sm:py-20">
+      <section id="home-services" className="container mx-auto w-full py-24 sm:py-28">
         <SectionHeading
           eyebrow="What I do"
           title="Turning ideas into"
@@ -362,11 +362,11 @@ export default function HomepageSections() {
             accent="stack"
             description="A selection of tools and technologies I use to build and improve digital experiences."
           />
-          <div className="mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="home-tech-grid mx-auto grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {technologies.map((technology, index) => (
               <ScrollReveal key={technology.name} delay={(index % 4) * 0.07}>
               <div
-                className="group flex min-h-[76px] items-center gap-3 rounded-xl border border-white/10 bg-[#101612] px-4 py-3 transition hover:border-[var(--accent)]"
+                className="home-tech-tile group flex min-h-[76px] items-center gap-3 rounded-xl border border-white/10 bg-[#101612] px-4 py-3 transition hover:border-[var(--accent)]"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[var(--accent)]">
                   <Braces size={17} />
