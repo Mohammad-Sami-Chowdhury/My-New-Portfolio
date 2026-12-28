@@ -5,22 +5,21 @@ import Photo from "@/components/Photo";
 import Social from "@/components/Social";
 import { Button } from "@/components/ui/button";
 import { motion, useReducedMotion, useSpring } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Download, Sparkles } from "lucide-react";
-import { TypeAnimation } from "react-type-animation";
+import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
 
 export default function HomeHero() {
   const reduceMotion = useReducedMotion();
   const stageRef = useRef(null);
-  const rotateX = useSpring(0, { stiffness: 120, damping: 18, mass: 0.5 });
-  const rotateY = useSpring(0, { stiffness: 120, damping: 18, mass: 0.5 });
+  const rotateX = useSpring(0, { stiffness: 90, damping: 22 });
+  const rotateY = useSpring(0, { stiffness: 90, damping: 22 });
 
   const handlePointerMove = useCallback((event) => {
     if (reduceMotion || !stageRef.current || event.pointerType !== "mouse") return;
     const rect = stageRef.current.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
     const y = (event.clientY - rect.top) / rect.height - 0.5;
-    rotateY.set(x * 12);
-    rotateX.set(y * -10);
+    rotateY.set(x * 5);
+    rotateX.set(y * -4);
   }, [reduceMotion, rotateX, rotateY]);
 
   const resetTilt = () => {
@@ -38,50 +37,41 @@ export default function HomeHero() {
   };
 
   return (
-    <section className="home-hero relative isolate w-full overflow-hidden">
-      <div className="home-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="home-hero-glow home-hero-glow-one pointer-events-none" aria-hidden="true" />
-      <div className="home-hero-glow home-hero-glow-two pointer-events-none" aria-hidden="true" />
+    <section className="apple-hero relative isolate w-full overflow-hidden">
       <div className="container relative z-10 mx-auto">
-        <div className="grid min-h-[690px] items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.04fr_.96fr] lg:gap-8 lg:py-24">
+        <div className="apple-hero-topline">
+          <span>Independent developer</span>
+          <span className="apple-hero-location"><i /> Dhaka, Bangladesh</span>
+        </div>
+
+        <div className="apple-hero-layout">
           <motion.div
-            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+            className="apple-hero-copy"
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: reduceMotion ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-20 order-2 max-w-2xl text-center lg:order-1 lg:text-left"
           >
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-4 py-2 text-[11px] font-semibold uppercase tracking-[.22em] text-[var(--accent)]">
-              <span className="home-status-dot" />
-              Available for select projects
-            </div>
-            <p className="mb-4 text-sm font-medium tracking-[.16em] text-zinc-400 sm:text-base">
-              MERN-Stack Developer <span className="mx-2 text-[var(--accent)]">/</span>
-              <span className="text-zinc-500">
-                {reduceMotion ? "Full-stack builder" : (
-                  <TypeAnimation sequence={["Full-stack builder", 2600, "App developer", 2600, "Creative problem-solver", 2600]} wrapper="span" cursor repeat={Infinity} />
-                )}
-              </span>
-            </p>
-            <h1 className="mb-7 text-5xl font-semibold leading-[1.02] tracking-[-.065em] text-white sm:text-6xl xl:text-[5.6rem]">
-              Building digital
-              <span className="home-hero-title-accent block">experiences</span>
-              that feel different.
+            <p className="apple-eyebrow">MERN STACK DEVELOPER <span>—</span> DIGITAL CRAFT</p>
+            <h1>
+              Thoughtful code.
+              <span>Remarkable</span>
+              <span>experiences.</span>
             </h1>
-            <p className="mx-auto mb-9 max-w-[560px] text-sm leading-7 text-zinc-400 sm:text-base lg:mx-0">
-              I&apos;m Mohammad Sami, a full-stack developer focused on building thoughtful web applications, dependable backend systems, and polished digital experiences.
+            <p className="apple-hero-description">
+              I&apos;m Mohammad Sami. I design and build considered digital products, bringing together clean interfaces, reliable engineering, and attention to detail.
             </p>
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
-              <Button onClick={handleDownload} size="lg" className="home-primary-action flex items-center gap-2 rounded-full px-6">
-                Download CV <Download size={16} />
+            <div className="apple-hero-actions">
+              <Button onClick={handleDownload} size="lg" className="apple-button-primary">
+                Download CV <Download size={15} />
               </Button>
-              <a href="/projects" className="home-secondary-action inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white">
-                Explore my work <ArrowUpRight size={16} />
+              <a href="/projects" className="apple-text-link">
+                Explore selected work <ArrowUpRight size={16} />
               </a>
             </div>
-            <div className="mt-9 flex justify-center lg:justify-start">
+            <div className="apple-hero-social">
               <Social
-                containerStyles="flex gap-3"
-                iconStyles="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.035] text-zinc-300 transition duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                containerStyles="flex items-center gap-2"
+                iconStyles="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-zinc-400 transition duration-300 hover:border-[var(--accent)] hover:text-[var(--accent)]"
               />
             </div>
           </motion.div>
@@ -90,34 +80,30 @@ export default function HomeHero() {
             ref={stageRef}
             onPointerMove={handlePointerMove}
             onPointerLeave={resetTilt}
-            className="home-portrait-stage relative order-1 mx-auto flex w-full max-w-[520px] items-center justify-center lg:order-2"
-            initial={reduceMotion ? false : { opacity: 0, scale: .94, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
+            className="apple-hero-visual"
+            initial={reduceMotion ? false : { opacity: 0, scale: .97 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: reduceMotion ? 0 : 1, delay: .12, ease: [0.22, 1, 0.36, 1] }}
           >
-            <motion.div className="home-portrait-shell relative w-full" style={{ rotateX, rotateY, transformPerspective: 1100 }}>
-              <div className="home-orbit home-orbit-one" aria-hidden="true" />
-              <div className="home-orbit home-orbit-two" aria-hidden="true" />
-              <div className="home-orbit-node home-orbit-node-one" aria-hidden="true" />
-              <div className="home-orbit-node home-orbit-node-two" aria-hidden="true" />
-              <div className="home-portrait-backdrop" aria-hidden="true" />
-              <div className="home-portrait-image">
-                <Photo />
+            <motion.div className="apple-portrait-frame" style={{ rotateX, rotateY, transformPerspective: 1200 }}>
+              <div className="apple-portrait-topline">
+                <span>SELECTED INTRODUCTION</span>
+                <span>01 / 04</span>
               </div>
-              <div className="home-float-chip home-float-chip-top">
-                <Sparkles size={14} className="text-[var(--accent)]" />
-                <span>Creative development</span>
-              </div>
-              <div className="home-float-chip home-float-chip-bottom">
-                <span className="home-status-dot" />
-                <span>Building with purpose</span>
+              <div className="apple-portrait-image"><Photo /></div>
+              <div className="apple-portrait-caption">
+                <div><span className="apple-caption-label">THE DEVELOPER</span><strong>Mohammad Sami Chowdhury</strong></div>
+                <span className="apple-caption-index">MSC.2026</span>
               </div>
             </motion.div>
+            <span className="apple-visual-index">01 — CREATIVE ENGINEERING</span>
           </motion.div>
         </div>
-        <a href="#home-services" className="home-scroll-cue mx-auto mb-8 hidden w-fit items-center gap-3 text-[10px] uppercase tracking-[.24em] text-zinc-500 lg:flex">
-          Scroll to explore <ArrowDown size={14} className="text-[var(--accent)]" />
-        </a>
+
+        <div className="apple-hero-bottomline">
+          <span>Building for the web, with intention.</span>
+          <a href="#home-services">DISCOVER MORE <ArrowDownRight size={14} /></a>
+        </div>
       </div>
     </section>
   );
